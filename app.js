@@ -198,29 +198,47 @@ function bindDrawerSwipe(panel, direction, close, enabled) {
 window.bindDrawerSwipe = bindDrawerSwipe;
 
 // All modal panels share outside-click, Escape, animation and focus restoration.
+// Closing plays the enter keyframes in reverse and only calls close() on animationend
+// (with a duration + 80ms fallback). Re-opening mid-close restarts the enter cleanly.
+function overlayDuration(dialog) {
+  const raw = getComputedStyle(dialog).animationDuration.split(",")[0].trim();
+  const ms = raw.endsWith("ms") ? parseFloat(raw) : parseFloat(raw) * 1000;
+  return Number.isFinite(ms) ? ms : 0;
+}
+function closeOverlay(dialog) {
+  if (!dialog?.open || dialog.classList.contains("closing")) return;
+  dialog.classList.add("closing");
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    dialog.removeEventListener("animationend", onEnd);
+    window.clearTimeout(dialog._closeTimer);
+    dialog.classList.remove("closing");
+    if (dialog.open) dialog.close();
+  };
+  const onEnd = (event) => {
+    if (event.target === dialog && event.animationName !== "veil-in" && event.animationName !== "veil-out") finish();
+  };
+  dialog.addEventListener("animationend", onEnd);
+  dialog._closeTimer = window.setTimeout(finish, overlayDuration(dialog) + 80);
+}
+window.closeOverlay = closeOverlay;
+
 function bindReaderDialog(dialog, selector, closeOnLinks = false) {
   if (!dialog) return;
-  let timer, opener;
+  let opener;
   const buttons = [...document.querySelectorAll(selector)];
-  const close = (immediate = false) => {
-    if (!dialog.open) return;
-    window.clearTimeout(timer);
-    if (immediate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      dialog.classList.remove("closing");
-      dialog.close();
-    } else {
-      dialog.classList.add("closing");
-      timer = window.setTimeout(() => dialog.close(), 170);
-    }
-  };
+  const close = () => closeOverlay(dialog);
   buttons.forEach(button => {
     button.setAttribute("aria-expanded", "false");
     button.addEventListener("click", () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(dialog._closeTimer);
       dialog.classList.remove("closing");
       opener = button;
-      dialog.showModal();
-      button.setAttribute("aria-expanded", "true");
+      if (!dialog.open) dialog.showModal();
+      buttons.forEach(b => b.setAttribute("aria-expanded", String(b === button)));
+      if (dialog.open && getComputedStyle(dialog).animationName === "none") void dialog.offsetWidth;
       dialog.querySelector("[autofocus], .mode-heading")?.focus({ preventScroll: true });
     });
   });
@@ -228,6 +246,7 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
   dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
   dialog.addEventListener("dismiss", () => close());
   dialog.addEventListener("click", event => {
+    if (event.target.closest(".ov-close")) { close(); return; }
     if (event.target === dialog) {
       const rect = dialog.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
@@ -235,12 +254,12 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
     const link = event.target.closest("a[data-part-target]");
     if (closeOnLinks && link) {
       event.preventDefault();
-      close(true);
+      closeOverlay(dialog);
       jumpToPart(link);
     }
   });
   dialog.addEventListener("close", () => {
-    window.clearTimeout(timer);
+    window.clearTimeout(dialog._closeTimer);
     dialog.classList.remove("closing");
     buttons.forEach(button => button.setAttribute("aria-expanded", "false"));
     if (opener?.isConnected && opener.getClientRects().length) opener.focus({ preventScroll: true });
@@ -323,14 +342,30 @@ function playWord(word) {
 }
 speakButton?.addEventListener("click", () => playWord(activeWord));
 
-function closeWord(restoreFocus = false) {
-  if (!wordPopover?.open) return;
+let wordHoverTimer = 0, wordPinned = false, wordCloseTimer = 0;
+const HOVER_DELAY = 300;
+
+function closeWord(restoreFocus = false, immediate = false) {
+  if (!wordPopover?.open || wordPopover.classList.contains("closing")) return;
+  window.clearTimeout(wordHoverTimer);
   spokenAudio.pause();
-  wordPopover.close();
-  activeWord?.classList.remove("is-word-active");
-  activeWord?.setAttribute("aria-expanded", "false");
-  if (restoreFocus && activeWord?.isConnected) activeWord.focus({ preventScroll: true });
-  activeWord = null;
+  const word = activeWord;
+  const finish = () => {
+    window.clearTimeout(wordCloseTimer);
+    wordPopover.removeEventListener("animationend", onEnd);
+    wordPopover.classList.remove("closing");
+    if (wordPopover.open) wordPopover.close();
+    word?.classList.remove("is-word-active");
+    word?.setAttribute("aria-expanded", "false");
+    if (restoreFocus && word?.isConnected) word.focus({ preventScroll: true });
+    if (activeWord === word) activeWord = null;
+    wordPinned = false;
+  };
+  const onEnd = (event) => { if (event.target === wordPopover) finish(); };
+  if (immediate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finish(); return; }
+  wordPopover.classList.add("closing");
+  wordPopover.addEventListener("animationend", onEnd);
+  wordCloseTimer = window.setTimeout(finish, overlayDuration(wordPopover) + 80);
 }
 
 function positionWordPopover() {
@@ -351,70 +386,87 @@ function positionWordPopover() {
   wordPopover.style.maxHeight = `${Math.max(60, Math.min(280, Math.max(above, below)))}px`;
   const card = wordPopover.getBoundingClientRect();
   const opensBelow = below >= card.height || below >= above;
-  wordPopover.style.setProperty("--word-enter-offset", opensBelow ? "-4px" : "4px");
+  wordPopover.classList.toggle("opens-below", opensBelow);
+  wordPopover.style.setProperty("--pop-offset", opensBelow ? "-4px" : "4px");
   const y = opensBelow ? rect.bottom + gap : rect.top - gap - card.height;
   wordPopover.style.left = `${Math.max(left + edge, Math.min(rect.left, left + width - card.width - edge))}px`;
   wordPopover.style.top = `${Math.max(top + edge, Math.min(y, top + height - card.height - edge))}px`;
 }
 
+function fillWordPopover(word) {
+  wordPopover.querySelector(".popover-term").textContent = word.dataset.term;
+  const pronunciation = wordPopover.querySelector(".popover-pronunciation");
+  const isPhrase = /\s/u.test(word.dataset.term);
+  const hasPronunciation = Boolean(word.dataset.pronunciation);
+  const collapsePronunciation = isPhrase && (word.dataset.pronunciation?.length > 32 || word.dataset.term.split(/\s+/u).length > 3);
+  pronunciation.textContent = hasPronunciation ? `${word.dataset.pronunciationLabel || (isPhrase ? "美式逐词读音" : "美音")} /${word.dataset.pronunciation}/` : "";
+  pronunciation.hidden = !hasPronunciation || collapsePronunciation;
+  pronunciationToggle.hidden = !hasPronunciation || !collapsePronunciation;
+  pronunciationToggle.textContent = "展开逐词读音";
+  pronunciationToggle.setAttribute("aria-expanded", "false");
+  wordPopover.querySelector(".popover-definition").textContent = word.dataset.definition;
+  speakButton.hidden = !word.dataset.audio;
+  audioError.hidden = true;
+}
+
+function openWord(word, { pin = false, focus = false } = {}) {
+  if (!wordPopover) return;
+  window.clearTimeout(wordHoverTimer);
+  window.clearTimeout(wordCloseTimer);
+  if (activeWord && activeWord !== word) { activeWord.classList.remove("is-word-active"); activeWord.setAttribute("aria-expanded", "false"); }
+  // Re-opening mid-close: drop the exit class and restart the enter cleanly.
+  const wasClosing = wordPopover.classList.contains("closing");
+  wordPopover.classList.remove("closing");
+  activeWord = word;
+  wordPinned = wordPinned || pin;
+  word.classList.add("is-word-active");
+  word.setAttribute("aria-expanded", "true");
+  word.setAttribute("aria-controls", "word-popover");
+  fillWordPopover(word);
+  // Non-modal: keep the article and other vocabulary buttons interactive.
+  if (!wordPopover.open) wordPopover.show();
+  else if (wasClosing) void wordPopover.offsetWidth;
+  if (focus) word.focus({ preventScroll: true });
+  positionWordPopover();
+}
+
 document.querySelectorAll(".vocab").forEach((word) => {
-  const alignTooltip = () => {
-    if (!mouseLookup.matches) return;
-    const rect = word.getBoundingClientRect();
-    const center = rect.left + rect.width / 2;
-    // Reserve the tooltip's maximum half-width plus a viewport edge margin.
-    const target = Math.max(127, Math.min(center, window.innerWidth - 127));
-    word.style.setProperty("--tooltip-offset", `${target - center}px`);
-  };
-  word.addEventListener("pointerenter", alignTooltip);
-  word.addEventListener("focus", alignTooltip);
+  word.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "touch" || event.pointerType === "pen" || !mouseLookup.matches) return;
+    window.clearTimeout(wordHoverTimer);
+    if (activeWord === word && wordPopover?.open) return;
+    wordHoverTimer = window.setTimeout(() => openWord(word), HOVER_DELAY);
+  });
+  word.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "touch" || event.pointerType === "pen" || !mouseLookup.matches) return;
+    window.clearTimeout(wordHoverTimer);
+    if (wordPinned) return;
+    // Let the pointer travel into the card before closing.
+    wordHoverTimer = window.setTimeout(() => { if (!wordPinned && !wordPopover?.matches(":hover")) closeWord(); }, 120);
+  });
   word.addEventListener("click", (event) => {
-    // Mouse and keyboard users already have the hover/focus definition.
-    // Touch and pen input keep the lookup card, including on hybrid devices.
-    if (mouseLookup.matches && event.pointerType !== "touch" && event.pointerType !== "pen" && word.dataset.audio) {
-      closeWord();
-      playWord(word);
-      return;
-    }
     if (!wordPopover) return;
-    if (activeWord === word && wordPopover.open) { closeWord(); return; }
-    closeWord();
-    activeWord = word;
-    word.classList.add("is-word-active");
-    word.setAttribute("aria-expanded", "true");
-    word.setAttribute("aria-controls", "word-popover");
-    wordPopover.querySelector(".popover-term").textContent = word.dataset.term;
-    const pronunciation = wordPopover.querySelector(".popover-pronunciation");
-    const isPhrase = /\s/u.test(word.dataset.term);
-    const hasPronunciation = Boolean(word.dataset.pronunciation);
-    const collapsePronunciation = isPhrase && (word.dataset.pronunciation?.length > 32 || word.dataset.term.split(/\s+/u).length > 3);
-    pronunciation.textContent = hasPronunciation ? `${word.dataset.pronunciationLabel || (isPhrase ? "美式逐词读音" : "美音")} /${word.dataset.pronunciation}/` : "";
-    pronunciation.hidden = !hasPronunciation || collapsePronunciation;
-    pronunciationToggle.hidden = !hasPronunciation || !collapsePronunciation;
-    pronunciationToggle.textContent = "展开逐词读音";
-    pronunciationToggle.setAttribute("aria-expanded", "false");
-    wordPopover.querySelector(".popover-definition").textContent = word.dataset.definition;
-    speakButton.hidden = !word.dataset.audio;
-    audioError.hidden = true;
-    // Non-modal: keep the article and other vocabulary buttons interactive.
-    wordPopover.show();
-    word.focus({ preventScroll: true });
-    positionWordPopover();
+    if (activeWord === word && wordPopover.open && wordPinned) { closeWord(); return; }
+    const wasClosing = wordPopover.classList.contains("closing") && activeWord === word;
+    openWord(word, { pin: true });
+    if (wasClosing) wordPinned = true;
+    if (word.dataset.audio) playWord(word);
   });
 });
 
-pronunciationToggle?.addEventListener("click", () => {
-  const pronunciation = wordPopover.querySelector(".popover-pronunciation");
-  pronunciation.hidden = !pronunciation.hidden;
-  pronunciationToggle.setAttribute("aria-expanded", String(!pronunciation.hidden));
-  pronunciationToggle.textContent = pronunciation.hidden ? "展开逐词读音" : "收起逐词读音";
-  positionWordPopover();
+wordPopover?.addEventListener("pointerenter", () => {
+  if (!mouseLookup.matches) return;
+  window.clearTimeout(wordHoverTimer);
+});
+wordPopover?.addEventListener("pointerleave", (event) => {
+  if (!mouseLookup.matches || event.pointerType === "touch") return;
+  if (!wordPinned) closeWord();
 });
 document.querySelector(".popover-close")?.addEventListener("click", () => closeWord(true));
 // Other scripts (reading-modes.js) close the card through this instead of the hidden button.
 window.closeWordPopover = closeWord;
 document.addEventListener("click", (event) => {
-  if (wordPopover?.open && !wordPopover.contains(event.target)) {
+  if (wordPopover?.open && !wordPopover.contains(event.target) && !event.target.closest(".vocab")) {
     closeWord();
     event.preventDefault();
     event.stopImmediatePropagation();

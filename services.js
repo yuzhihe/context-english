@@ -56,19 +56,34 @@
   function showDialog(dialog, trigger) {
     if (dialog === account) opener = trigger || document.activeElement; else assistantOpener = trigger || document.activeElement;
     if (!dialog.open) dialog.showModal();
-    (dialog.querySelector('.signed-in-view:not([hidden]) h2, .auth-view:not([hidden]) h2') || dialog.querySelector('h2'))?.focus({ preventScroll: true });
+    dialog.dispatchEvent(new Event('overlay-open'));
+    const heading = dialog.querySelector('.signed-in-view:not([hidden]) h2, .auth-view:not([hidden]) h2') || dialog.querySelector('h2');
+    heading?.focus({ preventScroll: true });
+    if (dialog === account && !dialog.querySelector('.ov-close')) {
+      const closeButton = document.createElement('button');
+      closeButton.type = 'button';
+      closeButton.className = 'ov-close';
+      closeButton.setAttribute('aria-label', '关闭账号面板');
+      closeButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      closeButton.addEventListener('click', () => window.closeOverlay(account));
+      dialog.prepend(closeButton);
+    }
   }
-  [account].forEach(dialog => {
-    dialog.addEventListener('click', event => {
-      if (event.target.closest('.service-close')) dialog.close();
-      if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); }
-    });
-    dialog.addEventListener('close', () => {
-      const trigger = dialog === account ? opener : assistantOpener;
-      const restore = trigger?.isConnected && trigger.getClientRects().length ? trigger : $$(dialog === account ? '.account-open' : '.assistant-open').find(button => button.getClientRects().length);
-      restore?.focus({ preventScroll: true });
-      if (dialog === assistant) clearHighlight();
-    });
+  // Account modal: shared reverse-keyframe exit (Dialog on desktop, Sheet on phones).
+  account.addEventListener('click', event => {
+    if (event.target.closest('.ov-close, .service-close')) window.closeOverlay(account);
+    if (event.target === account) { const r = account.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) window.closeOverlay(account); }
+  });
+  account.addEventListener('cancel', event => { event.preventDefault(); window.closeOverlay(account); });
+  const reopenAccount = () => { window.clearTimeout(account._closeTimer); if (account.classList.contains('closing') && account.open) void account.offsetWidth; account.classList.remove('closing'); };
+  account.addEventListener('overlay-open', reopenAccount);
+  $$('.account-open').forEach(button => button.addEventListener('click', reopenAccount));
+  account.addEventListener('close', () => {
+    window.clearTimeout(account._closeTimer);
+    account.classList.remove('closing');
+    const trigger = opener;
+    const restore = trigger?.isConnected && trigger.getClientRects().length ? trigger : $$('.account-open').find(button => button.getClientRects().length);
+    restore?.focus({ preventScroll: true });
   });
   function configureAuth() {
     $('#account-title').textContent = registering ? '注册' : '登录';
@@ -84,21 +99,60 @@
   }
   configureAuth();
   $$('.account-open').forEach(button => button.addEventListener('click', () => { if (sessionUnavailable) restoreSession(); else showDialog(account, button); }));
-  $('.auth-switch').addEventListener('click', () => { registering = !registering; configureAuth(); status('.auth-status', ''); });
+  $('.auth-switch').addEventListener('click', () => { registering = !registering; configureAuth(); status('.auth-status', ''); $$('.auth-field-error').forEach(note => { note.hidden = true; note.textContent = ''; }); $$('#auth-form input').forEach(input => { input.removeAttribute('aria-invalid'); input.classList.remove('is-invalid'); }); });
+  // Inline Chinese validation; native bubbles stay disabled via `novalidate` on every form.
+  const fieldError = (input, message) => {
+    const field = input.closest('label, .auth-password-row') || input.parentElement;
+    let note = input.parentElement.querySelector('.auth-field-error');
+    if (!note) { note = document.createElement('p'); note.className = 'auth-field-error'; note.id = `${input.id}-error`; input.insertAdjacentElement('afterend', note); }
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    input.setAttribute('aria-describedby', message ? note.id : '');
+    note.textContent = message || '';
+    note.hidden = !message;
+    input.classList.toggle('is-invalid', !!message);
+    return !message;
+  };
+  const validateEmail = () => {
+    const input = $('#auth-email');
+    const value = input.value.trim();
+    if (!value) return fieldError(input, '请输入邮箱');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return fieldError(input, '邮箱格式不正确');
+    return fieldError(input, '');
+  };
+  const validatePassword = () => {
+    const input = $('#auth-password');
+    const min = Number(input.minLength) > 1 ? Number(input.minLength) : 0;
+    if (!input.value) return fieldError(input, '请输入密码');
+    if (min && input.value.length < min) return fieldError(input, `密码至少 ${min} 位`);
+    return fieldError(input, '');
+  };
+  ['#auth-email', '#auth-password'].forEach(selector => {
+    const input = $(selector);
+    input.addEventListener('input', () => {
+      if (input.getAttribute('aria-invalid') !== 'true') return;
+      selector === '#auth-email' ? validateEmail() : validatePassword();
+    });
+  });
   $('#auth-form').addEventListener('submit', async event => {
     event.preventDefault(); if (busy) return;
+    const emailOk = validateEmail();
+    const passwordOk = validatePassword();
+    if (!emailOk || !passwordOk) {
+      (emailOk ? $('#auth-password') : $('#auth-email')).focus({ preventScroll: true });
+      return;
+    }
     busy = true; $('.auth-submit').disabled = true; status('.auth-status', registering ? '正在创建账号…' : '正在登录…');
     try {
       const result = await api(registering ? 'register' : 'login', { email: $('#auth-email').value.trim(), password: $('#auth-password').value, remember: $('#auth-remember').checked });
       setSession(result.token, result.user, $('#auth-remember').checked, result.expiresAt); restoreChat(); $('#auth-password').value = '';
-      await acceptCloudState(result.state); updateAccount(); status('.auth-status', ''); account.close();
+      await acceptCloudState(result.state); updateAccount(); status('.auth-status', ''); window.closeOverlay(account);
       updateGate(); if (pendingAction) { const action = pendingAction; pendingAction = null; sendMessage(action); }
     } catch (error) { status('.auth-status', error.message, true); }
     finally { busy = false; $('.auth-submit').disabled = false; }
   });
   $('.account-logout').addEventListener('click', async () => {
     $('.account-logout').disabled = true;
-    try { await sync(); await api('logout', {}); setSession('', null); resetChat(); state = read('context-guest-reading', { progress: {}, preferences: null, lastArticle: null }); updateAccount(); account.close(); }
+    try { await sync(); await api('logout', {}); setSession('', null); resetChat(); state = read('context-guest-reading', { progress: {}, preferences: null, lastArticle: null }); updateAccount(); window.closeOverlay(account); }
     catch (error) { $('.account-permission').hidden = false; $('.account-permission').textContent = error.message; }
     finally { $('.account-logout').disabled = false; }
   });
@@ -193,12 +247,12 @@
     const anchor = currentParagraph(), top = anchor?.getBoundingClientRect().top;
     clearTimeout(chatCloseTimer); assistant.classList.remove('closing');
     assistant.hidden = false; html.classList.add('chat-open');
-    if (!assistant.open) { if (innerWidth < 900) assistant.showModal(); else assistant.show(); }
+    if (!assistant.open) assistant.showModal();
     sizeChatViewport();
     $('.assistant-open').setAttribute('aria-expanded', 'true');
     highlightContext();
     requestAnimationFrame(() => {
-      if (innerWidth >= 900 && anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top-top);
+      if (anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top-top);
       $(innerWidth < 900 ? '#assistant-title' : '#assistant-question').focus({preventScroll:true});
     });
     updateGate();
@@ -217,13 +271,22 @@
       assistant.close(); assistant.hidden = true; assistant.classList.remove('closing'); html.classList.remove('chat-open');
       $('.assistant-open').setAttribute('aria-expanded', 'false'); clearHighlight();
       requestAnimationFrame(() => {
-        if (innerWidth >= 900 && anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top-top);
-        $('.assistant-open').focus({preventScroll:true});
+        if (anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top-top);
+        ($$('.assistant-open').find(button => button.getClientRects().length))?.focus({preventScroll:true});
         if (typeof afterClose === 'function') afterClose();
       });
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
-    else { assistant.classList.add('closing'); chatCloseTimer = setTimeout(finish, 170); }
+    else {
+      assistant.classList.add('closing');
+      const raw = getComputedStyle(assistant).animationDuration.split(',')[0].trim();
+      const ms = raw.endsWith('ms') ? parseFloat(raw) : parseFloat(raw) * 1000;
+      let done = false;
+      const once = () => { if (done) return; done = true; assistant.removeEventListener('animationend', onEnd); finish(); };
+      const onEnd = event => { if (event.target === assistant) once(); };
+      assistant.addEventListener('animationend', onEnd);
+      chatCloseTimer = setTimeout(once, (Number.isFinite(ms) ? ms : 0) + 80);
+    }
   }
   function setContext(paragraph, selection, range) {
     const section = paragraph.closest('.part-section');
@@ -368,7 +431,7 @@
   }
   if(assistant) {
     window.bindDrawerSwipe?.(assistant, 1, closeChat, () => innerWidth < 900 && !assistant.hidden);
-    $('.assistant-open').addEventListener('click',event=>openChat(event.currentTarget));
+    $$('.assistant-open').forEach(button => button.addEventListener('click',event=>openChat(event.currentTarget)));
     $('.chat-close').addEventListener('click',closeChat);
     $('.chat-new').addEventListener('click',()=>{resetChat();$(innerWidth<900?'#assistant-title':'#assistant-question').focus({preventScroll:true});});
     $('.context-clear').addEventListener('click',clearContext);
@@ -379,13 +442,13 @@
     $('#assistant-question').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();$('.chat-form').requestSubmit();}});
     $$('[data-chat-action]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.chatAction==='summary'){clearContext();lastContext=null;}sendMessage({question:button.dataset.chatAction==='summary'?'请简要概括这篇文章。':button.dataset.chatAction==='simpler'?'请把你刚才的回答讲得简单些。':'给这一节出 3 道自测题。',quiz:button.dataset.chatAction==='quiz',wholeArticle:button.dataset.chatAction==='summary'});}));
     assistant.addEventListener('cancel',event=>{event.preventDefault();closeChat();});
-    assistant.addEventListener('click',event=>{if(event.target!==assistant||innerWidth>=900)return;const r=assistant.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeChat();});
+    assistant.addEventListener('click',event=>{if(event.target!==assistant)return;const r=assistant.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeChat();});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!assistant.hidden&&!$('dialog[open]:modal')) closeChat();});
     window.visualViewport?.addEventListener('resize',sizeChatViewport);
     window.visualViewport?.addEventListener('scroll',sizeChatViewport);
     assistant.addEventListener('focusin',sizeChatViewport);
     assistant.addEventListener('focusout',sizeChatViewport);
-    matchMedia('(min-width: 900px)').addEventListener('change',()=>{if(assistant.hidden)return;assistant.close();if(innerWidth<900)assistant.showModal();else assistant.show();sizeChatViewport();});
+    matchMedia('(min-width: 900px)').addEventListener('change',()=>{if(assistant.hidden)return;assistant.close();assistant.showModal();sizeChatViewport();});
   }
   const selectionButton = $('.selection-explain'); let selectionContext = null;
   document.addEventListener('click', event => { if (event.detail > 0 && event.target.closest('.vocab') && window.getSelection()?.toString().trim()) event.stopImmediatePropagation(); }, true);
