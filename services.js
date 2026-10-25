@@ -354,8 +354,31 @@
     $('.chat-messages').replaceChildren(); $('.chat-empty').hidden = false; $('#assistant-question').value = ''; status('.assistant-status','');
     $('[data-chat-action="simpler"]').hidden = true; updateGate();
   }
-  function addMessage(role,text,quote='') {
-    $('.chat-empty').hidden = true;
+  // Empty state: three article-specific questions built from this page's own vocabulary,
+  // each one sends through the normal compose path.
+  function buildSuggestions() {
+    const host = $('.chat-suggestions'); if (!host || !article) return;
+    const seen = new Set(), words = [];
+    $$('.article-content .vocab').forEach(button => {
+      const term = button.dataset.term?.trim();
+      if (term && !seen.has(term.toLowerCase())) { seen.add(term.toLowerCase()); words.push(term); }
+    });
+    if (words.length < 4) return;
+    const at = index => words[index % words.length];
+    const questions = [
+      `${at(1)} 和 ${at(2)} 有什么区别？`,
+      `用 ${at(4)} 造个句`,
+      `这一幕里 ${at(6)} 是什么意思？`
+    ];
+    host.replaceChildren(...questions.map(question => {
+      const card = document.createElement('button');
+      card.type = 'button'; card.className = 'chat-suggestion'; card.textContent = question;
+      card.addEventListener('click', () => sendMessage({ question }));
+      return card;
+    }));
+  }
+  buildSuggestions();
+  function addMessage(role,text,quote='') {    $('.chat-empty').hidden = true;
     const node = document.createElement('div'); node.className = `chat-message ${role}`;
     if (quote) { const block = document.createElement('blockquote'); block.textContent = quote; node.append(block); }
     if (text) { const p = document.createElement('p'); p.textContent = text; node.append(p); }
