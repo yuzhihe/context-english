@@ -1,0 +1,457 @@
+const root = document.documentElement;
+const themeButtons = [...document.querySelectorAll(".theme-toggle")];
+const modeButton = document.querySelector(".reading-mode");
+const fontSizeButtons = [...document.querySelectorAll("[data-reading-size]")];
+const siteHeader = document.querySelector(".site-header");
+const progress = document.querySelector(".reading-progress span");
+const libraryDialog = document.querySelector(".library-dialog");
+const settingsDialog = document.querySelector(".settings-dialog");
+const mobileTocButton = document.querySelector(".mobile-toc-open");
+const mobileTocDialog = document.querySelector(".mobile-toc-dialog");
+const wordPopover = document.querySelector(".word-popover");
+
+// Pause the decorative homepage layer when the tab is hidden; no frame loop.
+const homeTexture = document.querySelector(".home-texture");
+if (homeTexture) {
+  const updateTextureVisibility = () => {
+    homeTexture.classList.toggle("is-paused", document.hidden);
+  };
+  document.addEventListener("visibilitychange", updateTextureVisibility);
+  updateTextureVisibility();
+}
+
+const sentenceFilter = document.querySelector("#sentence-filter");
+if (sentenceFilter) {
+  const entries = [...document.querySelectorAll(".sentence-entry")];
+  const searchable = entries.map(entry => entry.textContent.normalize("NFKC").toLocaleLowerCase());
+  const count = document.querySelector("#sentence-count");
+  const empty = document.querySelector("#sentence-empty");
+  const filterSentences = () => {
+    const query = sentenceFilter.value.normalize("NFKC").trim().toLocaleLowerCase();
+    let visible = 0;
+    entries.forEach((entry, index) => {
+      const matches = !query || searchable[index].includes(query);
+      entry.hidden = !matches;
+      if (matches) visible += 1;
+    });
+    count.textContent = query ? `找到 ${visible} 条，共 ${entries.length} 条` : `共 ${entries.length} 条`;
+    empty.hidden = visible > 0;
+  };
+  sentenceFilter.addEventListener("input", filterSentences);
+  window.addEventListener("pageshow", filterSentences);
+  filterSentences();
+}
+
+let storedTheme = null;
+try {
+  storedTheme = localStorage.getItem("context-theme");
+} catch {
+  // Some browsers restrict storage for pages opened directly from disk.
+}
+if (storedTheme === "light" || storedTheme === "dark") {
+  root.dataset.theme = storedTheme;
+} else {
+  root.dataset.theme = "light";
+}
+
+const applyTheme = (next) => {
+  root.dataset.theme = next;
+  try {
+    localStorage.setItem("context-theme", next);
+  } catch {
+    // The theme still changes for this tab when local storage is unavailable.
+  }
+};
+
+themeButtons.forEach((button) => button.addEventListener("click", (event) => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || reduce) { applyTheme(next); return; }
+  const rect = button.getBoundingClientRect();
+  const fromPointer = event.detail > 0 && (event.clientX || event.clientY); // keyboard clicks have detail 0
+  const x = fromPointer ? event.clientX : rect.left + rect.width / 2;
+  const y = fromPointer ? event.clientY : rect.top + rect.height / 2;
+  // The transition snapshot can be taller than innerHeight on mobile (browser toolbars), so size the
+  // circle to the largest viewport measure plus a margin; otherwise a far corner pops in at the end.
+  const vw = Math.max(innerWidth, document.documentElement.clientWidth, screen.width || 0);
+  const vh = Math.max(innerHeight, document.documentElement.clientHeight, screen.height || 0);
+  const far = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) + 24;
+  root.classList.add("theme-switching");
+  let vt;
+  try { vt = document.startViewTransition(() => applyTheme(next)); }
+  catch { root.classList.remove("theme-switching"); applyTheme(next); return; }
+  vt.ready.then(() => {
+    root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+      { duration: 750, easing: "cubic-bezier(.3,.6,.2,1)", pseudoElement: "::view-transition-new(root)" }
+    );
+  }).catch(() => {});
+  vt.finished.finally(() => root.classList.remove("theme-switching"));
+}));
+
+modeButton?.addEventListener("click", () => {
+  const englishOnly = document.body.classList.toggle("english-only");
+  modeButton.setAttribute("aria-pressed", String(englishOnly));
+  modeButton.textContent = englishOnly ? "中英对照" : "仅英文";
+});
+
+function setReadingSize(size) {
+  root.dataset.readingSize = size;
+  fontSizeButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.readingSize === size));
+  });
+}
+
+if (fontSizeButtons.length) {
+  let savedSize;
+  try {
+    savedSize = localStorage.getItem("context-reading-size");
+  } catch {
+    // The controls still work when local storage is unavailable.
+  }
+  setReadingSize(["small", "normal", "large"].includes(savedSize) ? savedSize : "normal");
+  fontSizeButtons.forEach((button) => button.addEventListener("click", () => {
+    const size = button.dataset.readingSize;
+    setReadingSize(size);
+    try {
+      localStorage.setItem("context-reading-size", size);
+    } catch {
+      // Keep the selected size for this page.
+    }
+  }));
+}
+
+// Only a deliberate horizontal touch dismisses a drawer; vertical reading stays native.
+// Once a horizontal drag is recognised, the panel follows the finger via the CSS
+// `translate` property (it composes with the open/close keyframes on `transform`),
+// and on release it either closes (distance or flick velocity) or springs back.
+function bindDrawerSwipe(panel, direction, close, enabled) {
+  const SLOP = 12, CLOSE_RATIO = 0.35, FLICK_VELOCITY = 0.45, FLICK_MIN = 24, SNAP_MS = 200;
+  let gesture = null, snapTimer = 0;
+  const setOffset = (px) => { panel.style.translate = px ? `${px}px 0` : ""; };
+  const clearDrag = () => {
+    window.clearTimeout(snapTimer);
+    panel.classList.remove("is-dragging", "is-snapping");
+    panel.style.transition = "";
+    setOffset(0);
+  };
+  const snapBack = () => {
+    panel.classList.remove("is-dragging");
+    if (!panel.style.translate) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { clearDrag(); return; }
+    panel.classList.add("is-snapping");
+    panel.style.transition = `translate ${SNAP_MS}ms cubic-bezier(.22, .61, .36, 1)`;
+    setOffset(0);
+    snapTimer = window.setTimeout(clearDrag, SNAP_MS + 40);
+  };
+  // Whatever closes the panel (gesture, button, Esc, backdrop), start clean next time.
+  panel.addEventListener("close", clearDrag);
+  panel.addEventListener("touchstart", event => {
+    if (!enabled() || event.touches.length !== 1 || event.target.closest("input, textarea, [contenteditable]")) { if (gesture?.dragging) snapBack(); gesture = null; return; }
+    const selected = window.getSelection();
+    if (selected?.toString().trim() && panel.contains(selected.anchorNode)) { gesture = null; return; }
+    clearDrag();
+    const touch = event.touches[0];
+    gesture = { x: touch.clientX, y: touch.clientY, id: touch.identifier, horizontal: false, vertical: false, dragging: false, originX: 0, width: 0, lastX: touch.clientX, lastT: event.timeStamp, velocity: 0 };
+  }, { passive: true });
+  panel.addEventListener("touchmove", event => {
+    if (!gesture) return;
+    const touch = [...event.touches].find(t => t.identifier === gesture.id);
+    if (!touch || event.touches.length !== 1) { if (gesture.dragging) snapBack(); gesture = null; return; }
+    const dx = touch.clientX - gesture.x, dy = touch.clientY - gesture.y;
+    if (!gesture.horizontal && !gesture.vertical && Math.max(Math.abs(dx), Math.abs(dy)) > SLOP) {
+      gesture.horizontal = direction * dx > SLOP && Math.abs(dx) > Math.abs(dy) * 1.5;
+      gesture.vertical = !gesture.horizontal;
+      if (gesture.horizontal) {
+        // Start following from here so the panel does not jump by the slop distance.
+        gesture.dragging = true;
+        gesture.originX = touch.clientX;
+        gesture.width = panel.getBoundingClientRect().width || 1;
+        panel.classList.add("is-dragging");
+      }
+    }
+    if (!gesture.dragging) return;
+    if (event.cancelable) event.preventDefault();
+    const offset = direction * Math.max(0, direction * (touch.clientX - gesture.originX));
+    const dt = event.timeStamp - gesture.lastT;
+    if (dt > 0) gesture.velocity = 0.8 * ((touch.clientX - gesture.lastX) / dt) + 0.2 * gesture.velocity;
+    gesture.lastX = touch.clientX; gesture.lastT = event.timeStamp;
+    setOffset(offset);
+  }, { passive: false });
+  panel.addEventListener("touchend", event => {
+    if (!gesture) return;
+    const g = gesture; gesture = null;
+    if (!g.dragging) return;
+    const touch = [...event.changedTouches].find(t => t.identifier === g.id);
+    const distance = direction * ((touch?.clientX ?? g.lastX) - g.originX);
+    const stale = event.timeStamp - g.lastT > 100; // finger paused before lifting: no flick
+    const flick = !stale && direction * g.velocity > FLICK_VELOCITY && distance > FLICK_MIN;
+    if (distance > g.width * CLOSE_RATIO || flick) {
+      panel.classList.remove("is-dragging");
+      close(); // keyframes continue outward from the current translate offset
+    } else {
+      snapBack();
+    }
+  }, { passive: true });
+  panel.addEventListener("touchcancel", () => { if (gesture?.dragging) snapBack(); gesture = null; }, { passive: true });
+}
+window.bindDrawerSwipe = bindDrawerSwipe;
+
+// All modal panels share outside-click, Escape, animation and focus restoration.
+function bindReaderDialog(dialog, selector, closeOnLinks = false) {
+  if (!dialog) return;
+  let timer, opener;
+  const buttons = [...document.querySelectorAll(selector)];
+  const close = (immediate = false) => {
+    if (!dialog.open) return;
+    window.clearTimeout(timer);
+    if (immediate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      dialog.classList.remove("closing");
+      dialog.close();
+    } else {
+      dialog.classList.add("closing");
+      timer = window.setTimeout(() => dialog.close(), 170);
+    }
+  };
+  buttons.forEach(button => {
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", () => {
+      window.clearTimeout(timer);
+      dialog.classList.remove("closing");
+      opener = button;
+      dialog.showModal();
+      button.setAttribute("aria-expanded", "true");
+      dialog.querySelector("[autofocus], .mode-heading")?.focus({ preventScroll: true });
+    });
+  });
+  if (dialog === libraryDialog) bindDrawerSwipe(dialog, -1, close, () => innerWidth < 1200 && dialog.open);
+  dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
+  dialog.addEventListener("dismiss", () => close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) {
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
+    }
+    const link = event.target.closest("a[data-part-target]");
+    if (closeOnLinks && link) {
+      event.preventDefault();
+      close(true);
+      jumpToPart(link);
+    }
+  });
+  dialog.addEventListener("close", () => {
+    window.clearTimeout(timer);
+    dialog.classList.remove("closing");
+    buttons.forEach(button => button.setAttribute("aria-expanded", "false"));
+    if (opener?.isConnected && opener.getClientRects().length) opener.focus({ preventScroll: true });
+  });
+}
+bindReaderDialog(libraryDialog, ".library-open");
+// Holding a library title is neither text selection nor an intentional navigation.
+if (libraryDialog) {
+  let heldLink = null, suppressLink = null, suppressUntil = 0;
+  libraryDialog.addEventListener('touchstart', event => {
+    const link = event.target.closest('a'), touch = event.touches[0];
+    heldLink = link && event.touches.length === 1 ? { link, time: performance.now(), x: touch.clientX, y: touch.clientY } : null;
+  }, { passive: true });
+  libraryDialog.addEventListener('touchend', event => {
+    const touch = event.changedTouches[0];
+    if (heldLink && touch && performance.now() - heldLink.time > 500 && Math.hypot(touch.clientX - heldLink.x, touch.clientY - heldLink.y) < 12) {
+      suppressLink = heldLink.link; suppressUntil = performance.now() + 500;
+    }
+    heldLink = null;
+  }, { passive: true });
+  libraryDialog.addEventListener('touchcancel', () => heldLink = null, { passive: true });
+  libraryDialog.addEventListener('contextmenu', event => event.preventDefault());
+  libraryDialog.addEventListener('click', event => {
+    if (event.target.closest('a') === suppressLink && performance.now() < suppressUntil) { event.preventDefault(); event.stopImmediatePropagation(); }
+    suppressLink = null;
+  }, true);
+}
+bindReaderDialog(settingsDialog, ".settings-open");
+bindReaderDialog(mobileTocDialog, ".mobile-toc-open", true);
+bindReaderDialog(document.querySelector(".mobile-mode-dialog"), ".mobile-mode-open");
+window.matchMedia("(min-width: 1200px)").addEventListener("change", event => {
+  if (event.matches && mobileTocDialog?.open) mobileTocDialog.close();
+});
+
+function jumpToPart(link) {
+  const section = document.getElementById(link.dataset.partTarget);
+  if (!section) return;
+  // A long smooth scroll can leave a mode switch anchored to the previous Part.
+  section.scrollIntoView({ block: "start", behavior: "instant" });
+  history.pushState(null, "", link.getAttribute("href"));
+  updateScroll();
+}
+document.querySelectorAll(".desktop-toc a[data-part-target]").forEach(link => {
+  link.addEventListener("click", event => { event.preventDefault(); jumpToPart(link); });
+});
+
+let activeWord = null;
+const pronunciationToggle = wordPopover?.querySelector(".popover-pronunciation-toggle");
+const speakButton = wordPopover?.querySelector(".popover-speak");
+const audioError = wordPopover?.querySelector(".popover-audio-error");
+const spokenAudio = new Audio();
+const audioBase = new URL("audio/", document.querySelector('script[src$="app.js"]')?.src ?? location.href);
+const mouseLookup = window.matchMedia("(hover: hover) and (pointer: fine)");
+let playbackWord = null;
+let playbackRequest = 0;
+
+function showAudioError() {
+  if (wordPopover?.open && activeWord === playbackWord && audioError) {
+    audioError.hidden = false;
+    positionWordPopover();
+  } else {
+    playbackWord?.classList.add("is-audio-error");
+  }
+}
+
+spokenAudio.addEventListener("error", showAudioError);
+function playWord(word) {
+  const file = word?.dataset.audio;
+  if (!file) return;
+  playbackWord?.classList.remove("is-audio-error");
+  playbackWord = word;
+  const request = ++playbackRequest;
+  if (audioError) audioError.hidden = true;
+  spokenAudio.pause();
+  spokenAudio.src = new URL(file, audioBase).href;
+  spokenAudio.play().catch(error => {
+    // Replaying or choosing another word can cancel the previous play request.
+    if (request === playbackRequest && error.name !== "AbortError") showAudioError();
+  });
+}
+speakButton?.addEventListener("click", () => playWord(activeWord));
+
+function closeWord(restoreFocus = false) {
+  if (!wordPopover?.open) return;
+  spokenAudio.pause();
+  wordPopover.close();
+  activeWord?.classList.remove("is-word-active");
+  activeWord?.setAttribute("aria-expanded", "false");
+  if (restoreFocus && activeWord?.isConnected) activeWord.focus({ preventScroll: true });
+  activeWord = null;
+}
+
+function positionWordPopover() {
+  if (!wordPopover?.open || !activeWord) return;
+  const viewport = window.visualViewport;
+  const left = viewport?.offsetLeft ?? 0;
+  const top = viewport?.offsetTop ?? 0;
+  const width = viewport?.width ?? window.innerWidth;
+  const height = viewport?.height ?? window.innerHeight;
+  const edge = 12;
+  const gap = 8;
+  const rect = activeWord.getBoundingClientRect();
+  const below = top + height - edge - rect.bottom - gap;
+  const above = rect.top - top - edge - gap;
+  // Shrink-wrap to the content (CSS width: max-content); only cap the width to the visual viewport.
+  wordPopover.style.width = "";
+  wordPopover.style.maxWidth = `${Math.min(320, width - edge * 2)}px`;
+  wordPopover.style.maxHeight = `${Math.max(60, Math.min(280, Math.max(above, below)))}px`;
+  const card = wordPopover.getBoundingClientRect();
+  const opensBelow = below >= card.height || below >= above;
+  wordPopover.style.setProperty("--word-enter-offset", opensBelow ? "-4px" : "4px");
+  const y = opensBelow ? rect.bottom + gap : rect.top - gap - card.height;
+  wordPopover.style.left = `${Math.max(left + edge, Math.min(rect.left, left + width - card.width - edge))}px`;
+  wordPopover.style.top = `${Math.max(top + edge, Math.min(y, top + height - card.height - edge))}px`;
+}
+
+document.querySelectorAll(".vocab").forEach((word) => {
+  const alignTooltip = () => {
+    if (!mouseLookup.matches) return;
+    const rect = word.getBoundingClientRect();
+    const center = rect.left + rect.width / 2;
+    // Reserve the tooltip's maximum half-width plus a viewport edge margin.
+    const target = Math.max(127, Math.min(center, window.innerWidth - 127));
+    word.style.setProperty("--tooltip-offset", `${target - center}px`);
+  };
+  word.addEventListener("pointerenter", alignTooltip);
+  word.addEventListener("focus", alignTooltip);
+  word.addEventListener("click", (event) => {
+    // Mouse and keyboard users already have the hover/focus definition.
+    // Touch and pen input keep the lookup card, including on hybrid devices.
+    if (mouseLookup.matches && event.pointerType !== "touch" && event.pointerType !== "pen" && word.dataset.audio) {
+      closeWord();
+      playWord(word);
+      return;
+    }
+    if (!wordPopover) return;
+    if (activeWord === word && wordPopover.open) { closeWord(); return; }
+    closeWord();
+    activeWord = word;
+    word.classList.add("is-word-active");
+    word.setAttribute("aria-expanded", "true");
+    word.setAttribute("aria-controls", "word-popover");
+    wordPopover.querySelector(".popover-term").textContent = word.dataset.term;
+    const pronunciation = wordPopover.querySelector(".popover-pronunciation");
+    const isPhrase = /\s/u.test(word.dataset.term);
+    const hasPronunciation = Boolean(word.dataset.pronunciation);
+    const collapsePronunciation = isPhrase && (word.dataset.pronunciation?.length > 32 || word.dataset.term.split(/\s+/u).length > 3);
+    pronunciation.textContent = hasPronunciation ? `${word.dataset.pronunciationLabel || (isPhrase ? "美式逐词读音" : "美音")} /${word.dataset.pronunciation}/` : "";
+    pronunciation.hidden = !hasPronunciation || collapsePronunciation;
+    pronunciationToggle.hidden = !hasPronunciation || !collapsePronunciation;
+    pronunciationToggle.textContent = "展开逐词读音";
+    pronunciationToggle.setAttribute("aria-expanded", "false");
+    wordPopover.querySelector(".popover-definition").textContent = word.dataset.definition;
+    speakButton.hidden = !word.dataset.audio;
+    audioError.hidden = true;
+    // Non-modal: keep the article and other vocabulary buttons interactive.
+    wordPopover.show();
+    word.focus({ preventScroll: true });
+    positionWordPopover();
+  });
+});
+
+pronunciationToggle?.addEventListener("click", () => {
+  const pronunciation = wordPopover.querySelector(".popover-pronunciation");
+  pronunciation.hidden = !pronunciation.hidden;
+  pronunciationToggle.setAttribute("aria-expanded", String(!pronunciation.hidden));
+  pronunciationToggle.textContent = pronunciation.hidden ? "展开逐词读音" : "收起逐词读音";
+  positionWordPopover();
+});
+document.querySelector(".popover-close")?.addEventListener("click", () => closeWord(true));
+// Other scripts (reading-modes.js) close the card through this instead of the hidden button.
+window.closeWordPopover = closeWord;
+document.addEventListener("click", (event) => {
+  if (wordPopover?.open && !wordPopover.contains(event.target)) {
+    closeWord();
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+}, true);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && wordPopover?.open) { event.preventDefault(); closeWord(true); }
+});
+window.addEventListener("scroll", () => closeWord(), { passive: true });
+window.addEventListener("resize", () => closeWord(), { passive: true });
+window.visualViewport?.addEventListener("resize", () => closeWord(), { passive: true });
+window.visualViewport?.addEventListener("scroll", () => closeWord(), { passive: true });
+
+function updateScroll() {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
+  if (progress) progress.style.width = `${ratio * 100}%`;
+  siteHeader?.classList.toggle("scrolled", window.scrollY > 10);
+
+  const sections = [...document.querySelectorAll(".part-section")];
+  if (sections.length && mobileTocButton) {
+    let currentIndex = 0;
+    const readingLine = window.innerHeight * 0.3;
+    sections.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= readingLine) currentIndex = index;
+    });
+    const currentNumber = String(currentIndex + 1).padStart(2, "0");
+    mobileTocButton.querySelector("strong").textContent = currentNumber;
+    mobileTocButton.setAttribute("aria-label", `打开本篇大纲，当前第 ${currentIndex + 1} 部分，共 ${sections.length} 部分`);
+    document.querySelectorAll("[data-part-target]").forEach((link) => {
+      const active = link.dataset.partTarget === sections[currentIndex].id;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+}
+
+updateScroll();
+window.addEventListener("scroll", updateScroll, { passive: true });

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="周五，礼堂门还开着 — The Hall Was Still Open on Friday">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Context English</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23ffffff'/%3E%3Cpath d='M17.5 9.2a7.8 7.8 0 1 0 0 13.6' fill='none' stroke='%23111111' stroke-width='2.7' stroke-linecap='round'/%3E%3Cpath d='M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6' fill='none' stroke='%23111111' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../services.css">
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <div class="site-frame article-frame">
+    <header class="site-header">
+  <button class="icon-button library-open" type="button" aria-label="打开阅读库" aria-haspopup="dialog"><span></span><span></span><span></span></button>
+  <a class="site-name" href="../../index.html" aria-label="Context English，返回首页"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#fff" stroke="#111" stroke-width=".8"/><path d="M17.5 9.2a7.8 7.8 0 1 0 0 13.6" fill="none" stroke="#111" stroke-width="2.7" stroke-linecap="round"/><path d="M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round"/></svg><span>Context English</span></a>
+  <div class="header-end"><button class="settings-open header-settings" type="button" aria-label="阅读设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg></button><button class="account-open" type="button" aria-label="注册或登录" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span class="account-label">登录</span></button></div>
+</header>
+    <main class="article-layout">
+      <aside class="desktop-modes" aria-label="阅读方式"><div class="mode-controls">
+  <h2 class="mode-heading" tabindex="-1">阅读模式</h2>
+  <nav class="mode-list" aria-label="阅读模式">
+    <button type="button" data-mode="weave" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v12a4 4 0 0 0-4-2H4zM13 8a3 3 0 0 1 3-3h4v13h-3a4 4 0 0 0-4 2"/></svg><span>三明治阅读</span></button>
+    <button type="button" data-mode="english" aria-pressed="false"><span class="mode-letter" aria-hidden="true">Aa</span><span>英文阅读</span></button>
+    <button type="button" data-mode="recall" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6M12 8v4l3 2"/></svg><span>回忆练习</span></button>
+  </nav>
+  <div class="mode-options">
+    <div id="translation-option" class="option-row" hidden><span>中文翻译</span><button id="show-translation" class="option-switch" type="button" role="switch" aria-label="中文翻译" aria-checked="true"><span class="switch-track" aria-hidden="true"></span></button></div>
+    <div id="recall-options" hidden>
+      <div class="context-option"><span id="recall-context-label">语境</span><div class="context-segments" role="group" aria-labelledby="recall-context-label"><button type="button" class="context-button" data-recall-context="weave" aria-pressed="true">中文</button><button type="button" class="context-button" data-recall-context="english" aria-pressed="false">英文</button></div></div>
+      <div class="option-row"><span>释义提示</span><button id="show-hints" class="option-switch" type="button" role="switch" aria-label="释义提示" aria-checked="true"><span class="switch-track" aria-hidden="true"></span></button></div>
+      <button type="button" id="reset-recall">重新挖空</button>
+    </div>
+  </div>
+</div></aside>
+      <article class="article" data-article="23">
+        <header class="article-hero">
+          <p class="article-act">第二十三幕</p>
+          <h1 lang="en" aria-label="The Hall Was Still Open on Friday">The Hall Was Still Open on Friday</h1>
+          <p class="article-cn-title">周五，礼堂门还开着</p>
+        </header>
+        <div class="article-content"><section class="part-section" id="part-1"><div class="section-rule" aria-hidden="true"><span>01</span></div><h2 lang="en" aria-label="Part 1: A Receipt Before the Deadline">Part 1: A Receipt Before the Deadline</h2><div class="mode-panel weave-story" data-panel="weave"><p data-paragraph="0" lang="zh-CN">玛雅在一摞预约表下面发现了最后一封<button class="vocab" type="button" data-term="reminder" data-definition="催办通知；提醒缴款的信" data-tooltip="美音 /riˈmaɪndər/　催办通知；提醒缴款的信" data-pronunciation="riˈmaɪndər" data-pronunciation-label="美音" data-audio="9ce7011ab48f26c2.mp3" aria-label="reminder，美音 riˈmaɪndər：催办通知；提醒缴款的信">reminder</button>。社区合作社已经困难了<button class="vocab" type="button" data-term="for quite some time" data-definition="相当长的一段时间" data-tooltip="美式逐词读音 /ˈfɔr ˈkwaɪt ˈsʌm ˈtaɪm/　相当长的一段时间" data-pronunciation="ˈfɔr ˈkwaɪt ˈsʌm ˈtaɪm" data-pronunciation-label="美式逐词读音" data-audio="15e2431cd819a639.mp3" aria-label="for quite some time，美式逐词读音 ˈfɔr ˈkwaɪt ˈsʌm ˈtaɪm：相当长的一段时间">for quite some time</button>，贷款方如今威胁要对抵押房产进行<button class="vocab" type="button" data-term="foreclosure" data-definition="因贷款未偿而对抵押房产进行止赎" data-tooltip="美音 /fɔrˈkloʊʒər/　因贷款未偿而对抵押房产进行止赎" data-pronunciation="fɔrˈkloʊʒər" data-pronunciation-label="美音" data-audio="02e20ee731674375.mp3" aria-label="foreclosure，美音 fɔrˈkloʊʒər：因贷款未偿而对抵押房产进行止赎">foreclosure</button>。到了周五，礼堂可能就不再属于这个社区。账目<button class="vocab" type="button" data-term="inconsistent" data-definition="前后不一致的" data-tooltip="美音 /ˌɪnkənˈsɪstənt/　前后不一致的" data-pronunciation="ˌɪnkənˈsɪstənt" data-pronunciation-label="美音" data-audio="36d191123f58c5e8.mp3" aria-label="inconsistent，美音 ˌɪnkənˈsɪstənt：前后不一致的">inconsistent</button>：一张表格记录了某笔付款，另一张却没有。玛雅打电话给财务负责人，索要银行记录，并取消了下午的会议。他们得先得到一个可靠的总数，才能再向大家筹钱。</p>
+<p data-paragraph="1" lang="zh-CN">捐款页面运行在志愿者维护的<button class="vocab" type="button" data-term="self-hosted" data-definition="在自有服务器上运行的；自托管的" data-tooltip="美音 /ˈself ˈhoʊstɪd/　在自有服务器上运行的；自托管的" data-pronunciation="ˈself ˈhoʊstɪd" data-pronunciation-label="美音" data-audio="4ff74fee4b291f59.mp3" aria-label="self-hosted，美音 ˈself ˈhoʊstɪd：在自有服务器上运行的；自托管的">self-hosted</button>系统上。他们漏看了一则有关旧支付接口<button class="vocab" type="button" data-term="deprecation" data-definition="软件接口的弃用；不再推荐使用并将逐步淘汰" data-tooltip="美音 /ˌdeprəˈkeɪʃən/　软件接口的弃用；不再推荐使用并将逐步淘汰" data-pronunciation="ˌdeprəˈkeɪʃən" data-pronunciation-label="美音" data-audio="ced1863729551faa.mp3" aria-label="deprecation，美音 ˌdeprəˈkeɪʃən：软件接口的弃用；不再推荐使用并将逐步淘汰">deprecation</button>的通知。一位捐款人再次尝试付款时，屏幕显示：“<button class="vocab" type="button" data-term="The transaction was declined" data-definition="该笔交易被拒绝了" data-tooltip="美式逐词读音 /ðə trænˈzækʃən ˈwɑz dɪˈklaɪnd/　该笔交易被拒绝了" data-pronunciation="ðə trænˈzækʃən ˈwɑz dɪˈklaɪnd" data-pronunciation-label="美式逐词读音" data-audio="c958a42883afe583.mp3" aria-label="The transaction was declined，美式逐词读音 ðə trænˈzækʃən ˈwɑz dɪˈklaɪnd：该笔交易被拒绝了">The transaction was declined</button>。”玛雅请他先别重试，等团队检查完记录再说。系统维护确实<button class="vocab" type="button" data-term="sloppy" data-definition="马虎、草率的" data-tooltip="美音 /ˈslɑpi/　马虎、草率的" data-pronunciation="ˈslɑpi" data-pronunciation-label="美音" data-audio="3c2cd97763a54eac.mp3" aria-label="sloppy，美音 ˈslɑpi：马虎、草率的">sloppy</button>，但付款失败的提示无法解释账本里的每一处差额。志愿者把收据与已经完成的转账逐一核对，随后才更正总额。</p>
+<p data-paragraph="2" lang="zh-CN">即使核对完毕，这笔<button class="vocab" type="button" data-term="staggering amount" data-definition="大得惊人的金额" data-tooltip="美式逐词读音 /ˈstægərˌɪŋ əˈmaʊnt/　大得惊人的金额" data-pronunciation="ˈstægərˌɪŋ əˈmaʊnt" data-pronunciation-label="美式逐词读音" data-audio="81d4b0c5972db837.mp3" aria-label="staggering amount，美式逐词读音 ˈstægərˌɪŋ əˈmaʊnt：大得惊人的金额">staggering amount</button>对一个小合作社而言仍是沉重负担。理事会可以<button class="vocab" type="button" data-term="earmark" data-definition="指定资金用于某一用途；划拨" data-tooltip="美音 /ˈɪrmˌɑrk/　指定资金用于某一用途；划拨" data-pronunciation="ˈɪrmˌɑrk" data-pronunciation-label="美音" data-audio="70b7efaae0c84061.mp3" aria-label="earmark，美音 ˈɪrmˌɑrk：指定资金用于某一用途；划拨">earmark</button>新收到的、用途不受限制的捐款，用于还款，但此前承诺用于儿童课程的钱必须继续用于那些课程。一项紧急补助也无法立即解决问题：按公布的规则，合作社属于<button class="vocab" type="button" data-term="ineligible" data-definition="不符合申请资格的" data-tooltip="美音 /ˌɪnˈelɪdʒəbəl/　不符合申请资格的" data-pronunciation="ˌɪnˈelɪdʒəbəl" data-pronunciation-label="美音" data-audio="b154effcfec08e9d.mp3" aria-label="ineligible，美音 ˌɪnˈelɪdʒəbəl：不符合申请资格的">ineligible</button>申请者。玛雅在公开会议上解释了这些区别。几位居民很失望，但也感谢她说清楚理事会究竟能动用哪些资金。</p>
+<p data-paragraph="3" lang="zh-CN">一位退休会计主动提出，对更正后的记录作一次<button class="vocab" type="button" data-term="impartial" data-definition="公正的；不偏不倚的" data-tooltip="美音 /ˌɪmˈpɑrʃəl/　公正的；不偏不倚的" data-pronunciation="ˌɪmˈpɑrʃəl" data-pronunciation-label="美音" data-audio="4462fafe715a25f4.mp3" aria-label="impartial，美音 ˌɪmˈpɑrʃəl：公正的；不偏不倚的">impartial</button>审查。居民们还组成了一个<button class="vocab" type="button" data-term="non-partisan" data-definition="不支持任何特定政党的；无党派的" data-tooltip="美音 /ˈnɑn ˈpɑrtəzən/　不支持任何特定政党的；无党派的" data-pronunciation="ˈnɑn ˈpɑrtəzən" data-pronunciation-label="美音" data-audio="6193a2a88438cdda.mp3" aria-label="non-partisan，美音 ˈnɑn ˈpɑrtəzən：不支持任何特定政党的；无党派的">non-partisan</button>委员会，邀请持不同地方政治立场的人参与。清楚的账目与已签订的场地租用合同，让他们与贷款方会面时有了更强的<button class="vocab" type="button" data-term="bargaining power" data-definition="谈判中争取有利条件的能力；议价能力" data-tooltip="美式逐词读音 /ˈbɑrgɪnɪŋ ˈpaʊər/　谈判中争取有利条件的能力；议价能力" data-pronunciation="ˈbɑrgɪnɪŋ ˈpaʊər" data-pronunciation-label="美式逐词读音" data-audio="631b42fe601d381a.mp3" aria-label="bargaining power，美式逐词读音 ˈbɑrgɪnɪŋ ˈpaʊər：谈判中争取有利条件的能力；议价能力">bargaining power</button>。他们请求留出时间提交还款方案，其中列明负责人和切实可行的日期。玛雅带上了银行流水、预约记录和待解决问题清单。她希望协议建立在人人都能查阅的文件上。</p>
+<p data-paragraph="4" lang="zh-CN">周四深夜，贷款方同意在审查方案期间暂停拟议中的出售。团队在门旁贴了一张简短通知，并联系那些付款需要核查的捐款人。没有人宣布债务已经消失。周五早晨，玛雅只是打开礼堂，把整理好的收据文件夹放在前台，迎接第一堂课的学员回来。门外，两位邻居正把椅子重新排好，为午饭后到来的年长访客留出一条宽敞通道。</p></div><div class="mode-panel original-story" data-panel="english" hidden>
+<p data-paragraph="0" class="english" lang="en">Maya found the final <button class="vocab" type="button" data-term="reminder" data-definition="催办通知；提醒缴款的信" data-tooltip="美音 /riˈmaɪndər/　催办通知；提醒缴款的信" data-pronunciation="riˈmaɪndər" data-pronunciation-label="美音" data-audio="9ce7011ab48f26c2.mp3" aria-label="reminder，美音 riˈmaɪndər：催办通知；提醒缴款的信">reminder</button> beneath a pile of booking forms. The community cooperative had struggled <button class="vocab" type="button" data-term="for quite some time" data-definition="相当长的一段时间" data-tooltip="美式逐词读音 /ˈfɔr ˈkwaɪt ˈsʌm ˈtaɪm/　相当长的一段时间" data-pronunciation="ˈfɔr ˈkwaɪt ˈsʌm ˈtaɪm" data-pronunciation-label="美式逐词读音" data-audio="15e2431cd819a639.mp3" aria-label="for quite some time，美式逐词读音 ˈfɔr ˈkwaɪt ˈsʌm ˈtaɪm：相当长的一段时间">for quite some time</button>, and its lender was now threatening <button class="vocab" type="button" data-term="foreclosure" data-definition="因贷款未偿而对抵押房产进行止赎" data-tooltip="美音 /fɔrˈkloʊʒər/　因贷款未偿而对抵押房产进行止赎" data-pronunciation="fɔrˈkloʊʒər" data-pronunciation-label="美音" data-audio="02e20ee731674375.mp3" aria-label="foreclosure，美音 fɔrˈkloʊʒər：因贷款未偿而对抵押房产进行止赎">foreclosure</button>. On Friday, the hall might pass out of the neighborhood&#039;s hands. The accounts were <button class="vocab" type="button" data-term="inconsistent" data-definition="前后不一致的" data-tooltip="美音 /ˌɪnkənˈsɪstənt/　前后不一致的" data-pronunciation="ˌɪnkənˈsɪstənt" data-pronunciation-label="美音" data-audio="36d191123f58c5e8.mp3" aria-label="inconsistent，美音 ˌɪnkənˈsɪstənt：前后不一致的">inconsistent</button>: one spreadsheet showed a payment that another omitted. Maya called the treasurer, asked for the bank records, and canceled her afternoon meeting. They needed a reliable total before asking anyone for more money.</p>
+<p class="translation" lang="zh-CN">玛雅在一摞预约表下面发现了最后一封催款通知。社区合作社已经困难了相当长的一段时间，贷款方如今威胁要对抵押房产进行止赎。到了周五，礼堂可能就不再属于这个社区。账目前后不一致：一张表格记录了某笔付款，另一张却没有。玛雅打电话给财务负责人，索要银行记录，并取消了下午的会议。他们得先得到一个可靠的总数，才能再向大家筹钱。</p>
+<p data-paragraph="1" class="english" lang="en">Their donation page ran on a <button class="vocab" type="button" data-term="self-hosted" data-definition="在自有服务器上运行的；自托管的" data-tooltip="美音 /ˈself ˈhoʊstɪd/　在自有服务器上运行的；自托管的" data-pronunciation="ˈself ˈhoʊstɪd" data-pronunciation-label="美音" data-audio="4ff74fee4b291f59.mp3" aria-label="self-hosted，美音 ˈself ˈhoʊstɪd：在自有服务器上运行的；自托管的">self-hosted</button> system maintained by volunteers. A notice about the <button class="vocab" type="button" data-term="deprecation" data-definition="软件接口的弃用；不再推荐使用并将逐步淘汰" data-tooltip="美音 /ˌdeprəˈkeɪʃən/　软件接口的弃用；不再推荐使用并将逐步淘汰" data-pronunciation="ˌdeprəˈkeɪʃən" data-pronunciation-label="美音" data-audio="ced1863729551faa.mp3" aria-label="deprecation，美音 ˌdeprəˈkeɪʃən：软件接口的弃用；不再推荐使用并将逐步淘汰">deprecation</button> of an old payment interface had been missed. When a donor tried again, the screen read, “<button class="vocab" type="button" data-term="The transaction was declined" data-definition="该笔交易被拒绝了" data-tooltip="美式逐词读音 /ðə trænˈzækʃən ˈwɑz dɪˈklaɪnd/　该笔交易被拒绝了" data-pronunciation="ðə trænˈzækʃən ˈwɑz dɪˈklaɪnd" data-pronunciation-label="美式逐词读音" data-audio="c958a42883afe583.mp3" aria-label="The transaction was declined，美式逐词读音 ðə trænˈzækʃən ˈwɑz dɪˈklaɪnd：该笔交易被拒绝了">The transaction was declined</button>.” Maya asked him to stop retrying until the team checked the records. The problem involved <button class="vocab" type="button" data-term="sloppy" data-definition="马虎、草率的" data-tooltip="美音 /ˈslɑpi/　马虎、草率的" data-pronunciation="ˈslɑpi" data-pronunciation-label="美音" data-audio="3c2cd97763a54eac.mp3" aria-label="sloppy，美音 ˈslɑpi：马虎、草率的">sloppy</button> maintenance, but a failed payment message did not explain every gap in the ledger. Volunteers compared receipts with completed transfers before correcting the total.</p>
+<p class="translation" lang="zh-CN">捐款页面运行在志愿者维护的自托管系统上。他们漏看了一则旧支付接口即将弃用的通知。一位捐款人再次尝试付款时，屏幕显示：“该笔交易被拒绝了。”玛雅请他先别重试，等团队检查完记录再说。系统维护确实马虎，但付款失败的提示无法解释账本里的每一处差额。志愿者把收据与已经完成的转账逐一核对，随后才更正总额。</p>
+<p data-paragraph="2" class="english" lang="en">Even after that work, the balance due was a <button class="vocab" type="button" data-term="staggering amount" data-definition="大得惊人的金额" data-tooltip="美式逐词读音 /ˈstægərˌɪŋ əˈmaʊnt/　大得惊人的金额" data-pronunciation="ˈstægərˌɪŋ əˈmaʊnt" data-pronunciation-label="美式逐词读音" data-audio="81d4b0c5972db837.mp3" aria-label="staggering amount，美式逐词读音 ˈstægərˌɪŋ əˈmaʊnt：大得惊人的金额">staggering amount</button> for a small cooperative. The board could <button class="vocab" type="button" data-term="earmark" data-definition="指定资金用于某一用途；划拨" data-tooltip="美音 /ˈɪrmˌɑrk/　指定资金用于某一用途；划拨" data-pronunciation="ˈɪrmˌɑrk" data-pronunciation-label="美音" data-audio="70b7efaae0c84061.mp3" aria-label="earmark，美音 ˈɪrmˌɑrk：指定资金用于某一用途；划拨">earmark</button> new unrestricted donations for repayment, but money promised for children&#039;s classes had to remain available for those classes. A proposed emergency grant offered no quick solution: the cooperative was <button class="vocab" type="button" data-term="ineligible" data-definition="不符合申请资格的" data-tooltip="美音 /ˌɪnˈelɪdʒəbəl/　不符合申请资格的" data-pronunciation="ˌɪnˈelɪdʒəbəl" data-pronunciation-label="美音" data-audio="b154effcfec08e9d.mp3" aria-label="ineligible，美音 ˌɪnˈelɪdʒəbəl：不符合申请资格的">ineligible</button> under its published rules. Maya explained the difference at an open meeting. Several residents were disappointed, yet they appreciated knowing which funds the board could actually use.</p>
+<p class="translation" lang="zh-CN">即使核对完毕，这笔应还款项对一个小合作社而言仍然大得惊人。理事会可以把新收到的、用途不受限制的捐款划拨给还款，但此前承诺用于儿童课程的钱必须继续用于那些课程。一项紧急补助也无法立即解决问题：按公布的规则，合作社没有申请资格。玛雅在公开会议上解释了这些区别。几位居民很失望，但也感谢她说清楚理事会究竟能动用哪些资金。</p>
+<p data-paragraph="3" class="english" lang="en">A retired accountant offered an <button class="vocab" type="button" data-term="impartial" data-definition="公正的；不偏不倚的" data-tooltip="美音 /ˌɪmˈpɑrʃəl/　公正的；不偏不倚的" data-pronunciation="ˌɪmˈpɑrʃəl" data-pronunciation-label="美音" data-audio="4462fafe715a25f4.mp3" aria-label="impartial，美音 ˌɪmˈpɑrʃəl：公正的；不偏不倚的">impartial</button> review of the corrected records. The residents also formed a <button class="vocab" type="button" data-term="non-partisan" data-definition="不支持任何特定政党的；无党派的" data-tooltip="美音 /ˈnɑn ˈpɑrtəzən/　不支持任何特定政党的；无党派的" data-pronunciation="ˈnɑn ˈpɑrtəzən" data-pronunciation-label="美音" data-audio="6193a2a88438cdda.mp3" aria-label="non-partisan，美音 ˈnɑn ˈpɑrtəzən：不支持任何特定政党的；无党派的">non-partisan</button> committee, inviting people across local political divisions. Clean accounts and signed rental commitments improved their <button class="vocab" type="button" data-term="bargaining power" data-definition="谈判中争取有利条件的能力；议价能力" data-tooltip="美式逐词读音 /ˈbɑrgɪnɪŋ ˈpaʊər/　谈判中争取有利条件的能力；议价能力" data-pronunciation="ˈbɑrgɪnɪŋ ˈpaʊər" data-pronunciation-label="美式逐词读音" data-audio="631b42fe601d381a.mp3" aria-label="bargaining power，美式逐词读音 ˈbɑrgɪnɪŋ ˈpaʊər：谈判中争取有利条件的能力；议价能力">bargaining power</button> when they met the lender. They requested time to present a repayment plan, with named responsibilities and realistic dates. Maya brought the bank statements, the bookings, and a list of unresolved questions. She wanted the agreement to rest on documents everyone could inspect.</p>
+<p class="translation" lang="zh-CN">一位退休会计主动提出，公正地审查更正后的记录。居民们还组成了一个无党派委员会，邀请持不同地方政治立场的人参与。清楚的账目与已签订的场地租用合同，让他们与贷款方会面时有了更强的谈判能力。他们请求留出时间提交还款方案，其中列明负责人和切实可行的日期。玛雅带上了银行流水、预约记录和待解决问题清单。她希望协议建立在人人都能查阅的文件上。</p>
+<p data-paragraph="4" class="english" lang="en">Late on Thursday, the lender agreed to pause the proposed sale while reviewing the plan. The team posted a short notice beside the door and called donors whose payments needed checking. No one announced that the debt had vanished. Maya simply unlocked the hall on Friday morning, put the corrected receipt folder on the front desk, and welcomed the first class back inside. Outside, two neighbors were putting the chairs back in rows, leaving a wide path for the older visitors who would arrive after lunch.</p>
+<p class="translation" lang="zh-CN">周四深夜，贷款方同意在审查方案期间暂停拟议中的出售。团队在门旁贴了一张简短通知，并联系那些付款需要核查的捐款人。没有人宣布债务已经消失。周五早晨，玛雅只是打开礼堂，把整理好的收据文件夹放在前台，迎接第一堂课的学员回来。门外，两位邻居正把椅子重新排好，为午饭后到来的年长访客留出一条宽敞通道。</p>
+</div><div class="mode-panel recall-story" data-panel="recall" hidden></div><h3 data-study-block="0">搭配与用法</h3>
+<ul class="collocations">
+<li data-study-block="1"><strong>earmark funds for repayment</strong>（指定资金用于还款）：常用结构是 <em>earmark something for something</em>。</li>
+<li data-study-block="2"><strong>be ineligible for a grant</strong>（没有补助申请资格）：<em>ineligible</em> 表示不符合资格规则，不等同于申请后被拒绝。</li>
+<li data-study-block="3"><strong>improve someone&#039;s bargaining power</strong>（增强某人的议价能力）：可用于价格、合同和其他条件的协商。</li>
+<li data-study-block="4"><strong>deprecation of an interface</strong>（接口弃用）：通常表示不再推荐并准备淘汰，不一定已经停止运行。</li>
+</ul>
+</section>
+<section class="part-section" id="part-2"><div class="section-rule" aria-hidden="true"><span>02</span></div><h2 lang="en" aria-label="Part 2: A Table for Everyone">Part 2: A Table for Everyone</h2><div class="mode-panel weave-story" data-panel="weave"><p data-paragraph="0" lang="zh-CN">周六，志愿者办了一场晚餐，感谢出手相助的街坊。里奥是一位<button class="vocab" type="button" data-term="polymathic" data-definition="通晓多门学科、知识广博的" data-tooltip="美音 /ˌpɑliˈmæθɪk/　通晓多门学科、知识广博的" data-pronunciation="ˌpɑliˈmæθɪk" data-pronunciation-label="美音" data-audio="e520d843e692208d.mp3" aria-label="polymathic，美音 ˌpɑliˈmæθɪk：通晓多门学科、知识广博的">polymathic</button>退休教师：他能修椅子、解释预算，还能为小合唱团编排音乐。礼堂一直满足着<button class="vocab" type="button" data-term="multifarious" data-definition="多种多样的" data-tooltip="美音 /ˌmʌltəˈferiəs/　多种多样的" data-pronunciation="ˌmʌltəˈferiəs" data-pronunciation-label="美音" data-audio="1d9a6d320b1c78fb.mp3" aria-label="multifarious，美音 ˌmʌltəˈferiəs：多种多样的">multifarious</button>需要，从语言课到安静的小型聚会。他给了一个出于<button class="vocab" type="button" data-term="common sense" data-definition="常识；合乎情理的判断" data-tooltip="美式逐词读音 /ˈkɑmən ˈsens/　常识；合乎情理的判断" data-pronunciation="ˈkɑmən ˈsens" data-pronunciation-label="美式逐词读音" data-audio="12d7e86dbbaa6eb4.mp3" aria-label="common sense，美式逐词读音 ˈkɑmən ˈsens：常识；合乎情理的判断">common sense</button>的建议：安排座位前，先问问怎样能让来宾自在。温暖的欢迎，能够成为一个<button class="vocab" type="button" data-term="potent" data-definition="有力、有效的" data-tooltip="美音 /ˈpoʊtənt/　有力、有效的" data-pronunciation="ˈpoʊtənt" data-pronunciation-label="美音" data-audio="db3db599de841163.mp3" aria-label="potent，美音 ˈpoʊtənt：有力、有效的">potent</button>回应，缓解一些居民因求助而产生的难堪。</p>
+<p data-paragraph="1" lang="zh-CN">一位志愿者建议把晚餐宣传成<button class="vocab" type="button" data-term="matchmaking service" data-definition="婚介服务" data-tooltip="美式逐词读音 /ˈmætʃˌmeɪkɪŋ ˈsɜːrvəs/　婚介服务" data-pronunciation="ˈmætʃˌmeɪkɪŋ ˈsɜːrvəs" data-pronunciation-label="美式逐词读音" data-audio="4fd5423c263f043b.mp3" aria-label="matchmaking service，美式逐词读音 ˈmætʃˌmeɪkɪŋ ˈsɜːrvəs：婚介服务">matchmaking service</button>。玛雅笑了笑，却没有采纳：没人报名让别人替自己挑选伴侣。邀请函会改写成，这个夜晚的目的是“<button class="vocab" type="button" data-term="to foster intimacy and connection" data-definition="拉近关系、增进感情" data-tooltip="美式逐词读音 /ˈtu ˈfɑstər ˈɪntəməsi ənd kəˈnekʃən/　拉近关系、增进感情" data-pronunciation="ˈtu ˈfɑstər ˈɪntəməsi ənd kəˈnekʃən" data-pronunciation-label="美式逐词读音" data-audio="2e6c096f93384b93.mp3" aria-label="to foster intimacy and connection，美式逐词读音 ˈtu ˈfɑstər ˈɪntəməsi ənd kəˈnekʃən：拉近关系、增进感情">to foster intimacy and connection</button>”。来宾可以把它理解成友谊、家人间的亲近，或只是认识一位邻居。一个<button class="vocab" type="button" data-term="religious" data-definition="宗教的；与宗教有关的" data-tooltip="美音 /rɪˈlɪdʒəs/　宗教的；与宗教有关的" data-pronunciation="rɪˈlɪdʒəs" data-pronunciation-label="美音" data-audio="3f8b4464a99de3dc.mp3" aria-label="religious，美音 rɪˈlɪdʒəs：宗教的；与宗教有关的">religious</button>团体提出带来食物，组织者欢迎这份贡献，同时继续向所有人开放活动。他们清楚地标注了菜品，也留出一张安静的餐桌。</p>
+<p data-paragraph="2" lang="zh-CN">晚餐开始前，一个疲惫的孩子在衣帽架旁闹起了<button class="vocab" type="button" data-term="tantrum" data-definition="儿童突然大发脾气" data-tooltip="美音 /ˈtæntrəm/　儿童突然大发脾气" data-pronunciation="ˈtæntrəm" data-pronunciation-label="美音" data-audio="9a8cce14d4b444ca.mp3" aria-label="tantrum，美音 ˈtæntrəm：儿童突然大发脾气">tantrum</button>。他父亲提着两个包，还得回答有关预约的问题，感到<button class="vocab" type="button" data-term="impotent" data-definition="无力的；无法改变局面的" data-tooltip="美音 /ˈɪmpətənt/　无力的；无法改变局面的" data-pronunciation="ˈɪmpətənt" data-pronunciation-label="美音" data-audio="2b947674035c0610.mp3" aria-label="impotent，美音 ˈɪmpətənt：无力的；无法改变局面的">impotent</button>，怎么也哄不好孩子。里奥接过包，给父子俩找了个安静的地方坐下。父亲不需要向陌生人<button class="vocab" type="button" data-term="surrender" data-definition="交出；放弃对某事的掌控" data-tooltip="美音 /sərˈendər/　交出；放弃对某事的掌控" data-pronunciation="sərˈendər" data-pronunciation-label="美音" data-audio="e75eb6e2d3fb49fb.mp3" aria-label="surrender，美音 sərˈendər：交出；放弃对某事的掌控">surrender</button>局面的掌控权；他只是需要一小会儿不被大家围观。男孩回来后，有人问他要不要面包。没有人逼他解释，也没有人要求他道歉。</p>
+<p data-paragraph="3" lang="zh-CN">稍后，一位捐款人试图把礼堂保住的结果<button class="vocab" type="button" data-term="ascribe" data-definition="把某事归因于" data-tooltip="美音 /əˈskraɪb/　把某事归因于" data-pronunciation="əˈskraɪb" data-pronunciation-label="美音" data-audio="7217f86449089703.mp3" aria-label="ascribe，美音 əˈskraɪb：把某事归因于">ascribe</button>于某一次有说服力的发言。玛雅指了指餐桌。几个月来的日常合作，已经建立起让这周的行动成为可能的<button class="vocab" type="button" data-term="bonds" data-definition="人与人之间的纽带；联系" data-tooltip="美音 /ˈbɑndz/　人与人之间的纽带；联系" data-pronunciation="ˈbɑndz" data-pronunciation-label="美音" data-audio="0f13e1a23920c65b.mp3" aria-label="bonds，美音 ˈbɑndz：人与人之间的纽带；联系">bonds</button>。虽然贷款仍需处理，她还是感到了一点<button class="vocab" type="button" data-term="closure" data-definition="经历艰难事件后的了结感；释怀" data-tooltip="美音 /ˈkloʊʒər/　经历艰难事件后的了结感；释怀" data-pronunciation="ˈkloʊʒər" data-pronunciation-label="美音" data-audio="6d4cb937d6d22521.mp3" aria-label="closure，美音 ˈkloʊʒər：经历艰难事件后的了结感；释怀">closure</button>，终于能暂时放下周四夜里那些没有答案的问题。退休会计坐在音乐人旁边，两位在会议上争论过的邻居安静地分着同一盘食物。吃饭之前，谁都不必再赢一场辩论。</p>
+<p data-paragraph="4" lang="zh-CN">当晚大家承诺捐出的总额是<button class="vocab" type="button" data-term="staggering" data-definition="大得惊人的" data-tooltip="美音 /ˈstægərˌɪŋ/　大得惊人的" data-pronunciation="ˈstægərˌɪŋ" data-pronunciation-label="美音" data-audio="a7192356c06d8d16.mp3" aria-label="staggering，美音 ˈstægərˌɪŋ：大得惊人的">staggering</button>，但玛雅等款项真正完成支付后，才把数字写上告示板。随后，她列出下次会议日期，以及每项工作的负责人。晚餐结束时，志愿者一起洗碗。里奥关上厨房的灯，发现大家都不急着离开门厅。他们商量着下次再来，礼堂也重新成为一个可以依靠的地方。</p></div><div class="mode-panel original-story" data-panel="english" hidden>
+<p data-paragraph="0" class="english" lang="en">On Saturday, the volunteers organized a dinner to thank the neighbors who had helped. Leo, a <button class="vocab" type="button" data-term="polymathic" data-definition="通晓多门学科、知识广博的" data-tooltip="美音 /ˌpɑliˈmæθɪk/　通晓多门学科、知识广博的" data-pronunciation="ˌpɑliˈmæθɪk" data-pronunciation-label="美音" data-audio="e520d843e692208d.mp3" aria-label="polymathic，美音 ˌpɑliˈmæθɪk：通晓多门学科、知识广博的">polymathic</button> retired teacher, could repair a chair, explain a budget, and arrange music for a small choir. The hall had served <button class="vocab" type="button" data-term="multifarious" data-definition="多种多样的" data-tooltip="美音 /ˌmʌltəˈferiəs/　多种多样的" data-pronunciation="ˌmʌltəˈferiəs" data-pronunciation-label="美音" data-audio="1d9a6d320b1c78fb.mp3" aria-label="multifarious，美音 ˌmʌltəˈferiəs：多种多样的">multifarious</button> needs, from language classes to quiet meetings. He offered one piece of <button class="vocab" type="button" data-term="common sense" data-definition="常识；合乎情理的判断" data-tooltip="美式逐词读音 /ˈkɑmən ˈsens/　常识；合乎情理的判断" data-pronunciation="ˈkɑmən ˈsens" data-pronunciation-label="美式逐词读音" data-audio="12d7e86dbbaa6eb4.mp3" aria-label="common sense，美式逐词读音 ˈkɑmən ˈsens：常识；合乎情理的判断">common sense</button>: ask people what would make them comfortable before assigning seats. A warm welcome could be a <button class="vocab" type="button" data-term="potent" data-definition="有力、有效的" data-tooltip="美音 /ˈpoʊtənt/　有力、有效的" data-pronunciation="ˈpoʊtənt" data-pronunciation-label="美音" data-audio="db3db599de841163.mp3" aria-label="potent，美音 ˈpoʊtənt：有力、有效的">potent</button> answer to the embarrassment some residents felt about asking for help.</p>
+<p class="translation" lang="zh-CN">周六，志愿者办了一场晚餐，感谢出手相助的街坊。里奥是一位知识广博的退休教师：他能修椅子、解释预算，还能为小合唱团编排音乐。礼堂一直满足着多种多样的需要，从语言课到安静的小型聚会。他给了一个合乎情理的建议：安排座位前，先问问怎样能让来宾自在。温暖的欢迎，能够有效缓解一些居民因求助而产生的难堪。</p>
+<p data-paragraph="1" class="english" lang="en">One volunteer suggested advertising the dinner as a <button class="vocab" type="button" data-term="matchmaking service" data-definition="婚介服务" data-tooltip="美式逐词读音 /ˈmætʃˌmeɪkɪŋ ˈsɜːrvəs/　婚介服务" data-pronunciation="ˈmætʃˌmeɪkɪŋ ˈsɜːrvəs" data-pronunciation-label="美式逐词读音" data-audio="4fd5423c263f043b.mp3" aria-label="matchmaking service，美式逐词读音 ˈmætʃˌmeɪkɪŋ ˈsɜːrvəs：婚介服务">matchmaking service</button>. Maya smiled but rejected the idea; nobody had signed up to have a partner chosen for them. The invitation would instead say the evening was intended “<button class="vocab" type="button" data-term="to foster intimacy and connection" data-definition="拉近关系、增进感情" data-tooltip="美式逐词读音 /ˈtu ˈfɑstər ˈɪntəməsi ənd kəˈnekʃən/　拉近关系、增进感情" data-pronunciation="ˈtu ˈfɑstər ˈɪntəməsi ənd kəˈnekʃən" data-pronunciation-label="美式逐词读音" data-audio="2e6c096f93384b93.mp3" aria-label="to foster intimacy and connection，美式逐词读音 ˈtu ˈfɑstər ˈɪntəməsi ənd kəˈnekʃən：拉近关系、增进感情">to foster intimacy and connection</button>.” Guests could interpret that as friendship, family closeness, or simply meeting a neighbor. A <button class="vocab" type="button" data-term="religious" data-definition="宗教的；与宗教有关的" data-tooltip="美音 /rɪˈlɪdʒəs/　宗教的；与宗教有关的" data-pronunciation="rɪˈlɪdʒəs" data-pronunciation-label="美音" data-audio="3f8b4464a99de3dc.mp3" aria-label="religious，美音 rɪˈlɪdʒəs：宗教的；与宗教有关的">religious</button> group offered to bring food, and the organizers welcomed the contribution while keeping participation open to everyone. They labeled dishes clearly and left a quiet table available.</p>
+<p class="translation" lang="zh-CN">一位志愿者建议把晚餐宣传成婚介服务。玛雅笑了笑，却没有采纳：没人报名让别人替自己挑选伴侣。邀请函会改写成，这个夜晚是为了“拉近关系、增进感情”。来宾可以把它理解成友谊、家人间的亲近，或只是认识一位邻居。一个宗教团体提出带来食物，组织者欢迎这份贡献，同时继续向所有人开放活动。他们清楚地标注了菜品，也留出一张安静的餐桌。</p>
+<p data-paragraph="2" class="english" lang="en">Just before dinner, a tired child had a <button class="vocab" type="button" data-term="tantrum" data-definition="儿童突然大发脾气" data-tooltip="美音 /ˈtæntrəm/　儿童突然大发脾气" data-pronunciation="ˈtæntrəm" data-pronunciation-label="美音" data-audio="9a8cce14d4b444ca.mp3" aria-label="tantrum，美音 ˈtæntrəm：儿童突然大发脾气">tantrum</button> beside the coat rack. His father felt <button class="vocab" type="button" data-term="impotent" data-definition="无力的；无法改变局面的" data-tooltip="美音 /ˈɪmpətənt/　无力的；无法改变局面的" data-pronunciation="ˈɪmpətənt" data-pronunciation-label="美音" data-audio="2b947674035c0610.mp3" aria-label="impotent，美音 ˈɪmpətənt：无力的；无法改变局面的">impotent</button>, unable to calm him while carrying two bags and answering questions about their booking. Leo took the bags and offered them a quiet place to sit. The father did not need to <button class="vocab" type="button" data-term="surrender" data-definition="交出；放弃对某事的掌控" data-tooltip="美音 /sərˈendər/　交出；放弃对某事的掌控" data-pronunciation="sərˈendər" data-pronunciation-label="美音" data-audio="e75eb6e2d3fb49fb.mp3" aria-label="surrender，美音 sərˈendər：交出；放弃对某事的掌控">surrender</button> control of the situation to strangers; he needed a moment without an audience. When the boy returned, someone asked whether he wanted bread. Nobody demanded an explanation or an apology.</p>
+<p class="translation" lang="zh-CN">晚餐开始前，一个疲惫的孩子在衣帽架旁大发脾气。他父亲提着两个包，还得回答有关预约的问题，感到无能为力，怎么也哄不好孩子。里奥接过包，给父子俩找了个安静的地方坐下。父亲不需要把局面的掌控权交给陌生人；他只是需要一小会儿不被大家围观。男孩回来后，有人问他要不要面包。没有人逼他解释，也没有人要求他道歉。</p>
+<p data-paragraph="3" class="english" lang="en">Later, a donor tried to <button class="vocab" type="button" data-term="ascribe" data-definition="把某事归因于" data-tooltip="美音 /əˈskraɪb/　把某事归因于" data-pronunciation="əˈskraɪb" data-pronunciation-label="美音" data-audio="7217f86449089703.mp3" aria-label="ascribe，美音 əˈskraɪb：把某事归因于">ascribe</button> the hall&#039;s survival to one persuasive speech. Maya pointed toward the tables. Months of ordinary cooperation had created the <button class="vocab" type="button" data-term="bonds" data-definition="人与人之间的纽带；联系" data-tooltip="美音 /ˈbɑndz/　人与人之间的纽带；联系" data-pronunciation="ˈbɑndz" data-pronunciation-label="美音" data-audio="0f13e1a23920c65b.mp3" aria-label="bonds，美音 ˈbɑndz：人与人之间的纽带；联系">bonds</button> that made this week&#039;s response possible. She felt a little <button class="vocab" type="button" data-term="closure" data-definition="经历艰难事件后的了结感；释怀" data-tooltip="美音 /ˈkloʊʒər/　经历艰难事件后的了结感；释怀" data-pronunciation="ˈkloʊʒər" data-pronunciation-label="美音" data-audio="6d4cb937d6d22521.mp3" aria-label="closure，美音 ˈkloʊʒər：经历艰难事件后的了结感；释怀">closure</button>, although the loan still required attention. She could finally set aside the unanswered questions from Thursday night. The retired accountant sat beside a musician, and two neighbors who had argued at the meeting quietly shared a plate. Neither needed to win another debate before eating.</p>
+<p class="translation" lang="zh-CN">稍后，一位捐款人试图把礼堂保住的结果归功于某一次有说服力的发言。玛雅指了指餐桌。几个月来的日常合作，已经建立起让这周的行动成为可能的人际纽带。虽然贷款仍需处理，她还是感到了一点释怀，终于能暂时放下周四夜里那些没有答案的问题。退休会计坐在音乐人旁边，两位在会议上争论过的邻居安静地分着同一盘食物。吃饭之前，谁都不必再赢一场辩论。</p>
+<p data-paragraph="4" class="english" lang="en">The total offered during the evening was <button class="vocab" type="button" data-term="staggering" data-definition="大得惊人的" data-tooltip="美音 /ˈstægərˌɪŋ/　大得惊人的" data-pronunciation="ˈstægərˌɪŋ" data-pronunciation-label="美音" data-audio="a7192356c06d8d16.mp3" aria-label="staggering，美音 ˈstægərˌɪŋ：大得惊人的">staggering</button>, but Maya waited for completed payments before writing a figure on the noticeboard. Then she listed the next meeting date and the person responsible for each task. The dinner ended with volunteers washing dishes together. As Leo switched off the kitchen lights, he noticed that nobody was rushing to leave the entrance. People were making plans to return, and the hall once again felt like somewhere they could rely on.</p>
+<p class="translation" lang="zh-CN">当晚大家承诺捐出的总额大得惊人，但玛雅等款项真正完成支付后，才把数字写上告示板。随后，她列出下次会议日期，以及每项工作的负责人。晚餐结束时，志愿者一起洗碗。里奥关上厨房的灯，发现大家都不急着离开门厅。他们商量着下次再来，礼堂也重新成为一个可以依靠的地方。</p>
+</div><div class="mode-panel recall-story" data-panel="recall" hidden></div><h3 data-study-block="0">搭配与用法</h3>
+<ul class="collocations">
+<li data-study-block="1"><strong>ascribe a result to something</strong>（把结果归因于某事）：<em>ascribe A to B</em> 中，A 是结果或特征，B 是被认为的来源。</li>
+<li data-study-block="2"><strong>foster intimacy and connection</strong>（拉近关系、增进感情）：不只用于恋爱；<em>foster</em> 强调逐渐培养关系或感受。</li>
+<li data-study-block="3"><strong>feel impotent in a situation</strong>（在某种局面下感到无力）：这里指无法改变局面，与身体机能无关。</li>
+<li data-study-block="4"><strong>a staggering amount / a staggering total</strong>（惊人的金额／总数）：<em>staggering</em> 强调规模令人震惊，不只是“大”。</li>
+</ul>
+</section></div>
+        <nav class="article-end" aria-label="文章导航"><a class="article-end-library" href="../../index.html"><span class="end-icon" aria-hidden="true">←</span><span class="end-copy"><span>返回阅读库</span><strong>全部文章</strong></span></a><a class="article-end-next" href="../../sentences/index.html"><span class="end-copy"><span>继续阅读</span><strong>收藏句子</strong><em>Collected Sentences</em></span><span class="end-icon" aria-hidden="true">→</span></a></nav>
+      </article>
+      <aside class="desktop-toc" aria-label="文章大纲"><p>本篇大纲</p><a href="#part-1" data-part-target="part-1"><span>01</span>A Receipt Before the Deadline</a>
+<a href="#part-2" data-part-target="part-2"><span>02</span>A Table for Everyone</a></aside>
+      <dialog id="reading-chat" class="assistant-panel" aria-labelledby="assistant-title" hidden>
+  <header class="assistant-head"><div><span class="assistant-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18l-3 3V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7Z"/><path d="M8 8h8M8 12h5"/></svg></span><h2 id="assistant-title" tabindex="-1">AI 助手</h2></div><div class="assistant-head-actions"><button class="chat-new" type="button" aria-label="开始新对话" title="新对话">＋</button><button class="chat-close" type="button" aria-label="收起AI 助手" title="收起">×</button></div></header>
+  <div class="chat-scroll"><div class="chat-empty"><h3>从你的问题开始</h3><p>聊聊这篇文章，或选中文字后提问。</p></div><div class="chat-messages" role="log" aria-label="与AI 助手的对话" aria-live="polite" aria-relevant="additions text"></div></div>
+  <footer class="chat-footer">
+    <p class="assistant-gate" hidden><span class="assistant-gate-text">登录后使用AI 助手。</span><button class="service-text assistant-login" type="button">登录 →</button></p>
+    <div class="chat-reference" hidden><button class="context-return" type="button" aria-label="回到选中原文"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7V4h3M13 4h3v3M16 13v3h-3M7 16H4v-3M7 8h6M7 11h4"/></svg><span class="context-quote"></span></button><button class="context-clear" type="button" aria-label="移除引用">×</button></div>
+    <p class="assistant-status" role="status" aria-live="polite"></p>
+    <form class="chat-form"><label class="visually-hidden" for="assistant-question">向AI 助手提问</label><textarea id="assistant-question" placeholder="问点什么…" rows="2" maxlength="1000"></textarea><button class="chat-send" type="submit" aria-label="发送问题"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg></button></form>
+    <div class="chat-actions" aria-label="快捷提问"><button type="button" data-chat-action="summary"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5zM12 3.5v3h3M8 10h4M8 13h3"/></svg><span>概括本文</span></button><button type="button" data-chat-action="quiz"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="13" rx="2"/><path d="M7 4V2.5h6V4M7 10l2 2 4-4M7 14h5"/></svg><span>3 题自测</span></button><button type="button" data-chat-action="simpler" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h8M4 15h4M14 11l3 3-3 3M17 14h-6"/></svg><span>讲简单些</span></button></div>
+  </footer>
+</dialog>
+    </main>
+  </div>
+  <button class="assistant-open" type="button" aria-expanded="false" aria-controls="reading-chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18l-3 3V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7Z"/><path d="M8 8h8M8 12h5"/></svg><span>AI 助手</span></button>
+  <dialog class="library-dialog" aria-label="阅读库">
+    <div class="library-shell">
+      <header class="library-head">
+        <h2 class="library-heading" tabindex="-1" autofocus>阅读库</h2>
+      </header>
+      <div class="library-panels">
+        <nav class="library-panel library-articles" aria-label="文章列表">
+          <a class="continue-reading" hidden></a>
+          <a class="library-item" href="../../articles/01/index.html">
+    <span class="library-number">01</span>
+    <span class="library-title"><strong>职场与金融</strong><em>The Corporate Crisis</em></span>
+  </a>
+<a class="library-item" href="../../articles/02/index.html">
+    <span class="library-number">02</span>
+    <span class="library-title"><strong>技术与工程</strong><em>The Tech Startup</em></span>
+  </a>
+<a class="library-item" href="../../articles/03/index.html">
+    <span class="library-number">03</span>
+    <span class="library-title"><strong>社会与政治</strong><em>The Political Campaign</em></span>
+  </a>
+<a class="library-item" href="../../articles/04/index.html">
+    <span class="library-number">04</span>
+    <span class="library-title"><strong>日常与出行</strong><em>The Long Journey</em></span>
+  </a>
+<a class="library-item" href="../../articles/05/index.html">
+    <span class="library-number">05</span>
+    <span class="library-title"><strong>学术与心理</strong><em>The Academic Struggle</em></span>
+  </a>
+<a class="library-item" href="../../articles/06/index.html">
+    <span class="library-number">06</span>
+    <span class="library-title"><strong>医疗与自然</strong><em>The Medical Mystery</em></span>
+  </a>
+<a class="library-item" href="../../articles/07/index.html">
+    <span class="library-number">07</span>
+    <span class="library-title"><strong>产品实验室</strong><em>The Product Lab</em></span>
+  </a>
+<a class="library-item" href="../../articles/08/index.html">
+    <span class="library-number">08</span>
+    <span class="library-title"><strong>社区与校园</strong><em>Campus and Community</em></span>
+  </a>
+<a class="library-item" href="../../articles/09/index.html">
+    <span class="library-number">09</span>
+    <span class="library-title"><strong>技术伦理与创意产业</strong><em>Technology, Ethics and Media</em></span>
+  </a>
+<a class="library-item" href="../../articles/10/index.html">
+    <span class="library-number">10</span>
+    <span class="library-title"><strong>法律危机与公共生活</strong><em>Law and Public Life</em></span>
+  </a>
+<a class="library-item" href="../../articles/11/index.html">
+    <span class="library-number">11</span>
+    <span class="library-title"><strong>脏数据清理行动</strong><em>The Dirty Data Cleanup</em></span>
+  </a>
+<a class="library-item" href="../../articles/12/index.html">
+    <span class="library-number">12</span>
+    <span class="library-title"><strong>模型上线倒计时</strong><em>Countdown to Model Launch</em></span>
+  </a>
+<a class="library-item" href="../../articles/13/index.html">
+    <span class="library-number">13</span>
+    <span class="library-title"><strong>午夜系统抢修</strong><em>The Midnight System Repair</em></span>
+  </a>
+<a class="library-item" href="../../articles/14/index.html">
+    <span class="library-number">14</span>
+    <span class="library-title"><strong>发布前的最后决定</strong><em>The Final Decision Before Launch</em></span>
+  </a>
+<a class="library-item" href="../../articles/15/index.html">
+    <span class="library-number">15</span>
+    <span class="library-title"><strong>报道如何抵达读者</strong><em>How the Story Reached Its Readers</em></span>
+  </a>
+<a class="library-item" href="../../articles/16/index.html">
+    <span class="library-number">16</span>
+    <span class="library-title"><strong>支付门户入侵案</strong><em>The Payment Portal Breach</em></span>
+  </a>
+<a class="library-item" href="../../articles/17/index.html">
+    <span class="library-number">17</span>
+    <span class="library-title"><strong>穿城之旅</strong><em>A Journey Through the City</em></span>
+  </a>
+<a class="library-item" href="../../articles/18/index.html">
+    <span class="library-number">18</span>
+    <span class="library-title"><strong>从森林到诊室</strong><em>From Forest to Clinic</em></span>
+  </a>
+<a class="library-item" href="../../articles/19/index.html">
+    <span class="library-number">19</span>
+    <span class="library-title"><strong>福利延误调查</strong><em>The Benefits Delay Inquiry</em></span>
+  </a>
+<a class="library-item" href="../../articles/20/index.html">
+    <span class="library-number">20</span>
+    <span class="library-title"><strong>国宴后的那笔转账</strong><em>The Transfer After the State Dinner</em></span>
+  </a>
+<a class="library-item" href="../../articles/21/index.html">
+    <span class="library-number">21</span>
+    <span class="library-title"><strong>机器人上台前五分钟</strong><em>Five Minutes Before the Robot Goes On</em></span>
+  </a>
+<a class="library-item" href="../../articles/22/index.html">
+    <span class="library-number">22</span>
+    <span class="library-title"><strong>那晚，整座城都熄了灯</strong><em>The Night the City Went Dark</em></span>
+  </a>
+<a class="library-item is-current" href="../../articles/23/index.html" aria-current="page">
+    <span class="library-number">23</span>
+    <span class="library-title"><strong>周五，礼堂门还开着</strong><em>The Hall Was Still Open on Friday</em></span>
+  </a>
+          <a class="library-item library-sentences" href="../../sentences/index.html">
+            <span class="library-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span>
+            <span class="library-title"><strong>收藏句子</strong><em>Collected Sentences</em></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </dialog>
+  <div class="reader-tools"><button class="mobile-toc-open" type="button" aria-label="打开本篇大纲，当前第 1 部分，共 2 部分" aria-haspopup="dialog">
+    <span class="mobile-toc-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="mobile-toc-progress" aria-hidden="true"><strong>01</strong><span>/ 02</span></span>
+  </button><button class="mobile-mode-open" type="button" aria-label="阅读模式，当前三明治阅读" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v12a4 4 0 0 0-4-2H4zM13 8a3 3 0 0 1 3-3h4v13h-3a4 4 0 0 0-4 2"/></svg><span class="mobile-mode-label">三明治</span><span class="tool-chevron" aria-hidden="true">⌃</span></button></div>
+  <dialog class="settings-dialog" aria-label="阅读设置">
+    <div class="settings-sheet">
+      <div class="mobile-toc-handle" aria-hidden="true"></div>
+      <header class="mobile-toc-head">
+        <h2 tabindex="-1" autofocus>阅读设置</h2>
+      </header>
+      <div class="settings-rows">
+        
+        <div class="setting-row"><span class="setting-label">阅读字号</span><div class="font-size-control" role="group" aria-label="阅读字号"><button type="button" data-reading-size="small" aria-label="缩小阅读字号" aria-pressed="false">A−</button><button type="button" data-reading-size="normal" aria-label="默认阅读字号" aria-pressed="true">A</button><button type="button" data-reading-size="large" aria-label="放大阅读字号" aria-pressed="false">A+</button></div></div>
+        <div class="setting-row"><span class="setting-label">深浅色</span><button class="theme-toggle" type="button" aria-label="切换深浅色"><span class="theme-knob"></span></button></div>
+      </div>
+      <p class="sync-status" role="status">登录后同步阅读设置</p>
+    </div>
+  </dialog>
+  <dialog class="mobile-mode-dialog" aria-label="阅读模式"><div class="mobile-mode-sheet"></div></dialog>
+  <dialog class="mobile-toc-dialog" aria-label="本篇大纲">
+    <div class="mobile-toc-sheet">
+      <div class="mobile-toc-handle" aria-hidden="true"></div>
+      <header class="mobile-toc-head">
+        <div><h2 tabindex="-1" autofocus>本篇大纲</h2></div>
+      </header>
+      <nav class="mobile-toc-list" aria-label="本篇大纲"><a href="#part-1" data-part-target="part-1"><span>01</span>A Receipt Before the Deadline</a>
+<a href="#part-2" data-part-target="part-2"><span>02</span>A Table for Everyone</a></nav>
+    </div>
+  </dialog>
+  <dialog id="word-popover" class="word-popover" aria-label="词义">
+    <button class="popover-close" type="button" aria-label="关闭释义">×</button>
+    <div class="popover-heading">
+    <strong class="popover-term"></strong>
+    <span class="popover-pronunciation" hidden></span>
+    <button class="popover-speak" type="button" aria-label="播放美式发音" title="播放美式发音" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12-1a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></svg></button>
+    </div>
+    <span class="popover-definition"></span>
+    <span class="popover-audio-error" role="status" hidden>音频播放失败，请重试</span>
+    <button class="popover-pronunciation-toggle" type="button" aria-expanded="false" hidden>展开逐词读音</button>
+  </dialog><script src="../../reading-modes.js" defer></script>
+  
+<dialog class="account-dialog" aria-labelledby="account-title">
+  <button class="service-close" type="button" aria-label="关闭账号面板">×</button>
+  <div class="account-content">
+    <div class="auth-view">
+      <h2 id="account-title" tabindex="-1">登录</h2>
+      <form id="auth-form">
+        <label for="auth-email">邮箱</label>
+        <input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+        <div class="auth-password-row"><label for="auth-password">密码</label><input id="auth-password" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="输入密码" required></div>
+        <label class="auth-remember" for="auth-remember"><input id="auth-remember" type="checkbox" checked><span>保留 30 天的登录状态</span></label>
+        <p class="auth-status" role="status" aria-live="polite"></p>
+        <button class="service-primary auth-submit" type="submit">登录 <span aria-hidden="true">→</span></button>
+
+      </form>
+      <p class="account-switch"><span>首次使用？</span> <button class="service-text auth-switch" type="button">注册</button></p>
+      <p class="registration-note">每天最多开放 5 个注册名额。</p>
+    </div>
+    <div class="signed-in-view" hidden>
+      <h2 id="signed-account-title" tabindex="-1">账号</h2><p class="account-email"></p>
+      <div class="account-detail"><span>阅读进度与设置</span><span class="sync-status" role="status">已同步</span></div>
+      <p class="account-permission">AI 助手已启用</p>
+      <button class="service-text account-logout" type="button">退出登录 <span aria-hidden="true">↗</span></button>
+    </div>
+  </div>
+</dialog>
+<button class="selection-explain" type="button" hidden>问 AI ↗</button>
+  <script src="../../app.js" defer></script>
+  <script src="../../runtime-config.js" defer></script>
+  <script src="../../services.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+(() => {
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => [...document.querySelectorAll(selector)];
+  const html = document.documentElement;
+  const account = $('.account-dialog'), assistant = $('.assistant-panel');
+  const article = $('.article[data-article]');
+  const base = String(window.CONTEXT_CONFIG?.apiBase || '').replace(/\/$/, '');
+  const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+  const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+  const remembered = read('context-remembered-session', null);
+  let token = '', rememberSession = false, sessionExpiresAt = 0;
+  if (remembered?.token && remembered.expiresAt > Date.now()) {
+    token = remembered.token; rememberSession = true; sessionExpiresAt = remembered.expiresAt;
+  } else {
+    try { localStorage.removeItem('context-remembered-session'); token = sessionStorage.getItem('context-session') || ''; } catch {}
+  }
+  let restoringSession = !!token, sessionUnavailable = false;
+  let user = null, registering = false, busy = false, syncTimer, scrollTimer, syncedVersion = 0;
+  let state = read('context-guest-reading', { progress: {}, preferences: null, lastArticle: null });
+  let context = null, lastContext = null, referenceId = 0, conversation = [], aiBusy = false, pendingAction = null, chatCloseTimer;
+  let opener = null, assistantOpener = null, aiController = null, contextVersion = 0;
+  const url = new URL(location.href);
+  const legacyInvite = url.searchParams.has('invite');
+  const invitationEmail = url.searchParams.get('email') || '';
+  if (legacyInvite) {
+    // Remove activation credentials before any subsequent navigation.
+    url.searchParams.delete('invite'); url.searchParams.delete('email');
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+    registering = true; $('#auth-email').value = invitationEmail;
+  }
+  async function api(path, body, options = {}) {
+    if (location.protocol === 'file:') throw new Error('请通过本地入口或网站地址打开，才能使用账号与 AI。');
+    const requestToken = token;
+    const response = await fetch(`${base}/api/${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store', ...options
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data) {
+      if (response.status === 401 && !['login','register'].includes(path) && token && token === requestToken) { setSession('', null); resetChat(); updateAccount(); }
+      throw new Error(data?.error || '账号服务暂时不可用，请稍后再试。');
+    }
+    return data;
+  }
+  function setSession(nextToken, nextUser, remember = rememberSession, expiresAt = sessionExpiresAt) {
+    token = nextToken; user = nextUser;
+    if (!token || user) { restoringSession = false; sessionUnavailable = false; }
+    rememberSession = !!token && remember; sessionExpiresAt = token ? expiresAt : 0;
+    try {
+      if (rememberSession) { localStorage.setItem('context-remembered-session', JSON.stringify({ token, expiresAt: sessionExpiresAt })); sessionStorage.removeItem('context-session'); }
+      else { localStorage.removeItem('context-remembered-session'); if (token) sessionStorage.setItem('context-session', token); else sessionStorage.removeItem('context-session'); }
+    } catch {}
+  }
+  function status(selector, text, error = false) { const el = $(selector); el.textContent = text; el.classList.toggle('is-error', error); }
+  function showDialog(dialog, trigger) {
+    if (dialog === account) opener = trigger || document.activeElement; else assistantOpener = trigger || document.activeElement;
+    if (!dialog.open) dialog.showModal();
+    (dialog.querySelector('.signed-in-view:not([hidden]) h2, .auth-view:not([hidden]) h2') || dialog.querySelector('h2'))?.focus({ preventScroll: true });
+  }
+  [account].forEach(dialog => {
+    dialog.addEventListener('click', event => {
+      if (event.target.closest('.service-close')) dialog.close();
+      if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); }
+    });
+    dialog.addEventListener('close', () => {
+      const trigger = dialog === account ? opener : assistantOpener;
+      const restore = trigger?.isConnected && trigger.getClientRects().length ? trigger : $$(dialog === account ? '.account-open' : '.assistant-open').find(button => button.getClientRects().length);
+      restore?.focus({ preventScroll: true });
+      if (dialog === assistant) clearHighlight();
+    });
+  });
+  function configureAuth() {
+    $('#account-title').textContent = registering ? '注册' : '登录';
+    $('.auth-submit').textContent = registering ? '创建账号 →' : '登录 →';
+    $('.account-switch > span').textContent = registering ? '已有账号？' : '首次使用？';
+    $('.auth-switch').textContent = registering ? '登录' : '注册';
+    $('#auth-password').autocomplete = registering ? 'new-password' : 'current-password';
+    $('#auth-password').placeholder = registering ? '至少 12 位，可使用长句子' : '输入密码';
+    $('#auth-password').minLength = registering ? 12 : 1;
+    $('.registration-note').hidden = !registering;
+    $('.registration-note').textContent = '每天最多开放 5 个注册名额。';
+    $('#auth-email').readOnly = false;
+  }
+  configureAuth();
+  $$('.account-open').forEach(button => button.addEventListener('click', () => { if (sessionUnavailable) restoreSession(); else showDialog(account, button); }));
+  $('.auth-switch').addEventListener('click', () => { registering = !registering; configureAuth(); status('.auth-status', ''); });
+  $('#auth-form').addEventListener('submit', async event => {
+    event.preventDefault(); if (busy) return;
+    busy = true; $('.auth-submit').disabled = true; status('.auth-status', registering ? '正在创建账号…' : '正在登录…');
+    try {
+      const result = await api(registering ? 'register' : 'login', { email: $('#auth-email').value.trim(), password: $('#auth-password').value, remember: $('#auth-remember').checked });
+      setSession(result.token, result.user, $('#auth-remember').checked, result.expiresAt); restoreChat(); $('#auth-password').value = '';
+      await acceptCloudState(result.state); updateAccount(); status('.auth-status', ''); account.close();
+      updateGate(); if (pendingAction) { const action = pendingAction; pendingAction = null; sendMessage(action); }
+    } catch (error) { status('.auth-status', error.message, true); }
+    finally { busy = false; $('.auth-submit').disabled = false; }
+  });
+  $('.account-logout').addEventListener('click', async () => {
+    $('.account-logout').disabled = true;
+    try { await sync(); await api('logout', {}); setSession('', null); resetChat(); state = read('context-guest-reading', { progress: {}, preferences: null, lastArticle: null }); updateAccount(); account.close(); }
+    catch (error) { $('.account-permission').hidden = false; $('.account-permission').textContent = error.message; }
+    finally { $('.account-logout').disabled = false; }
+  });
+  function updateAccount() {
+    $('.auth-view').hidden = !!user; $('.signed-in-view').hidden = !user; account.setAttribute('aria-labelledby', user ? 'signed-account-title' : 'account-title');
+    $('.account-email').textContent = user?.email || '';
+    $('.account-permission').hidden = !user?.admin;
+    $('.account-permission').textContent = user?.admin ? '管理员' : '';
+    $$('.account-open').forEach(button => { button.disabled = restoringSession; button.setAttribute('aria-busy', String(restoringSession)); button.setAttribute('aria-label', restoringSession ? '正在验证登录状态' : sessionUnavailable ? '重试账号连接' : user ? '你的账号与同步状态' : '注册或登录'); button.querySelector('.account-label').textContent = restoringSession ? '验证中…' : sessionUnavailable ? '重试连接' : user ? '账号' : '登录'; });
+    setSyncStatus(restoringSession ? '正在验证登录状态' : sessionUnavailable ? '账号连接暂时不可用' : user ? '已同步' : '登录后同步阅读设置'); updateContinue(); updateGate();
+  }
+  function setSyncStatus(text) { $$('.sync-status').forEach(el => el.textContent = text); }
+  function applyPreferences(preferences) {
+    if (!preferences) return;
+    html.dataset.theme = preferences.theme;
+    html.dataset.readingSize = preferences.size;
+    $$('[data-reading-size]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.readingSize === preferences.size)));
+    try { localStorage.setItem('context-theme', preferences.theme); localStorage.setItem('context-reading-size', preferences.size); } catch {}
+  }
+  async function acceptCloudState(cloud) {
+    const local = read(`context-reading:${user.email}`, { progress: {}, preferences: null, lastArticle: null });
+    const merged = { progress: { ...(cloud?.progress || {}) }, preferences: cloud?.preferences || local.preferences, lastArticle: cloud?.lastArticle || local.lastArticle };
+    if (local.preferences && (!merged.preferences || local.preferences.updatedAt > merged.preferences.updatedAt)) merged.preferences = local.preferences;
+    if (!cloud?.preferences && !Object.keys(cloud?.progress || {}).length && !Object.keys(local.progress || {}).length) { const guest = read('context-guest-reading', null); if (guest) { merged.progress = { ...guest.progress }; merged.preferences ||= guest.preferences; merged.lastArticle ||= guest.lastArticle; } }
+    for (const [id, progress] of Object.entries(local.progress || {})) if (!merged.progress[id] || progress.updatedAt > merged.progress[id].updatedAt) merged.progress[id] = progress;
+    state = merged;
+    applyPreferences(state.preferences); persist(); updateContinue();
+    if (article && !location.hash) {
+      const position = state.progress[article.dataset.article];
+      if (position) { await document.fonts.ready; const section = document.getElementById(position.part); const target = section?.querySelector(`[data-panel]:not([hidden]) [data-paragraph="${position.paragraph}"]`) || section; target?.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+    }
+  }
+  function persist() { save(user ? `context-reading:${user.email}` : 'context-guest-reading', state); }
+  function updateContinue() {
+    const el = $('.continue-reading'); if (!el) return;
+    const id = state.lastArticle, progress = state.progress?.[id]; el.replaceChildren();
+    if (!id || !progress) { el.hidden = true; return; }
+    const target = new URL(`articles/${id}/index.html`, new URL(article ? '../../' : location.pathname.includes('/sentences/') ? '../' : './', location.href));
+    target.hash = progress.part;
+    // A paragraph query is restored after reading mode has initialized.
+    target.searchParams.set('paragraph', String(progress.paragraph));
+    el.href = target.href; el.hidden = false;
+    const small = document.createElement('small'); small.textContent = '继续阅读';
+    el.append(small, `第 ${Number(id)} 篇 · Part ${progress.part.replace('part-', '')} →`);
+  }
+  function currentParagraph() {
+    const line = $('.site-header').getBoundingClientRect().bottom + 28;
+    const paragraphs = $$('.article-content .mode-panel:not([hidden]) p[data-paragraph]');
+    let found = paragraphs[0];
+    for (const p of paragraphs) { if (p.getBoundingClientRect().top <= line + 4) found = p; else break; }
+    return found;
+  }
+  function recordPosition() {
+    if (!article) return; const paragraph = currentParagraph(); if (!paragraph) return;
+    const id = article.dataset.article, part = paragraph.closest('.part-section').id, index = Number(paragraph.dataset.paragraph);
+    const old = state.progress[id]; if (old?.part === part && old?.paragraph === index) return;
+    state.progress[id] = { part, paragraph: index, updatedAt: Date.now() }; state.lastArticle = id; persist(); updateContinue(); scheduleSync();
+  }
+  function scheduleSync() { if (!user) return; setSyncStatus('等待同步'); clearTimeout(syncTimer); syncTimer = setTimeout(() => { syncTimer = null; sync(); }, 1200); }
+  async function sync(keepalive = false) {
+    if (!user || !token) return; const version = ++syncedVersion;
+    try { setSyncStatus('正在同步'); const result = await api('state', state, { keepalive }); if (version === syncedVersion) { const merged = result.state; for (const [id, position] of Object.entries(state.progress)) if (!merged.progress[id] || position.updatedAt > merged.progress[id].updatedAt) merged.progress[id] = position; if (state.preferences && (!merged.preferences || state.preferences.updatedAt > merged.preferences.updatedAt)) merged.preferences = state.preferences; merged.lastArticle = Object.entries(merged.progress).sort((a,b) => b[1].updatedAt - a[1].updatedAt)[0]?.[0] || null; state = merged; persist(); updateContinue(); setSyncStatus(syncTimer ? '等待同步' : '已同步'); } }
+    catch { setSyncStatus('等待同步，联网后重试'); }
+  }
+  // Only font size and theme are synchronized; existing modes stay local.
+  new MutationObserver(() => { state.preferences = { theme: html.dataset.theme, size: html.dataset.readingSize || 'normal', updatedAt: Date.now() }; persist(); scheduleSync(); }).observe(html, { attributes: true, attributeFilter: ['data-theme', 'data-reading-size'] });
+  window.addEventListener('scroll', () => { if (!scrollTimer) scrollTimer = setTimeout(() => { scrollTimer = null; recordPosition(); }, 600); }, { passive: true });
+  window.addEventListener('online', () => { if (user) sync(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { recordPosition(); clearTimeout(syncTimer); sync(true); } });
+  window.addEventListener('pagehide', () => { recordPosition(); clearTimeout(syncTimer); sync(true); });
+  const paragraphQuery = Number(url.searchParams.get('paragraph'));
+  if (url.searchParams.has('paragraph') && location.hash && Number.isInteger(paragraphQuery)) document.fonts.ready.then(() => $(location.hash)?.querySelector(`[data-panel]:not([hidden]) [data-paragraph="${paragraphQuery}"]`)?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  function clearHighlight() { window.CSS?.highlights?.delete('reader-selection'); $$('.is-ai-context').forEach(el => el.classList.remove('is-ai-context')); }
+  function highlightContext() {
+    clearHighlight();
+    if (!context?.element?.isConnected) return;
+    if (window.CSS?.highlights && window.Highlight && context.range) CSS.highlights.set('reader-selection',new Highlight(context.range));
+    else context.element.classList.add('is-ai-context');
+  }
+  function updateGate() {
+    if (!assistant) return;
+    $('.assistant-gate').hidden = !!user;
+    $('.assistant-gate-text').textContent = restoringSession ? '正在验证登录状态…' : sessionUnavailable ? '账号连接暂时不可用。' : '登录后使用AI 助手。';
+    $('.assistant-login').hidden = restoringSession; $('.assistant-login').textContent = sessionUnavailable ? '重试 →' : '登录 →';
+    $('.chat-send').disabled = restoringSession || aiBusy || !$('#assistant-question').value.trim();
+    $$('[data-chat-action]').forEach(button => button.disabled = restoringSession || aiBusy);
+  }
+  function openChat(trigger) {
+    if (!assistant) return;
+    if (!aiBusy && chatExpiresAt && chatExpiresAt <= Date.now()) { restoredOwner = null; restoreChat(); }
+    assistantOpener = trigger || $('.assistant-open');
+    const anchor = currentParagraph(), top = anchor?.getBoundingClientRect().top;
+    clearTimeout(chatCloseTimer); assistant.classList.remove('closing');
+    assistant.hidden = false; html.classList.add('chat-open');
+    if (!assistant.open) { if (innerWidth < 900) assistant.showModal(); else assistant.show(); }
+    sizeChatViewport();
+    $('.assistant-open').setAttribute('aria-expanded', 'true');
+    highlightContext();
+    requestAnimationFrame(() => {
+      if (innerWidth >= 900 && anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top-top);
+      $(innerWidth < 900 ? '#assistant-title' : '#assistant-question').focus({preventScroll:true});
+    });
+    updateGate();
+  }
+  function sizeChatViewport() {
+    if (!assistant || assistant.hidden) return;
+    const viewport = window.visualViewport;
+    assistant.style.setProperty('--chat-viewport-height', `${viewport?.height || innerHeight}px`);
+    assistant.style.setProperty('--chat-viewport-top', `${viewport?.offsetTop || 0}px`);
+    assistant.classList.toggle('chat-compact', innerWidth < 900 && (viewport?.height || innerHeight) < 420 && document.activeElement === $('#assistant-question'));
+  }
+  function closeChat(afterClose) {
+    if (!assistant || assistant.hidden || assistant.classList.contains('closing')) return;
+    const anchor = currentParagraph(), top = anchor?.getBoundingClientRect().top;
+    const finish = () => {
+      assistant.close(); assistant.hidden = true; assistant.classList.remove('closing'); html.classList.remove('chat-open');
+      $('.assistant-open').setAttribute('aria-expanded', 'false'); clearHighlight();
+      requestAnimationFrame(() => {
+        if (innerWidth >= 900 && anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top-top);
+        $('.assistant-open').focus({preventScroll:true});
+        if (typeof afterClose === 'function') afterClose();
+      });
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+    else { assistant.classList.add('closing'); chatCloseTimer = setTimeout(finish, 170); }
+  }
+  function setContext(paragraph, selection, range) {
+    const section = paragraph.closest('.part-section');
+    const panel=paragraph.closest('.mode-panel');
+    const mode=paragraph.hasAttribute('data-study-block')?'study':panel.dataset.panel==='recall'?(panel.classList.contains('weave-story')?'weave':'english'):panel.dataset.panel;
+    const canonicalText=node=>{ const clone=node.cloneNode(true); clone.querySelectorAll?.('.recall-blank').forEach(blank=>blank.replaceWith(document.createTextNode(blank.dataset.term))); return clone.textContent; };
+    const fullText=canonicalText(paragraph);
+    const offsetAt=(container,offset,end)=>{
+      const prefix=document.createRange(); prefix.selectNodeContents(paragraph);
+      const element=container.nodeType===1?container:container.parentElement;
+      const blank=element.closest('.recall-blank');
+      if(blank) { if(end)prefix.setEndAfter(blank); else prefix.setEndBefore(blank); }
+      else prefix.setEnd(container,offset);
+      return canonicalText(prefix.cloneContents()).length;
+    };
+    let start=range?offsetAt(range.startContainer,range.startOffset,false):0,end=range?offsetAt(range.endContainer,range.endOffset,true):fullText.length;
+    while(start<end&&/\s/.test(fullText[start]))start++;
+    while(end>start&&/\s/.test(fullText[end-1]))end--;
+    context = { id:++referenceId, article: article.dataset.article, part: section.id, paragraph: Number(mode==='study'?paragraph.dataset.studyBlock:paragraph.dataset.paragraph), selection: selection.trim().slice(0,1500), sourceSelection:fullText.slice(start,end), reference:{mode,start,end}, element: paragraph, range: range?.cloneRange() };
+    $('.context-return').setAttribute('aria-label', `回到第 ${context.part.replace('part-', '')} 节选中原文：${context.selection}`);
+    $('.context-return').title = context.selection;
+    $('.context-quote').textContent = context.selection; $('.chat-reference').hidden = false;
+    highlightContext();
+  }
+  function clearContext() {
+    context = null; clearHighlight();
+    const selection=window.getSelection();
+    if (selection?.rangeCount && article?.contains(selection.getRangeAt(0).startContainer)) selection.removeAllRanges();
+    if (assistant) $('.chat-reference').hidden = true;
+  }
+  const chatStorage = 'context-article-chats-v1';
+  const chatLifetime = 86400000;
+  let restoredOwner = null, chatExpiresAt = 0;
+  function cachedChats() {
+    const entries = read(chatStorage, []);
+    return (Array.isArray(entries) ? entries : []).filter(entry => entry && typeof entry.owner === 'string' && typeof entry.article === 'string' && Number.isFinite(entry.updatedAt) && entry.updatedAt + chatLifetime > Date.now() && Array.isArray(entry.messages));
+  }
+  function persistChat() {
+    if (!user || !article) return;
+    const entries = cachedChats().filter(entry => entry.owner !== user.email || entry.article !== article.dataset.article);
+    chatExpiresAt = conversation.length ? Date.now() + chatLifetime : 0;
+    if (conversation.length) entries.unshift({owner:user.email, article:article.dataset.article, updatedAt:Date.now(), messages:conversation.slice(-30), lastContext});
+    save(chatStorage, entries.sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,10));
+  }
+  function restoreChat() {
+    if (!assistant || !user || restoredOwner === user.email) return;
+    restoredOwner = user.email;
+    const entries = cachedChats(); save(chatStorage, entries.slice(0,10));
+    const cached = entries.find(entry => entry.owner === user.email && entry.article === article.dataset.article);
+    chatExpiresAt = cached ? cached.updatedAt + chatLifetime : 0;
+    conversation = (cached?.messages || []).filter(entry => ['user','assistant'].includes(entry.role) && typeof entry.content === 'string' && entry.content.length <= 12000 && (!entry.quiz || Array.isArray(entry.quiz) && entry.quiz.length === 3 && entry.quiz.every(q => q && typeof q.question === 'string' && typeof q.explanation === 'string' && Array.isArray(q.options) && q.options.length === 4 && q.options.every(o => typeof o === 'string') && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4))).slice(-30);
+    lastContext = cached?.lastContext || null;
+    $('.chat-messages').replaceChildren(); $('.chat-empty').hidden = conversation.length > 0;
+    for (const entry of conversation) {
+      if (entry.inline) continue;
+      const node = addMessage(entry.role, entry.quiz ? '' : entry.text || entry.content, entry.quote || '');
+      if (entry.quiz) renderQuiz(node, entry.quiz, entry);
+    }
+    $('[data-chat-action="simpler"]').hidden = !conversation.some(entry => entry.role === 'assistant');
+  }
+  function resetChat() {
+    aiController?.abort(); contextVersion++; aiBusy = false; pendingAction = null; conversation = []; lastContext = null; clearContext(); persistChat(); restoredOwner = null;
+    if (!assistant) return;
+    $('.chat-messages').replaceChildren(); $('.chat-empty').hidden = false; $('#assistant-question').value = ''; status('.assistant-status','');
+    $('[data-chat-action="simpler"]').hidden = true; updateGate();
+  }
+  function addMessage(role,text,quote='') {
+    $('.chat-empty').hidden = true;
+    const node = document.createElement('div'); node.className = `chat-message ${role}`;
+    if (quote) { const block = document.createElement('blockquote'); block.textContent = quote; node.append(block); }
+    if (text) { const p = document.createElement('p'); p.textContent = text; node.append(p); }
+    $('.chat-messages').append(node); scrollChat(); return node;
+  }
+  function scrollChat(anchor) { requestAnimationFrame(() => { const el=$('.chat-scroll'); if(!el) return; if(anchor?.isConnected) el.scrollTop+=anchor.getBoundingClientRect().top-el.getBoundingClientRect().top-12; else el.scrollTop=el.scrollHeight; }); }
+  function recentHistory() {
+    const output = []; let bytes=0;
+    for (const entry of conversation.slice(-8).reverse()) {
+      const content = entry.content.slice(0,3000), length = new TextEncoder().encode(content).length;
+      if (bytes+length>4000) break;
+      output.unshift({role:entry.role,content}); bytes+=length;
+    }
+    return output;
+  }
+  function renderReply(node, text) {
+    node.replaceChildren();
+    for (const paragraph of text.split(/\n\s*\n/)) { const p=document.createElement('p'); p.textContent=paragraph; node.append(p); }
+  }
+  function renderQuiz(node,questions,entry) {
+    node.replaceChildren(); const intro=document.createElement('p'); intro.textContent='选一个答案，看看你有没有读懂。'; node.append(intro);
+    questions.forEach((q,index) => {
+      const section=document.createElement('section'); section.className='chat-quiz';
+      const title=document.createElement('h3'); title.textContent=`${index+1}. ${q.question}`;
+      const choices=document.createElement('div'); choices.className='quiz-choices'; choices.setAttribute('role','group'); choices.setAttribute('aria-label',`第 ${index+1} 题答案`);
+      const prefix=/^\s*(?:\(([A-D])\)|（([A-D])）|([A-D])[.、:：)）．]|([A-D])\s+(?=\S))\s*/;
+      const labels=q.options.map(option=>option.match(prefix)?.slice(1).find(Boolean));
+      const optionPrefix=labels.every(Boolean)&&new Set(labels).size===4?prefix:/^\s*(?:\([A-D]\)|（[A-D]）|[A-D][.、:：)）．])\s*/;
+      q.options.forEach((option,i) => {
+        const button=document.createElement('button'); button.type='button'; button.className='quiz-choice'; button.setAttribute('aria-pressed','false');
+        const letter=document.createElement('span'); letter.textContent=String.fromCharCode(65+i); const text=document.createElement('span'); text.textContent=option.replace(optionPrefix,'').trim(); button.append(letter,text);
+        const choose = (replaying = false) => {
+          [...choices.children].forEach((el,j)=>{ el.disabled=true; el.setAttribute('aria-pressed',String(j===i)); if(j===q.answer) el.classList.add('is-correct'); });
+          const feedback=document.createElement('p'); feedback.className='quiz-feedback'; feedback.setAttribute('role','status'); feedback.textContent=`${i===q.answer?'答对了。':`正确答案是 ${String.fromCharCode(65+q.answer)}。`} ${q.explanation}`; section.append(feedback);
+          if (!replaying) { if(entry) { entry.answers ||= {}; entry.answers[index]=i; } conversation.push({role:'user',content:`第 ${index+1} 题我选 ${String.fromCharCode(65+i)}。`,inline:true},{role:'assistant',content:feedback.textContent,inline:true}); persistChat(); }
+        };
+        button.addEventListener('click',()=>choose()); choices.append(button);
+        if (entry?.answers?.[index] === i) queueMicrotask(()=>choose(true));
+      }); section.append(title,choices); node.append(section);
+    });
+  }
+  async function sendMessage(action) {
+    if (!assistant || aiBusy) return;
+    if (!action.wholeArticle && !action.scope && context) action={...action,scope:{...context},quote:action.quiz?'':context.selection};
+    if (action.quiz && action.scope?.reference?.mode === 'study') action = {...action, scope:{part:action.scope.part, paragraph:0}, quote:''};
+    if (restoringSession) { pendingAction = action; return; }
+    if (sessionUnavailable) { pendingAction = action; restoreSession(); return; }
+    if (!user) { pendingAction=action; status('.assistant-status','请先登录，再发送问题。'); showDialog(account,$('.assistant-login')); return; }
+    const question=action.question.trim(); if(!question) return;
+    const scope=action.wholeArticle?null:action.scope || (context ? {...context} : action.quiz?null:lastContext), history=recentHistory();
+    const input={action:action.quiz?'quiz':'chat',article:article.dataset.article,...(scope ? {part:scope.part,paragraph:scope.paragraph,selection:scope.sourceSelection || scope.selection,...(scope.reference?{reference:scope.reference}:{})} : {}),question,...(!action.quiz?{history}: {})};
+    if(action.quiz&&!scope) { const paragraph=currentParagraph(); input.part=paragraph.closest('.part-section').id; input.paragraph=Number(paragraph.dataset.paragraph); }
+    const label=action.quiz?`给第 ${input.part.replace('part-','')} 节出 3 道自测题。`:question;
+    const quote=action.quiz?'':action.quote || '';
+    const userNode=addMessage('user',label,quote);
+    if(action.wholeArticle||action.quiz)lastContext=null;
+    else if(scope)lastContext={part:scope.part,paragraph:scope.paragraph,selection:scope.sourceSelection||scope.selection,reference:scope.reference};
+    if(context && context.id===scope?.id)clearContext();
+    const pending=addMessage('assistant',''); pending.setAttribute('aria-label','正在回答'); const dots=document.createElement('span'); dots.className='chat-pending'; dots.innerHTML='<i></i><i></i><i></i>'; pending.append(dots);
+    aiBusy=true; updateGate(); $('#assistant-question').value=''; status('.assistant-status',''); aiController=new AbortController(); const version=contextVersion;
+    try {
+      const response=await api('ai',input,{signal:aiController.signal}); if(version!==contextVersion) return;
+      pending.removeAttribute('aria-label');
+      conversation.push({role:'user',content:`${label}${quote?'\n引用：'+quote:''}`,text:label,quote});
+      if(action.quiz) { const entry={role:'assistant',content:JSON.stringify(response.result.questions),quiz:response.result.questions}; conversation.push(entry); renderQuiz(pending,response.result.questions,entry); }
+      else { renderReply(pending,response.result.reply); conversation.push({role:'assistant',content:response.result.reply}); }
+      conversation = conversation.slice(-30); persistChat();
+      $('[data-chat-action="simpler"]').hidden=false;
+    } catch(error) {
+      if(error.name==='AbortError'||version!==contextVersion) return;
+      pending.removeAttribute('aria-label'); pending.classList.add('is-error'); renderReply(pending,error.message);
+      const retry=document.createElement('button'); retry.type='button'; retry.className='chat-retry'; retry.textContent='重试'; retry.onclick=()=>{ userNode.remove(); pending.remove(); sendMessage({...action,scope}); }; pending.append(retry);
+    } finally { if(version===contextVersion) { aiBusy=false; updateGate(); scrollChat(userNode); } }
+  }
+  if(assistant) {
+    window.bindDrawerSwipe?.(assistant, 1, closeChat, () => innerWidth < 900 && !assistant.hidden);
+    $('.assistant-open').addEventListener('click',event=>openChat(event.currentTarget));
+    $('.chat-close').addEventListener('click',closeChat);
+    $('.chat-new').addEventListener('click',()=>{resetChat();$(innerWidth<900?'#assistant-title':'#assistant-question').focus({preventScroll:true});});
+    $('.context-clear').addEventListener('click',clearContext);
+    $('.context-return').addEventListener('click',()=>{ const target=context?.element; const jump=()=>target?.scrollIntoView({block:'center',behavior:'instant'}); if(innerWidth<900) closeChat(jump); else jump(); });
+    $('.assistant-login').addEventListener('click',()=>{ if (sessionUnavailable) restoreSession(); else showDialog(account,$('.assistant-login')); });
+    $('#assistant-question').addEventListener('input',updateGate);
+    $('.chat-form').addEventListener('submit',event=>{event.preventDefault();sendMessage({question:$('#assistant-question').value});});
+    $('#assistant-question').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();$('.chat-form').requestSubmit();}});
+    $$('[data-chat-action]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.chatAction==='summary'){clearContext();lastContext=null;}sendMessage({question:button.dataset.chatAction==='summary'?'请简要概括这篇文章。':button.dataset.chatAction==='simpler'?'请把你刚才的回答讲得简单些。':'给这一节出 3 道自测题。',quiz:button.dataset.chatAction==='quiz',wholeArticle:button.dataset.chatAction==='summary'});}));
+    assistant.addEventListener('cancel',event=>{event.preventDefault();closeChat();});
+    assistant.addEventListener('click',event=>{if(event.target!==assistant||innerWidth>=900)return;const r=assistant.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeChat();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!assistant.hidden&&!$('dialog[open]:modal')) closeChat();});
+    window.visualViewport?.addEventListener('resize',sizeChatViewport);
+    window.visualViewport?.addEventListener('scroll',sizeChatViewport);
+    assistant.addEventListener('focusin',sizeChatViewport);
+    assistant.addEventListener('focusout',sizeChatViewport);
+    matchMedia('(min-width: 900px)').addEventListener('change',()=>{if(assistant.hidden)return;assistant.close();if(innerWidth<900)assistant.showModal();else assistant.show();sizeChatViewport();});
+  }
+  const selectionButton = $('.selection-explain'); let selectionContext = null;
+  document.addEventListener('click', event => { if (event.detail > 0 && event.target.closest('.vocab') && window.getSelection()?.toString().trim()) event.stopImmediatePropagation(); }, true);
+  // Native buttons consume mouse drags even with user-select:text. Keep clicks for audio,
+  // but turn an intentional drag starting on a vocabulary button into text selection.
+  let wordDrag = null;
+  const caretAt = (x,y) => {
+    if (document.caretPositionFromPoint) { const point = document.caretPositionFromPoint(x,y); return point && { node: point.offsetNode, offset: point.offset }; }
+    const range = document.caretRangeFromPoint?.(x,y); return range && { node: range.startContainer, offset: range.startOffset };
+  };
+  document.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !event.target.closest('.article-content .vocab')) return;
+    const anchor = caretAt(event.clientX,event.clientY);
+    if (anchor) wordDrag = { anchor, x:event.clientX, y:event.clientY, paragraph:event.target.closest('p[data-paragraph], [data-study-block]') };
+  });
+  document.addEventListener('pointermove', event => {
+    if (!wordDrag || !event.buttons || Math.hypot(event.clientX-wordDrag.x,event.clientY-wordDrag.y)<6) return;
+    const focus = caretAt(event.clientX,event.clientY);
+    if (!focus || !wordDrag.paragraph?.contains(focus.node)) return;
+    event.preventDefault(); window.getSelection()?.setBaseAndExtent(wordDrag.anchor.node,wordDrag.anchor.offset,focus.node,focus.offset);
+  });
+  document.addEventListener('pointerup', () => wordDrag = null);
+  document.addEventListener('pointercancel', () => wordDrag = null);
+  document.addEventListener('selectionchange', () => {
+    const selection = window.getSelection();
+    if (!article || !selection?.rangeCount || selection.isCollapsed || account.open) { selectionButton.hidden = true; return; }
+    const range = selection.getRangeAt(0), element = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+    const paragraph = element?.closest('.mode-panel:not([hidden]) p[data-paragraph], [data-study-block]');
+    if (!paragraph || !paragraph.contains(range.endContainer) || !selection.toString().trim() || selection.toString().length > 1500) { selectionButton.hidden = true; return; }
+    selectionContext = { paragraph, text: selection.toString(), range: range.cloneRange() };
+    if (assistant && !assistant.hidden) { setContext(paragraph,selectionContext.text,range); selectionButton.hidden = true; return; }
+    const rect = range.getBoundingClientRect(); selectionButton.hidden = false;
+    const width=selectionButton.offsetWidth;
+    selectionButton.style.left = `${Math.max(8, Math.min(innerWidth - width - 8, rect.right - width))}px`;
+    selectionButton.style.top = `${Math.max(76, Math.min(innerHeight - 44, rect.bottom + 8))}px`;
+  });
+  selectionButton.addEventListener('pointerdown', event => event.preventDefault());
+  selectionButton.addEventListener('click', () => { if (!selectionContext) return; setContext(selectionContext.paragraph,selectionContext.text,selectionContext.range); selectionButton.hidden = true; openChat(); });
+  window.addEventListener('scroll', () => selectionButton.hidden = true, { passive: true });
+  async function restoreSession() {
+    const initialToken = token;
+    restoringSession = !!token; sessionUnavailable = false; updateAccount();
+    try {
+      const result = await api('session');
+      if (token !== initialToken) return;
+      if (result.user) { setSession(token, result.user); restoreChat(); await acceptCloudState(result.state); }
+      else { setSession('', null); }
+    } catch { if (token === initialToken) sessionUnavailable = !!token; }
+    finally {
+      if (token === initialToken || !token) {
+        restoringSession = false; updateAccount();
+        if (user && pendingAction) { const action = pendingAction; pendingAction = null; sendMessage(action); }
+      }
+    }
+  }
+  window.addEventListener('pageshow', () => { if (user && assistant) { restoredOwner = null; restoreChat(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && user && assistant && !aiBusy) { restoredOwner = null; restoreChat(); } });
+  restoreSession();
+  if (legacyInvite) showDialog(account, $('.account-open'));
+})();

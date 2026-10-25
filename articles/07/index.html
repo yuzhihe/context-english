@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="产品实验室 — The Product Lab">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Context English</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23ffffff'/%3E%3Cpath d='M17.5 9.2a7.8 7.8 0 1 0 0 13.6' fill='none' stroke='%23111111' stroke-width='2.7' stroke-linecap='round'/%3E%3Cpath d='M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6' fill='none' stroke='%23111111' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../services.css">
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <div class="site-frame article-frame">
+    <header class="site-header">
+  <button class="icon-button library-open" type="button" aria-label="打开阅读库" aria-haspopup="dialog"><span></span><span></span><span></span></button>
+  <a class="site-name" href="../../index.html" aria-label="Context English，返回首页"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#fff" stroke="#111" stroke-width=".8"/><path d="M17.5 9.2a7.8 7.8 0 1 0 0 13.6" fill="none" stroke="#111" stroke-width="2.7" stroke-linecap="round"/><path d="M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round"/></svg><span>Context English</span></a>
+  <div class="header-end"><button class="settings-open header-settings" type="button" aria-label="阅读设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg></button><button class="account-open" type="button" aria-label="注册或登录" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span class="account-label">登录</span></button></div>
+</header>
+    <main class="article-layout">
+      <aside class="desktop-modes" aria-label="阅读方式"><div class="mode-controls">
+  <h2 class="mode-heading" tabindex="-1">阅读模式</h2>
+  <nav class="mode-list" aria-label="阅读模式">
+    <button type="button" data-mode="weave" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v12a4 4 0 0 0-4-2H4zM13 8a3 3 0 0 1 3-3h4v13h-3a4 4 0 0 0-4 2"/></svg><span>三明治阅读</span></button>
+    <button type="button" data-mode="english" aria-pressed="false"><span class="mode-letter" aria-hidden="true">Aa</span><span>英文阅读</span></button>
+    <button type="button" data-mode="recall" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6M12 8v4l3 2"/></svg><span>回忆练习</span></button>
+  </nav>
+  <div class="mode-options">
+    <div id="translation-option" class="option-row" hidden><span>中文翻译</span><button id="show-translation" class="option-switch" type="button" role="switch" aria-label="中文翻译" aria-checked="true"><span class="switch-track" aria-hidden="true"></span></button></div>
+    <div id="recall-options" hidden>
+      <div class="context-option"><span id="recall-context-label">语境</span><div class="context-segments" role="group" aria-labelledby="recall-context-label"><button type="button" class="context-button" data-recall-context="weave" aria-pressed="true">中文</button><button type="button" class="context-button" data-recall-context="english" aria-pressed="false">英文</button></div></div>
+      <div class="option-row"><span>释义提示</span><button id="show-hints" class="option-switch" type="button" role="switch" aria-label="释义提示" aria-checked="true"><span class="switch-track" aria-hidden="true"></span></button></div>
+      <button type="button" id="reset-recall">重新挖空</button>
+    </div>
+  </div>
+</div></aside>
+      <article class="article" data-article="07">
+        <header class="article-hero">
+          <p class="article-act">第七幕</p>
+          <h1 lang="en" aria-label="The Product Lab">The Product Lab</h1>
+          <p class="article-cn-title">产品实验室</p>
+        </header>
+        <div class="article-content"><section class="part-section" id="part-1"><div class="section-rule" aria-hidden="true"><span>01</span></div><h2 lang="en" aria-label="Part 1: The Launch Review">Part 1: The Launch Review</h2><div class="mode-panel weave-story" data-panel="weave"><p data-paragraph="0" lang="zh-CN">玛拉原本已经获得大学的 <button class="vocab" type="button" data-term="tenure" data-definition="终身教职" data-tooltip="美音 /ˈtenjər/　终身教职" data-pronunciation="ˈtenjər" data-pronunciation-label="美音" data-audio="6a6d2cb662cc5091.mp3" aria-label="tenure，美音 ˈtenjər：终身教职">tenure</button>，后来离开校园，负责一家 <button class="vocab" type="button" data-term="high-end" data-definition="高端的" data-tooltip="美音 /ˈhaɪ ˈend/　高端的" data-pronunciation="ˈhaɪ ˈend" data-pronunciation-label="美音" data-audio="e876f3526d08cf53.mp3" aria-label="high-end，美音 ˈhaɪ ˈend：高端的">high-end</button> 公共技术实验室。周一，她打开项目 <button class="vocab" type="button" data-term="ledger" data-definition="项目台账" data-tooltip="美音 /ˈledʒər/　项目台账" data-pronunciation="ˈledʒər" data-pronunciation-label="美音" data-audio="fe14010b4fe83303.mp3" aria-label="ledger，美音 ˈledʒər：项目台账">ledger</button>，发现团队虽然搭好了令人满意的技术 <button class="vocab" type="button" data-term="scaffold" data-definition="技术脚手架" data-tooltip="美音 /ˈskæfəld/　技术脚手架" data-pronunciation="ˈskæfəld" data-pronunciation-label="美音" data-audio="db8a7260fb63f939.mp3" aria-label="scaffold，美音 ˈskæfəld：技术脚手架">scaffold</button>，但仍有一个实验模型处于 <button class="vocab" type="button" data-term="quarantine" data-definition="隔离测试" data-tooltip="美音 /ˈkwɔrəˌntin/　隔离测试" data-pronunciation="ˈkwɔrəˌntin" data-pronunciation-label="美音" data-audio="c2d66755e6d0b42f.mp3" aria-label="quarantine，美音 ˈkwɔrəˌntin：隔离测试">quarantine</button> 阶段。问题不仅在技术层面，也在人际协作上。一场讨论 <button class="vocab" type="button" data-term="extroversion and introversion" data-definition="外向与内向" data-tooltip="外向与内向" data-audio="9c309523456f4718.mp3" aria-label="extroversion and introversion：外向与内向">extroversion and introversion</button> 的工作坊表明，健谈的工程师常常主导会议，而安静的同事却会在会后记录下最严重的风险。因此，玛拉请发布经理努尔在小范围会议中 <button class="vocab" type="button" data-term="walk me through" data-definition="带我逐步了解" data-tooltip="美式逐词读音 /ˈwɔk ˈmi ˈθru/　带我逐步了解" data-pronunciation="ˈwɔk ˈmi ˈθru" data-pronunciation-label="美式逐词读音" data-audio="b4ec1a21b3691da7.mp3" aria-label="walk me through，美式逐词读音 ˈwɔk ˈmi ˈθru：带我逐步了解">walk me through</button> 整个系统。他们检查了每个模块是否与公共平台 <button class="vocab" type="button" data-term="compatible" data-definition="兼容的" data-tooltip="美音 /kəˈmpætəbəl/　兼容的" data-pronunciation="kəˈmpætəbəl" data-pronunciation-label="美音" data-audio="a1613be9e3df6e9a.mp3" aria-label="compatible，美音 kəˈmpætəbəl：兼容的">compatible</button>，也评估了设计究竟是在追求长期 <button class="vocab" type="button" data-term="longevity" data-definition="长期耐用性" data-tooltip="美音 /lɔˈndʒevəti/　长期耐用性" data-pronunciation="lɔˈndʒevəti" data-pronunciation-label="美音" data-audio="0e6609817466dcc4.mp3" aria-label="longevity，美音 lɔˈndʒevəti：长期耐用性">longevity</button>，还是只想制造一次华丽的发布。</p>
+<p data-paragraph="1" lang="zh-CN">一次测试失败后，玛拉没有急于辩解，而是 <button class="vocab" type="button" data-term="decisively" data-definition="果断地" data-tooltip="美音 /dɪˈsaɪsɪvli/　果断地" data-pronunciation="dɪˈsaɪsɪvli" data-pronunciation-label="美音" data-audio="89652671d94f8248.mp3" aria-label="decisively，美音 dɪˈsaɪsɪvli：果断地">decisively</button> 处理。新引擎确实能够 <button class="vocab" type="button" data-term="surpass" data-definition="超越" data-tooltip="美音 /sərˈpæs/　超越" data-pronunciation="sərˈpæs" data-pronunciation-label="美音" data-audio="c3f729ce003728ec.mp3" aria-label="surpass，美音 sərˈpæs：超越">surpass</button> 旧基准，但匿名帖子声称这些数据属于某种 <button class="vocab" type="button" data-term="conspiracy" data-definition="阴谋" data-tooltip="美音 /kəˈnspɪrəsi/　阴谋" data-pronunciation="kəˈnspɪrəsi" data-pronunciation-label="美音" data-audio="42109aaebde50d10.mp3" aria-label="conspiracy，美音 kəˈnspɪrəsi：阴谋">conspiracy</button>。甚至有人说这份文档“在技术上相当 <button class="vocab" type="button" data-term="illiterate" data-definition="技术上无知的" data-tooltip="美音 /ˌɪˈlɪtərət/　技术上无知的" data-pronunciation="ˌɪˈlɪtərət" data-pronunciation-label="美音" data-audio="7b4781afaeee2a90.mp3" aria-label="illiterate，美音 ˌɪˈlɪtərət：技术上无知的">illiterate</button>”。玛拉没有任由会议 <button class="vocab" type="button" data-term="ramble" data-definition="漫无目的地延伸" data-tooltip="美音 /ˈræmbəl/　漫无目的地延伸" data-pronunciation="ˈræmbəl" data-pronunciation-label="美音" data-audio="74503da062f78274.mp3" aria-label="ramble，美音 ˈræmbəl：漫无目的地延伸">ramble</button>，而是追问评估究竟是怎样被 <button class="vocab" type="button" data-term="laid" data-definition="安排；铺设" data-tooltip="美音 /ˈleɪd/　安排；铺设" data-pronunciation="ˈleɪd" data-pronunciation-label="美音" data-audio="cb252f54f35648f5.mp3" aria-label="laid，美音 ˈleɪd：安排；铺设">laid</button> out 的。答案让会议室里的气氛变得 <button class="vocab" type="button" data-term="somber" data-definition="严肃而沉重的" data-tooltip="美音 /ˈsɑmbər/　严肃而沉重的" data-pronunciation="ˈsɑmbər" data-pronunciation-label="美音" data-audio="c502e4b606d32285.mp3" aria-label="somber，美音 ˈsɑmbər：严肃而沉重的">somber</button>：公开演示把实时结果和预先录制的画面混在了一起。团队像挑选电影 <button class="vocab" type="button" data-term="casting" data-definition="选角；角色分配" data-tooltip="美音 /ˈkæstɪŋ/　选角；角色分配" data-pronunciation="ˈkæstɪŋ" data-pronunciation-label="美音" data-audio="cd7b47ab569cfd16.mp3" aria-label="casting，美音 ˈkæstɪŋ：选角；角色分配">casting</button> 一样，只选择了最漂亮的案例。玛拉行使管理 <button class="vocab" type="button" data-term="discretion" data-definition="判断权；自行决定权" data-tooltip="美音 /dɪˈskreʃən/　判断权；自行决定权" data-pronunciation="dɪˈskreʃən" data-pronunciation-label="美音" data-audio="05b86943c92d8569.mp3" aria-label="discretion，美音 dɪˈskreʃən：判断权；自行决定权">discretion</button>，推迟发布，并要求下一轮测试由透明的 <button class="vocab" type="button" data-term="orchestration" data-definition="统筹安排" data-tooltip="美音 /ˌɔrkəˈstreɪʃən/　统筹安排" data-pronunciation="ˌɔrkəˈstreɪʃən" data-pronunciation-label="美音" data-audio="74a91990e340be9d.mp3" aria-label="orchestration，美音 ˌɔrkəˈstreɪʃən：统筹安排">orchestration</button> 来统筹。</p>
+<p data-paragraph="2" lang="zh-CN">修复方案很务实。他们会把录制片段 <button class="vocab" type="button" data-term="repurpose" data-definition="改作其他用途" data-tooltip="改作其他用途" data-audio="8931541349e31a87.mp3" aria-label="repurpose：改作其他用途">repurpose</button> 为教程，并在速度与可审计性之间 <button class="vocab" type="button" data-term="trade off" data-definition="在速度与可审计性之间作出取舍" data-tooltip="美式逐词读音 /ˈtreɪd ˈɔf/　在速度与可审计性之间作出取舍" data-pronunciation="ˈtreɪd ˈɔf" data-pronunciation-label="美式逐词读音" data-audio="aef7c87361b0f36d.mp3" aria-label="trade off，美式逐词读音 ˈtreɪd ˈɔf：在速度与可审计性之间作出取舍">trade off</button>，同时为实验功能增加一个清晰可见的 <button class="vocab" type="button" data-term="toggle" data-definition="切换开关" data-tooltip="美音 /ˈtɑgəl/　切换开关" data-pronunciation="ˈtɑgəl" data-pronunciation-label="美音" data-audio="b59629af313134d1.mp3" aria-label="toggle，美音 ˈtɑgəl：切换开关">toggle</button>。努尔提醒大家，详细日志可能 <button class="vocab" type="button" data-term="drain" data-definition="耗尽；消耗" data-tooltip="美音 /ˈdreɪn/　耗尽；消耗" data-pronunciation="ˈdreɪn" data-pronunciation-label="美音" data-audio="510345478efc1edf.mp3" aria-label="drain，美音 ˈdreɪn：耗尽；消耗">drain</button> 电池，因此能耗也被列为正式 <button class="vocab" type="button" data-term="deliverable" data-definition="交付成果" data-tooltip="美音 /dɪˈlɪvərəbəl/　交付成果" data-pronunciation="dɪˈlɪvərəbəl" data-pronunciation-label="美音" data-audio="52b17ce40d15aaf6.mp3" aria-label="deliverable，美音 dɪˈlɪvərəbəl：交付成果">deliverable</button>。紧张的会议最后被一场荒唐插曲打断：一名实习生把一个塑料 <button class="vocab" type="button" data-term="turd" data-definition="粪便状恶作剧道具" data-tooltip="粪便状恶作剧道具" data-audio="095080134d6cf49a.mp3" aria-label="turd：粪便状恶作剧道具">turd</button> 道具放在原型机旁边恶作剧。没人觉得这个 <button class="vocab" type="button" data-term="prank" data-definition="恶作剧" data-tooltip="美音 /ˈpræŋk/　恶作剧" data-pronunciation="ˈpræŋk" data-pronunciation-label="美音" data-audio="38d021ea2529808f.mp3" aria-label="prank，美音 ˈpræŋk：恶作剧">prank</button> 值得表扬，但短暂的笑声确实缓和了气氛。更重要的是，团队最终带走的是一份诚实的计划，而不是一个精心包装的幻象。</p>
+<p data-paragraph="3" lang="zh-CN">在所有人离开前，玛拉在玻璃墙上写下三个问题：外部评审者能否复现结果？新员工能否理解每项安全限制存在的原因？实验室能否在不责怪用户的情况下解释失败？团队为每项修复工作指定负责人、日期和证据，并邀请两名安静的工作坊参与者回来参加下一次评审，按时间支付报酬，而不是把反馈当成无偿帮助。这个小小的管理决定改变了气氛。发布不再是保护资深员工的表演，而成为一项公开承诺：所有漂亮的主张都必须经得起质疑。</p></div><div class="mode-panel original-story" data-panel="english" hidden>
+<p data-paragraph="0" class="english" lang="en">Mara had earned academic <button class="vocab" type="button" data-term="tenure" data-definition="终身教职" data-tooltip="美音 /ˈtenjər/　终身教职" data-pronunciation="ˈtenjər" data-pronunciation-label="美音" data-audio="6a6d2cb662cc5091.mp3" aria-label="tenure，美音 ˈtenjər：终身教职">tenure</button> before leaving the university to run a <button class="vocab" type="button" data-term="high-end" data-definition="高端的" data-tooltip="美音 /ˈhaɪ ˈend/　高端的" data-pronunciation="ˈhaɪ ˈend" data-pronunciation-label="美音" data-audio="e876f3526d08cf53.mp3" aria-label="high-end，美音 ˈhaɪ ˈend：高端的">high-end</button> civic-technology lab. On Monday, she opened the project <button class="vocab" type="button" data-term="ledger" data-definition="项目台账" data-tooltip="美音 /ˈledʒər/　项目台账" data-pronunciation="ˈledʒər" data-pronunciation-label="美音" data-audio="fe14010b4fe83303.mp3" aria-label="ledger，美音 ˈledʒər：项目台账">ledger</button> and found that the team had built an impressive technical <button class="vocab" type="button" data-term="scaffold" data-definition="技术脚手架" data-tooltip="美音 /ˈskæfəld/　技术脚手架" data-pronunciation="ˈskæfəld" data-pronunciation-label="美音" data-audio="db8a7260fb63f939.mp3" aria-label="scaffold，美音 ˈskæfəld：技术脚手架">scaffold</button>, but one experimental model was still in <button class="vocab" type="button" data-term="quarantine" data-definition="隔离测试" data-tooltip="美音 /ˈkwɔrəˌntin/　隔离测试" data-pronunciation="ˈkwɔrəˌntin" data-pronunciation-label="美音" data-audio="c2d66755e6d0b42f.mp3" aria-label="quarantine，美音 ˈkwɔrəˌntin：隔离测试">quarantine</button>. The problem was social as well as technical. A workshop on <button class="vocab" type="button" data-term="extroversion and introversion" data-definition="外向与内向" data-tooltip="外向与内向" data-audio="9c309523456f4718.mp3" aria-label="extroversion and introversion：外向与内向">extroversion and introversion</button> had shown that vocal engineers dominated meetings while quieter colleagues recorded the most serious risks afterward. Mara therefore asked Noor, the release manager, to <button class="vocab" type="button" data-term="walk me through" data-definition="带我逐步了解" data-tooltip="美式逐词读音 /ˈwɔk ˈmi ˈθru/　带我逐步了解" data-pronunciation="ˈwɔk ˈmi ˈθru" data-pronunciation-label="美式逐词读音" data-audio="b4ec1a21b3691da7.mp3" aria-label="walk me through，美式逐词读音 ˈwɔk ˈmi ˈθru：带我逐步了解">walk me through</button> the whole system in a smaller session. They checked whether every module was <button class="vocab" type="button" data-term="compatible" data-definition="兼容的" data-tooltip="美音 /kəˈmpætəbəl/　兼容的" data-pronunciation="kəˈmpætəbəl" data-pronunciation-label="美音" data-audio="a1613be9e3df6e9a.mp3" aria-label="compatible，美音 kəˈmpætəbəl：兼容的">compatible</button> with the public platform and whether the design favored long-term <button class="vocab" type="button" data-term="longevity" data-definition="长期耐用性" data-tooltip="美音 /lɔˈndʒevəti/　长期耐用性" data-pronunciation="lɔˈndʒevəti" data-pronunciation-label="美音" data-audio="0e6609817466dcc4.mp3" aria-label="longevity，美音 lɔˈndʒevəti：长期耐用性">longevity</button> over a flashy launch.</p>
+<p class="translation" lang="zh-CN">玛拉原本已经获得大学的终身教职，后来离开校园，负责一家高端公共技术实验室。周一，她打开项目台账，发现团队虽然搭好了令人满意的技术脚手架，但仍有一个实验模型处于隔离测试阶段。问题不仅在技术层面，也在人际协作上。一场讨论“外向与内向”的工作坊表明，健谈的工程师常常主导会议，而安静的同事却会在会后记录下最严重的风险。因此，玛拉请发布经理努尔在小范围会议中带她逐步了解整个系统。他们检查了每个模块是否与公共平台兼容，也评估了设计究竟是在追求长期耐用，还是只想制造一次华丽的发布。</p>
+<p data-paragraph="1" class="english" lang="en">When a test failed, Mara acted <button class="vocab" type="button" data-term="decisively" data-definition="果断地" data-tooltip="美音 /dɪˈsaɪsɪvli/　果断地" data-pronunciation="dɪˈsaɪsɪvli" data-pronunciation-label="美音" data-audio="89652671d94f8248.mp3" aria-label="decisively，美音 dɪˈsaɪsɪvli：果断地">decisively</button> rather than defensively. The new engine could <button class="vocab" type="button" data-term="surpass" data-definition="超越" data-tooltip="美音 /sərˈpæs/　超越" data-pronunciation="sərˈpæs" data-pronunciation-label="美音" data-audio="c3f729ce003728ec.mp3" aria-label="surpass，美音 sərˈpæs：超越">surpass</button> the old benchmark, yet anonymous posts claimed that the numbers were part of a <button class="vocab" type="button" data-term="conspiracy" data-definition="阴谋" data-tooltip="美音 /kəˈnspɪrəsi/　阴谋" data-pronunciation="kəˈnspɪrəsi" data-pronunciation-label="美音" data-audio="42109aaebde50d10.mp3" aria-label="conspiracy，美音 kəˈnspɪrəsi：阴谋">conspiracy</button>. One comment even called the documentation “technically <button class="vocab" type="button" data-term="illiterate" data-definition="技术上无知的" data-tooltip="美音 /ˌɪˈlɪtərət/　技术上无知的" data-pronunciation="ˌɪˈlɪtərət" data-pronunciation-label="美音" data-audio="7b4781afaeee2a90.mp3" aria-label="illiterate，美音 ˌɪˈlɪtərət：技术上无知的">illiterate</button>.” Instead of letting the meeting <button class="vocab" type="button" data-term="ramble" data-definition="漫无目的地延伸" data-tooltip="美音 /ˈræmbəl/　漫无目的地延伸" data-pronunciation="ˈræmbəl" data-pronunciation-label="美音" data-audio="74503da062f78274.mp3" aria-label="ramble，美音 ˈræmbəl：漫无目的地延伸">ramble</button>, Mara asked how the evaluation had been <button class="vocab" type="button" data-term="laid" data-definition="安排；铺设" data-tooltip="美音 /ˈleɪd/　安排；铺设" data-pronunciation="ˈleɪd" data-pronunciation-label="美音" data-audio="cb252f54f35648f5.mp3" aria-label="laid，美音 ˈleɪd：安排；铺设">laid</button> out. The answer made the room <button class="vocab" type="button" data-term="somber" data-definition="严肃而沉重的" data-tooltip="美音 /ˈsɑmbər/　严肃而沉重的" data-pronunciation="ˈsɑmbər" data-pronunciation-label="美音" data-audio="c502e4b606d32285.mp3" aria-label="somber，美音 ˈsɑmbər：严肃而沉重的">somber</button>: the public demonstration mixed live results with prerecorded scenes. The team had treated the event like film <button class="vocab" type="button" data-term="casting" data-definition="选角；角色分配" data-tooltip="美音 /ˈkæstɪŋ/　选角；角色分配" data-pronunciation="ˈkæstɪŋ" data-pronunciation-label="美音" data-audio="cd7b47ab569cfd16.mp3" aria-label="casting，美音 ˈkæstɪŋ：选角；角色分配">casting</button>, choosing only the most flattering examples. Mara used her managerial <button class="vocab" type="button" data-term="discretion" data-definition="判断权；自行决定权" data-tooltip="美音 /dɪˈskreʃən/　判断权；自行决定权" data-pronunciation="dɪˈskreʃən" data-pronunciation-label="美音" data-audio="05b86943c92d8569.mp3" aria-label="discretion，美音 dɪˈskreʃən：判断权；自行决定权">discretion</button> to postpone the launch and demanded a transparent <button class="vocab" type="button" data-term="orchestration" data-definition="统筹安排" data-tooltip="美音 /ˌɔrkəˈstreɪʃən/　统筹安排" data-pronunciation="ˌɔrkəˈstreɪʃən" data-pronunciation-label="美音" data-audio="74a91990e340be9d.mp3" aria-label="orchestration，美音 ˌɔrkəˈstreɪʃən：统筹安排">orchestration</button> of the next test.</p>
+<p class="translation" lang="zh-CN">一次测试失败后，玛拉没有急于辩解，而是果断处理。新引擎确实能够超过旧基准，但匿名帖子声称这些数据属于某种阴谋。甚至有人说这份文档“在技术上相当无知”。玛拉没有任由会议越说越散，而是追问评估究竟是怎样安排的。答案让会议室里的气氛变得严肃沉重：公开演示把实时结果和预先录制的画面混在了一起。团队像挑选电影演员一样，只选择了最漂亮的案例。玛拉行使管理判断权，推迟发布，并要求重新透明地统筹下一轮测试。</p>
+<p data-paragraph="2" class="english" lang="en">The repair plan was practical. They would <button class="vocab" type="button" data-term="repurpose" data-definition="改作其他用途" data-tooltip="改作其他用途" data-audio="8931541349e31a87.mp3" aria-label="repurpose：改作其他用途">repurpose</button> the recorded clips as tutorials, then <button class="vocab" type="button" data-term="trade off" data-definition="在速度与可审计性之间作出取舍" data-tooltip="美式逐词读音 /ˈtreɪd ˈɔf/　在速度与可审计性之间作出取舍" data-pronunciation="ˈtreɪd ˈɔf" data-pronunciation-label="美式逐词读音" data-audio="aef7c87361b0f36d.mp3" aria-label="trade off，美式逐词读音 ˈtreɪd ˈɔf：在速度与可审计性之间作出取舍">trade off</button> speed against auditability while adding a visible <button class="vocab" type="button" data-term="toggle" data-definition="切换开关" data-tooltip="美音 /ˈtɑgəl/　切换开关" data-pronunciation="ˈtɑgəl" data-pronunciation-label="美音" data-audio="b59629af313134d1.mp3" aria-label="toggle，美音 ˈtɑgəl：切换开关">toggle</button> for experimental functions. Noor warned that detailed logging might <button class="vocab" type="button" data-term="drain" data-definition="耗尽；消耗" data-tooltip="美音 /ˈdreɪn/　耗尽；消耗" data-pronunciation="ˈdreɪn" data-pronunciation-label="美音" data-audio="510345478efc1edf.mp3" aria-label="drain，美音 ˈdreɪn：耗尽；消耗">drain</button> the battery, so energy use became a formal <button class="vocab" type="button" data-term="deliverable" data-definition="交付成果" data-tooltip="美音 /dɪˈlɪvərəbəl/　交付成果" data-pronunciation="dɪˈlɪvərəbəl" data-pronunciation-label="美音" data-audio="52b17ce40d15aaf6.mp3" aria-label="deliverable，美音 dɪˈlɪvərəbəl：交付成果">deliverable</button>. The tense session ended with an absurd distraction: an intern had placed a plastic <button class="vocab" type="button" data-term="turd" data-definition="粪便状恶作剧道具" data-tooltip="粪便状恶作剧道具" data-audio="095080134d6cf49a.mp3" aria-label="turd：粪便状恶作剧道具">turd</button> beside the prototype as a <button class="vocab" type="button" data-term="prank" data-definition="恶作剧" data-tooltip="美音 /ˈpræŋk/　恶作剧" data-pronunciation="ˈpræŋk" data-pronunciation-label="美音" data-audio="38d021ea2529808f.mp3" aria-label="prank，美音 ˈpræŋk：恶作剧">prank</button>. Nobody praised the joke, but the brief laughter broke the tension. More importantly, the team left with an honest plan instead of a polished illusion.</p>
+<p class="translation" lang="zh-CN">修复方案很务实。他们会把录制片段改作教程，再在速度与可审计性之间作出取舍，同时为实验功能增加一个清晰可见的切换开关。努尔提醒大家，详细日志可能消耗电池，因此能耗也被列为正式交付成果。紧张的会议最后被一场荒唐插曲打断：一名实习生把一个塑料粪便道具放在原型机旁边恶作剧。没人觉得这个玩笑值得表扬，但短暂的笑声确实缓和了气氛。更重要的是，团队最终带走的是一份诚实的计划，而不是一个精心包装的幻象。</p>
+<p data-paragraph="3" class="english" lang="en">Before anyone left, Mara wrote three questions on the glass wall. Could an outside reviewer reproduce the result? Could a new employee understand why each safety limit existed? Could the lab explain a failure without blaming the user? The team answered by assigning owners, dates, and evidence to every repair. They also invited two quiet workshop participants back for the next review, paying them for their time instead of treating feedback as a favor. That small administrative choice changed the atmosphere. The launch was no longer a performance designed to protect senior staff; it became a public promise that every impressive claim would remain open to challenge.</p>
+<p class="translation" lang="zh-CN">在所有人离开前，玛拉在玻璃墙上写下三个问题：外部评审者能否复现结果？新员工能否理解每项安全限制存在的原因？实验室能否在不责怪用户的情况下解释失败？团队为每项修复工作指定负责人、日期和证据，并邀请两名安静的工作坊参与者回来参加下一次评审，按时间支付报酬，而不是把反馈当成无偿帮助。这个小小的管理决定改变了气氛。发布不再是保护资深员工的表演，而成为一项公开承诺：所有漂亮的主张都必须经得起质疑。</p>
+</div><div class="mode-panel recall-story" data-panel="recall" hidden></div><h3 data-study-block="0">搭配与用法</h3>
+<ul class="collocations">
+<li data-study-block="1"><strong>earn academic tenure</strong>（获得终身教职）</li>
+<li data-study-block="2" class="guidance">常用于高校职业语境，`tenure` 不等同于普通长期合同。</li>
+<li data-study-block="3"><strong>walk someone through a system</strong>（带某人逐步了解一个系统）</li>
+<li data-study-block="4" class="guidance">适合演示流程、软件功能或复杂操作。</li>
+<li data-study-block="5"><strong>make a trade-off between A and B</strong>（在 A 与 B 之间作取舍）</li>
+<li data-study-block="6" class="guidance">名词常写作 `trade-off`；原收藏形式 `trade off` 也可作动词。</li>
+<li data-study-block="7"><strong>a formal deliverable</strong>（正式交付成果）</li>
+<li data-study-block="8" class="guidance">指项目合同或计划中明确要求交付的成果，不只是普通任务。</li>
+</ul>
+</section>
+<section class="part-section" id="part-2"><div class="section-rule" aria-hidden="true"><span>02</span></div><h2 lang="en" aria-label="Part 2: The Integration Night">Part 2: The Integration Night</h2><div class="mode-panel weave-story" data-panel="weave"><p data-paragraph="0" lang="zh-CN">第二次评审前，努尔准备了一页 <button class="vocab" type="button" data-term="cheat sheet" data-definition="速查表" data-tooltip="美式逐词读音 /ˈtʃit ˈʃit/　速查表" data-pronunciation="ˈtʃit ˈʃit" data-pronunciation-label="美式逐词读音" data-audio="daccf8fa9448a4d8.mp3" aria-label="cheat sheet，美式逐词读音 ˈtʃit ˈʃit：速查表">cheat sheet</button>，解释每一种构建 <button class="vocab" type="button" data-term="artifact" data-definition="构建产物" data-tooltip="美音 /ˈɑrtəˌfækt/　构建产物" data-pronunciation="ˈɑrtəˌfækt" data-pronunciation-label="美音" data-audio="c7c5c1d70c5dec44.mp3" aria-label="artifact，美音 ˈɑrtəˌfækt：构建产物">artifact</button>。即使新闻 <button class="vocab" type="button" data-term="helicopter" data-definition="直升机" data-tooltip="美音 /ˈhelɪˌkɑptər/　直升机" data-pronunciation="ˈhelɪˌkɑptər" data-pronunciation-label="美音" data-audio="cbde83173a31f4f2.mp3" aria-label="helicopter，美音 ˈhelɪˌkɑptər：直升机">helicopter</button> 在实验室上空盘旋，访问密钥仍然必须 <button class="vocab" type="button" data-term="secret" data-definition="保密的" data-tooltip="美音 /ˈsikrət/　保密的" data-pronunciation="ˈsikrət" data-pronunciation-label="美音" data-audio="2bb80d537b1da3e3.mp3" aria-label="secret，美音 ˈsikrət：保密的">secret</button>。漫长的值班期间，每位工程师都在键盘旁放着 <button class="vocab" type="button" data-term="a bottle of water" data-definition="一瓶水" data-tooltip="美式逐词读音 /ə ˈbɑtəl əv ˈwɔtər/　一瓶水" data-pronunciation="ə ˈbɑtəl əv ˈwɔtər" data-pronunciation-label="美式逐词读音" data-audio="8e7558b6fb84632e.mp3" aria-label="a bottle of water，美式逐词读音 ə ˈbɑtəl əv ˈwɔtər：一瓶水">a bottle of water</button>，来自各 <button class="vocab" type="button" data-term="continent" data-definition="大洲" data-tooltip="美音 /ˈkɑntənənt/　大洲" data-pronunciation="ˈkɑntənənt" data-pronunciation-label="美音" data-audio="cbb2210166f26142.mp3" aria-label="continent，美音 ˈkɑntənənt：大洲">continent</button> 的远程测试员陆续加入。一名测试员报告说，安装 <button class="vocab" type="button" data-term="image" data-definition="系统镜像" data-tooltip="美音 /ˈɪmədʒ/　系统镜像" data-pronunciation="ˈɪmədʒ" data-pronunciation-label="美音" data-audio="6105d6cc76af4003.mp3" aria-label="image，美音 ˈɪmədʒ：系统镜像">image</button> 在旧硬件上的表现不同；另一名测试员似乎 <button class="vocab" type="button" data-term="contradict" data-definition="反驳；与……矛盾" data-tooltip="美音 /ˌkɑntrəˈdɪkt/　反驳；与……矛盾" data-pronunciation="ˌkɑntrəˈdɪkt" data-pronunciation-label="美音" data-audio="9b49415474163a33.mp3" aria-label="contradict，美音 ˌkɑntrəˈdɪkt：反驳；与……矛盾">contradict</button> 了这个结果。直到努尔发现，两人选择的是不同的用户 <button class="vocab" type="button" data-term="avatar" data-definition="虚拟形象" data-tooltip="美音 /ˈævəˌtɑr/　虚拟形象" data-pronunciation="ˈævəˌtɑr" data-pronunciation-label="美音" data-audio="87bbe879c7a5f578.mp3" aria-label="avatar，美音 ˈævəˌtɑr：虚拟形象">avatar</button> 包。两份报告并不冲突，而是共同暴露了一个只有在多个会话同时启动时才会出现的 <button class="vocab" type="button" data-term="concurrency" data-definition="并发" data-tooltip="并发" data-audio="d1b92de2d2079261.mp3" aria-label="concurrency：并发">concurrency</button> 缺陷。</p>
+<p data-paragraph="1" lang="zh-CN">团队一度考虑彻底 <button class="vocab" type="button" data-term="withdrawal" data-definition="撤回" data-tooltip="美音 /wɪˈðdrɔəl/　撤回" data-pronunciation="wɪˈðdrɔəl" data-pronunciation-label="美音" data-audio="b79e8c5b67bcad21.mp3" aria-label="withdrawal，美音 wɪˈðdrɔəl：撤回">withdrawal</button> 这次发布。玛拉没有陷入恐慌，但放慢了部署 <button class="vocab" type="button" data-term="cadence" data-definition="发布节奏" data-tooltip="美音 /ˈkeɪdəns/　发布节奏" data-pronunciation="ˈkeɪdəns" data-pronunciation-label="美音" data-audio="4f6b9e1c24d93d9a.mp3" aria-label="cadence，美音 ˈkeɪdəns：发布节奏">cadence</button>。一名开发者在错误报告中使用了 <button class="vocab" type="button" data-term="sarcasm" data-definition="讽刺" data-tooltip="美音 /ˈsɑˌrkæzəm/　讽刺" data-pronunciation="ˈsɑˌrkæzəm" data-pronunciation-label="美音" data-audio="78affd63219ae392.mp3" aria-label="sarcasm，美音 ˈsɑˌrkæzəm：讽刺">sarcasm</button> 语气，玛拉要求他改成准确的 <button class="vocab" type="button" data-term="annotation" data-definition="批注；注释" data-tooltip="美音 /ˌænəˈteɪʃən/　批注；注释" data-pronunciation="ˌænəˈteɪʃən" data-pronunciation-label="美音" data-audio="82264186375a8f31.mp3" aria-label="annotation，美音 ˌænəˈteɪʃən：批注；注释">annotation</button>；测试员本来就已经很 <button class="vocab" type="button" data-term="upset" data-definition="难过；不安的" data-tooltip="美音 /əˈpset/　难过；不安的" data-pronunciation="əˈpset" data-pronunciation-label="美音" data-audio="8b2f406339328a5d.mp3" aria-label="upset，美音 əˈpset：难过；不安的">upset</button>，玩笑只会遮蔽证据。他们把负载最重的服务迁到 <button class="vocab" type="button" data-term="dedicated server" data-definition="专用服务器" data-tooltip="美式逐词读音 /ˈdedəkeɪtəd ˈsɜːrvər/　专用服务器" data-pronunciation="ˈdedəkeɪtəd ˈsɜːrvər" data-pronunciation-label="美式逐词读音" data-audio="489c8772f4235ad3.mp3" aria-label="dedicated server，美式逐词读音 ˈdedəkeɪtəd ˈsɜːrvər：专用服务器">dedicated server</button>，并决定用接下来的两个小时 <button class="vocab" type="button" data-term="dedicate" data-definition="专门投入" data-tooltip="美音 /ˈdedəˌkeɪt/　专门投入" data-pronunciation="ˈdedəˌkeɪt" data-pronunciation-label="美音" data-audio="d232f6a3a44c379b.mp3" aria-label="dedicate，美音 ˈdedəˌkeɪt：专门投入">dedicate</button> 于复现问题。清除本地 <button class="vocab" type="button" data-term="cache" data-definition="缓存" data-tooltip="美音 /ˈkæʃ/　缓存" data-pronunciation="ˈkæʃ" data-pronunciation-label="美音" data-audio="5e1ecee06a7fc06f.mp3" aria-label="cache，美音 ˈkæʃ：缓存">cache</button> 没有效果，团队只好 <button class="vocab" type="button" data-term="redo" data-definition="重做" data-tooltip="美音 /riˈdu/　重做" data-pronunciation="riˈdu" data-pronunciation-label="美音" data-audio="77276c72c008b065.mp3" aria-label="redo，美音 riˈdu：重做">redo</button> 初始化流程。与此同时，内容审核过滤器在公共聊天记录里捕获了侮辱性网络词语 <button class="vocab" type="button" data-term="cuck" data-definition="源自 cuckold 的侮辱性网络词，常指懦夫或被戴绿帽的人" data-tooltip="源自 cuckold 的侮辱性网络词，常指懦夫或被戴绿帽的人" data-audio="f8e36d2d19cf8690.mp3" aria-label="cuck：源自 cuckold 的侮辱性网络词，常指懦夫或被戴绿帽的人">cuck</button>。玛拉仅把它作为审核证据保留，并从演示内容中移除。</p>
+<p data-paragraph="2" lang="zh-CN">午夜时分，努尔要求进行一次 <button class="vocab" type="button" data-term="sanity check" data-definition="基本合理性检查" data-tooltip="美式逐词读音 /ˈsænəti ˈtʃek/　基本合理性检查" data-pronunciation="ˈsænəti ˈtʃek" data-pronunciation-label="美式逐词读音" data-audio="7084248d32c5dd0c.mp3" aria-label="sanity check，美式逐词读音 ˈsænəti ˈtʃek：基本合理性检查">sanity check</button>，也借机保护大家的 <button class="vocab" type="button" data-term="sanity" data-definition="理智；心智健康" data-tooltip="美音 /ˈsænəti/　理智；心智健康" data-pronunciation="ˈsænəti" data-pronunciation-label="美音" data-audio="766da84f2bcd80d6.mp3" aria-label="sanity，美音 ˈsænəti：理智；心智健康">sanity</button>。最终的集成消息按计划准确出现：“<button class="vocab" type="button" data-term="OpenCode Go is now wired into Codex" data-definition="OpenCode Go 现已接入 Codex" data-tooltip="OpenCode Go 现已接入 Codex" data-audio="8ea66112704bb666.mp3" aria-label="OpenCode Go is now wired into Codex：OpenCode Go 现已接入 Codex">OpenCode Go is now wired into Codex</button>。”投资者立刻开始 <button class="vocab" type="button" data-term="bullish on" data-definition="看好" data-tooltip="美式逐词读音 /ˈbʊlɪʃ ˈɑn/　看好" data-pronunciation="ˈbʊlɪʃ ˈɑn" data-pronunciation-label="美式逐词读音" data-audio="f06f438546699990.mp3" aria-label="bullish on，美式逐词读音 ˈbʊlɪʃ ˈɑn：看好">bullish on</button> 这个产品，但玛拉更关心 <button class="vocab" type="button" data-term="where things are going" data-definition="事情的发展方向" data-tooltip="美式逐词读音 /ˈwer ˈθɪŋz ˈɑr ˈgoʊɪŋ/　事情的发展方向" data-pronunciation="ˈwer ˈθɪŋz ˈɑr ˈgoʊɪŋ" data-pronunciation-label="美式逐词读音" data-audio="67106bb97812a3d6.mp3" aria-label="where things are going，美式逐词读音 ˈwer ˈθɪŋz ˈɑr ˈgoʊɪŋ：事情的发展方向">where things are going</button>，而不是一夜之间的兴奋。她批准了一次安静的内部发布，随后邀请筋疲力尽的团队去食堂参加一个小型 <button class="vocab" type="button" data-term="costume party" data-definition="化装舞会" data-tooltip="美式逐词读音 /kɑˈstum ˈpɑrti/　化装舞会" data-pronunciation="kɑˈstum ˈpɑrti" data-pronunciation-label="美式逐词读音" data-audio="2a45a852b5615417.mp3" aria-label="costume party，美式逐词读音 kɑˈstum ˈpɑrti：化装舞会">costume party</button>。庆祝并不盛大，却代表了一种更健康的成功：它建立在证据、修复和克制之上。</p>
+<p data-paragraph="3" lang="zh-CN">第二天早晨，团队以清醒的状态重新查看夜间日志。他们没有发现安全漏洞，却发现一条可能吓到普通用户的含糊警告。努尔把它改成浅显语言，并直接链接到恢复说明。随后，玛拉请一名没有参加夜班的同事从头重复安装。对方无需协助就完成操作，还能用自己的话说明每个决定。这个独立测试比派对上的掌声更有意义，因为它证明产品离开开发者的头脑之后仍然能够正常使用。</p></div><div class="mode-panel original-story" data-panel="english" hidden>
+<p data-paragraph="0" class="english" lang="en">Before the second review, Noor prepared a one-page <button class="vocab" type="button" data-term="cheat sheet" data-definition="速查表" data-tooltip="美式逐词读音 /ˈtʃit ˈʃit/　速查表" data-pronunciation="ˈtʃit ˈʃit" data-pronunciation-label="美式逐词读音" data-audio="daccf8fa9448a4d8.mp3" aria-label="cheat sheet，美式逐词读音 ˈtʃit ˈʃit：速查表">cheat sheet</button> explaining every build <button class="vocab" type="button" data-term="artifact" data-definition="构建产物" data-tooltip="美音 /ˈɑrtəˌfækt/　构建产物" data-pronunciation="ˈɑrtəˌfækt" data-pronunciation-label="美音" data-audio="c7c5c1d70c5dec44.mp3" aria-label="artifact，美音 ˈɑrtəˌfækt：构建产物">artifact</button>. The access key remained <button class="vocab" type="button" data-term="secret" data-definition="保密的" data-tooltip="美音 /ˈsikrət/　保密的" data-pronunciation="ˈsikrət" data-pronunciation-label="美音" data-audio="2bb80d537b1da3e3.mp3" aria-label="secret，美音 ˈsikrət：保密的">secret</button>, even when a news <button class="vocab" type="button" data-term="helicopter" data-definition="直升机" data-tooltip="美音 /ˈhelɪˌkɑptər/　直升机" data-pronunciation="ˈhelɪˌkɑptər" data-pronunciation-label="美音" data-audio="cbde83173a31f4f2.mp3" aria-label="helicopter，美音 ˈhelɪˌkɑptər：直升机">helicopter</button> circled above the lab. During the long shift, each engineer kept <button class="vocab" type="button" data-term="a bottle of water" data-definition="一瓶水" data-tooltip="美式逐词读音 /ə ˈbɑtəl əv ˈwɔtər/　一瓶水" data-pronunciation="ə ˈbɑtəl əv ˈwɔtər" data-pronunciation-label="美式逐词读音" data-audio="8e7558b6fb84632e.mp3" aria-label="a bottle of water，美式逐词读音 ə ˈbɑtəl əv ˈwɔtər：一瓶水">a bottle of water</button> beside the keyboard while remote testers joined from every <button class="vocab" type="button" data-term="continent" data-definition="大洲" data-tooltip="美音 /ˈkɑntənənt/　大洲" data-pronunciation="ˈkɑntənənt" data-pronunciation-label="美音" data-audio="cbb2210166f26142.mp3" aria-label="continent，美音 ˈkɑntənənt：大洲">continent</button>. One tester reported that the installation <button class="vocab" type="button" data-term="image" data-definition="系统镜像" data-tooltip="美音 /ˈɪmədʒ/　系统镜像" data-pronunciation="ˈɪmədʒ" data-pronunciation-label="美音" data-audio="6105d6cc76af4003.mp3" aria-label="image，美音 ˈɪmədʒ：系统镜像">image</button> behaved differently on older hardware. Another seemed to <button class="vocab" type="button" data-term="contradict" data-definition="反驳；与……矛盾" data-tooltip="美音 /ˌkɑntrəˈdɪkt/　反驳；与……矛盾" data-pronunciation="ˌkɑntrəˈdɪkt" data-pronunciation-label="美音" data-audio="9b49415474163a33.mp3" aria-label="contradict，美音 ˌkɑntrəˈdɪkt：反驳；与……矛盾">contradict</button> that result, until Noor noticed that the two testers had selected different user <button class="vocab" type="button" data-term="avatar" data-definition="虚拟形象" data-tooltip="美音 /ˈævəˌtɑr/　虚拟形象" data-pronunciation="ˈævəˌtɑr" data-pronunciation-label="美音" data-audio="87bbe879c7a5f578.mp3" aria-label="avatar，美音 ˈævəˌtɑr：虚拟形象">avatar</button> packages. Their reports were not mutually exclusive; they exposed a <button class="vocab" type="button" data-term="concurrency" data-definition="并发" data-tooltip="并发" data-audio="d1b92de2d2079261.mp3" aria-label="concurrency：并发">concurrency</button> bug that appeared only when several sessions started together.</p>
+<p class="translation" lang="zh-CN">第二次评审前，努尔准备了一页速查表，解释每一种构建产物。即使新闻直升机在实验室上空盘旋，访问密钥仍然必须保密。漫长的值班期间，每位工程师都在键盘旁放着一瓶水，来自各大洲的远程测试员陆续加入。一名测试员报告说，安装镜像在旧硬件上的表现不同；另一名测试员似乎反驳了这个结果。直到努尔发现，两人选择的是不同的用户虚拟形象包。两份报告并不冲突，而是共同暴露了一个只有在多个会话同时启动时才会出现的并发缺陷。</p>
+<p data-paragraph="1" class="english" lang="en">The team briefly considered a full <button class="vocab" type="button" data-term="withdrawal" data-definition="撤回" data-tooltip="美音 /wɪˈðdrɔəl/　撤回" data-pronunciation="wɪˈðdrɔəl" data-pronunciation-label="美音" data-audio="b79e8c5b67bcad21.mp3" aria-label="withdrawal，美音 wɪˈðdrɔəl：撤回">withdrawal</button> of the release. Mara rejected the panic but slowed the deployment <button class="vocab" type="button" data-term="cadence" data-definition="发布节奏" data-tooltip="美音 /ˈkeɪdəns/　发布节奏" data-pronunciation="ˈkeɪdəns" data-pronunciation-label="美音" data-audio="4f6b9e1c24d93d9a.mp3" aria-label="cadence，美音 ˈkeɪdəns：发布节奏">cadence</button>. When a developer used <button class="vocab" type="button" data-term="sarcasm" data-definition="讽刺" data-tooltip="美音 /ˈsɑˌrkæzəm/　讽刺" data-pronunciation="ˈsɑˌrkæzəm" data-pronunciation-label="美音" data-audio="78affd63219ae392.mp3" aria-label="sarcasm，美音 ˈsɑˌrkæzəm：讽刺">sarcasm</button> in a bug report, she asked him to replace it with a precise <button class="vocab" type="button" data-term="annotation" data-definition="批注；注释" data-tooltip="美音 /ˌænəˈteɪʃən/　批注；注释" data-pronunciation="ˌænəˈteɪʃən" data-pronunciation-label="美音" data-audio="82264186375a8f31.mp3" aria-label="annotation，美音 ˌænəˈteɪʃən：批注；注释">annotation</button>; the tester was already <button class="vocab" type="button" data-term="upset" data-definition="难过；不安的" data-tooltip="美音 /əˈpset/　难过；不安的" data-pronunciation="əˈpset" data-pronunciation-label="美音" data-audio="8b2f406339328a5d.mp3" aria-label="upset，美音 əˈpset：难过；不安的">upset</button>, and jokes obscured the evidence. They moved the heaviest service to a <button class="vocab" type="button" data-term="dedicated server" data-definition="专用服务器" data-tooltip="美式逐词读音 /ˈdedəkeɪtəd ˈsɜːrvər/　专用服务器" data-pronunciation="ˈdedəkeɪtəd ˈsɜːrvər" data-pronunciation-label="美式逐词读音" data-audio="489c8772f4235ad3.mp3" aria-label="dedicated server，美式逐词读音 ˈdedəkeɪtəd ˈsɜːrvər：专用服务器">dedicated server</button> and decided to <button class="vocab" type="button" data-term="dedicate" data-definition="专门投入" data-tooltip="美音 /ˈdedəˌkeɪt/　专门投入" data-pronunciation="ˈdedəˌkeɪt" data-pronunciation-label="美音" data-audio="d232f6a3a44c379b.mp3" aria-label="dedicate，美音 ˈdedəˌkeɪt：专门投入">dedicate</button> the next two hours to reproduction. Clearing the local <button class="vocab" type="button" data-term="cache" data-definition="缓存" data-tooltip="美音 /ˈkæʃ/　缓存" data-pronunciation="ˈkæʃ" data-pronunciation-label="美音" data-audio="5e1ecee06a7fc06f.mp3" aria-label="cache，美音 ˈkæʃ：缓存">cache</button> did not help, so the team had to <button class="vocab" type="button" data-term="redo" data-definition="重做" data-tooltip="美音 /riˈdu/　重做" data-pronunciation="riˈdu" data-pronunciation-label="美音" data-audio="77276c72c008b065.mp3" aria-label="redo，美音 riˈdu：重做">redo</button> the initialization sequence. Meanwhile, the moderation filter caught the slur <button class="vocab" type="button" data-term="cuck" data-definition="源自 cuckold 的侮辱性网络词，常指懦夫或被戴绿帽的人" data-tooltip="源自 cuckold 的侮辱性网络词，常指懦夫或被戴绿帽的人" data-audio="f8e36d2d19cf8690.mp3" aria-label="cuck：源自 cuckold 的侮辱性网络词，常指懦夫或被戴绿帽的人">cuck</button> in a public chat log. Mara preserved it only as evidence and removed it from the demonstration.</p>
+<p class="translation" lang="zh-CN">团队一度考虑彻底撤回这次发布。玛拉没有陷入恐慌，但放慢了部署节奏。一名开发者在错误报告中使用了讽刺语气，玛拉要求他改成准确的批注；测试员本来就已经很不安，玩笑只会遮蔽证据。他们把负载最重的服务迁到专用服务器，并决定用接下来两个小时专门复现问题。清除本地缓存没有效果，团队只好重做初始化流程。与此同时，内容审核过滤器在公共聊天记录里捕获了侮辱性网络词语 `cuck`。玛拉仅把它作为审核证据保留，并从演示内容中移除。</p>
+<p data-paragraph="2" class="english" lang="en">At midnight, Noor called for a <button class="vocab" type="button" data-term="sanity check" data-definition="基本合理性检查" data-tooltip="美式逐词读音 /ˈsænəti ˈtʃek/　基本合理性检查" data-pronunciation="ˈsænəti ˈtʃek" data-pronunciation-label="美式逐词读音" data-audio="7084248d32c5dd0c.mp3" aria-label="sanity check，美式逐词读音 ˈsænəti ˈtʃek：基本合理性检查">sanity check</button> to protect everyone’s <button class="vocab" type="button" data-term="sanity" data-definition="理智；心智健康" data-tooltip="美音 /ˈsænəti/　理智；心智健康" data-pronunciation="ˈsænəti" data-pronunciation-label="美音" data-audio="766da84f2bcd80d6.mp3" aria-label="sanity，美音 ˈsænəti：理智；心智健康">sanity</button>. The final integration message appeared exactly as planned: <strong><button class="vocab" type="button" data-term="OpenCode Go is now wired into Codex" data-definition="OpenCode Go 现已接入 Codex" data-tooltip="OpenCode Go 现已接入 Codex" data-audio="8ea66112704bb666.mp3" aria-label="OpenCode Go is now wired into Codex：OpenCode Go 现已接入 Codex">OpenCode Go is now wired into Codex</button></strong>. Investors were immediately <button class="vocab" type="button" data-term="bullish on" data-definition="看好" data-tooltip="美式逐词读音 /ˈbʊlɪʃ ˈɑn/　看好" data-pronunciation="ˈbʊlɪʃ ˈɑn" data-pronunciation-label="美式逐词读音" data-audio="f06f438546699990.mp3" aria-label="bullish on，美式逐词读音 ˈbʊlɪʃ ˈɑn：看好">bullish on</button> the product, but Mara cared more about <button class="vocab" type="button" data-term="where things are going" data-definition="事情的发展方向" data-tooltip="美式逐词读音 /ˈwer ˈθɪŋz ˈɑr ˈgoʊɪŋ/　事情的发展方向" data-pronunciation="ˈwer ˈθɪŋz ˈɑr ˈgoʊɪŋ" data-pronunciation-label="美式逐词读音" data-audio="67106bb97812a3d6.mp3" aria-label="where things are going，美式逐词读音 ˈwer ˈθɪŋz ˈɑr ˈgoʊɪŋ：事情的发展方向">where things are going</button> than a single night’s excitement. She approved a quiet internal release, then invited the exhausted team to a small <button class="vocab" type="button" data-term="costume party" data-definition="化装舞会" data-tooltip="美式逐词读音 /kɑˈstum ˈpɑrti/　化装舞会" data-pronunciation="kɑˈstum ˈpɑrti" data-pronunciation-label="美式逐词读音" data-audio="2a45a852b5615417.mp3" aria-label="costume party，美式逐词读音 kɑˈstum ˈpɑrti：化装舞会">costume party</button> in the cafeteria. The celebration was modest, yet it marked a healthier kind of success: one built on evidence, repair, and restraint.</p>
+<p class="translation" lang="zh-CN">午夜时分，努尔要求进行一次基本合理性检查，也借机保护大家的心智状态。最终的集成消息按计划准确出现：“OpenCode Go 现已接入 Codex。”投资者立刻开始看好这个产品，但玛拉更关心事情将向哪里发展，而不是一夜之间的兴奋。她批准了一次安静的内部发布，随后邀请筋疲力尽的团队去食堂参加一个小型化装舞会。庆祝并不盛大，却代表了一种更健康的成功：它建立在证据、修复和克制之上。</p>
+<p data-paragraph="3" class="english" lang="en">The next morning, the team reviewed the overnight logs with fresh eyes. They found no security breach, but they did find a confusing warning that could frighten ordinary users. Noor rewrote it in plain language and added a direct route to recovery instructions. Mara then asked a colleague who had not joined the night shift to repeat the installation from the beginning. He completed it without assistance and described each decision in his own words. That independent run mattered more than applause at the party: it showed that the product could survive outside the minds of the people who had built it.</p>
+<p class="translation" lang="zh-CN">第二天早晨，团队以清醒的状态重新查看夜间日志。他们没有发现安全漏洞，却发现一条可能吓到普通用户的含糊警告。努尔把它改成浅显语言，并直接链接到恢复说明。随后，玛拉请一名没有参加夜班的同事从头重复安装。对方无需协助就完成操作，还能用自己的话说明每个决定。这个独立测试比派对上的掌声更有意义，因为它证明产品离开开发者的头脑之后仍然能够正常使用。</p>
+</div><div class="mode-panel recall-story" data-panel="recall" hidden></div><h3 data-study-block="0">搭配与用法</h3>
+<ul class="collocations">
+<li data-study-block="1"><strong>build artifact</strong>（构建产物）</li>
+<li data-study-block="2" class="guidance">软件工程中指编译或打包产生的文件，不是“古代文物”。</li>
+<li data-study-block="3"><strong>deployment cadence</strong>（部署节奏）</li>
+<li data-study-block="4" class="guidance">强调发布或部署发生的规律和频率。</li>
+<li data-study-block="5"><strong>run a sanity check</strong>（做基本合理性检查）</li>
+<li data-study-block="6" class="guidance">用于快速确认结果没有明显错误，不等于完整测试。</li>
+<li data-study-block="7"><strong>be bullish on a product</strong>（看好某个产品）</li>
+<li data-study-block="8" class="guidance">可从金融市场延伸到对技术、公司或趋势持乐观态度。</li>
+</ul>
+</section></div>
+        <nav class="article-end" aria-label="文章导航"><a class="article-end-library" href="../../index.html"><span class="end-icon" aria-hidden="true">←</span><span class="end-copy"><span>返回阅读库</span><strong>全部文章</strong></span></a><a class="article-end-next" href="../08/index.html"><span class="end-copy"><span>下一幕 · 8</span><strong>社区与校园</strong><em>Campus and Community</em></span><span class="end-icon" aria-hidden="true">→</span></a></nav>
+      </article>
+      <aside class="desktop-toc" aria-label="文章大纲"><p>本篇大纲</p><a href="#part-1" data-part-target="part-1"><span>01</span>The Launch Review</a>
+<a href="#part-2" data-part-target="part-2"><span>02</span>The Integration Night</a></aside>
+      <dialog id="reading-chat" class="assistant-panel" aria-labelledby="assistant-title" hidden>
+  <header class="assistant-head"><div><span class="assistant-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18l-3 3V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7Z"/><path d="M8 8h8M8 12h5"/></svg></span><h2 id="assistant-title" tabindex="-1">AI 助手</h2></div><div class="assistant-head-actions"><button class="chat-new" type="button" aria-label="开始新对话" title="新对话">＋</button><button class="chat-close" type="button" aria-label="收起AI 助手" title="收起">×</button></div></header>
+  <div class="chat-scroll"><div class="chat-empty"><h3>从你的问题开始</h3><p>聊聊这篇文章，或选中文字后提问。</p></div><div class="chat-messages" role="log" aria-label="与AI 助手的对话" aria-live="polite" aria-relevant="additions text"></div></div>
+  <footer class="chat-footer">
+    <p class="assistant-gate" hidden><span class="assistant-gate-text">登录后使用AI 助手。</span><button class="service-text assistant-login" type="button">登录 →</button></p>
+    <div class="chat-reference" hidden><button class="context-return" type="button" aria-label="回到选中原文"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7V4h3M13 4h3v3M16 13v3h-3M7 16H4v-3M7 8h6M7 11h4"/></svg><span class="context-quote"></span></button><button class="context-clear" type="button" aria-label="移除引用">×</button></div>
+    <p class="assistant-status" role="status" aria-live="polite"></p>
+    <form class="chat-form"><label class="visually-hidden" for="assistant-question">向AI 助手提问</label><textarea id="assistant-question" placeholder="问点什么…" rows="2" maxlength="1000"></textarea><button class="chat-send" type="submit" aria-label="发送问题"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg></button></form>
+    <div class="chat-actions" aria-label="快捷提问"><button type="button" data-chat-action="summary"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5zM12 3.5v3h3M8 10h4M8 13h3"/></svg><span>概括本文</span></button><button type="button" data-chat-action="quiz"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="13" rx="2"/><path d="M7 4V2.5h6V4M7 10l2 2 4-4M7 14h5"/></svg><span>3 题自测</span></button><button type="button" data-chat-action="simpler" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h8M4 15h4M14 11l3 3-3 3M17 14h-6"/></svg><span>讲简单些</span></button></div>
+  </footer>
+</dialog>
+    </main>
+  </div>
+  <button class="assistant-open" type="button" aria-expanded="false" aria-controls="reading-chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18l-3 3V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7Z"/><path d="M8 8h8M8 12h5"/></svg><span>AI 助手</span></button>
+  <dialog class="library-dialog" aria-label="阅读库">
+    <div class="library-shell">
+      <header class="library-head">
+        <h2 class="library-heading" tabindex="-1" autofocus>阅读库</h2>
+      </header>
+      <div class="library-panels">
+        <nav class="library-panel library-articles" aria-label="文章列表">
+          <a class="continue-reading" hidden></a>
+          <a class="library-item" href="../../articles/01/index.html">
+    <span class="library-number">01</span>
+    <span class="library-title"><strong>职场与金融</strong><em>The Corporate Crisis</em></span>
+  </a>
+<a class="library-item" href="../../articles/02/index.html">
+    <span class="library-number">02</span>
+    <span class="library-title"><strong>技术与工程</strong><em>The Tech Startup</em></span>
+  </a>
+<a class="library-item" href="../../articles/03/index.html">
+    <span class="library-number">03</span>
+    <span class="library-title"><strong>社会与政治</strong><em>The Political Campaign</em></span>
+  </a>
+<a class="library-item" href="../../articles/04/index.html">
+    <span class="library-number">04</span>
+    <span class="library-title"><strong>日常与出行</strong><em>The Long Journey</em></span>
+  </a>
+<a class="library-item" href="../../articles/05/index.html">
+    <span class="library-number">05</span>
+    <span class="library-title"><strong>学术与心理</strong><em>The Academic Struggle</em></span>
+  </a>
+<a class="library-item" href="../../articles/06/index.html">
+    <span class="library-number">06</span>
+    <span class="library-title"><strong>医疗与自然</strong><em>The Medical Mystery</em></span>
+  </a>
+<a class="library-item is-current" href="../../articles/07/index.html" aria-current="page">
+    <span class="library-number">07</span>
+    <span class="library-title"><strong>产品实验室</strong><em>The Product Lab</em></span>
+  </a>
+<a class="library-item" href="../../articles/08/index.html">
+    <span class="library-number">08</span>
+    <span class="library-title"><strong>社区与校园</strong><em>Campus and Community</em></span>
+  </a>
+<a class="library-item" href="../../articles/09/index.html">
+    <span class="library-number">09</span>
+    <span class="library-title"><strong>技术伦理与创意产业</strong><em>Technology, Ethics and Media</em></span>
+  </a>
+<a class="library-item" href="../../articles/10/index.html">
+    <span class="library-number">10</span>
+    <span class="library-title"><strong>法律危机与公共生活</strong><em>Law and Public Life</em></span>
+  </a>
+<a class="library-item" href="../../articles/11/index.html">
+    <span class="library-number">11</span>
+    <span class="library-title"><strong>脏数据清理行动</strong><em>The Dirty Data Cleanup</em></span>
+  </a>
+<a class="library-item" href="../../articles/12/index.html">
+    <span class="library-number">12</span>
+    <span class="library-title"><strong>模型上线倒计时</strong><em>Countdown to Model Launch</em></span>
+  </a>
+<a class="library-item" href="../../articles/13/index.html">
+    <span class="library-number">13</span>
+    <span class="library-title"><strong>午夜系统抢修</strong><em>The Midnight System Repair</em></span>
+  </a>
+<a class="library-item" href="../../articles/14/index.html">
+    <span class="library-number">14</span>
+    <span class="library-title"><strong>发布前的最后决定</strong><em>The Final Decision Before Launch</em></span>
+  </a>
+<a class="library-item" href="../../articles/15/index.html">
+    <span class="library-number">15</span>
+    <span class="library-title"><strong>报道如何抵达读者</strong><em>How the Story Reached Its Readers</em></span>
+  </a>
+<a class="library-item" href="../../articles/16/index.html">
+    <span class="library-number">16</span>
+    <span class="library-title"><strong>支付门户入侵案</strong><em>The Payment Portal Breach</em></span>
+  </a>
+<a class="library-item" href="../../articles/17/index.html">
+    <span class="library-number">17</span>
+    <span class="library-title"><strong>穿城之旅</strong><em>A Journey Through the City</em></span>
+  </a>
+<a class="library-item" href="../../articles/18/index.html">
+    <span class="library-number">18</span>
+    <span class="library-title"><strong>从森林到诊室</strong><em>From Forest to Clinic</em></span>
+  </a>
+<a class="library-item" href="../../articles/19/index.html">
+    <span class="library-number">19</span>
+    <span class="library-title"><strong>福利延误调查</strong><em>The Benefits Delay Inquiry</em></span>
+  </a>
+<a class="library-item" href="../../articles/20/index.html">
+    <span class="library-number">20</span>
+    <span class="library-title"><strong>国宴后的那笔转账</strong><em>The Transfer After the State Dinner</em></span>
+  </a>
+<a class="library-item" href="../../articles/21/index.html">
+    <span class="library-number">21</span>
+    <span class="library-title"><strong>机器人上台前五分钟</strong><em>Five Minutes Before the Robot Goes On</em></span>
+  </a>
+<a class="library-item" href="../../articles/22/index.html">
+    <span class="library-number">22</span>
+    <span class="library-title"><strong>那晚，整座城都熄了灯</strong><em>The Night the City Went Dark</em></span>
+  </a>
+<a class="library-item" href="../../articles/23/index.html">
+    <span class="library-number">23</span>
+    <span class="library-title"><strong>周五，礼堂门还开着</strong><em>The Hall Was Still Open on Friday</em></span>
+  </a>
+          <a class="library-item library-sentences" href="../../sentences/index.html">
+            <span class="library-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span>
+            <span class="library-title"><strong>收藏句子</strong><em>Collected Sentences</em></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </dialog>
+  <div class="reader-tools"><button class="mobile-toc-open" type="button" aria-label="打开本篇大纲，当前第 1 部分，共 2 部分" aria-haspopup="dialog">
+    <span class="mobile-toc-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="mobile-toc-progress" aria-hidden="true"><strong>01</strong><span>/ 02</span></span>
+  </button><button class="mobile-mode-open" type="button" aria-label="阅读模式，当前三明治阅读" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v12a4 4 0 0 0-4-2H4zM13 8a3 3 0 0 1 3-3h4v13h-3a4 4 0 0 0-4 2"/></svg><span class="mobile-mode-label">三明治</span><span class="tool-chevron" aria-hidden="true">⌃</span></button></div>
+  <dialog class="settings-dialog" aria-label="阅读设置">
+    <div class="settings-sheet">
+      <div class="mobile-toc-handle" aria-hidden="true"></div>
+      <header class="mobile-toc-head">
+        <h2 tabindex="-1" autofocus>阅读设置</h2>
+      </header>
+      <div class="settings-rows">
+        
+        <div class="setting-row"><span class="setting-label">阅读字号</span><div class="font-size-control" role="group" aria-label="阅读字号"><button type="button" data-reading-size="small" aria-label="缩小阅读字号" aria-pressed="false">A−</button><button type="button" data-reading-size="normal" aria-label="默认阅读字号" aria-pressed="true">A</button><button type="button" data-reading-size="large" aria-label="放大阅读字号" aria-pressed="false">A+</button></div></div>
+        <div class="setting-row"><span class="setting-label">深浅色</span><button class="theme-toggle" type="button" aria-label="切换深浅色"><span class="theme-knob"></span></button></div>
+      </div>
+      <p class="sync-status" role="status">登录后同步阅读设置</p>
+    </div>
+  </dialog>
+  <dialog class="mobile-mode-dialog" aria-label="阅读模式"><div class="mobile-mode-sheet"></div></dialog>
+  <dialog class="mobile-toc-dialog" aria-label="本篇大纲">
+    <div class="mobile-toc-sheet">
+      <div class="mobile-toc-handle" aria-hidden="true"></div>
+      <header class="mobile-toc-head">
+        <div><h2 tabindex="-1" autofocus>本篇大纲</h2></div>
+      </header>
+      <nav class="mobile-toc-list" aria-label="本篇大纲"><a href="#part-1" data-part-target="part-1"><span>01</span>The Launch Review</a>
+<a href="#part-2" data-part-target="part-2"><span>02</span>The Integration Night</a></nav>
+    </div>
+  </dialog>
+  <dialog id="word-popover" class="word-popover" aria-label="词义">
+    <button class="popover-close" type="button" aria-label="关闭释义">×</button>
+    <div class="popover-heading">
+    <strong class="popover-term"></strong>
+    <span class="popover-pronunciation" hidden></span>
+    <button class="popover-speak" type="button" aria-label="播放美式发音" title="播放美式发音" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12-1a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></svg></button>
+    </div>
+    <span class="popover-definition"></span>
+    <span class="popover-audio-error" role="status" hidden>音频播放失败，请重试</span>
+    <button class="popover-pronunciation-toggle" type="button" aria-expanded="false" hidden>展开逐词读音</button>
+  </dialog><script src="../../reading-modes.js" defer></script>
+  
+<dialog class="account-dialog" aria-labelledby="account-title">
+  <button class="service-close" type="button" aria-label="关闭账号面板">×</button>
+  <div class="account-content">
+    <div class="auth-view">
+      <h2 id="account-title" tabindex="-1">登录</h2>
+      <form id="auth-form">
+        <label for="auth-email">邮箱</label>
+        <input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+        <div class="auth-password-row"><label for="auth-password">密码</label><input id="auth-password" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="输入密码" required></div>
+        <label class="auth-remember" for="auth-remember"><input id="auth-remember" type="checkbox" checked><span>保留 30 天的登录状态</span></label>
+        <p class="auth-status" role="status" aria-live="polite"></p>
+        <button class="service-primary auth-submit" type="submit">登录 <span aria-hidden="true">→</span></button>
+
+      </form>
+      <p class="account-switch"><span>首次使用？</span> <button class="service-text auth-switch" type="button">注册</button></p>
+      <p class="registration-note">每天最多开放 5 个注册名额。</p>
+    </div>
+    <div class="signed-in-view" hidden>
+      <h2 id="signed-account-title" tabindex="-1">账号</h2><p class="account-email"></p>
+      <div class="account-detail"><span>阅读进度与设置</span><span class="sync-status" role="status">已同步</span></div>
+      <p class="account-permission">AI 助手已启用</p>
+      <button class="service-text account-logout" type="button">退出登录 <span aria-hidden="true">↗</span></button>
+    </div>
+  </div>
+</dialog>
+<button class="selection-explain" type="button" hidden>问 AI ↗</button>
+  <script src="../../app.js" defer></script>
+  <script src="../../runtime-config.js" defer></script>
+  <script src="../../services.js" defer></script>
+</body>
+</html>
