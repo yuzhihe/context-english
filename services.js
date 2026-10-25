@@ -101,12 +101,13 @@
   $$('.account-open').forEach(button => button.addEventListener('click', () => { if (sessionUnavailable) restoreSession(); else showDialog(account, button); }));
   $('.auth-switch').addEventListener('click', () => { registering = !registering; configureAuth(); status('.auth-status', ''); $$('.auth-field-error').forEach(note => { note.hidden = true; note.textContent = ''; }); $$('#auth-form input').forEach(input => { input.removeAttribute('aria-invalid'); input.classList.remove('is-invalid'); }); });
   // Inline Chinese validation; native bubbles stay disabled via `novalidate` on every form.
+  const errorHost = input => input.closest('.auth-password-row, .auth-field-wrap') || input.parentElement;
   const fieldError = (input, message) => {
-    const field = input.closest('label, .auth-password-row') || input.parentElement;
-    let note = input.parentElement.querySelector('.auth-field-error');
-    if (!note) { note = document.createElement('p'); note.className = 'auth-field-error'; note.id = `${input.id}-error`; input.insertAdjacentElement('afterend', note); }
+    const host = errorHost(input);
+    let note = host.querySelector(':scope > .auth-field-error');
+    if (!note) { note = document.createElement('p'); note.className = 'auth-field-error'; note.id = `${input.id}-error`; host.append(note); }
     input.setAttribute('aria-invalid', message ? 'true' : 'false');
-    input.setAttribute('aria-describedby', message ? note.id : '');
+    if (message) input.setAttribute('aria-describedby', note.id); else input.removeAttribute('aria-describedby');
     note.textContent = message || '';
     note.hidden = !message;
     input.classList.toggle('is-invalid', !!message);

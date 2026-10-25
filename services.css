@@ -9,15 +9,18 @@
 .account-dialog > .ov-close { position: absolute; right: 16px; top: 16px; }
 .account-content h2 { margin: 0; padding-right: 44px; font-family: var(--font-ui); font-size: var(--fs-20); line-height: var(--lh-20); font-weight: 650; letter-spacing: -.01em; }
 .account-content h2:focus { outline: none; }
+.account-content h2:focus-visible { border-radius: var(--r-inner); box-shadow: var(--ring); }
 #auth-form { margin-top: 24px; }
 #auth-form label, .followup-form label { display: block; margin: 0 0 6px; color: var(--ink-2); font: 560 var(--fs-13)/1.5 var(--font-ui); }
 #auth-form input, .followup-field input { width: 100%; min-width: 0; height: 48px; border: 0; border-radius: var(--r-field); padding: 0 16px; background: var(--surface-1); color: var(--ink-1); font: 400 16px var(--font-ui); transition: background-color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
-#auth-form input:focus, .followup-field input:focus { outline: none; background: var(--surface-0); box-shadow: var(--shadow-float), 0 0 0 3px var(--accent-a30); }
+#auth-form input:focus, .followup-field input:focus { outline: none; background: var(--surface-0); box-shadow: var(--shadow-float), var(--ring); }
 #auth-form input[readonly] { background: var(--surface-1); color: var(--ink-2); }
-#auth-form input.is-invalid { background: var(--danger-a10); box-shadow: 0 0 0 1px var(--danger-a10); }
+#auth-form input.is-invalid { background: var(--danger-a10); box-shadow: var(--ring-danger); }
+#auth-form input.is-invalid:focus { background: var(--danger-a10); box-shadow: var(--shadow-float), var(--ring); }
 .auth-field-error { margin: 6px 2px 0; color: var(--danger); font: var(--fs-13)/1.45 var(--font-ui); }
 .auth-field-error[hidden] { display: none; }
 .auth-password-row { margin-top: 16px; }
+.auth-password-row .auth-field-error { margin-top: 6px; }
 #auth-code { letter-spacing: .2em; font-variant-numeric: tabular-nums; }
 .service-primary { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; border: 0; border-radius: var(--r-pill); padding: 0 20px; background: var(--btn-primary-bg); color: var(--btn-primary-ink); font: 560 var(--fs-15)/1 var(--font-ui); cursor: pointer; transition: background-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out); }
 .service-primary:hover { background: var(--btn-primary-hover); }
@@ -60,14 +63,23 @@
 .assistant-open:active { transform: scale(.97); }
 .chat-open .assistant-open { display: none; }
 @media (max-width: 1199px) { .assistant-open:not(.dock-ai) { display: none; } }
-.reader-tools .assistant-open { position: static; flex: none; min-height: 40px; height: 40px; padding: 0 14px; background: var(--accent); color: var(--btn-primary-bg); font-size: var(--fs-13); }
+.reader-tools .assistant-open { position: static; flex: none; min-height: 40px; height: 40px; padding: 0 14px; background: var(--accent); color: var(--btn-primary-bg); font-size: var(--fs-13); white-space: nowrap; }
+.reader-tools .assistant-open span { flex: none; white-space: nowrap; }
 html[data-theme="light"] .reader-tools .assistant-open { color: #fff; }
 .reader-tools .assistant-open:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink-1)); }
 .reader-tools .assistant-open svg { display: none; }
 .assistant-panel { --chat-width: 340px; position: fixed; z-index: 85; top: 12px; bottom: 12px; left: auto; right: max(60px, calc((100vw - 1440px)/2)); width: var(--chat-width); height: auto; max-width: none; max-height: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 0; border-radius: var(--r-sheet); background: var(--surface-1); color: var(--ink-1); font: var(--fs-15)/1.7 var(--font-ui); overflow: hidden; }
 .assistant-panel:not(.closing) { animation: drawer-right-in var(--dur-4) var(--ease-sheet) both; }
-@media (max-width: 899px) { .assistant-panel:not(.closing) { animation-name: sheet-in; } .assistant-panel.closing { animation-name: sheet-out; } }
+@media (max-width: 899px) {
+  /* Phones: the panel is a sheet, so it enters and leaves vertically like every other sheet. */
+  .assistant-panel:not(.closing) { animation-name: sheet-in; }
+  .assistant-panel.closing { animation-name: sheet-out; }
+}
 .assistant-panel.closing { animation: drawer-right-out var(--dur-4) var(--ease-sheet) reverse both; }
+@media (max-width: 899px) {
+  /* Must come after the shorthand above: the panel slides down, not sideways. */
+  .assistant-panel.closing { animation-name: sheet-out; }
+}
 .assistant-panel::backdrop { background: rgba(20, 22, 26, .28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: veil-in var(--dur-4) var(--ease-sheet) both; }
 .assistant-panel.closing::backdrop { animation: veil-out var(--dur-4) var(--ease-sheet) reverse both; }
 #assistant-title:focus { outline: none; }
@@ -103,7 +115,7 @@ html[data-theme="light"] .reader-tools .assistant-open { color: #fff; }
 .context-quote { display: block; max-width: 218px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .context-clear { flex: none; width: 26px; height: 26px; font-size: 16px; background: transparent; }
 .chat-form { position: relative; padding: 14px 14px 54px; border: 0; border-radius: var(--r-field); background: var(--surface-0); box-shadow: var(--shadow-float); }
-.chat-form:focus-within { box-shadow: var(--shadow-float), 0 0 0 3px var(--accent-a30); }
+.chat-form:focus-within { box-shadow: var(--shadow-float), var(--ring); }
 .chat-form textarea { display: block; resize: none; width: 100%; min-height: 46px; max-height: 120px; border: 0; padding: 0; color: var(--ink-1); background: transparent; font: var(--fs-15)/1.7 var(--font-ui); outline: none; }
 .chat-form textarea::placeholder { color: var(--ink-3); }
 .chat-send { position: absolute; right: 10px; bottom: 9px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-pill); background: var(--btn-primary-bg); color: var(--btn-primary-ink); cursor: pointer; transition: transform var(--dur-1) var(--ease-out), opacity var(--dur-1) var(--ease-out); }
@@ -182,17 +194,20 @@ html[data-theme="light"] .reader-tools .assistant-open { color: #fff; }
   .account-content h2 { font-size: var(--fs-20); }
   .article-content p[data-paragraph] { scroll-margin-top: 82px; }
   /* Dialog becomes a bottom sheet on phones. */
-  dialog.ov-dialog.account-dialog { inset: auto 0 0; width: auto; max-width: none; max-height: min(90dvh, 720px); margin: 0; padding: var(--sp-3) var(--sp-5) calc(var(--sp-6) + env(safe-area-inset-bottom)); border-top-left-radius: var(--r-sheet); border-top-right-radius: var(--r-sheet); overflow-y: auto; animation-name: sheet-in; }
-  dialog.ov-dialog.account-dialog.closing { animation-name: sheet-out; }
+  dialog.ov-dialog.account-dialog { inset: auto 0 0; width: auto; max-width: none; max-height: min(90dvh, 720px); margin: 0; padding: var(--sp-3) var(--sp-5) calc(var(--sp-6) + env(safe-area-inset-bottom)); border-top-left-radius: var(--r-sheet); border-top-right-radius: var(--r-sheet); overflow-y: auto; animation-name: sheet-in; animation-duration: var(--dur-4); }
+  dialog.ov-dialog.account-dialog.closing { animation-name: sheet-out; animation-duration: var(--dur-4); }
   .account-dialog > .ov-close { top: 16px; right: 18px; }
+  dialog.ov-dialog.account-dialog::backdrop { animation-duration: var(--dur-4); }
 }
 #auth-form .auth-remember { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 14px 0 0; font: var(--fs-13)/1.5 var(--font-ui); color: var(--ink-2); cursor: pointer; }
-#auth-form .auth-remember input { flex: none; appearance: none; width: 18px; height: 18px; margin: 0; padding: 0; border: 0; border-radius: var(--r-inner); background: var(--surface-2); cursor: pointer; transition: background-color var(--dur-1) var(--ease-out); }
+#auth-form .auth-remember input { flex: none; appearance: none; width: 18px; height: 18px; margin: 0; padding: 0; border: 0; border-radius: var(--r-check); background: var(--surface-2); cursor: pointer; transition: background-color var(--dur-1) var(--ease-out); }
 #auth-form .auth-remember input:checked { background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.4l3 3 6-6.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px 18px no-repeat; }
+#auth-form .auth-remember input:focus-visible { outline: none; box-shadow: var(--ring); }
 [data-study-block] { scroll-margin-top: 96px; }
 [data-study-block].is-ai-context { background: var(--accent-a12); border-radius: var(--r-field); }
 
 @media (max-width: 359px) {
-  .mobile-toc-open { padding-inline: 10px; gap: 6px; }
-  .mobile-mode-open { padding-inline: 9px; gap: 5px; }
+  .mobile-toc-open { padding-inline: 9px; gap: 5px; }
+  .mobile-mode-open { padding-inline: 8px; gap: 5px; }
+  .reader-tools .assistant-open { padding-inline: 11px; }
 }

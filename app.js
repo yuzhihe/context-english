@@ -10,6 +10,13 @@ const mobileTocButton = document.querySelector(".mobile-toc-open");
 const mobileTocDialog = document.querySelector(".mobile-toc-dialog");
 const wordPopover = document.querySelector(".word-popover");
 
+// Track the input modality so focus rings only follow keyboard use, including focus
+// that is restored programmatically after a pointer-driven close.
+document.addEventListener("pointerdown", () => { root.dataset.input = "pointer"; }, true);
+document.addEventListener("keydown", (event) => {
+  if (!event.metaKey && !event.ctrlKey && !event.altKey) root.dataset.input = "keyboard";
+}, true);
+
 // Pause the decorative homepage layer when the tab is hidden; no frame loop.
 const homeTexture = document.querySelector(".home-texture");
 if (homeTexture) {
@@ -36,10 +43,21 @@ if (sentenceFilter) {
     });
     count.textContent = query ? `找到 ${visible} 条，共 ${entries.length} 条` : `共 ${entries.length} 条`;
     empty.hidden = visible > 0;
+    const clearButton = document.querySelector(".search-clear");
+    if (clearButton) clearButton.hidden = !sentenceFilter.value;
   };
   sentenceFilter.addEventListener("input", filterSentences);
   window.addEventListener("pageshow", filterSentences);
   filterSentences();
+  // Custom round clear button replacing the native search cancel affordance.
+  const searchClear = document.querySelector(".search-clear");
+  if (searchClear) {
+    searchClear.addEventListener("click", () => {
+      sentenceFilter.value = "";
+      sentenceFilter.dispatchEvent(new Event("input", { bubbles: true }));
+      sentenceFilter.focus({ preventScroll: true });
+    });
+  }
 }
 
 let storedTheme = null;
