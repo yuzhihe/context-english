@@ -432,7 +432,7 @@ function jumpToPart(link) {
   history.pushState(null, "", link.getAttribute("href"));
   updateScroll();
 }
-document.querySelectorAll(".desktop-toc a[data-part-target]").forEach(link => {
+document.querySelectorAll(".desktop-toc a[data-part-target], .article-outline a[data-part-target]").forEach(link => {
   link.addEventListener("click", event => { event.preventDefault(); jumpToPart(link); });
 });
 

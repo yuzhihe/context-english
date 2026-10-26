@@ -127,11 +127,12 @@
     if (min && input.value.length < min) return fieldError(input, `密码至少 ${min} 位`);
     return fieldError(input, '');
   };
+  // Editing a field clears its own error; the next submit validates again.
   ['#auth-email', '#auth-password'].forEach(selector => {
-    const input = $(selector);
-    input.addEventListener('input', () => {
-      if (input.getAttribute('aria-invalid') !== 'true') return;
-      selector === '#auth-email' ? validateEmail() : validatePassword();
+    $(selector).addEventListener('input', () => {
+      const input = $(selector);
+      if (input.getAttribute('aria-invalid') === 'true') fieldError(input, '');
+      status('.auth-status', '');
     });
   });
   $('#auth-form').addEventListener('submit', async event => {
