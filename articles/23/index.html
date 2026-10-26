@@ -93,12 +93,13 @@
 </section></div>
         <nav class="next-scene full-band" aria-label="文章导航">
           <div class="next-scene-inner">
-            <p class="next-scene-copy"><strong>已经读到最新一幕</strong></p>
+            <p class="next-scene-copy"><span class="next-scene-act">第二十三幕 · 读完了</span><strong>已经读到最新一幕</strong></p>
             <div class="next-scene-actions">
-              <button class="btn btn-secondary next-scene-back library-open" type="button" aria-label="打开阅读库" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>返回阅读库</button>
-              <a class="btn btn-primary btn-lg next-scene-btn" href="../../sentences/">打开收藏句子</a>
+              <button class="btn btn-secondary next-scene-back library-open" type="button" aria-label="打开阅读库" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2C10.3 5.8 7.6 5.2 4 5.4v12.8c3.6-.2 6.3.4 8 1.8 1.7-1.4 4.4-2 8-1.8V5.4c-3.6-.2-6.3.4-8 1.8zM12 7.2V20"/></svg>返回阅读库</button>
+              <a class="btn btn-primary btn-lg next-scene-btn" href="../../sentences/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15.5l-5-3.6-5 3.6z"/></svg>打开收藏句子<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
             </div>
           </div>
+          <svg class="wave bot scene-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" overflow="visible"><defs><linearGradient id="scene-g" x1="0" x2="1"><stop offset="0" style="stop-color:var(--scene-bg)"/><stop offset="1" style="stop-color:var(--scene-bg)"/></linearGradient></defs><path class="soft" d="M-40 -30H1480V60C1220 114 960 120 700 92C470 66 220 48 -40 80Z" style="fill:url(#scene-g)"/><path class="edge" d="M-40 -30H1480V40C1220 96 960 104 700 74C470 48 220 30 -40 62Z" style="fill:var(--scene-bg)"/></svg>
         </nav>
         <nav class="article-outline" aria-label="本篇大纲">
           <p>本篇大纲</p>
@@ -109,13 +110,14 @@
       <aside class="desktop-toc" aria-label="文章大纲"><p>本篇大纲</p><a href="#part-1" data-part-target="part-1" title="A Receipt Before the Deadline"><span>01</span><span class="toc-label">A Receipt Before the Deadline</span></a>
 <a href="#part-2" data-part-target="part-2" title="A Table for Everyone"><span>02</span><span class="toc-label">A Table for Everyone</span></a></aside>
       <dialog id="reading-chat" class="assistant-panel" aria-labelledby="assistant-title" hidden>
-  <header class="assistant-head"><div><span class="assistant-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18l-3 3V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7Z"/><path d="M8 8h8M8 12h5"/></svg></span><h2 id="assistant-title" tabindex="-1">AI 助手</h2></div><div class="assistant-head-actions"><button class="chat-new" type="button" aria-label="开始新对话" title="新对话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="chat-close ov-close" type="button" aria-label="收起AI 助手" title="收起"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header>
-  <div class="chat-scroll"><div class="chat-empty"><div class="chat-suggestions"></div></div><div class="chat-messages" role="log" aria-label="与AI 助手的对话" aria-live="polite" aria-relevant="additions text"></div></div>
+  <div class="grab" aria-hidden="true"></div>
+  <header class="assistant-head"><div><span class="assistant-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5l1.6 4.3 4.3 1.6-4.3 1.6L11 16.3l-1.6-4.3-4.3-1.6 4.3-1.6z"/><path d="M17.5 14.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><h2 id="assistant-title" tabindex="-1">AI 助手</h2></div><div class="assistant-head-actions"><button class="chat-new" type="button" aria-label="开始新对话" title="新对话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="chat-close ov-close" type="button" aria-label="收起 AI 助手" title="收起"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header>
+  <div class="chat-scroll"><div class="chat-empty"><div class="chat-suggestions"></div></div><div class="chat-messages" role="log" aria-label="与 AI 助手的对话" aria-live="polite" aria-relevant="additions text"></div></div>
   <footer class="chat-footer">
-    <p class="assistant-gate" hidden><span class="assistant-gate-text">登录后使用AI 助手。</span><button class="service-text assistant-login" type="button">登录 →</button></p>
+    <div class="assistant-gate" hidden><span class="gate-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5l1.6 4.3 4.3 1.6-4.3 1.6L11 16.3l-1.6-4.3-4.3-1.6 4.3-1.6z"/><path d="M17.5 14.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><p class="assistant-gate-text">登录后使用 AI 助手</p><p class="gate-desc">可以就正在读的这一幕提问、概括或出题自测。</p><button class="btn btn-primary btn-lg assistant-login" type="button">登录</button></div>
     <div class="chat-reference" hidden><button class="context-return" type="button" aria-label="回到选中原文"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7V4h3M13 4h3v3M16 13v3h-3M7 16H4v-3M7 8h6M7 11h4"/></svg><span class="context-quote"></span></button><button class="context-clear" type="button" aria-label="移除引用">×</button></div>
     <p class="assistant-status" role="status" aria-live="polite"></p>
-    <form class="chat-form"><label class="visually-hidden" for="assistant-question">向AI 助手提问</label><textarea id="assistant-question" placeholder="问点什么…" rows="2" maxlength="1000"></textarea><button class="chat-send" type="submit" aria-label="发送问题"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg></button></form>
+    <form class="chat-form"><label class="visually-hidden" for="assistant-question">向 AI 助手提问</label><textarea id="assistant-question" placeholder="问点什么…" rows="2" maxlength="1000"></textarea><button class="chat-send" type="submit" aria-label="发送问题"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg></button></form>
     <div class="chat-actions" aria-label="快捷提问"><button type="button" data-chat-action="summary"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5zM12 3.5v3h3M8 10h4M8 13h3"/></svg><span>概括本文</span></button><button type="button" data-chat-action="quiz"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="13" rx="2"/><path d="M7 4V2.5h6V4M7 10l2 2 4-4M7 14h5"/></svg><span>3 题自测</span></button><button type="button" data-chat-action="simpler" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h8M4 15h4M14 11l3 3-3 3M17 14h-6"/></svg><span>讲简单些</span></button></div>
   </footer>
 </dialog>

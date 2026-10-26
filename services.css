@@ -225,3 +225,32 @@ html.chat-lock, html.chat-lock body { overflow: hidden; }
     padding-bottom: env(safe-area-inset-bottom); }
 }
 @media (min-width: 701px) and (max-width: 899px) { .assistant-panel { --chat-header-h: 72px; } }
+
+/* ===== Lyra QA re-399d31a (22:38), Orion ===== */
+/* 2 AI head: 新对话 + close on one row, right-aligned, gap 8px */
+.assistant-head-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px !important; flex: none; }
+.assistant-head .chat-new, .assistant-head .chat-close { position: relative; inset: auto; top: auto; right: auto; transform: none; flex: none; }
+.assistant-head .chat-new:active, .assistant-head .chat-close:active { transform: scale(.97); }
+/* 3 guest sheet per comps/ai-sheet-guest */
+.assistant-panel .grab { display: none; }
+@media (max-width: 899px) {
+  .assistant-panel .grab { display: block; flex: none; width: 40px; height: 5px; border-radius: 5px; background: var(--surface-2); margin: 8px auto 2px; }
+}
+.assistant-panel.is-guest .chat-scroll, .assistant-panel.is-guest .chat-actions { display: none; }
+.assistant-panel.is-guest .chat-footer { flex: 1; display: flex; flex-direction: column; }
+.assistant-gate:not([hidden]) { display: flex; flex-direction: column; align-items: center; margin: auto 0; padding: 12px 16px 24px; text-align: center; }
+.assistant-gate .gate-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.assistant-gate .gate-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.assistant-gate .assistant-gate-text { margin: 16px 0 8px; font: 650 20px/1.35 var(--font-ui); color: var(--ink-1); }
+.assistant-gate .gate-desc { margin: 0 0 24px; font: 400 15px/1.5 var(--font-ui); color: var(--ink-2); white-space: nowrap; }
+.assistant-gate .assistant-login { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px 0 22px; font-size: 16px; }
+.assistant-gate .assistant-login::before { content: ""; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8.2' r='3.6'/%3E%3Cpath d='M5 20c1.1-3.5 3.8-5.4 7-5.4s5.9 1.9 7 5.4'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8.2' r='3.6'/%3E%3Cpath d='M5 20c1.1-3.5 3.8-5.4 7-5.4s5.9 1.9 7 5.4'/%3E%3C/svg%3E") center / contain no-repeat; }
+.assistant-panel.is-guest .chat-form { height: 52px; padding: 0 56px 0 16px; display: flex; align-items: center; opacity: .55; }
+.assistant-panel.is-guest .chat-form textarea { min-height: 0; height: 26px; line-height: 26px; overflow: hidden; }
+.assistant-panel.is-guest .chat-send { top: 8px; bottom: auto; right: 8px; }
+/* 4 login dialog: 登录 title + close on one row, vertically centred */
+.account-dialog .auth-view > h2 { margin: 0 0 20px; padding-right: 52px; font: 650 24px/40px var(--font-ui); }
+.account-dialog > .ov-close, .account-dialog > .service-close { position: absolute; top: 26px; right: 22px; bottom: auto; left: auto; transform: none; }
+@media (max-width: 700px) { .account-dialog > .ov-close, .account-dialog > .service-close { top: calc(var(--sp-3) + 2px); right: 14px; } }

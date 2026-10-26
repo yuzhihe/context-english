@@ -237,8 +237,8 @@
   function updateGate() {
     if (!assistant) return;
     $('.assistant-gate').hidden = !!user;
-    $('.assistant-gate-text').textContent = restoringSession ? '正在验证登录状态…' : sessionUnavailable ? '账号连接暂时不可用。' : '登录后使用AI 助手。';
-    $('.assistant-login').hidden = restoringSession; $('.assistant-login').textContent = sessionUnavailable ? '重试 →' : '登录 →';
+    $('.assistant-gate-text').textContent = restoringSession ? '正在验证登录状态…' : sessionUnavailable ? '账号连接暂时不可用。' : '登录后使用 AI 助手';
+    $('.assistant-login').hidden = restoringSession; $('.assistant-login').textContent = sessionUnavailable ? '重试' : '登录'; $('.assistant-panel')?.classList.toggle('is-guest', !user);
     $('.chat-send').disabled = restoringSession || aiBusy || !$('#assistant-question').value.trim();
     $$('[data-chat-action]').forEach(button => button.disabled = restoringSession || aiBusy);
   }
