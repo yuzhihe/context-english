@@ -1,0 +1,26 @@
+# Standing rules for this repo (read every run)
+Static site: index.html, sentences/index.html, articles/NN/index.html (x23), app.js, services.js, reading-modes.js, styles.css, services.css.
+Spec: tests-dev/BRIEF.md (hard rules + step 5 "Redesign" items). Do the task you are given; do NOT re-review the whole project.
+
+## Process
+- NEVER use the Read tool on .png/.jpg/any image — the API rejects the run. Verify with DOM, computed-style and bounding-box assertions.
+- Never run commands that wait for stdin (no interactive prompts, no `cat` without file, no pagers; use `git --no-pager`).
+- No git commit/tag/push, no deploy, no AWS, no network except localhost.
+- Tests: serve root `python3 -m http.server 8811` in background (reuse if already up), then
+  `NODE_PATH=/tmp/pw/node_modules node tests-dev/qa.js` and `node tests-dev/static-check.js`. Keep ALL existing checks passing.
+- Same markup edit across 23 article pages → small python script, verify every file changed.
+- Don't change network/API calls, runtime-config.js, backend URLs, or ids/JS hooks other code depends on (adding classes is OK).
+- End with a short report: files changed, what was done, final qa PASS/FAIL count.
+
+## Design hard rules (owner's, non-negotiable)
+- Serif (Newsreader / Noto Serif SC) only for article body text and article/content titles. Never on buttons, labels, nav, dialogs, forms, UI.
+- UI font: var(--font-ui); weights 400/560/650.
+- No UI subtext (small grey explanatory lines under buttons/titles).
+- No icons inside tinted squares/circles.
+- No light-fill + outline buttons; no borders on buttons. All controls rounded (pills radius 999), never square.
+  Allowed radii: 8,10,12,14,16,20,24,999,50%.
+- No 1px hairline dividers / border-top/bottom/left separators; use whitespace or soft bands.
+- No scroll hints. No ↗ arrows anywhere. Low-saturation token colors only.
+- No horizontal overflow at 360, 390, 1440 widths.
+- Closing an overlay reverses its opening animation.
+- Keep all features working (theme toggle View Transition 750ms, drawer swipe, settings, auth, AI panel, word popover, reading modes, TOC, sentences search, progress, font size).

@@ -34,18 +34,17 @@ if (sentenceFilter) {
   const count = document.querySelector("#sentence-count");
   const empty = document.querySelector("#sentence-empty");
   const chips = [...document.querySelectorAll(".act-chip")];
-  const totalActs = new Set(entries.map(entry => entry.dataset.act).filter(Boolean)).size;
   let act = "all";
   const filterSentences = () => {
     const query = sentenceFilter.value.normalize("NFKC").trim().toLocaleLowerCase();
     let visible = 0;
+    const acts = new Set();
     entries.forEach((entry, index) => {
       const matches = (act === "all" || entry.dataset.act === act) && (!query || searchable[index].includes(query));
       entry.hidden = !matches;
-      if (matches) visible += 1;
+      if (matches) { visible += 1; acts.add(entry.dataset.act); }
     });
-    const scope = act === "all" ? `共 ${entries.length} 句 · 来自 ${totalActs} 幕` : `第 ${act} 幕 · ${entries.filter(e => e.dataset.act === act).length} 句`;
-    count.textContent = query ? `找到 ${visible} 句 · ${scope}` : scope;
+    count.textContent = `${visible} 句 · 来自 ${acts.size} 幕`;
     empty.hidden = visible > 0;
     const clearButton = document.querySelector(".search-clear");
     if (clearButton) clearButton.hidden = !sentenceFilter.value;
