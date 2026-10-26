@@ -24,3 +24,13 @@ Spec: tests-dev/BRIEF.md (hard rules + step 5 "Redesign" items). Do the task you
 - No horizontal overflow at 360, 390, 1440 widths.
 - Closing an overlay reverses its opening animation.
 - Keep all features working (theme toggle View Transition 750ms, drawer swipe, settings, auth, AI panel, word popover, reading modes, TOC, sentences search, progress, font size).
+
+## spec-v2 phase (2026-10-26) — read before every task
+- Source of truth: /workspace/design-specs/ce/spec-v2.md (section D = decisions). Bugs: /workspace/design-specs/ce/bugs-20261026.md (CE-01..CE-19). Acceptance: /workspace/design-specs/ce/tasks-v1.md + spec-v2 §E.
+- Stable reference copy (what "回到稳定版" means): /workspace/ce-old (read-only; never edit). Diff markup/CSS/JS against it when restoring structure.
+- Direction: every STRUCTURAL item reverts to stable-version behaviour (position, form, flow); only visuals use the new tokens/components.
+- Brand wordmark (.site-name, .footer-wordmark) is exempt from the no-serif rule: it must match /workspace/ce-old exactly.
+- Act numbers everywhere = Chinese numerals 「第五幕」「第二十三幕」. Two-digit "01"/"02/03" only for Part numbers in outlines and dock counter.
+- Mobile theme-toggle placement is PENDING the owner's decision: build option A (mobile: only in settings popover; desktop ≥1024: header button). Gate it with ONE CSS rule/class (e.g. `.theme-btn` hidden ≤1023px) commented `/* MOBILE-THEME-OPTION: A */` so it is a one-line switch.
+- Breakpoint: desktop ≥1024px, mobile ≤1023px.
+- Do only the task you're given; don't re-audit earlier tasks. Add qa.js checks only for items in your task.
