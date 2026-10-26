@@ -62,13 +62,13 @@
 .reader-tools .assistant-open svg { width: 16px; height: 16px; }
 .assistant-panel { --chat-width: 340px; position: fixed; z-index: 85; inset: 84px 12px 12px auto; width: var(--chat-width); /* top clears the sticky header so its controls stay clickable */ height: auto; max-width: none; max-height: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 0; border-radius: var(--r-sheet); background: var(--surface-0); color: var(--ink-1); box-shadow: var(--shadow-overlay); font: var(--fs-15)/1.7 var(--font-ui); overflow: hidden; }
 .assistant-panel:not(.closing) { animation: drawer-right-in var(--dur-4) var(--ease-sheet) both; }
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   /* Phones: the panel is a sheet, so it enters and leaves vertically like every other sheet. */
   .assistant-panel:not(.closing) { animation-name: sheet-in; }
   .assistant-panel.closing { animation-name: sheet-out; }
 }
 .assistant-panel.closing { animation: drawer-right-out var(--dur-4) var(--ease-sheet) reverse both; }
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   /* Must come after the shorthand above: the panel slides down, not sideways. */
   .assistant-panel.closing { animation-name: sheet-out; }
 }
@@ -151,17 +151,13 @@
   .chat-open .desktop-toc { display: none; }
   .chat-open .assistant-panel { grid-column: 3; }
 }
-@media (min-width: 900px) and (max-width: 1023px) {
-  .chat-open .article-layout { display: grid; grid-template-columns: minmax(0, 700px) 320px; gap: 24px; }
-  .chat-open .article { width: 100%; grid-column: 1; }
-  .assistant-panel { --chat-width: 320px; }
-}
+
 /* Rails on: the open panel takes the outline's column, so the outline stands down. */
 @media (min-width: 1024px) and (max-width: 1199px) {
   .chat-open .article-layout { grid-template-columns: minmax(140px, 1fr) minmax(0, 700px) 320px; }
   .assistant-panel { --chat-width: 320px; }
 }
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .chat-open .reader-tools { display: none; }
   .assistant-panel { top: calc(var(--chat-viewport-top, 0px) + 72px + env(safe-area-inset-top)); inset-inline-end: 12px; bottom: auto; width: min(380px, calc(100% - 24px)); height: calc(var(--chat-viewport-height, 100dvh) - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
   .chat-scroll { padding: 16px 20px 24px; }
@@ -219,12 +215,12 @@ html.chat-lock, html.chat-lock body { overflow: hidden; }
 .assistant-panel { overscroll-behavior: contain; }
 
 /* qa-v1 QA-06 (comps ai-sheet): phones — AI is a bottom sheet, never full screen, stable when the address bar moves. */
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .assistant-panel { top: auto; bottom: 0; left: 0; right: 0; inset-inline: 0; width: auto; max-width: none; margin: 0;
     height: min(72dvh, calc(100dvh - var(--chat-header-h, 60px) - 12px)); border-radius: 24px 24px 0 0;
     padding-bottom: env(safe-area-inset-bottom); }
 }
-@media (min-width: 701px) and (max-width: 899px) { .assistant-panel { --chat-header-h: 72px; } }
+@media (min-width: 701px) and (max-width: 1023px) { .assistant-panel { --chat-header-h: 72px; } }
 
 /* ===== Lyra QA re-399d31a (22:38), Orion ===== */
 /* 2 AI head: 新对话 + close on one row, right-aligned, gap 8px */
@@ -233,7 +229,7 @@ html.chat-lock, html.chat-lock body { overflow: hidden; }
 .assistant-head .chat-new:active, .assistant-head .chat-close:active { transform: scale(.97); }
 /* 3 guest sheet per comps/ai-sheet-guest */
 .assistant-panel .grab { display: none; }
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .assistant-panel .grab { display: block; flex: none; width: 40px; height: 5px; border-radius: 5px; background: var(--surface-2); margin: 8px auto 2px; }
 }
 .assistant-panel.is-guest .chat-scroll, .assistant-panel.is-guest .chat-actions { display: none; }
@@ -254,3 +250,22 @@ html.chat-lock, html.chat-lock body { overflow: hidden; }
 .account-dialog .auth-view > h2 { margin: 0 0 20px; padding-right: 52px; font: 650 24px/40px var(--font-ui); }
 .account-dialog > .ov-close, .account-dialog > .service-close { position: absolute; top: 26px; right: 22px; bottom: auto; left: auto; transform: none; }
 @media (max-width: 700px) { .account-dialog > .ov-close, .account-dialog > .service-close { top: calc(var(--sp-3) + 2px); right: 14px; } }
+
+/* Review v2: persistent scope, stop-in-place, resume hint and keyboard-safe viewport. */
+.chat-reference .context-clear { width: auto; min-width: 64px; min-height: 36px; padding: 0 10px; font: 560 12px/1 var(--font-ui); white-space: nowrap; }
+.context-return:disabled { cursor: default; }
+.chat-send.is-stopping { width: auto; min-width: 80px; display: flex; gap: 6px; padding: 0 12px; font: 560 13px/1 var(--font-ui); }
+.chat-send.is-stopping svg { width: 16px; height: 16px; fill: currentColor; stroke: none; }
+.resume-position { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 110; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--btn-primary-bg); color: var(--btn-primary-ink); box-shadow: var(--shadow-float); font: 560 14px/1 var(--font-ui); cursor: pointer; }
+@media (max-width: 1023px) {
+  .assistant-panel { bottom: var(--reader-viewport-bottom, 0px); height: min(72dvh, calc(var(--reader-viewport-height, 100dvh) - 72px)); max-height: calc(var(--reader-viewport-height, 100dvh) - 12px); }
+  .assistant-panel.chat-compact { height: calc(var(--reader-viewport-height, 100dvh) - 12px); }
+  .assistant-panel.chat-compact .chat-footer { padding: 6px 12px 8px; }
+  .assistant-panel.chat-compact .chat-form { padding: 8px 12px 48px; }
+  .assistant-panel.chat-compact .chat-reference { margin-bottom: 4px; }
+  .assistant-panel.chat-compact.is-guest .assistant-gate { display: flex; padding: 4px; }
+  .assistant-panel.chat-compact.is-guest .assistant-gate .gate-ic, .assistant-panel.chat-compact.is-guest .gate-desc { display: none; }
+  .assistant-panel.chat-compact.is-guest .assistant-gate-text { font-size: 15px; margin: 0 0 4px; }
+  .chat-reference .context-clear { min-height: 44px; }
+}
+
