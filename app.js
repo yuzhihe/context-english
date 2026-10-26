@@ -642,3 +642,11 @@ window.addEventListener("scroll", updateScroll, { passive: true });
   if (!dock || !band || !("IntersectionObserver" in window)) return;
   new IntersectionObserver(([entry]) => dock.classList.toggle("is-hidden", entry.isIntersecting || entry.boundingClientRect.top < 0), { threshold: 0 }).observe(band);
 })();
+// comps README: header sits on-tone (tone-a) while over the home hero, opaque --bg once scrolled past it.
+(() => {
+  const hero = document.querySelector(".home-frame .hero-band");
+  if (!hero || document.documentElement.hasAttribute("data-not-found")) return;
+  const header = document.querySelector(".site-header");
+  const update = () => document.documentElement.classList.toggle("header-on-tone", window.scrollY < hero.offsetHeight - (header?.offsetHeight || 72) - hero.querySelector(".hero-wave").getBoundingClientRect().height);
+  update(); window.addEventListener("scroll", update, { passive: true }); window.addEventListener("resize", update);
+})();
