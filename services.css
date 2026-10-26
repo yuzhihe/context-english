@@ -1,7 +1,6 @@
 /* Reader services use the shared surface, ink and motion tokens. */
 .account-open, .service-text { border: 0; background: transparent; color: var(--ink-1); cursor: pointer; }
 .account-open { display: flex; flex: none; align-items: center; justify-content: center; gap: 7px; min-width: 44px; height: 40px; padding: 0 12px; border-radius: var(--r-pill); font: 560 var(--fs-13) var(--font-ui); transition: background-color var(--dur-1) var(--ease-out); }
-.account-open svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .account-open:hover { background: var(--surface-1); }
 .header-end { gap: 8px; }
 /* Theme button · 8px · settings · 20px · 登录 */
@@ -186,10 +185,10 @@
 }
 @media (max-width: 1000px) { .account-label { display: none; } .header-end { gap: 0; } .header-end .account-open { margin-left: 0; } .site-header { grid-template-columns: 44px minmax(0,1fr) 88px; } }
 @media (max-width: 700px) {
-  .site-frame .site-header { grid-template-columns: 36px minmax(0,1fr) 72px; }
-  .site-header .library-open { width: 36px; }
-  .site-header .header-settings { width: 36px; }
-  .account-open { width: 36px; min-width: 36px; padding: 0; }
+  /* CE-20: header icons keep the 40px round hit area on phones too. */
+  .site-frame .site-header { grid-template-columns: 40px minmax(0,1fr) 80px; }
+  .site-header .btn-icon, .site-header .library-open, .site-header .header-settings { width: 40px; height: 40px; }
+  .account-open { width: 40px; min-width: 40px; padding: 0; }
   .site-name { font-size: clamp(13px, 3.9vw, 23px); gap: 5px; }
   .site-name .mark { width: 1.12em; height: 1.12em; }
   .account-content { padding: 0; }
