@@ -250,9 +250,10 @@
     const anchor = currentParagraph(), top = anchor?.getBoundingClientRect().top;
     clearTimeout(chatCloseTimer); assistant.classList.remove('closing');
     assistant.hidden = false; html.classList.add('chat-open');
-    if (!assistant.open) assistant.showModal();
+    // D3: non-modal — no backdrop, no focus trap; the page stays interactive at every width.
+    if (!assistant.open) assistant.show();
     sizeChatViewport();
-    $('.assistant-open').setAttribute('aria-expanded', 'true');
+    $$('.assistant-open').forEach(button => button.setAttribute('aria-expanded', 'true'));
     highlightContext();
     requestAnimationFrame(() => {
       if (anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top-top);
@@ -272,7 +273,7 @@
     const anchor = currentParagraph(), top = anchor?.getBoundingClientRect().top;
     const finish = () => {
       assistant.close(); assistant.hidden = true; assistant.classList.remove('closing'); html.classList.remove('chat-open');
-      $('.assistant-open').setAttribute('aria-expanded', 'false'); clearHighlight();
+      $$('.assistant-open').forEach(button => button.setAttribute('aria-expanded', 'false')); clearHighlight();
       requestAnimationFrame(() => {
         if (anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top-top);
         ($$('.assistant-open').find(button => button.getClientRects().length))?.focus({preventScroll:true});
@@ -474,7 +475,9 @@
     window.visualViewport?.addEventListener('scroll',sizeChatViewport);
     assistant.addEventListener('focusin',sizeChatViewport);
     assistant.addEventListener('focusout',sizeChatViewport);
-    matchMedia('(min-width: 900px)').addEventListener('change',()=>{if(assistant.hidden)return;assistant.close();assistant.showModal();sizeChatViewport();});
+    matchMedia('(min-width: 900px)').addEventListener('change',()=>{if(!assistant.hidden)sizeChatViewport();});
+    // Non-modal: desktop keeps the panel while the page is used; on phones a click outside the sheet drops it.
+    document.addEventListener('click',event=>{if(innerWidth>=900||assistant.hidden||!assistant.open||event.target.closest('.assistant-panel, .assistant-open, .library-dialog, #word-popover'))return;closeChat();},true);
   }
   const selectionButton = $('.selection-explain'); let selectionContext = null;
   document.addEventListener('click', event => { if (event.detail > 0 && event.target.closest('.vocab') && window.getSelection()?.toString().trim()) event.stopImmediatePropagation(); }, true);

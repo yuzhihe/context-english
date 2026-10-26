@@ -652,7 +652,7 @@ dialog.ov-drawer.library-dialog { max-height: calc(100dvh - 24px); }
 .library-dialog[open] { display: flex; flex-direction: column; }
 .library-shell { display: flex; flex: 1; min-height: 0; flex-direction: column; height: auto; }
 .library-head { position: relative; display: flex; flex-shrink: 0; align-items: center; padding: 0 22px; min-height: 76px; }
-.library-heading { margin: 0; font: 650 var(--fs-20)/var(--lh-20) var(--font-ui); letter-spacing: -.01em; }
+.library-heading { margin: 0; font: 600 var(--fs-17)/var(--lh-17) var(--font-ui); text-align: left; }
 .library-head .ov-close { top: 50%; right: 16px; transform: translateY(-50%); }
 .library-head .ov-close:active { transform: translateY(-50%) scale(.94); }
 .library-shell { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
