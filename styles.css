@@ -24,13 +24,17 @@
   --btn-primary-ink: #15171B;
   --btn-primary-hover: color-mix(in srgb, var(--btn-primary-bg) 94%, black);
   /* "Next scene" band: a deep ink band in light, a raised surface in dark. */
-  --scene-bg: #26292E;
+  --scene-bg: #1C1E22;
+  --scene-bg-2: #23262B;
   --scene-ink: #ECEAE6;
   --scene-muted: #A3A7AE;
   --scene-btn-bg: #E9E6E0;
   --scene-btn-ink: #15171B;
+  --sentence-bg: #1A1C20;
+  --tone-a: #17191C;
+  --tone-b: #1A1C20;
   /* Secondary band exit: --surface-2 stepped up from --scene-bg, with its own ink. */
-  --scene-btn-2-bg: #32363D;
+  --scene-btn-2-bg: rgba(255,255,255,.07);
   --scene-btn-2-ink: #ECEAE6;
 
   /* Back-compat aliases for older rules. */
@@ -123,12 +127,16 @@ html[data-theme="light"] {
 
   --btn-primary-bg: #1F2430;
   --btn-primary-ink: #FAF8F4;
-  --scene-bg: #1F2430;
-  --scene-ink: #FAF8F4;
-  --scene-muted: #B4BAC4;
-  --scene-btn-bg: #FAF8F4;
-  --scene-btn-ink: #1F2430;
-  --scene-btn-2-bg: #E8E4DC;
+  --scene-bg: #ECE7DE;
+  --scene-bg-2: #E1DBD0;
+  --scene-ink: #1F2430;
+  --scene-muted: #5E6470;
+  --scene-btn-bg: #1F2430;
+  --scene-btn-ink: #FAF8F4;
+  --scene-btn-2-bg: rgba(255,255,255,.62);
+  --sentence-bg: #F0EBE3;
+  --tone-a: #F3EFE8;
+  --tone-b: #F0EBE3;
   --scene-btn-2-ink: #1F2430;
 
   --shadow-float: 0 1px 2px rgba(20, 22, 26, .06), 0 8px 24px rgba(20, 22, 26, .10);
@@ -1000,3 +1008,126 @@ html[data-not-found] .not-found { display: block; width: min(100%, 560px); margi
 .not-found h1 { margin: 0; font: 650 var(--fs-32)/var(--lh-32) var(--font-ui); letter-spacing: -.01em; }
 .not-found p { margin: 12px 0 28px; color: var(--ink-2); font: 400 var(--fs-15)/1.7 var(--font-ui); }
 .not-found-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ===== qa-v1 fixes (QA-01～13), Orion 2026-10-26 ===== */
+/* QA-03 + QA-13: header background is full-bleed and opaque; content stays on the frame's column.
+   width:100vw with padding-inline = the frame's side gutter, so icons/logo keep their old x. */
+.site-header { width: 100vw; margin-inline: calc(50% - 50vw); padding-inline: max(calc(50vw - 50%), env(safe-area-inset-left)) max(calc(50vw - 50%), env(safe-area-inset-right)); background: var(--bg); }
+.site-header.scrolled { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.site-header::after { left: 0; right: 0; height: 20px; bottom: -20px; background: linear-gradient(var(--bg), color-mix(in srgb, var(--bg) 0%, transparent)); }
+
+/* QA-01: next-scene band — soft #E8E4DC→#D9D3C8 (light) with CE-18 style soft waves top and bottom, ink text. */
+.next-scene { position: relative; z-index: 0; --scene-wave: 56px; margin-top: calc(5rem + var(--scene-wave)); margin-bottom: var(--scene-wave); background: linear-gradient(180deg, var(--scene-bg), var(--scene-bg-2)); color: var(--scene-ink); }
+.next-scene::before, .next-scene::after { content: ""; position: absolute; left: 0; right: 0; height: var(--scene-wave); z-index: -1; pointer-events: none; filter: blur(.5px); mask-size: 100% 100%; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; }
+.next-scene::before { bottom: calc(100% - 1px); background: var(--scene-bg); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='56' preserveAspectRatio='none'%3E%3Cpath d='M0 56V24C120 24 200 4 330 4C470 4 600 34 800 34V56Z' fill='black'/%3E%3C/svg%3E"); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='56' preserveAspectRatio='none'%3E%3Cpath d='M0 56V24C120 24 200 4 330 4C470 4 600 34 800 34V56Z' fill='black'/%3E%3C/svg%3E"); }
+.next-scene::after { top: calc(100% - 1px); background: var(--scene-bg-2); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H800V22C560 22 340 52 240 52C150 52 80 34 0 34Z' fill='black'/%3E%3C/svg%3E"); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H800V22C560 22 340 52 240 52C150 52 80 34 0 34Z' fill='black'/%3E%3C/svg%3E"); }
+.next-scene .next-scene-btn:hover { background: color-mix(in srgb, var(--scene-btn-bg) 88%, var(--scene-ink)); }
+.next-scene .next-scene-back:hover { background: color-mix(in srgb, var(--scene-btn-2-bg) 90%, var(--scene-ink)); }
+@media (max-width: 700px) { .next-scene { --scene-wave: 40px; } }
+
+/* QA-04: home 收藏句子 — one-step lighter-than-band surface, soft waves, sans 22/650 title, solid ink button. */
+.sentence-band { position: relative; z-index: 0; margin-block: 72px 56px; background: var(--sentence-bg); }
+.band-wave { position: absolute; left: 0; width: 100%; height: 56px; fill: var(--sentence-bg); filter: blur(.5px); pointer-events: none; }
+.band-wave-top { bottom: calc(100% - 1px); }
+.band-wave-bottom { top: calc(100% - 1px); z-index: 1; }
+.sentence-archive { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 32px 0; }
+.sentence-archive-copy { min-width: 0; }
+.sentence-archive h2 { display: flex; align-items: center; gap: 10px; margin: 0; font: 650 22px/1.3 var(--font-ui); letter-spacing: -.01em; color: var(--ink-1); }
+.sentence-mark { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.sentence-archive-note { margin: 6px 0 0 30px; color: var(--ink-2); font: 400 14px/1.6 var(--font-ui); }
+.sentence-archive .reading-link { margin-left: 0; flex: none; background: var(--ink-1); color: var(--bg); }
+.sentence-archive .reading-link:hover { background: color-mix(in srgb, var(--ink-1) 90%, var(--bg)); }
+.home-frame .site-footer { position: relative; }
+@media (max-width: 700px) {
+  .band-wave { height: 40px; }
+  .sentence-band { margin-block: 56px 40px; }
+  .sentence-archive { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px 0 28px; }
+  .sentence-archive h2 { font-size: 22px; white-space: normal; }
+  .sentence-archive .reading-link { margin: 0; }
+}
+
+/* QA-10: the Part heading sits fully on the light ground, below the band's lowest wave point. */
+.article-content .section-rule { padding-top: calc(48px + var(--wave-h) - 8px); }
+
+/* QA-11: right-rail outline — wider column, 13/1.45, at most two lines with an ellipsis (full name on hover via title). */
+@media (min-width: 1024px) {
+  .article-layout { grid-template-columns: minmax(140px, 1fr) minmax(0, 700px) minmax(160px, 1fr); }
+  .desktop-toc { width: min(100%, 232px); }
+  .desktop-toc a { font: 400 var(--fs-13)/1.45 var(--font-ui); padding: 9px 12px; overflow-wrap: normal; }
+  .desktop-toc a span { line-height: 1.45; }
+  .desktop-toc a .toc-label { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: inherit; font: inherit; font-variant-numeric: normal; overflow-wrap: normal; word-break: normal; }
+}
+@media (min-width: 1200px) {
+  .article-layout { grid-template-columns: minmax(156px, 1fr) minmax(0, 700px) minmax(200px, 1fr); }
+}
+
+/* QA-12: end-of-article outline — every row ≥44, fixed 8px between rows, number on the title's first baseline. */
+.article-outline { gap: 8px; }
+.article-outline p { margin-bottom: 0; }
+.article-outline a { align-items: baseline; min-height: 44px; padding: 11px 12px; line-height: 1.45; }
+.article-outline a span { line-height: 1.45; }
+
+
+
+/* ===== comps v2 alignment (Lyra comps/comp.css), Orion 2026-10-26 ===== */
+/* QA-01: next-act band — comp .endband: gradient end-a→end-b, wave on top only, flows into the outline. */
+.next-scene { margin-bottom: 0; }
+.next-scene::after { content: none; }
+.next-scene .next-scene-back { color: var(--ink-1); }
+/* QA-04: 收藏句子 — comp .tone: tone-b→tone-a, top wave; the footer continues in tone-a (no second cut). */
+.sentence-band { background: linear-gradient(180deg, var(--sentence-bg), var(--tone-a)); margin-bottom: 0; }
+.band-wave-bottom { display: none; }
+.sentence-archive h2 { font-size: 22px; font-weight: 650; }
+/* QA-11: rail outline per comp .toc — serif 15, 1.45, two lines max. */
+@media (min-width: 1024px) {
+  .desktop-toc a { grid-template-columns: 24px minmax(0, 1fr); column-gap: 6px; padding: 8px 12px; line-height: 1.45; }
+  .desktop-toc a .toc-label { font-family: var(--font-serif-en); font-size: 15px; line-height: 1.45; }
+  .desktop-toc a span:first-child { font-size: 12px; padding-top: 2px; }
+  .desktop-toc a.is-active span:first-child { color: var(--accent); font-weight: 650; }
+}
+/* QA-12: end outline per comp .endtoc — 48 rows on surface-1, gap 8, accent numbers, serif titles. */
+.article-outline { gap: 8px; }
+.article-outline a { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 48px; padding: 8px 14px; border-radius: 14px; background: var(--surface-1); font: 400 16px/1.35 var(--font-serif-en); }
+.article-outline a span { color: var(--accent); font: 650 13px/1.35 var(--font-ui); font-variant-numeric: tabular-nums; }
+.article-outline p { margin: 0 0 6px; padding: 0; color: var(--ink-1); font: 650 15px/1.5 var(--font-ui); letter-spacing: 0; }
+/* 404: footer stays at the bottom (Lyra re-QA note). */
+html[data-not-found] .home-frame { min-height: 100dvh; display: flex; flex-direction: column; }
+html[data-not-found] .home-main { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; }
+html[data-not-found] .not-found { margin: 0 auto; padding: 96px 0 120px; text-align: center; }
+html[data-not-found] .not-found-actions { justify-content: center; }
+.not-found h1 { font-size: 30px; line-height: 1.25; }
+@media (max-width: 700px) { .not-found h1 { font-size: 26px; } }
+
+/* Home ending — home-end v2 (Lyra comp 22:18, replaces QA-04): one wave into ONE closing zone.
+   收藏句子 is the button; colophon inside the same zone. No separate footer block, no gap band. */
+.home-frame .home-main { margin-bottom: 0; }
+.endzone { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); background: var(--tone-b); margin-top: 160px; padding: 24px 0 56px; flex-shrink: 0; color: var(--ink-2); font: inherit; }
+.endzone .wave { position: absolute; z-index: 0; left: 0; width: 100%; height: clamp(56px, 7vw, 104px); display: block; pointer-events: none; }
+.endzone .wave.top { bottom: calc(100% - 1px); }
+.endzone .wave .soft { filter: blur(7px); opacity: .75; }
+.endzone-in { position: relative; z-index: 1; width: min(100% - 48px, 1120px); margin: 0 auto; padding: 0; }
+.saved-entry { display: flex; align-items: center; gap: 12px; max-width: 420px; height: 64px; padding: 0 16px 0 20px; border-radius: 16px; background: var(--surface-0); color: var(--ink-1); text-decoration: none; box-shadow: 0 1px 2px rgba(20,22,26,.05); transition: transform .16s var(--ease-out), box-shadow .24s var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.saved-entry:hover { box-shadow: var(--shadow-float); }
+.saved-entry:active { transform: scale(.985); }
+.saved-entry svg.i { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.saved-entry svg.i:first-child { width: 22px; height: 22px; color: var(--accent); }
+.saved-entry svg.i:last-child { width: 18px; height: 18px; color: var(--ink-3); }
+.saved-entry .lbl { font: 650 16px/1.3 var(--font-ui); }
+.saved-entry .cnt { margin-left: auto; font: 400 14px/1.3 var(--font-ui); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+html:not([data-theme="light"]) .saved-entry { background: var(--surface-2); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.colophon { display: flex; align-items: center; gap: 16px; margin-top: 48px; color: var(--ink-2); }
+.colophon .site-name { font-size: 18px; gap: 7px; color: var(--ink-2); justify-self: auto; }
+.colophon small { font: 400 13px/1.5 var(--font-ui); color: var(--ink-3); }
+.article-new { color: var(--success); font: 560 var(--fs-14)/1.6 var(--font-ui); }
+@media (max-width: 1023px) {
+  .endzone { margin-top: 112px; padding: 16px 0 40px; }
+  .endzone-in { width: auto; padding: 0 24px; }
+  .saved-entry { max-width: none; }
+  .colophon { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 36px; }
+}
+/* 404 (comp .foot): plain transparent footer, centered wordmark + copyright, no entry, no wave */
+html[data-not-found] .endzone { background: transparent; margin-top: 0; padding: 56px 48px 64px; }
+html[data-not-found] .endzone .wave, html[data-not-found] .saved-entry { display: none; }
+html[data-not-found] .colophon { flex-direction: column; align-items: center; gap: 14px; margin-top: 0; }
+html[data-not-found] .colophon .site-name { font-size: 20px; gap: 8px; color: var(--ink-1); }
+@media (max-width: 1023px) { html[data-not-found] .endzone { padding: 40px 20px 48px; } }

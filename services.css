@@ -217,3 +217,11 @@
 /* qa-v1 QA-05 (Orion): phones — page scroll locked while the AI panel is open; the panel never chains scroll to the page. */
 html.chat-lock, html.chat-lock body { overflow: hidden; }
 .assistant-panel { overscroll-behavior: contain; }
+
+/* qa-v1 QA-06 (comps ai-sheet): phones — AI is a bottom sheet, never full screen, stable when the address bar moves. */
+@media (max-width: 899px) {
+  .assistant-panel { top: auto; bottom: 0; left: 0; right: 0; inset-inline: 0; width: auto; max-width: none; margin: 0;
+    height: min(72dvh, calc(100dvh - var(--chat-header-h, 60px) - 12px)); border-radius: 24px 24px 0 0;
+    padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (min-width: 701px) and (max-width: 899px) { .assistant-panel { --chat-header-h: 72px; } }
