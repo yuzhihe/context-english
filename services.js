@@ -376,7 +376,12 @@
     ];
     host.replaceChildren(...questions.map(question => {
       const card = document.createElement('button');
-      card.type = 'button'; card.className = 'chat-suggestion'; card.textContent = question;
+      card.type = 'button'; card.className = 'chat-suggestion';
+      const glyph = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      glyph.setAttribute('viewBox', '0 0 24 24'); glyph.setAttribute('aria-hidden', 'true');
+      glyph.innerHTML = '<path d="M7 18l-3 3V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7Z"/>';
+      const label = document.createElement('span'); label.textContent = question;
+      card.append(glyph, label);
       card.addEventListener('click', () => sendMessage({ question }));
       return card;
     }));
@@ -478,7 +483,7 @@
     assistant.addEventListener('focusout',sizeChatViewport);
     matchMedia('(min-width: 900px)').addEventListener('change',()=>{if(!assistant.hidden)sizeChatViewport();});
     // Non-modal: desktop keeps the panel while the page is used; on phones a click outside the sheet drops it.
-    document.addEventListener('click',event=>{if(innerWidth>=900||assistant.hidden||!assistant.open||event.target.closest('.assistant-panel, .assistant-open, .library-dialog, #word-popover'))return;closeChat();},true);
+    document.addEventListener('click',event=>{if(innerWidth>=900||assistant.hidden||!assistant.open||event.target.closest('.assistant-panel, .assistant-open, .library-dialog, .settings-dialog, .settings-open, #word-popover'))return;closeChat();},true);
   }
   const selectionButton = $('.selection-explain'); let selectionContext = null;
   document.addEventListener('click', event => { if (event.detail > 0 && event.target.closest('.vocab') && window.getSelection()?.toString().trim()) event.stopImmediatePropagation(); }, true);

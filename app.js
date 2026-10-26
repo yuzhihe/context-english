@@ -301,8 +301,9 @@ function closeOverlay(dialog) {
 }
 window.closeOverlay = closeOverlay;
 
-// Settings is a non-modal popover that hangs off the header icon at the stable position,
-// never blurs the page, and closes on Escape or on a click outside, returning focus to the icon.
+// Settings is an anchored popover with modal semantics: showModal() locks page scroll like the
+// stable build while the transparent backdrop keeps the page fully visible (spec-v2 D4 look).
+// It closes on Escape or on a click outside, returning focus to the icon, and never touches the AI panel.
 function bindSettingsPopover(dialog, selector) {
   if (!dialog) return;
   const buttons = [...document.querySelectorAll(selector)];
@@ -327,7 +328,7 @@ function bindSettingsPopover(dialog, selector) {
   document.addEventListener("keydown", (event) => {
     if (!dialog.open || event.key !== "Escape") return;
     event.preventDefault();
-    // Settings is non-modal, so services.js' Escape handler would also close the AI panel.
+    // The modal only owns Escape while it is open; keep services.js' handler from closing the AI panel too.
     event.stopPropagation();
     close();
   }, true);
@@ -340,11 +341,17 @@ function bindSettingsPopover(dialog, selector) {
       window.clearTimeout(dialog._closeTimer);
       dialog.classList.remove("closing");
       opener = button;
-      if (!dialog.open) { closeWord(); dialog.show(); }
+      if (!dialog.open) { closeWord(); dialog.showModal(); }
       buttons.forEach(b => b.setAttribute("aria-expanded", String(b === button)));
       place();
       dialog.querySelector("[autofocus], .mode-heading")?.focus({ preventScroll: true });
     });
+  });
+  // The modal backdrop reports the dialog itself as the event target, so judge by geometry.
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
   });
   dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
   dialog.addEventListener("close", () => {

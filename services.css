@@ -86,12 +86,13 @@
 .chat-new svg, .chat-close svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .chat-scroll { flex: 1; min-height: 0; padding: 16px 20px 24px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; }
 .chat-empty { min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding-bottom: 36px; }
-.chat-suggestions { display: flex; flex-direction: column; gap: 10px; }
-.chat-suggestion { display: block; width: 100%; padding: 16px 18px; border: 0; border-radius: var(--r-popover); background: var(--surface-2); color: var(--ink-1); font: 400 var(--fs-15)/1.55 var(--font-ui); text-align: left; cursor: pointer; transition: background-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out); }
-.chat-suggestion:hover { background: color-mix(in srgb, var(--surface-2) 82%, var(--ink-1) 6%); }
-.chat-suggestion:active { transform: scale(.985); }
-html[data-theme="dark"] .chat-suggestion { background: var(--surface-1); }
-html[data-theme="dark"] .chat-suggestion:hover { background: var(--surface-2); }
+.chat-suggestions { display: flex; flex-direction: column; gap: 8px; }
+/* Suggestions read as compact pill buttons: bubble glyph + line, no border, no fill shift. */
+.chat-suggestion { display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink-1); font: 400 var(--fs-14)/1 var(--font-ui); text-align: left; cursor: pointer; transition: background-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out); }
+.chat-suggestion svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--ink-2); }
+.chat-suggestion span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-suggestion:hover { background: color-mix(in srgb, var(--surface-2) 94%, transparent 0%, black 6%); }
+.chat-suggestion:active { transform: scale(.97); }
 .chat-message { margin: 0 0 24px; min-width: 0; overflow-wrap: anywhere; }
 .chat-message.user { margin-left: 20px; padding: 12px 16px; border-radius: var(--r-popover) var(--r-popover) var(--r-inner) var(--r-popover); background: var(--surface-2); }
 .chat-message > p { margin: 0 0 12px; white-space: pre-wrap; }
@@ -174,7 +175,7 @@ html[data-theme="dark"] .chat-suggestion:hover { background: var(--surface-2); }
   .chat-actions button, .quiz-choice { min-height: 44px; }
   .context-clear { width: 44px; height: 44px; }
   .context-return { min-height: 44px; }
-  .chat-suggestion { padding: 15px 16px; }
+  .chat-suggestion { padding: 0 16px; }
   .assistant-panel.chat-compact .assistant-head { padding-block: 4px; }
   .assistant-panel.chat-compact .chat-scroll { padding-block: 4px; }
   .assistant-panel.chat-compact .chat-footer { padding-block: 8px; }

@@ -55,6 +55,7 @@
 
   --fs-12: 12px; --lh-12: 1.4;
   --fs-13: 13px; --lh-13: 1.45;
+  --fs-14: 14px; --lh-14: 1.5;
   --fs-15: 15px; --lh-15: 1.5;
   --fs-17: 17px; --lh-17: 1.45;
   --fs-20: 20px; --lh-20: 1.35;
@@ -251,10 +252,13 @@ html.theme-switching *:not(.theme-knob), html.theme-switching *::before, html.th
 .home-navigation { display: flex; justify-content: center; align-items: center; gap: 30px; padding: 13px 0; font: var(--fs-13) var(--font-ui); }
 .home-navigation a { padding: 6px 2px; text-decoration: none; color: var(--ink-2); }
 .home-navigation a:hover { color: var(--ink-1); }
-/* Hero: full-band stage, asymmetric wave cut, oversized art bleeding right. */
-.hero-band { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--surface-1), var(--band) 68%); padding-bottom: 236px; }
+/* Hero: full-band stage with a soft 48px hand-over at the top and an asymmetric wave cut at the
+   bottom (crest at ~30% from the left, amplitude decaying right). The wavy edge is a band-coloured
+   SVG overlapped 1px into the band body so no seam can show. */
+.hero-band { --wave-h: 96px; position: relative; overflow: hidden; padding-bottom: 236px; }
+.hero-band.full-band { background: linear-gradient(180deg, var(--bg) 0, var(--band) 48px, var(--band) calc(100% - var(--wave-h) - 1px), transparent calc(100% - var(--wave-h) - 1px)); }
 .hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.38fr); align-items: center; width: min(100% - 96px, 1120px); margin-inline: auto; }
-.hero-wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 220px; fill: var(--bg); }
+.hero-wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: var(--wave-h); fill: var(--band); filter: blur(.5px); }
 .featured-copy { position: relative; z-index: 2; margin-right: -40px; padding: 72px 0 40px; }
 .featured-copy h1 { margin: 0; font: 700 clamp(38px, 4vw, 58px)/1.06 var(--font-serif-en); letter-spacing: -.015em; text-wrap: balance; }
 .featured-copy h1 a, .sentence-archive h2 a { text-decoration: none; }
@@ -309,10 +313,11 @@ html.theme-switching *:not(.theme-knob), html.theme-switching *::before, html.th
 /* The band's -1 layer needs a stacking context that is NOT this element, otherwise the band
    paints over the Part heading and reads as a ghost layer. The section owns it instead. */
 .part-section { position: relative; z-index: 0; scroll-margin-top: 80px; }
-.section-rule { position: relative; display: flex; align-items: flex-start; margin: 0 0 4rem; padding-top: 6rem; color: var(--ink-2); font-family: var(--font-ui); font-size: 13px; font-weight: 600; letter-spacing: .08em; }
-/* Soft wave band: asymmetric wash that hands the previous section over to this one.
-   z-index:0 makes this a stacking context so the band's -1 layer stays above the page background. */
-.section-rule::after { content: ""; position: absolute; top: 0; left: 50%; width: 100vw; margin-left: -50vw; height: 120px; z-index: -1; opacity: .9; background: linear-gradient(var(--surface-1), var(--bg)); filter: blur(.5px); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='120' preserveAspectRatio='none'%3E%3Cpath d='M0 0H800V86C690 104 620 70 510 82C400 94 330 62 220 76C140 86 60 74 0 88Z' fill='black'/%3E%3C/svg%3E"); mask-size: 100% 100%; mask-repeat: no-repeat; }
+.section-rule { --wave-h: 96px; position: relative; display: flex; align-items: flex-start; margin: 0 0 4rem; padding-top: 6rem; color: var(--ink-2); font-family: var(--font-ui); font-size: 13px; font-weight: 600; letter-spacing: .08em; }
+/* Part band: 48px hand-over gradient from --bg at the top, an asymmetric wavy bottom edge
+   (crest left of centre, amplitude decaying right). The mask carves the shape, so the band
+   stays a single band-coloured layer with no seam; z-index:-1 sits it behind the heading. */
+.section-rule::before { content: ""; position: absolute; top: 0; left: 50%; width: 100vw; margin-left: -50vw; height: calc(48px + var(--wave-h)); z-index: -1; background: linear-gradient(180deg, var(--bg) 0, var(--band) 48px); filter: blur(.5px); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='144' preserveAspectRatio='none'%3E%3Cpath d='M0 112C40 108 90 96 150 82C190 72 215 52 252 50C300 47 340 60 390 74C440 88 470 96 530 102C590 108 640 110 710 112C750 113 780 112 800 113V144H0Z' fill='black'/%3E%3C/svg%3E"); mask-size: 100% 100%; mask-repeat: no-repeat; }
 .section-rule span { position: relative; }
 .article-content h2 { margin: 0 0 2.4rem; font-family: var(--display); font-size: clamp(1.65rem, 3.1vw, 2.35rem); line-height: 1.2; letter-spacing: -.01em; font-weight: 700; }
 .article-content h3 { margin: 4.5rem 0 1.4rem; font-family: var(--font-serif-cn); font-size: 1rem; line-height: 1.7; font-weight: 600; }
@@ -670,7 +675,8 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
   transform-origin: 100% 0;
   animation: settings-in var(--dur-pop) var(--ease-out) both;
 }
-.settings-dialog::backdrop { display: none; }
+/* Modal for scroll-lock only (stable behaviour): the backdrop stays transparent, no veil, no blur. */
+.settings-dialog::backdrop { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; animation: none; }
 .settings-dialog.closing { animation: settings-in var(--dur-pop) var(--ease-out) reverse both; }
 @keyframes settings-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 /* The sheet is the scroller so a long settings list never grows past the viewport. */
@@ -799,9 +805,9 @@ html[data-input="pointer"] :is(.ov-title, .ov-heading, .library-heading, .mobile
   .site-header { grid-template-columns: 44px minmax(0, 1fr) 44px; min-height: 66px; }
   .site-name { gap: 6px; font-size: clamp(16px, 4.4vw, 23px); }
   .home-navigation { gap: 26px; padding: 12px 0; }
-  .hero-band { padding-bottom: 132px; }
+  .hero-band { --wave-h: 56px; padding-bottom: 132px; }
   .hero-inner { display: flex; flex-direction: column; align-items: stretch; width: calc(100% - 40px); }
-  .hero-wave { height: 112px; }
+  .hero-wave { height: var(--wave-h); }
   .featured-copy { order: 1; margin: 0; padding: 32px 0 0; }
   .featured-copy h1 { font-size: 38px; }
   .featured-chinese { font-size: 16px; }
@@ -923,7 +929,8 @@ html[data-input="pointer"] .mode-controls button:focus-visible { box-shadow: non
   .article-frame .article .article-cn-title { font-size: 18px; margin-top: 14px; }
   .article-meta { gap: 8px 16px; font-size: 11px; }
   #recall-options { gap: 12px; flex-wrap: wrap; }
-  .article-content .section-rule { padding-top: 24px; }
+  .article-content .section-rule { --wave-h: 56px; padding-top: 24px; }
+  .section-rule::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='104' preserveAspectRatio='none'%3E%3Cpath d='M0 74C40 72 90 64 150 58C190 54 215 50 252 48C300 47 340 53 390 58C440 64 470 68 530 71C590 74 640 76 710 77C750 78 780 77 800 78V104H0Z' fill='black'/%3E%3C/svg%3E"); }
   .article-content h2 { font-size: 25px; }
 }
 
