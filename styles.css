@@ -1357,8 +1357,13 @@ html.header-on-tone .home-frame > .site-header::after { background: linear-gradi
 @media (max-width: 359.98px) { .next-scene .next-scene-actions { grid-template-columns: 1fr; } }
 
 /* ===== Lyra spec 23:0x — 搭配与用法 usage band (懂事长 option B) + 神秘句子 page, Orion ===== */
-.usage-band { --ub-fade: 48px; --ub-bg: #F0EBE3; position: relative; width: 100vw; margin-inline: calc(50% - 50vw); margin-block: 48px; padding: calc(var(--ub-fade) + 32px) calc(50vw - 50%); background: linear-gradient(180deg, var(--bg) 0, var(--ub-bg) var(--ub-fade), var(--ub-bg) calc(100% - var(--ub-fade)), var(--bg) 100%); }
-html:not([data-theme="light"]) .usage-band { --ub-bg: #1F2227; }
+.usage-band { --ub-wave: 40px; position: relative; width: 100vw; margin-inline: calc(50% - 50vw); margin-block: calc(48px + var(--ub-wave)); padding: 32px calc(50vw - 50%); background: var(--sentence-bg); }
+@media (min-width: 1024px) { .usage-band { --ub-wave: 64px; } }
+.usage-band .ub-wave { position: absolute; left: 0; width: 100%; height: var(--ub-wave); display: block; pointer-events: none; fill: var(--sentence-bg); }
+.usage-band .ub-wave.top { bottom: calc(100% - 1px); }
+.usage-band .ub-wave.bot { top: calc(100% - 1px); }
+.usage-band .ub-wave .soft { filter: blur(7px); opacity: .75; }
+.usage-band .ub-wave .edge { filter: blur(.5px); }
 .usage-band-inner { position: relative; }
 .article-content .usage-band h3 { margin: 0 0 16px; font: 600 13px/1.5 var(--font-ui); letter-spacing: .04em; color: var(--ink-2); }
 .usage-band .collocations { margin: 0; padding: 0; list-style: none; font: calc(15px + var(--reading-adjustment, 0px))/1.75 var(--font-ui); color: var(--ink-2); }
@@ -1368,17 +1373,10 @@ html:not([data-theme="light"]) .usage-band { --ub-bg: #1F2227; }
 .usage-band .collocations li::before, .usage-band .collocations .guidance::before { content: none; }
 .usage-band .collocations strong { font: 600 calc(18px + var(--reading-adjustment, 0px))/1.5 var(--font-serif-en); color: var(--ink-1); }
 /* last band → article-end band: ≥48px of page background between the two waves */
-.part-section > .usage-band:last-child { margin-bottom: 0; }
-.article-content > .part-section:last-child > .usage-band:last-child { margin-bottom: calc(48px + var(--scene-wave, 56px)); }
+.article-content > .part-section:last-child > .usage-band:last-child { margin-bottom: calc(48px + var(--ub-wave) + var(--scene-wave, 56px)); }
 
 /* 神秘句子: no act filter, single-column entries, number above the entry */
 .act-chips { display: none; }
 .sentence-entry { display: block; padding: 12px 0; }
 @media (hover: hover) { .sentence-entry:hover { background: transparent; } }
 .sentence-entry .sentence-number { display: block; margin: 0 0 6px; padding: 0; font: 500 12px/1.4 var(--font-ui); font-variant-numeric: tabular-nums; letter-spacing: 0; color: var(--ink-3); }
-
-/* Lyra 23:13 wave cut: waves only at page end. Part dividers = spacing + heading only. */
-.article-content .section-rule, .section-rule { margin: 0; padding: 96px 0 0; background: none; }
-.section-rule::before, .section-rule::after { content: none; display: none; }
-.article-content .part-section > h2 { margin-top: 0; margin-bottom: 32px; }
-@media (max-width: 700px) { .article-content .section-rule, .section-rule { padding-top: 72px; } }
