@@ -1,5 +1,6 @@
 const root = document.documentElement;
 const themeButtons = [...document.querySelectorAll(".theme-toggle")];
+const themeButton = document.querySelector(".theme-btn");
 const modeButton = document.querySelector(".reading-mode");
 const fontSizeButtons = [...document.querySelectorAll("[data-reading-size]")];
 const siteHeader = document.querySelector(".site-header");
@@ -68,6 +69,41 @@ if (sentenceFilter) {
   }
 }
 
+// Home archive: topic chips only hide rows, order stays 1→23. Fade out 200ms before hiding.
+const topicFilters = document.querySelector(".article-filters");
+if (topicFilters) {
+  const rows = [...document.querySelectorAll(".article-index .article-row")];
+  const chips = [...topicFilters.querySelectorAll(".filter-chip")];
+  let pending = 0;
+  const applyTopic = (topic) => {
+    chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.topic === topic)));
+    const shown = new Set();
+    rows.forEach((row) => {
+      const match = topic === "全部" || row.dataset.topic === topic;
+      if (match) {
+        if (row.hidden) {
+          row.hidden = false;
+          row.classList.add("is-filtered");
+          requestAnimationFrame(() => requestAnimationFrame(() => row.classList.remove("is-filtered")));
+        } else {
+          row.classList.remove("is-filtered");
+        }
+        shown.add(row);
+      }
+    });
+    const hide = () => rows.forEach((row) => {
+      if (!shown.has(row) && !row.hidden) { row.classList.add("is-filtered"); }
+    });
+    hide();
+    const token = ++pending;
+    setTimeout(() => {
+      if (token !== pending) return;
+      rows.forEach((row) => { if (!shown.has(row)) row.hidden = true; });
+    }, 200);
+  };
+  chips.forEach((chip) => chip.addEventListener("click", () => applyTopic(chip.dataset.topic)));
+}
+
 let storedTheme = null;
 try {
   storedTheme = localStorage.getItem("context-theme");
@@ -80,6 +116,16 @@ if (storedTheme === "light" || storedTheme === "dark") {
   root.dataset.theme = "light";
 }
 
+// The header button's label and tooltip name the theme the click switches to.
+const syncThemeLabel = () => {
+  if (!themeButton) return;
+  const label = root.dataset.theme === "dark" ? "切换到浅色模式" : "切换到深色模式";
+  themeButton.setAttribute("aria-label", label);
+  themeButton.dataset.tooltip = label;
+  themeButton.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+};
+syncThemeLabel();
+
 const applyTheme = (next) => {
   root.dataset.theme = next;
   try {
@@ -87,9 +133,11 @@ const applyTheme = (next) => {
   } catch {
     // The theme still changes for this tab when local storage is unavailable.
   }
+  syncThemeLabel();
 };
 
-themeButtons.forEach((button) => button.addEventListener("click", (event) => {
+const toggleTheme = (event) => {
+  const button = event.currentTarget;
   const next = root.dataset.theme === "dark" ? "light" : "dark";
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   if (!document.startViewTransition || reduce) { applyTheme(next); return; }
@@ -113,7 +161,9 @@ themeButtons.forEach((button) => button.addEventListener("click", (event) => {
     );
   }).catch(() => {});
   vt.finished.finally(() => root.classList.remove("theme-switching"));
-}));
+};
+themeButtons.forEach((button) => button.addEventListener("click", toggleTheme));
+themeButton?.addEventListener("click", toggleTheme);
 
 modeButton?.addEventListener("click", () => {
   const englishOnly = document.body.classList.toggle("english-only");

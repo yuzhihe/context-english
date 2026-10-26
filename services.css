@@ -4,6 +4,8 @@
 .account-open svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .account-open:hover { background: var(--surface-1); }
 .header-end { gap: 8px; }
+/* Theme button · 8px · settings · 20px · 登录 */
+.header-end .account-open { margin-left: 12px; }
 .account-dialog { width: min(440px, 100vw - 32px); max-width: none; max-height: calc(100dvh - 32px); padding: 28px; overflow-y: auto; }
 .account-content { padding: 0; }
 .account-dialog > .ov-close { position: absolute; right: 16px; top: 16px; }
@@ -186,7 +188,7 @@ html[data-theme="dark"] .chat-suggestion:hover { background: var(--surface-2); }
   .assistant-panel.chat-compact .chat-form { padding: 10px 12px 48px; }
   .assistant-panel.chat-compact textarea { height: 44px; min-height: 44px; }
 }
-@media (max-width: 1000px) { .account-label { display: none; } .header-end { gap: 0; } .site-header { grid-template-columns: 44px minmax(0,1fr) 88px; } }
+@media (max-width: 1000px) { .account-label { display: none; } .header-end { gap: 0; } .header-end .account-open { margin-left: 0; } .site-header { grid-template-columns: 44px minmax(0,1fr) 88px; } }
 @media (max-width: 700px) {
   .site-frame .site-header { grid-template-columns: 36px minmax(0,1fr) 72px; }
   .site-header .library-open { width: 36px; }
