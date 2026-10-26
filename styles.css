@@ -1373,7 +1373,6 @@ html.header-on-tone .home-frame > .site-header::after { background: linear-gradi
 .usage-band .collocations li::before, .usage-band .collocations .guidance::before { content: none; }
 .usage-band .collocations strong { font: 600 calc(18px + var(--reading-adjustment, 0px))/1.5 var(--font-serif-en); color: var(--ink-1); }
 /* last band → article-end band: ≥48px of page background between the two waves */
-.article-content > .part-section:last-child > .usage-band:last-child { margin-bottom: calc(48px + var(--ub-wave) + var(--scene-wave, 56px)); }
 
 /* 神秘句子: no act filter, single-column entries, number above the entry */
 .act-chips { display: none; }
