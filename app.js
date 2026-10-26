@@ -161,9 +161,10 @@ if (fontSizeButtons.length) {
 // `translate` property (it composes with the open/close keyframes on `transform`),
 // and on release it either closes (distance or flick velocity) or springs back.
 function bindDrawerSwipe(panel, direction, close, enabled) {
-  // direction: 1 = swipe right, -1 = swipe left, "down" = bottom sheet pulled down (comps README: >25% height or >0.5px/ms).
-  const vertical = direction === "down"; if (vertical) direction = 1;
-  const SLOP = 12, CLOSE_RATIO = vertical ? 0.25 : 0.35, FLICK_VELOCITY = vertical ? 0.5 : 0.45, FLICK_MIN = 24, SNAP_MS = 200;
+  // direction: 1 = swipe right, -1 = swipe left, "down" = bottom sheet pulled down.
+  const vertical = direction === "down";
+  const dir = vertical ? 1 : direction;
+  const SLOP = 10, CLOSE_RATIO = vertical ? 0.22 : 0.35, FLICK_VELOCITY = vertical ? 0.3 : 0.45, FLICK_MIN = 24, SNAP_MS = 200;
   const P = t => vertical ? t.clientY : t.clientX;
   let gesture = null, snapTimer = 0;
   const setOffset = (px) => { panel.style.translate = px ? (vertical ? `0 ${px}px` : `${px}px 0`) : ""; };
@@ -185,37 +186,104 @@ function bindDrawerSwipe(panel, direction, close, enabled) {
   // Whatever closes the panel (gesture, button, Esc, backdrop), start clean next time.
   panel.addEventListener("close", clearDrag);
   panel.addEventListener("touchstart", event => {
-    if (!enabled() || event.touches.length !== 1 || event.target.closest("input, textarea, [contenteditable]")) { if (gesture?.dragging) snapBack(); gesture = null; return; }
+    if (!enabled() || event.touches.length !== 1 || event.target.closest("input, textarea, [contenteditable]")) {
+      if (gesture?.dragging) snapBack();
+      gesture = null;
+      return;
+    }
     const selected = window.getSelection();
     if (selected?.toString().trim() && panel.contains(selected.anchorNode)) { gesture = null; return; }
     clearDrag();
     const touch = event.touches[0];
-    if (vertical && (!event.target.closest(".ov-handle, .grab, .mobile-toc-head, .assistant-head") || event.target.closest("button, a"))) { gesture = null; return; }
-    gesture = { x: touch.clientX, y: touch.clientY, id: touch.identifier, horizontal: false, vertical: false, dragging: false, originX: 0, width: 0, lastX: P(touch), lastT: event.timeStamp, velocity: 0 };
+
+    let inTopBar = false, fromContent = false;
+    if (vertical) {
+      const panelRect = panel.getBoundingClientRect();
+      const head = panel.querySelector(".mobile-toc-head, .assistant-head");
+      const headBottom = head ? head.getBoundingClientRect().bottom : (panelRect.top + 72);
+      inTopBar = (touch.clientY >= panelRect.top - 6 && touch.clientY <= headBottom + 10 &&
+                  touch.clientX >= panelRect.left && touch.clientX <= panelRect.right) ||
+                 Boolean(event.target.closest(".ov-handle, .grab, .mobile-toc-head, .assistant-head"));
+
+      if (inTopBar) {
+        if (event.target.closest(".assistant-head-actions button, .ov-close")) {
+          gesture = null;
+          return;
+        }
+      } else {
+        if (event.target.closest(".mode-list, button, [role='switch']")) {
+          gesture = null;
+          return;
+        }
+        const scrollEl = event.target.closest(".chat-scroll, .mobile-toc-sheet, .mobile-mode-sheet") ||
+                         panel.querySelector(".chat-scroll, .mobile-toc-sheet, .mobile-mode-sheet");
+        if (scrollEl && scrollEl.scrollTop > 0) {
+          gesture = null;
+          return;
+        }
+        fromContent = true;
+      }
+    }
+
+    gesture = {
+      x: touch.clientX,
+      y: touch.clientY,
+      id: touch.identifier,
+      dragging: false,
+      origin: 0,
+      width: 0,
+      lastP: P(touch),
+      lastT: event.timeStamp,
+      velocity: 0,
+      inTopBar,
+      fromContent
+    };
   }, { passive: true });
   panel.addEventListener("touchmove", event => {
     if (!gesture) return;
     const touch = [...event.touches].find(t => t.identifier === gesture.id);
     if (!touch || event.touches.length !== 1) { if (gesture.dragging) snapBack(); gesture = null; return; }
-    let dx = touch.clientX - gesture.x, dy = touch.clientY - gesture.y;
-    if (vertical) [dx, dy] = [dy, dx];
-    if (!gesture.horizontal && !gesture.vertical && Math.max(Math.abs(dx), Math.abs(dy)) > SLOP) {
-      gesture.horizontal = direction * dx > SLOP && Math.abs(dx) > Math.abs(dy) * 1.5;
-      gesture.vertical = !gesture.horizontal;
-      if (gesture.horizontal) {
-        // Start following from here so the panel does not jump by the slop distance.
-        gesture.dragging = true;
-        gesture.originX = P(touch);
-        gesture.width = (vertical ? panel.getBoundingClientRect().height : panel.getBoundingClientRect().width) || 1;
-        panel.classList.add("is-dragging");
+
+    const curP = P(touch);
+    const dt = event.timeStamp - gesture.lastT;
+    if (dt > 0) gesture.velocity = 0.8 * ((curP - gesture.lastP) / dt) + 0.2 * gesture.velocity;
+    gesture.lastP = curP;
+    gesture.lastT = event.timeStamp;
+
+    if (!gesture.dragging) {
+      const dx = touch.clientX - gesture.x;
+      const dy = touch.clientY - gesture.y;
+
+      if (vertical) {
+        if (gesture.fromContent && dy < -SLOP) {
+          gesture = null;
+          return;
+        }
+        if (dy > SLOP && dy > Math.abs(dx) * 0.5) {
+          gesture.dragging = true;
+          gesture.origin = curP;
+          gesture.width = panel.getBoundingClientRect().height || 1;
+          panel.classList.add("is-dragging");
+        }
+      } else {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) > SLOP) {
+          if (dir * dx > SLOP && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            gesture.dragging = true;
+            gesture.origin = curP;
+            gesture.width = panel.getBoundingClientRect().width || 1;
+            panel.classList.add("is-dragging");
+          } else {
+            gesture = null;
+            return;
+          }
+        }
       }
     }
-    if (!gesture.dragging) return;
+
+    if (!gesture || !gesture.dragging) return;
     if (event.cancelable) event.preventDefault();
-    const offset = direction * Math.max(0, direction * (P(touch) - gesture.originX));
-    const dt = event.timeStamp - gesture.lastT;
-    if (dt > 0) gesture.velocity = 0.8 * ((P(touch) - gesture.lastX) / dt) + 0.2 * gesture.velocity;
-    gesture.lastX = P(touch); gesture.lastT = event.timeStamp;
+    const pull = dir * (curP - gesture.origin);
+    const offset = Math.max(0, pull);
     setOffset(offset);
   }, { passive: false });
   panel.addEventListener("touchend", event => {
@@ -223,10 +291,16 @@ function bindDrawerSwipe(panel, direction, close, enabled) {
     const g = gesture; gesture = null;
     if (!g.dragging) return;
     const touch = [...event.changedTouches].find(t => t.identifier === g.id);
-    const distance = direction * ((touch ? P(touch) : g.lastX) - g.originX);
-    const stale = event.timeStamp - g.lastT > 100; // finger paused before lifting: no flick
-    const flick = !stale && direction * g.velocity > FLICK_VELOCITY && distance > FLICK_MIN;
-    if (distance > g.width * CLOSE_RATIO || flick) {
+    const finalP = touch ? P(touch) : g.lastP;
+    const distance = vertical ? dir * (finalP - g.y) : dir * (finalP - g.origin);
+    const stale = event.timeStamp - g.lastT > 120; // finger paused before lifting: no flick
+    const flick = !stale && dir * g.velocity > FLICK_VELOCITY && distance > FLICK_MIN;
+
+    const threshold = vertical
+      ? Math.max(64, Math.min(g.width * CLOSE_RATIO, 100))
+      : g.width * CLOSE_RATIO;
+
+    if (distance >= threshold || flick) {
       panel.classList.remove("is-dragging");
       close(); // keyframes continue outward from the current translate offset
     } else {
