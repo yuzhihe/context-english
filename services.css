@@ -60,6 +60,7 @@
 .reader-tools .assistant-open > * { flex: none; white-space: nowrap; }
 @media (hover: hover) { .reader-tools .assistant-open:hover { background: var(--surface-1); } }
 .reader-tools .assistant-open svg { width: 16px; height: 16px; }
+.reader-tools .assistant-open { box-shadow: none; }
 .assistant-panel { --chat-width: 340px; position: fixed; z-index: 85; inset: 84px 12px 12px auto; width: var(--chat-width); /* top clears the sticky header so its controls stay clickable */ height: auto; max-width: none; max-height: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 0; border-radius: var(--r-sheet); background: var(--surface-0); color: var(--ink-1); box-shadow: var(--shadow-overlay); font: var(--fs-15)/1.7 var(--font-ui); overflow: hidden; }
 .assistant-panel:not(.closing) { animation: drawer-right-in var(--dur-4) var(--ease-sheet) both; }
 @media (max-width: 1023px) {
