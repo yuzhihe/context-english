@@ -1398,3 +1398,32 @@ html.header-on-tone .home-frame > .site-header::after { background: linear-gradi
 .mode-options .context-option { padding-bottom: 6px; }
 .mode-options #reset-recall { margin-top: 6px; }
 
+
+/* ===== Sheet headers (Lyra spec 2026-10-27, Orion): phones/tablets only — title + close on one row, close 20px from the right edge, same 16px/600 UI title and header padding in outline, reading-mode and AI sheets. ===== */
+@media (max-width: 1023px) {
+  .mobile-toc-dialog .mobile-toc-head, .mobile-mode-dialog .mobile-toc-head, .assistant-panel .assistant-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 0; margin: 0 0 4px; }
+  .mobile-toc-dialog .mobile-toc-head, .mobile-mode-dialog .mobile-toc-head { margin-right: -20px; }
+  .assistant-panel .assistant-head { padding-inline: 20px; margin: 0; }
+  .mobile-toc-dialog .mobile-toc-head h2, .mobile-mode-dialog .mobile-toc-head .mode-heading, .assistant-panel .assistant-head h2 { margin: 0; font: 600 16px/1.5 var(--font-ui); letter-spacing: 0; text-transform: none; color: var(--ink-1); }
+}
+/* 用法区 方向二「词典栏框」定稿 — Lyra 2026-10-27，参考 LDOCE/Oxford 搭配栏。追加到 styles.css 末尾，覆盖旧 .usage-band 波浪样式 */
+.usage-band { width:auto; margin: 56px 0 72px; padding: 0; background: none; position: relative; }
+.usage-band::before, .usage-band .ub-wave { display: none; content: none; }
+.article-content .usage-band h3 { margin: 0 0 14px; font: 600 13px/1.5 var(--font-ui); letter-spacing: .08em; color: #A07A45; }
+html:not([data-theme="light"]) .article-content .usage-band h3 { color: #C49A62; }
+.usage-band .collocations li { text-wrap: pretty; }
+.usage-band .collocations { font: calc(15px + var(--reading-adjustment,0px))/1.75 var(--font-ui); color: var(--ink-2); }
+.usage-band .collocations li { margin: 18px 0 0; }
+.usage-band .collocations li:first-child { margin-top: 0; }
+.usage-band .collocations li.guidance { margin-top: 4px; }
+.usage-band .collocations strong { font: 600 calc(18px + var(--reading-adjustment,0px))/1.5 var(--font-serif-en); color: var(--ink-1); }
+.section-rule::before { content: none; }
+.article-content .section-rule { padding-top: 24px; margin-bottom: 24px; }
+@media (max-width: 760px) {
+  .usage-band { margin: 48px 0 64px; }
+  .usage-band .collocations strong { font-size: calc(17px + var(--reading-adjustment,0px)); }
+}
+/* R2 圆角浅底框 */
+.usage-band { padding: 26px 28px 28px; border-radius: 22px; background: #F4EEE3; }
+html:not([data-theme="light"]) .usage-band { background: #1D1E21; }
+@media (max-width:760px){ .usage-band { padding: 22px 20px 24px; border-radius: 18px; } }
