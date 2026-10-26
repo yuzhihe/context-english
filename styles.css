@@ -667,7 +667,7 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
   width: min(304px, calc(100vw - 64px));
   max-height: calc(100dvh - 120px);
   margin: 0;
-  padding: 16px;
+  padding: 16px 6px 16px 16px;
   border: 0;
   border-radius: var(--r-popover);
   background: var(--surface-0);
@@ -1389,8 +1389,12 @@ html.header-on-tone .home-frame > .site-header::after { background: linear-gradi
 .library-dialog .library-title strong, .desktop-toc a .toc-label, .article-outline a { font-family: var(--font-ui); }
 .library-dialog button, .settings-dialog button, .mode-controls button { font-family: var(--font-ui); }
 /* Transparent hit-area extensions leave the visible controls unchanged. */
-.theme-toggle, .mode-options .context-button, .mode-options #reset-recall { position: relative; }
+.theme-toggle, .mode-options .context-button, .mode-options #reset-recall, .font-size-control button { position: relative; }
 .theme-toggle::after { content: ""; position: absolute; inset: -9px 0; border-radius: inherit; }
+.font-size-control button::after { content: ""; position: absolute; inset: -7px 0; border-radius: inherit; }
+.font-size-control button:first-child::after { left: -10px; }
+.font-size-control button:last-child::after { right: -10px; }
+.settings-dialog .settings-sheet { padding-right: 10px; }
 .mode-options .context-button::after { content: ""; position: absolute; inset: -6px 0; border-radius: inherit; }
 .mode-options #reset-recall::after { content: ""; position: absolute; inset: -2px 0; border-radius: inherit; }
 .context-segments { column-gap: 4px; }

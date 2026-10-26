@@ -18,7 +18,7 @@ The static check verifies identical shared markup across 23 articles, unchanged 
 
 The upstream snapshot does not contain the `tests-dev/static-check.js` referenced by `CLAUDE.md`; `checks/frontend-review-v2-static.cjs` provides the targeted replacement. The full upstream QA suite was not run. Real mobile keyboard behavior, physical touch gestures and production backend behavior require separate acceptance testing.
 
-Issue 23 exception approved by the owner: A− / A / A+ retain their existing spacing and visual size; their hit areas are not expanded in this revision. Other setting hit-area extensions are transparent. Content titles keep their serif fonts; navigation/controls use the UI font, and brand fonts remain unchanged.
+Issue 23: A− / A / A+ retain their existing spacing and visual size; their hit areas are now transparently extended to at least 44×44 (the middle button A flanked between them is exempt in width; adjacent buttons do not overlap). Other setting hit-area extensions are transparent. Content titles keep their serif fonts; navigation/controls use the UI font, and brand fonts remain unchanged.
 
 Precise usage-block/mode anchors are kept in account-scoped localStorage, separate from the existing cloud `{part, paragraph, updatedAt}` contract. The cloud payload remains backward compatible. The four display preferences remain local; revealed exercise answers stay in memory for the current page visit.
 
