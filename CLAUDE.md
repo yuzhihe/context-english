@@ -6,7 +6,7 @@ Spec: tests-dev/BRIEF.md (hard rules + step 5 "Redesign" items). Do the task you
 - NEVER use the Read tool on .png/.jpg/any image — the API rejects the run. Verify with DOM, computed-style and bounding-box assertions.
 - Never run commands that wait for stdin (no interactive prompts, no `cat` without file, no pagers; use `git --no-pager`).
 - No git commit/tag/push, no deploy, no AWS, no network except localhost.
-- Tests: serve root `python3 -m http.server 8811` in background (reuse if already up), then
+- Tests (OLD rule, superseded by 'Testing rule' below): serve root `python3 -m http.server 8811` in background (reuse if already up), then
   `NODE_PATH=/tmp/pw/node_modules node tests-dev/qa.js` and `node tests-dev/static-check.js`. Keep ALL existing checks passing.
 - Same markup edit across 23 article pages → small python script, verify every file changed.
 - Don't change network/API calls, runtime-config.js, backend URLs, or ids/JS hooks other code depends on (adding classes is OK).
@@ -34,3 +34,8 @@ Spec: tests-dev/BRIEF.md (hard rules + step 5 "Redesign" items). Do the task you
 - Mobile theme-toggle placement is PENDING the owner's decision: build option A (mobile: only in settings popover; desktop ≥1024: header button). Gate it with ONE CSS rule/class (e.g. `.theme-btn` hidden ≤1023px) commented `/* MOBILE-THEME-OPTION: A */` so it is a one-line switch.
 - Breakpoint: desktop ≥1024px, mobile ≤1023px.
 - Do only the task you're given; don't re-audit earlier tasks. Add qa.js checks only for items in your task.
+
+## Testing rule (owner, 2026-10-26 19:18) — overrides anything above
+- Within a task: make ALL the edits first. Do NOT run tests after each edit.
+- At the end of the task run ONE targeted check covering only the changed areas: a small focused Playwright script in /tmp (NODE_PATH=/tmp/pw/node_modules, server on :8811), wrapped in `timeout 120`. Plus `node tests-dev/static-check.js`.
+- NEVER run the full tests-dev/qa.js inside a task. You may ADD checks to qa.js for your items, but don't run it; Orion runs the full suite once at the end.

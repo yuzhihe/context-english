@@ -312,7 +312,7 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
       window.clearTimeout(dialog._closeTimer);
       dialog.classList.remove("closing");
       opener = button;
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) { closeWord(); dialog.showModal(); }
       buttons.forEach(b => b.setAttribute("aria-expanded", String(b === button)));
       if (dialog.open && getComputedStyle(dialog).animationName === "none") void dialog.offsetWidth;
       dialog.querySelector("[autofocus], .mode-heading")?.focus({ preventScroll: true });
@@ -418,12 +418,15 @@ function playWord(word) {
 }
 speakButton?.addEventListener("click", () => playWord(activeWord));
 
-let wordHoverTimer = 0, wordPinned = false, wordCloseTimer = 0;
+let wordHoverTimer = 0, wordPinned = false, wordCloseTimer = 0, wordLeaveTimer = 0;
+let wordOpenScrollY = 0;
 const HOVER_DELAY = 300;
+const LEAVE_DELAY = 200;
 
 function closeWord(restoreFocus = false, immediate = false) {
   if (!wordPopover?.open || wordPopover.classList.contains("closing")) return;
   window.clearTimeout(wordHoverTimer);
+  window.clearTimeout(wordLeaveTimer);
   spokenAudio.pause();
   const word = activeWord;
   const finish = () => {
@@ -489,12 +492,16 @@ function openWord(word, { pin = false, focus = false } = {}) {
   if (!wordPopover) return;
   window.clearTimeout(wordHoverTimer);
   window.clearTimeout(wordCloseTimer);
-  if (activeWord && activeWord !== word) { activeWord.classList.remove("is-word-active"); activeWord.setAttribute("aria-expanded", "false"); }
+  window.clearTimeout(wordLeaveTimer);
+  const sameWord = activeWord === word;
+  if (activeWord && !sameWord) { activeWord.classList.remove("is-word-active"); activeWord.setAttribute("aria-expanded", "false"); }
   // Re-opening mid-close: drop the exit class and restart the enter cleanly.
   const wasClosing = wordPopover.classList.contains("closing");
   wordPopover.classList.remove("closing");
   activeWord = word;
-  wordPinned = wordPinned || pin;
+  // A clicked card stays pinned; an already-pinned card keeps its pin across hover moves.
+  wordPinned = pin || wordPinned;
+  wordOpenScrollY = window.scrollY;
   word.classList.add("is-word-active");
   word.setAttribute("aria-expanded", "true");
   word.setAttribute("aria-controls", "word-popover");
@@ -506,19 +513,30 @@ function openWord(word, { pin = false, focus = false } = {}) {
   positionWordPopover();
 }
 
+// Desktop hover cards close once the pointer has left both the word and the card for 200ms.
+// Re-entering cancels the pending close. Click-pinned cards ignore pointer movement.
+function scheduleWordLeaveClose() {
+  if (wordPinned) return;
+  window.clearTimeout(wordLeaveTimer);
+  window.clearTimeout(wordHoverTimer);
+  wordLeaveTimer = window.setTimeout(() => {
+    if (!wordPinned && !wordPopover?.matches(":hover")) closeWord();
+  }, LEAVE_DELAY);
+}
+
 document.querySelectorAll(".vocab").forEach((word) => {
   word.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "touch" || event.pointerType === "pen" || !mouseLookup.matches) return;
     window.clearTimeout(wordHoverTimer);
+    window.clearTimeout(wordLeaveTimer);
     if (activeWord === word && wordPopover?.open) return;
     wordHoverTimer = window.setTimeout(() => openWord(word), HOVER_DELAY);
   });
   word.addEventListener("pointerleave", (event) => {
     if (event.pointerType === "touch" || event.pointerType === "pen" || !mouseLookup.matches) return;
     window.clearTimeout(wordHoverTimer);
-    if (wordPinned) return;
-    // Let the pointer travel into the card before closing.
-    wordHoverTimer = window.setTimeout(() => { if (!wordPinned && !wordPopover?.matches(":hover")) closeWord(); }, 120);
+    if (activeWord !== word || !wordPopover?.open) return;
+    scheduleWordLeaveClose();
   });
   word.addEventListener("click", (event) => {
     if (!wordPopover) return;
@@ -533,28 +551,31 @@ document.querySelectorAll(".vocab").forEach((word) => {
 wordPopover?.addEventListener("pointerenter", () => {
   if (!mouseLookup.matches) return;
   window.clearTimeout(wordHoverTimer);
+  window.clearTimeout(wordLeaveTimer);
 });
 wordPopover?.addEventListener("pointerleave", (event) => {
   if (!mouseLookup.matches || event.pointerType === "touch") return;
-  if (!wordPinned) closeWord();
+  scheduleWordLeaveClose();
 });
 document.querySelector(".popover-close")?.addEventListener("click", () => closeWord(true));
 // Other scripts (reading-modes.js) close the card through this instead of the hidden button.
 window.closeWordPopover = closeWord;
 document.addEventListener("click", (event) => {
-  if (wordPopover?.open && !wordPopover.contains(event.target) && !event.target.closest(".vocab")) {
-    closeWord();
-    event.preventDefault();
-    event.stopImmediatePropagation();
-  }
+  if (wordPopover?.open && !wordPopover.contains(event.target) && !event.target.closest(".vocab")) closeWord();
 }, true);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && wordPopover?.open) { event.preventDefault(); closeWord(true); }
 });
-window.addEventListener("scroll", () => closeWord(), { passive: true });
+// Survive small scrolls by following the word; more than a viewport since opening, close.
+function wordScrollGuard() {
+  if (!wordPopover?.open) return;
+  if (Math.abs(window.scrollY - wordOpenScrollY) > window.innerHeight) closeWord();
+  else positionWordPopover();
+}
+window.addEventListener("scroll", wordScrollGuard, { passive: true });
 window.addEventListener("resize", () => closeWord(), { passive: true });
 window.visualViewport?.addEventListener("resize", () => closeWord(), { passive: true });
-window.visualViewport?.addEventListener("scroll", () => closeWord(), { passive: true });
+window.visualViewport?.addEventListener("scroll", wordScrollGuard, { passive: true });
 
 function updateScroll() {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;

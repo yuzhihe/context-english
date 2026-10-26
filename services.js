@@ -243,6 +243,8 @@
   }
   function openChat(trigger) {
     if (!assistant) return;
+    // The word card never stacks over the AI panel.
+    window.closeWordPopover?.(false, true);
     if (!aiBusy && chatExpiresAt && chatExpiresAt <= Date.now()) { restoredOwner = null; restoreChat(); }
     assistantOpener = trigger || $('.assistant-open');
     const anchor = currentParagraph(), top = anchor?.getBoundingClientRect().top;
