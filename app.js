@@ -34,28 +34,20 @@ if (sentenceFilter) {
   const searchable = entries.map(entry => entry.textContent.normalize("NFKC").toLocaleLowerCase());
   const count = document.querySelector("#sentence-count");
   const empty = document.querySelector("#sentence-empty");
-  const chips = [...document.querySelectorAll(".act-chip")];
-  let act = "all";
   const filterSentences = () => {
     const query = sentenceFilter.value.normalize("NFKC").trim().toLocaleLowerCase();
     let visible = 0;
-    const acts = new Set();
     entries.forEach((entry, index) => {
-      const matches = (act === "all" || entry.dataset.act === act) && (!query || searchable[index].includes(query));
+      const matches = !query || searchable[index].includes(query);
       entry.hidden = !matches;
-      if (matches) { visible += 1; acts.add(entry.dataset.act); }
+      if (matches) visible += 1;
     });
-    count.textContent = `${visible} 句 · 来自 ${acts.size} 幕`;
+    count.textContent = `${visible} 句`;
     empty.hidden = visible > 0;
     const clearButton = document.querySelector(".search-clear");
     if (clearButton) clearButton.hidden = !sentenceFilter.value;
   };
   sentenceFilter.addEventListener("input", filterSentences);
-  chips.forEach(chip => chip.addEventListener("click", () => {
-    act = chip.dataset.act;
-    chips.forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
-    filterSentences();
-  }));
   window.addEventListener("pageshow", filterSentences);
   filterSentences();
   // Custom round clear button replacing the native search cancel affordance.
