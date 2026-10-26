@@ -293,7 +293,7 @@
       chatCloseTimer = setTimeout(once, (Number.isFinite(ms) ? ms : 0) + 80);
     }
   }
-  function setContext(paragraph, selection, range) {
+  function setContext(paragraph, selection, range, fullRange) {
     const section = paragraph.closest('.part-section');
     const panel=paragraph.closest('.mode-panel');
     const mode=paragraph.hasAttribute('data-study-block')?'study':panel.dataset.panel==='recall'?(panel.classList.contains('weave-story')?'weave':'english'):panel.dataset.panel;
@@ -310,7 +310,7 @@
     let start=range?offsetAt(range.startContainer,range.startOffset,false):0,end=range?offsetAt(range.endContainer,range.endOffset,true):fullText.length;
     while(start<end&&/\s/.test(fullText[start]))start++;
     while(end>start&&/\s/.test(fullText[end-1]))end--;
-    context = { id:++referenceId, article: article.dataset.article, part: section.id, paragraph: Number(mode==='study'?paragraph.dataset.studyBlock:paragraph.dataset.paragraph), selection: selection.trim().slice(0,1500), sourceSelection:fullText.slice(start,end), reference:{mode,start,end}, element: paragraph, range: range?.cloneRange() };
+    context = { id:++referenceId, article: article.dataset.article, part: section.id, paragraph: Number(mode==='study'?paragraph.dataset.studyBlock:paragraph.dataset.paragraph), selection: selection.trim().slice(0,1500), sourceSelection:fullRange?selection.trim().slice(0,1500):fullText.slice(start,end), ...(fullRange?{}:{reference:{mode,start,end}}), element: paragraph, range: (fullRange||range)?.cloneRange() };
     $('.context-return').setAttribute('aria-label', `回到第 ${context.part.replace('part-', '')} 节选中原文：${context.selection}`);
     $('.context-return').title = context.selection;
     $('.context-quote').textContent = context.selection; $('.chat-reference').hidden = false;
@@ -502,26 +502,62 @@
   document.addEventListener('pointermove', event => {
     if (!wordDrag || !event.buttons || Math.hypot(event.clientX-wordDrag.x,event.clientY-wordDrag.y)<6) return;
     const focus = caretAt(event.clientX,event.clientY);
-    if (!focus || !wordDrag.paragraph?.contains(focus.node)) return;
+    if (!focus || !(articleBody || wordDrag.paragraph)?.contains(focus.node)) return;
     event.preventDefault(); window.getSelection()?.setBaseAndExtent(wordDrag.anchor.node,wordDrag.anchor.offset,focus.node,focus.offset);
   });
   document.addEventListener('pointerup', () => wordDrag = null);
   document.addEventListener('pointercancel', () => wordDrag = null);
+  // CE-22: any selection inside the article body (one line, several lines, across vocab words or
+  // paragraphs) gets the 问 AI button. Parts outside the body are trimmed off; the AI gets the full text.
+  const articleBody = article?.querySelector('.article-content');
+  const readable = '.mode-panel:not([hidden]) p[data-paragraph], [data-study-block]';
+  const shown = node => node.getClientRects().length > 0;
   document.addEventListener('selectionchange', () => {
     const selection = window.getSelection();
-    if (!article || !selection?.rangeCount || selection.isCollapsed || account.open) { selectionButton.hidden = true; return; }
-    const range = selection.getRangeAt(0), element = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
-    const paragraph = element?.closest('.mode-panel:not([hidden]) p[data-paragraph], [data-study-block]');
-    if (!paragraph || !paragraph.contains(range.endContainer) || !selection.toString().trim() || selection.toString().length > 1500) { selectionButton.hidden = true; return; }
-    selectionContext = { paragraph, text: selection.toString(), range: range.cloneRange() };
-    if (assistant && !assistant.hidden) { setContext(paragraph,selectionContext.text,range); selectionButton.hidden = true; return; }
-    const rect = range.getBoundingClientRect(); selectionButton.hidden = false;
-    const width=selectionButton.offsetWidth;
+    if (!article || !articleBody || !selection?.rangeCount || selection.isCollapsed || account.open) { selectionButton.hidden = true; return; }
+    const range = selection.getRangeAt(0);
+    const startIn = articleBody.contains(range.startContainer), endIn = articleBody.contains(range.endContainer);
+    if (!startIn && !endIn && !range.intersectsNode(articleBody)) { selectionButton.hidden = true; return; }
+    if (!startIn || !endIn) {
+      // Trim to the body; the trimmed selection fires selectionchange again and is handled below.
+      const trimmed = range.cloneRange();
+      if (!startIn) trimmed.setStart(articleBody, 0);
+      if (!endIn) trimmed.setEnd(articleBody, articleBody.childNodes.length);
+      if (trimmed.collapsed) { selectionButton.hidden = true; return; }
+      selection.removeAllRanges(); selection.addRange(trimmed); return;
+    }
+    const text = selection.toString();
+    const paragraphs = [...articleBody.querySelectorAll(readable)].filter(node => shown(node) && range.intersectsNode(node) && node.textContent.trim());
+    if (!paragraphs.length || !text.trim() || text.length > 1500) { selectionButton.hidden = true; return; }
+    const paragraph = paragraphs[0];
+    let single = null;
+    if (paragraphs.length === 1) {
+      // Same paragraph: keep the exact-position reference, clamped to that paragraph.
+      single = range.cloneRange();
+      if (!paragraph.contains(single.startContainer)) single.setStart(paragraph, 0);
+      if (!paragraph.contains(single.endContainer)) single.setEnd(paragraph, paragraph.childNodes.length);
+    }
+    selectionContext = { paragraph, text, range: single, fullRange: range.cloneRange(), multi: paragraphs.length > 1 };
+    if (assistant && !assistant.hidden) { applySelectionContext(selectionContext); selectionButton.hidden = true; return; }
+    // Anchor under the end of the selection's last line (last client rect), kept inside the viewport.
+    const rects = [...range.getClientRects()].filter(rect => rect.width > 0 && rect.height > 0);
+    const rect = rects[rects.length - 1] || range.getBoundingClientRect();
+    selectionButton.hidden = false;
+    const width = selectionButton.offsetWidth, height = selectionButton.offsetHeight || 36;
+    const coarse = matchMedia('(pointer: coarse)').matches;
     selectionButton.style.left = `${Math.max(8, Math.min(innerWidth - width - 8, rect.right - width))}px`;
-    selectionButton.style.top = `${Math.max(76, Math.min(innerHeight - 44, rect.bottom + 8))}px`;
+    // Phones: drop a little lower so the system copy menu (drawn above/at the selection) does not cover it.
+    const dock = document.querySelector('.reader-tools'); const dockTop = dock && dock.getClientRects().length ? dock.getBoundingClientRect().top : innerHeight;
+    selectionButton.style.top = `${Math.max(76, Math.min(Math.min(innerHeight, dockTop) - height - 8, rect.bottom + (coarse ? 16 : 8)))}px`;
   });
+  function applySelectionContext(sel) {
+    if (!sel.multi) { setContext(sel.paragraph, sel.text, sel.range); return; }
+    // Across paragraphs: the server's exact-position reference is single-paragraph only, so send the full
+    // selected text without a reference; the start paragraph supplies the part/paragraph position.
+    setContext(sel.paragraph, sel.text, null, sel.fullRange);
+  }
   selectionButton.addEventListener('pointerdown', event => event.preventDefault());
-  selectionButton.addEventListener('click', () => { if (!selectionContext) return; setContext(selectionContext.paragraph,selectionContext.text,selectionContext.range); selectionButton.hidden = true; openChat(); });
+  selectionButton.addEventListener('click', () => { if (!selectionContext) return; applySelectionContext(selectionContext); selectionButton.hidden = true; openChat(); });
   window.addEventListener('scroll', () => selectionButton.hidden = true, { passive: true });
   async function restoreSession() {
     const initialToken = token;
