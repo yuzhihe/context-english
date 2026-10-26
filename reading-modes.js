@@ -6,13 +6,19 @@
   const desktop=window.matchMedia('(min-width: 1024px)');
   function placeControls(){
     const wasOpen=modeDialog.open;
-    if(wasOpen)modeDialog.close();
-    (desktop.matches?desktopHost:modeDialog.querySelector('.mobile-mode-sheet')).append(controls);
-    if(wasOpen&&desktop.matches)controls.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    const move=()=>{
+      (desktop.matches?desktopHost:modeDialog.querySelector('.mobile-mode-sheet')).append(controls);
+      if(wasOpen&&desktop.matches)controls.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    };
+    if(wasOpen){modeDialog.addEventListener('close',move,{once:true});window.closeOverlay(modeDialog);}else move();
   }
   placeControls();desktop.addEventListener('change',placeControls);
   let mode='weave';
-  let recallContext='weave';
+  const prefKey='context-reading-display-v1';
+  let savedPrefs={};
+  try { savedPrefs=JSON.parse(localStorage.getItem(prefKey))||{}; } catch {}
+  let recallContext=['weave','english'].includes(savedPrefs.context)?savedPrefs.context:'weave';
+  const persistDisplay=()=>{try{localStorage.setItem(prefKey,JSON.stringify({translation:isEnabled($('#show-translation')),hints:isEnabled($('#show-hints')),context:recallContext}));}catch{}};
   const contextButtons=[...controls.querySelectorAll('[data-recall-context]')];
   const isEnabled=button=>button.getAttribute('aria-checked')==='true';
   const toggleOption=button=>{
@@ -20,7 +26,44 @@
     button.setAttribute('aria-checked',String(enabled));
     return enabled;
   };
+  $('#show-translation').setAttribute('aria-checked',String(savedPrefs.translation!==false));
+  document.body.classList.toggle('english-only',savedPrefs.translation===false);
+  $('#show-hints').setAttribute('aria-checked',String(savedPrefs.hints!==false));
+  contextButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.recallContext===recallContext)));
+  // Revealed answers intentionally remain in memory for this page visit only.
   const revealed=new Set();
+  const visiblePanel=section=>section.querySelector('[data-panel]:not([hidden])');
+  const paragraphs=panel=>[...panel.querySelectorAll(':scope > p:not(.translation)')];
+  const sourceMode=panel=>panel.dataset.panel==='recall'?recallContext:panel.dataset.panel;
+  function capturePosition(){
+    const line=Math.max(96,$('.site-header').getBoundingClientRect().bottom+24);
+    const section=sections.filter(node=>node.getBoundingClientRect().top<=line+4).at(-1)||sections[0];
+    const panel=visiblePanel(section), ps=paragraphs(panel);
+    let chosen={part:section.id,paragraph:0,mode:sourceMode(panel)};
+    const nodes=[...ps,...section.querySelectorAll('[data-study-block]')];
+    for(const node of nodes){
+      if(!node.getClientRects().length||node.getBoundingClientRect().top>line+4)continue;
+      chosen={part:section.id,paragraph:node.hasAttribute('data-study-block')?Math.max(0,ps.length-1):ps.indexOf(node),mode:sourceMode(panel),...(node.hasAttribute('data-study-block')?{studyBlock:Number(node.dataset.studyBlock)}:{})};
+    }
+    return chosen;
+  }
+  function resolvePosition(position){
+    const section=document.getElementById(position?.part);if(!section||!sections.includes(section))return null;
+    if(Number.isInteger(position.studyBlock))return section.querySelector(`[data-study-block="${position.studyBlock}"]`)||section;
+    const target=visiblePanel(section), targetParagraphs=paragraphs(target), index=Number(position.paragraph);
+    if(!Number.isInteger(index)||index<0||!targetParagraphs[index])return section;
+    if(position.mode&&position.mode!==sourceMode(target)){
+      const source=section.querySelector(`[data-panel="${position.mode==='english'?'english':'weave'}"]`), sourceParagraphs=paragraphs(source);
+      if(sourceParagraphs.length!==targetParagraphs.length){
+        const signature=node=>[...node?.querySelectorAll('[data-term]')||[]].map(w=>w.dataset.term.toLowerCase()).sort().join('|');
+        const key=signature(sourceParagraphs[index]);
+        const corresponding=key&&targetParagraphs.find(node=>signature(node)===key);
+        return corresponding||section;
+      }
+    }
+    return targetParagraphs[index];
+  }
+  window.readerPosition={capture:capturePosition,resolve:resolvePosition};
   function renderRecall(){
     const context=recallContext;
     sections.forEach((section,index)=>{
@@ -44,12 +87,8 @@
   }
   function switchMode(next,initial=false){
     if(next===mode&&!initial)return;
-    const readingLine=$('.site-header').getBoundingClientRect().bottom+20;
-    let anchor=sections[0],paragraphIndex=0;
-    // Fragment alignment can land a fraction of a pixel below the reading line.
-    for(const section of sections)if(section.getBoundingClientRect().top<=readingLine+4)anchor=section;
-    const oldPanel=anchor.querySelector(`[data-panel="${mode}"]`);
-    [...oldPanel.querySelectorAll(':scope > p:not(.translation)')].forEach((p,i)=>{if(p.getBoundingClientRect().top<=readingLine)paragraphIndex=i;});
+    const readingLine=$('.site-header').getBoundingClientRect().bottom+24;
+    const position=capturePosition();
     const below=window.scrollY>$('.article-hero').offsetHeight;
     mode=next;document.body.dataset.readingMode=mode;
     const names={weave:['三明治','三明治阅读'],english:['英文','英文阅读'],recall:['回忆','回忆练习']};
@@ -61,19 +100,20 @@
     if(mode==='recall')renderRecall();
     if(window.closeWordPopover)window.closeWordPopover();else document.querySelector('.popover-close')?.click();
     try{localStorage.setItem('context-reading-mode',mode);}catch{}
-    if(!initial&&below){const panel=anchor.querySelector(`[data-panel="${mode}"]`);const target=panel.querySelectorAll(':scope > p:not(.translation)')[paragraphIndex]||anchor;window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-readingLine),behavior:'instant'});}
+    if(!initial&&below&&position){const target=resolvePosition(position);if(target)window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-readingLine),behavior:'instant'});}
     window.dispatchEvent(new Event('scroll'));
   }
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{switchMode(b.dataset.mode);if(modeDialog.open)modeDialog.dispatchEvent(new Event('dismiss'));});
-  $('#show-translation').onclick=()=>document.body.classList.toggle('english-only',!toggleOption($('#show-translation')));
+  $('#show-translation').onclick=()=>{document.body.classList.toggle('english-only',!toggleOption($('#show-translation')));persistDisplay();};
   contextButtons.forEach(button=>button.onclick=()=>{
     if(recallContext===button.dataset.recallContext)return;
     recallContext=button.dataset.recallContext;
     contextButtons.forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
-    revealed.clear();renderRecall();
+    revealed.clear();renderRecall();persistDisplay();
   });
-  $('#show-hints').onclick=()=>{toggleOption($('#show-hints'));renderRecall();};
+  $('#show-hints').onclick=()=>{toggleOption($('#show-hints'));renderRecall();persistDisplay();};
   $('#reset-recall').onclick=()=>{revealed.clear();renderRecall();};
   let saved='weave';try{saved=localStorage.getItem('context-reading-mode')||saved;}catch{}
   switchMode(['weave','english','recall'].includes(saved)?saved:'weave',true);
 })();
+

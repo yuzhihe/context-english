@@ -7,7 +7,7 @@
   --band: #191B1F;
   --ink-1: #ECEAE6;
   --ink-2: #A3A7AE;
-  --ink-3: #757A82;
+  --ink-3: #8A8F98;
   --accent: #9DAAC6;
   --vocab: #8C7A5A;
   --danger: #D88A82;
@@ -119,7 +119,7 @@ html[data-theme="light"] {
   --band: #EEE9E0;
   --ink-1: #1F2430;
   --ink-2: #5E6470;
-  --ink-3: #8A8F98;
+  --ink-3: #676C75;
   --accent: #4E5D7A;
   --vocab: #B9A27A;
   --danger: #B4534A;
@@ -981,7 +981,7 @@ html[data-input="pointer"] .mode-controls button:focus-visible { box-shadow: non
 
 /* Drag-to-dismiss drawers (see bindDrawerSwipe in app.js). */
 @media (max-width: 1199px) { .library-dialog { touch-action: pan-y pinch-zoom; } }
-@media (max-width: 899px) { .assistant-panel { touch-action: pan-y pinch-zoom; } }
+@media (max-width: 1023px) { .assistant-panel { touch-action: pan-y pinch-zoom; } }
 .library-dialog.is-dragging, .assistant-panel.is-dragging { will-change: translate; -webkit-user-select: none; user-select: none; }
 
 /* ===== qa-v1 logic fixes, Orion 2026-10-26 ===== */
@@ -1216,7 +1216,7 @@ dialog.library-dialog.closing, .library-dialog.closing { animation-duration: var
 .settings-dialog:not(.closing) { animation-duration: var(--dur-pop); }
 .settings-dialog.closing { animation-duration: var(--dur-1); }
 @keyframes ai-desk-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .assistant-panel:not(.closing) { animation: ai-desk-in var(--dur-2) var(--ease-out) both; }
   .assistant-panel.closing { animation: ai-desk-in var(--dur-2) var(--ease-out) reverse both; }
 }
@@ -1380,3 +1380,21 @@ html.header-on-tone .home-frame > .site-header::after { background: linear-gradi
 .sentence-entry { display: block; padding: 12px 0; }
 @media (hover: hover) { .sentence-entry:hover { background: transparent; } }
 .sentence-entry .sentence-number { display: block; margin: 0 0 6px; padding: 0; font: 500 12px/1.4 var(--font-ui); font-variant-numeric: tabular-nums; letter-spacing: 0; color: var(--ink-3); }
+
+/* Review v2: shared sheet gestures and navigation typography. Usage bands stay unchanged. */
+.mobile-mode-dialog .mobile-toc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mobile-mode-dialog .mobile-toc-head .mode-heading { margin: 0; }
+.desktop-modes .mode-controls .ov-close { display: none; }
+.mobile-toc-dialog, .mobile-mode-dialog { touch-action: pan-y pinch-zoom; }
+.mobile-toc-dialog.is-dragging, .mobile-mode-dialog.is-dragging { will-change: translate; user-select: none; }
+.library-dialog .library-title strong, .desktop-toc a .toc-label, .article-outline a { font-family: var(--font-ui); }
+.library-dialog button, .settings-dialog button, .mode-controls button { font-family: var(--font-ui); }
+/* Transparent hit-area extensions leave the visible controls unchanged. */
+.theme-toggle, .mode-options .context-button, .mode-options #reset-recall { position: relative; }
+.theme-toggle::after { content: ""; position: absolute; inset: -9px 0; border-radius: inherit; }
+.mode-options .context-button::after { content: ""; position: absolute; inset: -6px 0; border-radius: inherit; }
+.mode-options #reset-recall::after { content: ""; position: absolute; inset: -2px 0; border-radius: inherit; }
+.context-segments { column-gap: 4px; }
+.mode-options .context-option { padding-bottom: 6px; }
+.mode-options #reset-recall { margin-top: 6px; }
+

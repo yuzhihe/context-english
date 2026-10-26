@@ -75,11 +75,11 @@ if (storedTheme === "light" || storedTheme === "dark") {
 
 // The header button's label and tooltip name the theme the click switches to.
 const syncThemeLabel = () => {
-  if (!themeButton) return;
   const label = root.dataset.theme === "dark" ? "切换到浅色模式" : "切换到深色模式";
-  themeButton.setAttribute("aria-label", label);
-  themeButton.dataset.tooltip = label;
-  themeButton.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+  themeButton?.setAttribute("aria-label", label);
+  if (themeButton) themeButton.dataset.tooltip = label;
+  themeButton?.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+  themeButtons.forEach(button => { button.setAttribute("role", "switch"); button.setAttribute("aria-checked", String(root.dataset.theme === "dark")); });
 };
 syncThemeLabel();
 
@@ -92,6 +92,8 @@ const applyTheme = (next) => {
   }
   syncThemeLabel();
 };
+
+window.applyReaderTheme = applyTheme;
 
 const toggleTheme = (event) => {
   const button = event.currentTarget;
@@ -188,7 +190,7 @@ function bindDrawerSwipe(panel, direction, close, enabled) {
     if (selected?.toString().trim() && panel.contains(selected.anchorNode)) { gesture = null; return; }
     clearDrag();
     const touch = event.touches[0];
-    if (vertical) { const top = panel.getBoundingClientRect().top; const log = event.target.closest(".chat-scroll"); if (touch.clientY - top > 72 && (!log || log.scrollTop > 0)) { gesture = null; return; } }
+    if (vertical && (!event.target.closest(".ov-handle, .grab, .mobile-toc-head, .assistant-head") || event.target.closest("button, a"))) { gesture = null; return; }
     gesture = { x: touch.clientX, y: touch.clientY, id: touch.identifier, horizontal: false, vertical: false, dragging: false, originX: 0, width: 0, lastX: P(touch), lastT: event.timeStamp, velocity: 0 };
   }, { passive: true });
   panel.addEventListener("touchmove", event => {
@@ -342,6 +344,7 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
     });
   });
   if (dialog === libraryDialog) bindDrawerSwipe(dialog, -1, close, () => innerWidth < 1024 && dialog.open);
+  if (dialog.matches(".mobile-toc-dialog, .mobile-mode-dialog")) bindDrawerSwipe(dialog, "down", close, () => innerWidth < 1024 && dialog.open);
   dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
   dialog.addEventListener("dismiss", () => close());
   dialog.addEventListener("click", event => {
@@ -390,7 +393,7 @@ bindSettingsPopover(settingsDialog, ".settings-open");
 bindReaderDialog(mobileTocDialog, ".mobile-toc-open", true);
 bindReaderDialog(document.querySelector(".mobile-mode-dialog"), ".mobile-mode-open");
 window.matchMedia("(min-width: 1024px)").addEventListener("change", event => {
-  if (event.matches && mobileTocDialog?.open) mobileTocDialog.close();
+  if (event.matches && mobileTocDialog?.open) closeOverlay(mobileTocDialog);
 });
 
 function jumpToPart(link) {
@@ -442,7 +445,7 @@ function playWord(word) {
 speakButton?.addEventListener("click", () => playWord(activeWord));
 
 let wordHoverTimer = 0, wordPinned = false, wordCloseTimer = 0, wordLeaveTimer = 0;
-let wordOpenScrollY = 0;
+let wordOpenScrollY = 0, cancelWordExit = null;
 const HOVER_DELAY = 300;
 const LEAVE_DELAY = 200;
 
@@ -455,6 +458,7 @@ function closeWord(restoreFocus = false, immediate = false) {
   const finish = () => {
     window.clearTimeout(wordCloseTimer);
     wordPopover.removeEventListener("animationend", onEnd);
+    cancelWordExit = null;
     wordPopover.classList.remove("closing");
     if (wordPopover.open) wordPopover.close();
     word?.classList.remove("is-word-active");
@@ -465,6 +469,7 @@ function closeWord(restoreFocus = false, immediate = false) {
   };
   const onEnd = (event) => { if (event.target === wordPopover) finish(); };
   if (immediate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finish(); return; }
+  cancelWordExit = () => { window.clearTimeout(wordCloseTimer); wordPopover.removeEventListener("animationend", onEnd); cancelWordExit = null; };
   wordPopover.classList.add("closing");
   wordPopover.addEventListener("animationend", onEnd);
   wordCloseTimer = window.setTimeout(finish, overlayDuration(wordPopover) + 80);
@@ -514,6 +519,7 @@ function fillWordPopover(word) {
 function openWord(word, { pin = false, focus = false } = {}) {
   if (!wordPopover) return;
   window.clearTimeout(wordHoverTimer);
+  cancelWordExit?.();
   window.clearTimeout(wordCloseTimer);
   window.clearTimeout(wordLeaveTimer);
   const sameWord = activeWord === word;
@@ -563,7 +569,7 @@ document.querySelectorAll(".vocab").forEach((word) => {
   });
   word.addEventListener("click", (event) => {
     if (!wordPopover) return;
-    if (activeWord === word && wordPopover.open && wordPinned) { closeWord(); return; }
+    if (activeWord === word && wordPopover.open && wordPinned && !wordPopover.classList.contains("closing")) { closeWord(); return; }
     const wasClosing = wordPopover.classList.contains("closing") && activeWord === word;
     openWord(word, { pin: true });
     if (wasClosing) wordPinned = true;
@@ -642,3 +648,4 @@ window.addEventListener("scroll", updateScroll, { passive: true });
   const update = () => document.documentElement.classList.toggle("header-on-tone", window.scrollY < hero.offsetHeight - (header?.offsetHeight || 72) - hero.querySelector(".hero-wave").getBoundingClientRect().height);
   update(); window.addEventListener("scroll", update, { passive: true }); window.addEventListener("resize", update);
 })();
+

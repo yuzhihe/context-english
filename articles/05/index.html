@@ -6,7 +6,7 @@
   <meta name="description" content="学术与心理 — The Academic Struggle">
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
-  <title>Context English</title>
+  <title>The Academic Struggle · Context English</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23ffffff'/%3E%3Cpath d='M17.5 9.2a7.8 7.8 0 1 0 0 13.6' fill='none' stroke='%23111111' stroke-width='2.7' stroke-linecap='round'/%3E%3Cpath d='M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6' fill='none' stroke='%23111111' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
 </header>
     <main class="article-layout">
       <aside class="desktop-modes" aria-label="阅读方式"><div class="mode-controls">
-  <h2 class="mode-heading" tabindex="-1">阅读模式</h2>
+  <header class="mobile-toc-head"><h2 class="mode-heading" tabindex="-1" autofocus>阅读模式</h2><button class="ov-close" type="button" aria-label="关闭阅读模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <nav class="mode-list" aria-label="阅读模式">
     <button type="button" data-mode="weave" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v12a4 4 0 0 0-4-2H4zM13 8a3 3 0 0 1 3-3h4v13h-3a4 4 0 0 0-4 2"/></svg><span>三明治阅读</span></button>
     <button type="button" data-mode="english" aria-pressed="false"><span class="mode-letter" aria-hidden="true">Aa</span><span>英文阅读</span></button>
@@ -141,7 +141,7 @@
   <div class="chat-scroll"><div class="chat-empty"><div class="chat-suggestions"></div></div><div class="chat-messages" role="log" aria-label="与 AI 助手的对话" aria-live="polite" aria-relevant="additions text"></div></div>
   <footer class="chat-footer">
     <div class="assistant-gate" hidden><span class="gate-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5l1.6 4.3 4.3 1.6-4.3 1.6L11 16.3l-1.6-4.3-4.3-1.6 4.3-1.6z"/><path d="M17.5 14.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><p class="assistant-gate-text">登录后使用 AI 助手</p><p class="gate-desc">可以就正在读的这一幕提问、概括或出题自测。</p><button class="btn btn-primary btn-lg assistant-login" type="button">登录</button></div>
-    <div class="chat-reference" hidden><button class="context-return" type="button" aria-label="回到选中原文"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7V4h3M13 4h3v3M16 13v3h-3M7 16H4v-3M7 8h6M7 11h4"/></svg><span class="context-quote"></span></button><button class="context-clear" type="button" aria-label="移除引用">×</button></div>
+    <div class="chat-reference" hidden><button class="context-return" type="button" aria-label="回到选中原文"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7V4h3M13 4h3v3M16 13v3h-3M7 16H4v-3M7 8h6M7 11h4"/></svg><span class="context-quote"></span></button><button class="context-clear" type="button" aria-label="清除引用">× 清除</button></div>
     <p class="assistant-status" role="status" aria-live="polite"></p>
     <form class="chat-form"><label class="visually-hidden" for="assistant-question">向 AI 助手提问</label><textarea id="assistant-question" placeholder="问点什么…" rows="2" maxlength="1000"></textarea><button class="chat-send" type="submit" aria-label="发送问题"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg></button></form>
     <div class="chat-actions" aria-label="快捷提问"><button type="button" data-chat-action="summary"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5zM12 3.5v3h3M8 10h4M8 13h3"/></svg><span>概括本文</span></button><button type="button" data-chat-action="quiz"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="13" rx="2"/><path d="M7 4V2.5h6V4M7 10l2 2 4-4M7 14h5"/></svg><span>3 题自测</span></button><button type="button" data-chat-action="simpler" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h8M4 15h4M14 11l3 3-3 3M17 14h-6"/></svg><span>讲简单些</span></button></div>

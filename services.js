@@ -19,6 +19,35 @@
   let state = read('context-guest-reading', { progress: {}, preferences: null, lastArticle: null });
   let context = null, lastContext = null, referenceId = 0, conversation = [], aiBusy = false, pendingAction = null, chatCloseTimer;
   let opener = null, assistantOpener = null, aiController = null, contextVersion = 0;
+  const initialScrollY = scrollY;
+  let readingStarted = false, resumeTimer;
+  const markReading = event => {
+    if (!article || event.target.closest?.('dialog, .site-header, .reader-tools')) return;
+    if (event.type === 'keydown' && !['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)) return;
+    readingStarted = true;
+  };
+  ['wheel','touchmove','pointerdown','keydown'].forEach(type => document.addEventListener(type, markReading, { passive: true }));
+  const anchorsKey = () => `context-reading-anchors:${user?.email || 'guest'}`;
+  function precisePosition(position) {
+    const local = read(anchorsKey(), {})[article?.dataset.article];
+    return local && local.updatedAt === position.updatedAt ? local : position;
+  }
+  function jumpToSavedPosition(position) {
+    const saved = precisePosition(position);
+    const target = window.readerPosition?.resolve(saved);
+    target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  function sameReadingPosition(position) {
+    const here = window.readerPosition?.capture(), saved = precisePosition(position);
+    return here?.part === saved.part && here?.paragraph === saved.paragraph && here?.studyBlock === saved.studyBlock;
+  }
+  function offerResume(position) {
+    clearTimeout(resumeTimer); $('.resume-position')?.remove();
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'resume-position'; button.textContent = '回到上次位置';
+    button.addEventListener('click', () => { jumpToSavedPosition(position); button.remove(); clearTimeout(resumeTimer); });
+    document.body.append(button); resumeTimer = setTimeout(() => button.remove(), 4000);
+  }
   const url = new URL(location.href);
   const legacyInvite = url.searchParams.has('invite');
   const invitationEmail = url.searchParams.get('email') || '';
@@ -30,18 +59,31 @@
   }
   async function api(path, body, options = {}) {
     if (location.protocol === 'file:') throw new Error('请通过本地入口或网站地址打开，才能使用账号与 AI。');
-    const requestToken = token;
-    const response = await fetch(`${base}/api/${path}`, {
-      method: body === undefined ? 'GET' : 'POST',
-      headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store', ...options
-    });
-    const data = await response.json().catch(() => null);
-    if (!response.ok || !data) {
-      if (response.status === 401 && !['login','register'].includes(path) && token && token === requestToken) { setSession('', null); resetChat(); updateAccount(); }
-      throw new Error(data?.error || '账号服务暂时不可用，请稍后再试。');
-    }
-    return data;
+    const { signal: externalSignal, authToken = token, ...fetchOptions } = options;
+    const requestToken = authToken, controller = new AbortController();
+    let timedOut = false;
+    const onAbort = () => controller.abort();
+    if (externalSignal?.aborted) controller.abort();
+    else externalSignal?.addEventListener('abort', onAbort, { once: true });
+    const timer = setTimeout(() => { timedOut = true; controller.abort(); }, path === 'ai' ? 45000 : 15000);
+    try {
+      const response = await fetch(`${base}/api/${path}`, {
+        method: body === undefined ? 'GET' : 'POST',
+        headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...(requestToken ? { Authorization: `Bearer ${requestToken}` } : {}) },
+        body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store', ...fetchOptions, signal: controller.signal
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data) {
+        if (response.status === 401 && !['login','register'].includes(path) && token && token === requestToken) { endLocalSession(); }
+        throw new Error(data?.error || '账号服务暂时不可用，请稍后再试。');
+      }
+      return data;
+    } catch (error) {
+      if (timedOut) throw new Error(path === 'ai' ? 'AI 回复超时，请重试。' : '账号连接超时，请检查网络后重试。');
+      if (error.name === 'AbortError') throw error;
+      if (error instanceof TypeError) throw new Error(path === 'ai' ? 'AI 连接失败，请检查网络后重试。' : '账号连接失败，请检查网络后重试。');
+      throw error;
+    } finally { clearTimeout(timer); externalSignal?.removeEventListener('abort', onAbort); }
   }
   function setSession(nextToken, nextUser, remember = rememberSession, expiresAt = sessionExpiresAt) {
     token = nextToken; user = nextUser;
@@ -152,11 +194,18 @@
     } catch (error) { status('.auth-status', error.message, true); }
     finally { busy = false; $('.auth-submit').disabled = false; }
   });
-  $('.account-logout').addEventListener('click', async () => {
-    $('.account-logout').disabled = true;
-    try { await sync(); await api('logout', {}); setSession('', null); resetChat(); state = read('context-guest-reading', { progress: {}, preferences: null, lastArticle: null }); updateAccount(); window.closeOverlay(account); }
-    catch (error) { $('.account-permission').hidden = false; $('.account-permission').textContent = error.message; }
-    finally { $('.account-logout').disabled = false; }
+  function endLocalSession() {
+    clearTimeout(syncTimer); syncTimer = null; syncedVersion++;
+    setSession('', null); resetChat();
+    state = read('context-guest-reading', { progress: {}, preferences: null, lastArticle: null });
+    updateAccount();
+  }
+  $('.account-logout').addEventListener('click', () => {
+    recordPosition();
+    const previousToken = token;
+    // Revoke remotely in the background; leaving this device never waits on the network.
+    endLocalSession(); window.closeOverlay(account);
+    if (previousToken) api('logout', {}, { authToken: previousToken }).catch(() => {});
   });
   function updateAccount() {
     $('.auth-view').hidden = !!user; $('.signed-in-view').hidden = !user; account.setAttribute('aria-labelledby', user ? 'signed-account-title' : 'account-title');
@@ -169,12 +218,12 @@
   function setSyncStatus(text) { $$('.sync-status').forEach(el => el.textContent = text); }
   function applyPreferences(preferences) {
     if (!preferences) return;
-    html.dataset.theme = preferences.theme;
+    if (["light", "dark"].includes(preferences.theme)) window.applyReaderTheme(preferences.theme);
     html.dataset.readingSize = preferences.size;
     $$('[data-reading-size]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.readingSize === preferences.size)));
     try { localStorage.setItem('context-theme', preferences.theme); localStorage.setItem('context-reading-size', preferences.size); } catch {}
   }
-  async function acceptCloudState(cloud) {
+  async function acceptCloudState(cloud, initialSession = false) {
     const local = read(`context-reading:${user.email}`, { progress: {}, preferences: null, lastArticle: null });
     const merged = { progress: { ...(cloud?.progress || {}) }, preferences: cloud?.preferences || local.preferences, lastArticle: cloud?.lastArticle || local.lastArticle };
     if (local.preferences && (!merged.preferences || local.preferences.updatedAt > merged.preferences.updatedAt)) merged.preferences = local.preferences;
@@ -184,7 +233,11 @@
     applyPreferences(state.preferences); persist(); updateContinue();
     if (article && !location.hash) {
       const position = state.progress[article.dataset.article];
-      if (position) { await document.fonts.ready; const section = document.getElementById(position.part); const target = section?.querySelector(`[data-panel]:not([hidden]) [data-paragraph="${position.paragraph}"]`) || section; target?.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+      if (position) {
+        await document.fonts.ready;
+        if (initialSession && !readingStarted && Math.abs(scrollY - initialScrollY) < 8) jumpToSavedPosition(position);
+        else if (!sameReadingPosition(position)) offerResume(position);
+      }
     }
   }
   function persist() { save(user ? `context-reading:${user.email}` : 'context-guest-reading', state); }
@@ -196,6 +249,8 @@
     target.hash = progress.part;
     // A paragraph query is restored after reading mode has initialized.
     target.searchParams.set('paragraph', String(progress.paragraph));
+    const localAnchor = read(anchorsKey(), {})[id];
+    if (localAnchor?.updatedAt === progress.updatedAt && Number.isInteger(localAnchor.studyBlock)) target.searchParams.set('study', String(localAnchor.studyBlock));
     el.href = target.href; el.hidden = false;
     const small = document.createElement('small'); small.textContent = '继续阅读';
     el.append(small, `第 ${Number(id)} 篇 · Part ${progress.part.replace('part-', '')} →`);
@@ -208,15 +263,18 @@
     return found;
   }
   function recordPosition() {
-    if (!article) return; const paragraph = currentParagraph(); if (!paragraph) return;
-    const id = article.dataset.article, part = paragraph.closest('.part-section').id, index = Number(paragraph.dataset.paragraph);
-    const old = state.progress[id]; if (old?.part === part && old?.paragraph === index) return;
-    state.progress[id] = { part, paragraph: index, updatedAt: Date.now() }; state.lastArticle = id; persist(); updateContinue(); scheduleSync();
+    if (!article) return;
+    const position = window.readerPosition?.capture(); if (!position) return;
+    const id = article.dataset.article, anchors = read(anchorsKey(), {}), old = anchors[id];
+    if (old?.part === position.part && old?.paragraph === position.paragraph && old?.mode === position.mode && old?.studyBlock === position.studyBlock) return;
+    const updatedAt = Date.now(); anchors[id] = { ...position, updatedAt }; save(anchorsKey(), anchors);
+    state.progress[id] = { part: position.part, paragraph: position.paragraph, updatedAt };
+    state.lastArticle = id; persist(); updateContinue(); scheduleSync();
   }
   function scheduleSync() { if (!user) return; setSyncStatus('等待同步'); clearTimeout(syncTimer); syncTimer = setTimeout(() => { syncTimer = null; sync(); }, 1200); }
   async function sync(keepalive = false) {
-    if (!user || !token) return; const version = ++syncedVersion;
-    try { setSyncStatus('正在同步'); const result = await api('state', state, { keepalive }); if (version === syncedVersion) { const merged = result.state; for (const [id, position] of Object.entries(state.progress)) if (!merged.progress[id] || position.updatedAt > merged.progress[id].updatedAt) merged.progress[id] = position; if (state.preferences && (!merged.preferences || state.preferences.updatedAt > merged.preferences.updatedAt)) merged.preferences = state.preferences; merged.lastArticle = Object.entries(merged.progress).sort((a,b) => b[1].updatedAt - a[1].updatedAt)[0]?.[0] || null; state = merged; persist(); updateContinue(); setSyncStatus(syncTimer ? '等待同步' : '已同步'); } }
+    if (!user || !token) return; const owner = user.email, syncToken = token, version = ++syncedVersion;
+    try { setSyncStatus('正在同步'); const result = await api('state', state, { keepalive }); if (version === syncedVersion && user?.email === owner && token === syncToken) { const merged = result.state; for (const [id, position] of Object.entries(state.progress)) if (!merged.progress[id] || position.updatedAt > merged.progress[id].updatedAt) merged.progress[id] = position; if (state.preferences && (!merged.preferences || state.preferences.updatedAt > merged.preferences.updatedAt)) merged.preferences = state.preferences; merged.lastArticle = Object.entries(merged.progress).sort((a,b) => b[1].updatedAt - a[1].updatedAt)[0]?.[0] || null; state = merged; persist(); updateContinue(); setSyncStatus(syncTimer ? '等待同步' : '已同步'); } }
     catch { setSyncStatus('等待同步，联网后重试'); }
   }
   // Only font size and theme are synchronized; existing modes stay local.
@@ -226,7 +284,13 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) { recordPosition(); clearTimeout(syncTimer); sync(true); } });
   window.addEventListener('pagehide', () => { recordPosition(); clearTimeout(syncTimer); sync(true); });
   const paragraphQuery = Number(url.searchParams.get('paragraph'));
-  if (url.searchParams.has('paragraph') && location.hash && Number.isInteger(paragraphQuery)) document.fonts.ready.then(() => $(location.hash)?.querySelector(`[data-panel]:not([hidden]) [data-paragraph="${paragraphQuery}"]`)?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  if (url.searchParams.has('paragraph') && location.hash && Number.isInteger(paragraphQuery)) document.fonts.ready.then(() => {
+    if (readingStarted) return;
+    const part = document.getElementById(location.hash.slice(1));
+    const study = Number(url.searchParams.get('study'));
+    const target = url.searchParams.has('study') && Number.isInteger(study) ? part?.querySelector(`[data-study-block="${study}"]`) : part?.querySelector(`[data-panel]:not([hidden]) [data-paragraph="${paragraphQuery}"]`);
+    (target || part)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
   function clearHighlight() { window.CSS?.highlights?.delete('reader-selection'); $$('.is-ai-context').forEach(el => el.classList.remove('is-ai-context')); }
   function highlightContext() {
     clearHighlight();
@@ -239,13 +303,17 @@
     $('.assistant-gate').hidden = !!user;
     $('.assistant-gate-text').textContent = restoringSession ? '正在验证登录状态…' : sessionUnavailable ? '账号连接暂时不可用。' : '登录后使用 AI 助手';
     $('.assistant-login').hidden = restoringSession; $('.assistant-login').textContent = sessionUnavailable ? '重试' : '登录'; $('.assistant-panel')?.classList.toggle('is-guest', !user);
-    $('.chat-send').disabled = restoringSession || aiBusy || !$('#assistant-question').value.trim();
+    const send = $('.chat-send');
+    send.disabled = restoringSession || (!aiBusy && !$('#assistant-question').value.trim());
+    send.type = aiBusy ? 'button' : 'submit'; send.classList.toggle('is-stopping', aiBusy);
+    send.setAttribute('aria-label', aiBusy ? '停止回答' : '发送问题');
+    send.innerHTML = aiBusy ? '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2"/></svg><span>停止</span>' : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg>';
     $$('[data-chat-action]').forEach(button => button.disabled = restoringSession || aiBusy);
   }
   function openChat(trigger) {
     if (!assistant) return;
     // The word card never stacks over the AI panel.
-    window.closeWordPopover?.(false, true);
+    window.closeWordPopover?.();
     if (!aiBusy && chatExpiresAt && chatExpiresAt <= Date.now()) { restoredOwner = null; restoreChat(); }
     assistantOpener = trigger || $('.assistant-open');
     const anchor = currentParagraph(), top = anchor?.getBoundingClientRect().top;
@@ -258,7 +326,7 @@
     highlightContext();
     requestAnimationFrame(() => {
       if (anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top-top);
-      $(innerWidth < 900 ? '#assistant-title' : '#assistant-question').focus({preventScroll:true});
+      $(innerWidth < 1024 ? '#assistant-title' : '#assistant-question').focus({preventScroll:true});
     });
     updateGate();
   }
@@ -266,13 +334,17 @@
   // Only the compact state follows the question field's focus.
   function sizeChatViewport() {
     if (!assistant || assistant.hidden) return;
-    assistant.classList.toggle('chat-compact', innerWidth < 900 && innerHeight < 420 && document.activeElement === $('#assistant-question'));
+    const viewport = window.visualViewport;
+    const height = viewport?.height || innerHeight, top = viewport?.offsetTop || 0;
+    assistant.style.setProperty('--reader-viewport-height', `${height}px`);
+    assistant.style.setProperty('--reader-viewport-bottom', `${Math.max(0, innerHeight - top - height)}px`);
+    assistant.classList.toggle('chat-compact', innerWidth < 1024 && height < 500);
     lockChatScroll();
   }
   // QA-05: on phones the open AI panel locks the page scroll (same as the library drawer), restoring scrollY on close.
   let chatLockY = null;
   function lockChatScroll() {
-    const want = !!assistant && !assistant.hidden && innerWidth < 900;
+    const want = !!assistant && !assistant.hidden && innerWidth < 1024;
     if (want && chatLockY === null) { chatLockY = window.scrollY; html.classList.add('chat-lock'); }
     else if (!want && chatLockY !== null) unlockChatScroll();
   }
@@ -325,14 +397,15 @@
     context = { id:++referenceId, article: article.dataset.article, part: section.id, paragraph: Number(mode==='study'?paragraph.dataset.studyBlock:paragraph.dataset.paragraph), selection: selection.trim().slice(0,1500), sourceSelection:fullRange?selection.trim().slice(0,1500):fullText.slice(start,end), ...(fullRange?{}:{reference:{mode,start,end}}), element: paragraph, range: (fullRange||range)?.cloneRange() };
     $('.context-return').setAttribute('aria-label', `回到第 ${context.part.replace('part-', '')} 节选中原文：${context.selection}`);
     $('.context-return').title = context.selection;
-    $('.context-quote').textContent = context.selection; $('.chat-reference').hidden = false;
+    $('.context-quote').textContent = context.selection; $('.chat-reference').hidden = false; $('.context-return').disabled = false; $('.context-clear').hidden = false;
     highlightContext();
   }
   function clearContext() {
     context = null; clearHighlight();
     const selection=window.getSelection();
     if (selection?.rangeCount && article?.contains(selection.getRangeAt(0).startContainer)) selection.removeAllRanges();
-    if (assistant) $('.chat-reference').hidden = true;
+    lastContext = null;
+    if (assistant) { $('.chat-reference').hidden = false; $('.context-quote').textContent = '整篇文章'; $('.context-return').disabled = true; $('.context-return').removeAttribute('title'); $('.context-return').setAttribute('aria-label', '当前提问范围：整篇文章'); $('.context-clear').hidden = true; }
   }
   const chatStorage = 'context-article-chats-v1';
   const chatLifetime = 86400000;
@@ -356,6 +429,13 @@
     chatExpiresAt = cached ? cached.updatedAt + chatLifetime : 0;
     conversation = (cached?.messages || []).filter(entry => ['user','assistant'].includes(entry.role) && typeof entry.content === 'string' && entry.content.length <= 12000 && (!entry.quiz || Array.isArray(entry.quiz) && entry.quiz.length === 3 && entry.quiz.every(q => q && typeof q.question === 'string' && typeof q.explanation === 'string' && Array.isArray(q.options) && q.options.length === 4 && q.options.every(o => typeof o === 'string') && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4))).slice(-30);
     lastContext = cached?.lastContext || null;
+    if (lastContext) {
+      $('.chat-reference').hidden=false; $('.context-quote').textContent=lastContext.selection || '已选原文'; $('.context-clear').hidden=false;
+      const section=document.getElementById(lastContext.part);
+      const panel=lastContext.reference?.mode==='study'?section:section?.querySelector(`[data-panel="${lastContext.reference?.mode==='english'?'english':'weave'}"]`);
+      const element=panel?.querySelector(lastContext.reference?.mode==='study'?`[data-study-block="${lastContext.paragraph}"]`:`[data-paragraph="${lastContext.paragraph}"]`);
+      context={...lastContext,element}; $('.context-return').disabled=!element;
+    } else clearContext();
     $('.chat-messages').replaceChildren(); $('.chat-empty').hidden = conversation.length > 0;
     for (const entry of conversation) {
       if (entry.inline) continue;
@@ -457,7 +537,7 @@
     const userNode=addMessage('user',label,quote);
     if(action.wholeArticle||action.quiz)lastContext=null;
     else if(scope)lastContext={part:scope.part,paragraph:scope.paragraph,selection:scope.sourceSelection||scope.selection,reference:scope.reference};
-    if(context && context.id===scope?.id)clearContext();
+    // Keep the scope chip visible through this answer and subsequent questions.
     const pending=addMessage('assistant',''); pending.setAttribute('aria-label','正在回答'); const dots=document.createElement('span'); dots.className='chat-pending'; dots.innerHTML='<i></i><i></i><i></i>'; pending.append(dots);
     aiBusy=true; updateGate(); $('#assistant-question').value=''; status('.assistant-status',''); aiController=new AbortController(); const version=contextVersion;
     try {
@@ -469,18 +549,20 @@
       conversation = conversation.slice(-30); persistChat();
       $('[data-chat-action="simpler"]').hidden=false;
     } catch(error) {
-      if(error.name==='AbortError'||version!==contextVersion) return;
+      if(version!==contextVersion) return;
+      if(error.name==='AbortError'){ pending.removeAttribute('aria-label'); renderReply(pending,'已停止回答。'); return; }
       pending.removeAttribute('aria-label'); pending.classList.add('is-error'); renderReply(pending,error.message);
       const retry=document.createElement('button'); retry.type='button'; retry.className='chat-retry'; retry.textContent='重试'; retry.onclick=()=>{ userNode.remove(); pending.remove(); sendMessage({...action,scope}); }; pending.append(retry);
     } finally { if(version===contextVersion) { aiBusy=false; updateGate(); scrollChat(userNode); } }
   }
   if(assistant) {
-    window.bindDrawerSwipe?.(assistant, "down", closeChat, () => innerWidth < 900 && !assistant.hidden);
+    window.bindDrawerSwipe?.(assistant, "down", closeChat, () => innerWidth < 1024 && !assistant.hidden);
     $$('.assistant-open').forEach(button => button.addEventListener('click',event=>openChat(event.currentTarget)));
     $('.chat-close').addEventListener('click',closeChat);
-    $('.chat-new').addEventListener('click',()=>{resetChat();$(innerWidth<900?'#assistant-title':'#assistant-question').focus({preventScroll:true});});
-    $('.context-clear').addEventListener('click',clearContext);
-    $('.context-return').addEventListener('click',()=>{ const target=context?.element; const jump=()=>target?.scrollIntoView({block:'center',behavior:'instant'}); if(innerWidth<900) closeChat(jump); else jump(); });
+    $('.chat-send').addEventListener('click',event=>{if(aiBusy){event.preventDefault();aiController?.abort();}});
+    $('.chat-new').addEventListener('click',()=>{resetChat();$(innerWidth<1024?'#assistant-title':'#assistant-question').focus({preventScroll:true});});
+    $('.context-clear').addEventListener('click',()=>{clearContext();persistChat();});
+    $('.context-return').addEventListener('click',()=>{ const target=context?.element; const jump=()=>target?.scrollIntoView({block:'center',behavior:'instant'}); if(innerWidth<1024) closeChat(jump); else jump(); });
     $('.assistant-login').addEventListener('click',()=>{ if (sessionUnavailable) restoreSession(); else showDialog(account,$('.assistant-login')); });
     $('#assistant-question').addEventListener('input',updateGate);
     $('.chat-form').addEventListener('submit',event=>{event.preventDefault();sendMessage({question:$('#assistant-question').value});});
@@ -490,11 +572,14 @@
     assistant.addEventListener('click',event=>{if(event.target!==assistant)return;const r=assistant.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeChat();});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!assistant.hidden&&!$('dialog[open]:modal')) closeChat();});
     assistant.addEventListener('focusin',sizeChatViewport);
-    assistant.addEventListener('focusout',sizeChatViewport);
-    matchMedia('(min-width: 900px)').addEventListener('change',()=>{if(!assistant.hidden)sizeChatViewport();});
+    assistant.addEventListener('focusout',()=>requestAnimationFrame(sizeChatViewport));
+    window.addEventListener('resize',sizeChatViewport);
+    window.visualViewport?.addEventListener('resize',sizeChatViewport);
+    window.visualViewport?.addEventListener('scroll',sizeChatViewport);
+    matchMedia('(min-width: 1024px)').addEventListener('change',()=>{if(!assistant.hidden)sizeChatViewport();});
     // Non-modal: desktop keeps the panel while the page is used; on phones a click outside the sheet drops it.
     // QA-07: while the login (or any modal) is over the AI panel, a click only belongs to that top layer.
-    document.addEventListener('click',event=>{if(innerWidth>=900||assistant.hidden||!assistant.open||account?.open||$('dialog[open]:modal')||event.target.closest('.account-dialog, .assistant-panel, .assistant-open, .library-dialog, .settings-dialog, .settings-open, #word-popover'))return;closeChat();},true);
+    document.addEventListener('click',event=>{if(innerWidth>=1024||assistant.hidden||!assistant.open||account?.open||$('dialog[open]:modal')||event.target.closest('.account-dialog, .assistant-panel, .assistant-open, .library-dialog, .settings-dialog, .settings-open, #word-popover'))return;closeChat();},true);
   }
   const selectionButton = $('.selection-explain'); let selectionContext = null;
   document.addEventListener('click', event => { if (event.detail > 0 && event.target.closest('.vocab') && window.getSelection()?.toString().trim()) event.stopImmediatePropagation(); }, true);
@@ -587,7 +672,7 @@
     try {
       const result = await api('session');
       if (token !== initialToken) return;
-      if (result.user) { setSession(token, result.user); restoreChat(); await acceptCloudState(result.state); }
+      if (result.user) { setSession(token, result.user); restoreChat(); await acceptCloudState(result.state, true); }
       else { setSession('', null); }
     } catch { if (token === initialToken) sessionUnavailable = !!token; }
     finally {
@@ -602,3 +687,4 @@
   restoreSession();
   if (legacyInvite) showDialog(account, $('.account-open'));
 })();
+
