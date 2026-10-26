@@ -475,7 +475,7 @@
     } finally { if(version===contextVersion) { aiBusy=false; updateGate(); scrollChat(userNode); } }
   }
   if(assistant) {
-    window.bindDrawerSwipe?.(assistant, 1, closeChat, () => innerWidth < 900 && !assistant.hidden);
+    window.bindDrawerSwipe?.(assistant, "down", closeChat, () => innerWidth < 900 && !assistant.hidden);
     $$('.assistant-open').forEach(button => button.addEventListener('click',event=>openChat(event.currentTarget)));
     $('.chat-close').addEventListener('click',closeChat);
     $('.chat-new').addEventListener('click',()=>{resetChat();$(innerWidth<900?'#assistant-title':'#assistant-question').focus({preventScroll:true});});

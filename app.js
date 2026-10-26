@@ -167,9 +167,12 @@ if (fontSizeButtons.length) {
 // `translate` property (it composes with the open/close keyframes on `transform`),
 // and on release it either closes (distance or flick velocity) or springs back.
 function bindDrawerSwipe(panel, direction, close, enabled) {
-  const SLOP = 12, CLOSE_RATIO = 0.35, FLICK_VELOCITY = 0.45, FLICK_MIN = 24, SNAP_MS = 200;
+  // direction: 1 = swipe right, -1 = swipe left, "down" = bottom sheet pulled down (comps README: >25% height or >0.5px/ms).
+  const vertical = direction === "down"; if (vertical) direction = 1;
+  const SLOP = 12, CLOSE_RATIO = vertical ? 0.25 : 0.35, FLICK_VELOCITY = vertical ? 0.5 : 0.45, FLICK_MIN = 24, SNAP_MS = 200;
+  const P = t => vertical ? t.clientY : t.clientX;
   let gesture = null, snapTimer = 0;
-  const setOffset = (px) => { panel.style.translate = px ? `${px}px 0` : ""; };
+  const setOffset = (px) => { panel.style.translate = px ? (vertical ? `0 ${px}px` : `${px}px 0`) : ""; };
   const clearDrag = () => {
     window.clearTimeout(snapTimer);
     panel.classList.remove("is-dragging", "is-snapping");
@@ -193,30 +196,32 @@ function bindDrawerSwipe(panel, direction, close, enabled) {
     if (selected?.toString().trim() && panel.contains(selected.anchorNode)) { gesture = null; return; }
     clearDrag();
     const touch = event.touches[0];
-    gesture = { x: touch.clientX, y: touch.clientY, id: touch.identifier, horizontal: false, vertical: false, dragging: false, originX: 0, width: 0, lastX: touch.clientX, lastT: event.timeStamp, velocity: 0 };
+    if (vertical) { const top = panel.getBoundingClientRect().top; const log = event.target.closest(".chat-scroll"); if (touch.clientY - top > 72 && (!log || log.scrollTop > 0)) { gesture = null; return; } }
+    gesture = { x: touch.clientX, y: touch.clientY, id: touch.identifier, horizontal: false, vertical: false, dragging: false, originX: 0, width: 0, lastX: P(touch), lastT: event.timeStamp, velocity: 0 };
   }, { passive: true });
   panel.addEventListener("touchmove", event => {
     if (!gesture) return;
     const touch = [...event.touches].find(t => t.identifier === gesture.id);
     if (!touch || event.touches.length !== 1) { if (gesture.dragging) snapBack(); gesture = null; return; }
-    const dx = touch.clientX - gesture.x, dy = touch.clientY - gesture.y;
+    let dx = touch.clientX - gesture.x, dy = touch.clientY - gesture.y;
+    if (vertical) [dx, dy] = [dy, dx];
     if (!gesture.horizontal && !gesture.vertical && Math.max(Math.abs(dx), Math.abs(dy)) > SLOP) {
       gesture.horizontal = direction * dx > SLOP && Math.abs(dx) > Math.abs(dy) * 1.5;
       gesture.vertical = !gesture.horizontal;
       if (gesture.horizontal) {
         // Start following from here so the panel does not jump by the slop distance.
         gesture.dragging = true;
-        gesture.originX = touch.clientX;
-        gesture.width = panel.getBoundingClientRect().width || 1;
+        gesture.originX = P(touch);
+        gesture.width = (vertical ? panel.getBoundingClientRect().height : panel.getBoundingClientRect().width) || 1;
         panel.classList.add("is-dragging");
       }
     }
     if (!gesture.dragging) return;
     if (event.cancelable) event.preventDefault();
-    const offset = direction * Math.max(0, direction * (touch.clientX - gesture.originX));
+    const offset = direction * Math.max(0, direction * (P(touch) - gesture.originX));
     const dt = event.timeStamp - gesture.lastT;
-    if (dt > 0) gesture.velocity = 0.8 * ((touch.clientX - gesture.lastX) / dt) + 0.2 * gesture.velocity;
-    gesture.lastX = touch.clientX; gesture.lastT = event.timeStamp;
+    if (dt > 0) gesture.velocity = 0.8 * ((P(touch) - gesture.lastX) / dt) + 0.2 * gesture.velocity;
+    gesture.lastX = P(touch); gesture.lastT = event.timeStamp;
     setOffset(offset);
   }, { passive: false });
   panel.addEventListener("touchend", event => {
@@ -224,7 +229,7 @@ function bindDrawerSwipe(panel, direction, close, enabled) {
     const g = gesture; gesture = null;
     if (!g.dragging) return;
     const touch = [...event.changedTouches].find(t => t.identifier === g.id);
-    const distance = direction * ((touch?.clientX ?? g.lastX) - g.originX);
+    const distance = direction * ((touch ? P(touch) : g.lastX) - g.originX);
     const stale = event.timeStamp - g.lastT > 100; // finger paused before lifting: no flick
     const flick = !stale && direction * g.velocity > FLICK_VELOCITY && distance > FLICK_MIN;
     if (distance > g.width * CLOSE_RATIO || flick) {
@@ -630,3 +635,10 @@ function updateScroll() {
 
 updateScroll();
 window.addEventListener("scroll", updateScroll, { passive: true });
+
+// comps README QA-12: the mobile reading dock slides away while the next-act band is on screen (no 84px reserve at page end).
+(() => {
+  const dock = document.querySelector(".reader-tools"), band = document.querySelector(".next-scene");
+  if (!dock || !band || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([entry]) => dock.classList.toggle("is-hidden", entry.isIntersecting || entry.boundingClientRect.top < 0), { threshold: 0 }).observe(band);
+})();
