@@ -3,7 +3,7 @@
   if(!controls)return;
   const $=s=>document.querySelector(s), sections=[...document.querySelectorAll('.part-section')];
   const modeDialog=$('.mobile-mode-dialog'), desktopHost=$('.desktop-modes');
-  const desktop=window.matchMedia('(min-width: 1200px)');
+  const desktop=window.matchMedia('(min-width: 1024px)');
   function placeControls(){
     const wasOpen=modeDialog.open;
     if(wasOpen)modeDialog.close();

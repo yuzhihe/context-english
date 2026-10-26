@@ -318,7 +318,7 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
       dialog.querySelector("[autofocus], .mode-heading")?.focus({ preventScroll: true });
     });
   });
-  if (dialog === libraryDialog) bindDrawerSwipe(dialog, -1, close, () => innerWidth < 1200 && dialog.open);
+  if (dialog === libraryDialog) bindDrawerSwipe(dialog, -1, close, () => innerWidth < 1024 && dialog.open);
   dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
   dialog.addEventListener("dismiss", () => close());
   dialog.addEventListener("click", event => {
@@ -366,7 +366,7 @@ if (libraryDialog) {
 bindReaderDialog(settingsDialog, ".settings-open");
 bindReaderDialog(mobileTocDialog, ".mobile-toc-open", true);
 bindReaderDialog(document.querySelector(".mobile-mode-dialog"), ".mobile-mode-open");
-window.matchMedia("(min-width: 1200px)").addEventListener("change", event => {
+window.matchMedia("(min-width: 1024px)").addEventListener("change", event => {
   if (event.matches && mobileTocDialog?.open) mobileTocDialog.close();
 });
 

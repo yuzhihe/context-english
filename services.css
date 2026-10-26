@@ -64,7 +64,7 @@
 .assistant-open:hover { background: var(--btn-primary-hover); }
 .assistant-open:active { transform: scale(.97); }
 .chat-open .assistant-open { display: none; }
-@media (max-width: 1199px) { .assistant-open:not(.dock-ai) { display: none; } }
+@media (max-width: 1023px) { .assistant-open:not(.dock-ai) { display: none; } }
 .reader-tools .assistant-open { position: static; flex: none; min-height: 40px; height: 40px; padding: 0 14px; background: var(--accent); color: var(--btn-primary-bg); font-size: var(--fs-13); white-space: nowrap; }
 .reader-tools .assistant-open span { flex: none; white-space: nowrap; }
 html[data-theme="light"] .reader-tools .assistant-open { color: #fff; }
@@ -156,14 +156,19 @@ html[data-theme="dark"] .chat-suggestion:hover { background: var(--surface-2); }
 
 [hidden] { display: none !important; }
 @keyframes chat-pulse { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
-@media (min-width: 1200px) {
+@media (min-width: 1024px) {
   .chat-open .article-layout { grid-template-columns: minmax(140px, 1fr) minmax(0, 700px) 340px; column-gap: 24px; }
   .chat-open .desktop-toc { display: none; }
   .chat-open .assistant-panel { grid-column: 3; }
 }
-@media (min-width: 900px) and (max-width: 1199px) {
+@media (min-width: 900px) and (max-width: 1023px) {
   .chat-open .article-layout { display: grid; grid-template-columns: minmax(0, 700px) 320px; gap: 24px; }
   .chat-open .article { width: 100%; grid-column: 1; }
+  .assistant-panel { --chat-width: 320px; right: 24px; }
+}
+/* Rails on: the open panel takes the outline's column, so the outline stands down. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .chat-open .article-layout { grid-template-columns: minmax(140px, 1fr) minmax(0, 700px) 320px; }
   .assistant-panel { --chat-width: 320px; right: 24px; }
 }
 @media (max-width: 899px) {
