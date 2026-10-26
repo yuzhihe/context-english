@@ -539,16 +539,27 @@
     }
     selectionContext = { paragraph, text, range: single, fullRange: range.cloneRange(), multi: paragraphs.length > 1 };
     if (assistant && !assistant.hidden) { applySelectionContext(selectionContext); selectionButton.hidden = true; return; }
-    // Anchor under the end of the selection's last line (last client rect), kept inside the viewport.
+    // Placement (Lyra Q8): 8px under the last line; if no room, 8px above the first line; only if neither
+    // fits, just above the dock / viewport bottom — and never on top of the selection's last line.
     const rects = [...range.getClientRects()].filter(rect => rect.width > 0 && rect.height > 0);
-    const rect = rects[rects.length - 1] || range.getBoundingClientRect();
+    const last = rects[rects.length - 1] || range.getBoundingClientRect(), first = rects[0] || last;
     selectionButton.hidden = false;
     const width = selectionButton.offsetWidth, height = selectionButton.offsetHeight || 36;
-    const coarse = matchMedia('(pointer: coarse)').matches;
-    selectionButton.style.left = `${Math.max(8, Math.min(innerWidth - width - 8, rect.right - width))}px`;
-    // Phones: drop a little lower so the system copy menu (drawn above/at the selection) does not cover it.
+    const gap = matchMedia('(pointer: coarse)').matches ? 16 : 8; // phones: clear the system copy menu
     const dock = document.querySelector('.reader-tools'); const dockTop = dock && dock.getClientRects().length ? dock.getBoundingClientRect().top : innerHeight;
-    selectionButton.style.top = `${Math.max(76, Math.min(Math.min(innerHeight, dockTop) - height - 8, rect.bottom + (coarse ? 16 : 8)))}px`;
+    const header = document.querySelector('.site-header'); const headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    const minTop = Math.max(8, headerBottom + 8), maxTop = Math.min(innerHeight, dockTop) - height - 8;
+    const clampX = x => Math.max(8, Math.min(innerWidth - width - 8, x));
+    let top = last.bottom + gap, left = clampX(last.right - width);
+    if (top > maxTop) {
+      top = first.top - 8 - height; left = clampX(first.left);
+      if (top < minTop) {
+        top = maxTop; left = clampX(last.right - width);
+        if (last.bottom > 0 && last.top < innerHeight && last.top < top + height && last.bottom > top) top = Math.max(minTop, last.top - 8 - height);
+      }
+    }
+    selectionButton.style.left = `${left}px`;
+    selectionButton.style.top = `${top}px`;
   });
   function applySelectionContext(sel) {
     if (!sel.multi) { setContext(sel.paragraph, sel.text, sel.range); return; }

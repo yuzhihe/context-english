@@ -354,7 +354,9 @@ body.english-only .translation { display: none; }
 }
 
 /* End-of-article outline: one row per Part, never a run-on line. */
+/* End-of-article outline: phones/tablets only (≤1023). Stable (ce-stable-1026) has no end outline on desktop, where the sticky outline rail covers it. */
 .article-outline { display: flex; flex-direction: column; gap: 4px; margin: 40px 0; }
+@media (min-width: 1024px) { .article-outline { display: none; } }
 .article-outline p { margin: 0 0 8px; padding: 0 12px; color: var(--ink-2); font: 600 var(--fs-13)/1.5 var(--font-ui); letter-spacing: .06em; }
 .article-outline a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: var(--r-field); color: var(--ink-1); text-decoration: none; font: 400 var(--fs-15)/1.4 var(--font-ui); transition: background-color var(--dur-1) var(--ease-out); }
 .article-outline a span { flex: none; color: var(--ink-3); font: 600 var(--fs-13)/1.4 var(--font-ui); font-variant-numeric: tabular-nums; }
@@ -956,10 +958,10 @@ html[data-input="pointer"] .mode-controls button:focus-visible { box-shadow: non
 .collocations em { font-style: normal; }
 .mode-heading, .desktop-toc p { color: var(--ink-2); font: 600 var(--fs-13)/1.5 var(--font-ui); letter-spacing: .06em; text-transform: none; }
 .article-meta { font-size: var(--fs-13); }
-@media (min-width: 1001px) {
+@media (min-width: 1024px) {
   .site-header { grid-template-columns: minmax(220px, 1fr) auto minmax(220px, 1fr); }
 }
-@media (max-width: 1000px) {
+@media (max-width: 1023px) {
   .header-navigation { display: none; }
   .header-end { gap: 0; }
 }

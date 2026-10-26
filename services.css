@@ -183,7 +183,7 @@
   .assistant-panel.chat-compact .chat-form { padding: 10px 12px 48px; }
   .assistant-panel.chat-compact textarea { height: 44px; min-height: 44px; }
 }
-@media (max-width: 1000px) { .account-label { display: none; } .header-end { gap: 0; } .header-end .account-open { margin-left: 0; } .site-header { grid-template-columns: 44px minmax(0,1fr) 88px; } }
+@media (max-width: 1023px) { .account-label { display: none; } .header-end { gap: 0; } .header-end .account-open { margin-left: 0; } .site-header { grid-template-columns: 44px minmax(0,1fr) 88px; } }
 @media (max-width: 700px) {
   /* CE-20: header icons keep the 40px round hit area on phones too. */
   .site-frame .site-header { grid-template-columns: 40px minmax(0,1fr) 80px; }
@@ -212,4 +212,4 @@
   .mobile-mode-open { padding-inline: 8px; gap: 5px; }
   .reader-tools .assistant-open { padding-inline: 11px; }
 }
-@media (min-width: 1001px) { .account-open.btn-icon { width: auto; white-space: nowrap; } }
+@media (min-width: 1024px) { .account-open.btn-icon { width: auto; white-space: nowrap; } }
