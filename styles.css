@@ -1330,8 +1330,8 @@ html.header-on-tone .home-frame > .site-header::after { background: linear-gradi
 .next-scene-actions .arr { display: inline-flex; transition: transform var(--dur-2) var(--ease-out); }
 .next-scene-actions .btn:hover .arr { transform: translateX(3px); }
 /* 8 404 code + button icons */
-.nf-code { margin: 0 0 8px; font: 500 120px/1 var(--font-serif-en); letter-spacing: -.03em; color: var(--ink-3); font-variant-numeric: lining-nums; }
+.not-found .nf-code, .nf-code { margin: 0 0 8px; font: 500 120px/1 var(--font-serif-en); letter-spacing: -.03em; color: var(--ink-3); font-variant-numeric: lining-nums; }
 .nf-code em { font-style: italic; color: var(--vocab); }
-@media (max-width: 1023px) { .nf-code { font-size: 88px; } }
+@media (max-width: 1023px) { .not-found .nf-code { font-size: 88px; } }
 .not-found-actions .btn { display: inline-flex; align-items: center; gap: 8px; }
 .not-found-actions .btn .i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
