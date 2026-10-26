@@ -69,41 +69,6 @@ if (sentenceFilter) {
   }
 }
 
-// Home archive: topic chips only hide rows, order stays 1→23. Fade out 200ms before hiding.
-const topicFilters = document.querySelector(".article-filters");
-if (topicFilters) {
-  const rows = [...document.querySelectorAll(".article-index .article-row")];
-  const chips = [...topicFilters.querySelectorAll(".filter-chip")];
-  let pending = 0;
-  const applyTopic = (topic) => {
-    chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.topic === topic)));
-    const shown = new Set();
-    rows.forEach((row) => {
-      const match = topic === "全部" || row.dataset.topic === topic;
-      if (match) {
-        if (row.hidden) {
-          row.hidden = false;
-          row.classList.add("is-filtered");
-          requestAnimationFrame(() => requestAnimationFrame(() => row.classList.remove("is-filtered")));
-        } else {
-          row.classList.remove("is-filtered");
-        }
-        shown.add(row);
-      }
-    });
-    const hide = () => rows.forEach((row) => {
-      if (!shown.has(row) && !row.hidden) { row.classList.add("is-filtered"); }
-    });
-    hide();
-    const token = ++pending;
-    setTimeout(() => {
-      if (token !== pending) return;
-      rows.forEach((row) => { if (!shown.has(row)) row.hidden = true; });
-    }, 200);
-  };
-  chips.forEach((chip) => chip.addEventListener("click", () => applyTopic(chip.dataset.topic)));
-}
-
 let storedTheme = null;
 try {
   storedTheme = localStorage.getItem("context-theme");

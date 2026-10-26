@@ -2,6 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
+  <script>/* QA-08: Amplify rewrites unknown paths to /index.html (404-200). Anchor relative URLs at the site root and show the not-found view inside the site shell. */(function(){var p=location.pathname;if(!/^\/(index\.html)?$/.test(p)){document.write('<base href="/">');document.documentElement.setAttribute('data-not-found','');document.addEventListener('DOMContentLoaded',function(){document.title='找不到这一页 · Context English';});}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Context English 情境英语阅读与收藏句子。">
   <meta name="color-scheme" content="light dark">
@@ -24,6 +25,7 @@
   <div class="header-end"><button class="theme-btn btn-icon" type="button" aria-label="切换到深色模式" data-tooltip="切换到深色模式"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg></button><button class="settings-open header-settings btn-icon" type="button" aria-label="阅读设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg></button><button class="account-open btn-icon" type="button" aria-label="注册或登录" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span class="account-label">登录</span></button></div>
 </header>
   <main class="home-main">
+    <section class="not-found" aria-labelledby="not-found-title"><h1 id="not-found-title">找不到这一页</h1><p>链接可能写错了，或者这一幕已经换了位置。</p><div class="not-found-actions"><a class="btn btn-primary btn-lg" href="/">回到首页</a><button class="btn btn-secondary btn-lg library-open" type="button" aria-haspopup="dialog">打开阅读库</button></div></section>
     <section class="hero-band full-band" aria-labelledby="featured-title">
       <div class="hero-inner">
       <div class="featured-copy"><p class="eyebrow">第二十三幕 · 社区与校园</p>
@@ -44,99 +46,98 @@
       <svg class="hero-wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V40C900 40 640 88 432 88C300 88 180 52 0 52Z"/></svg>
     </section>
     <section class="archive" aria-labelledby="archive-title"><div class="archive-heading"><h2 id="archive-title">全部文章</h2><span class="article-meta">23 篇</span></div>
-<div class="article-filters" role="group" aria-label="按主题筛选"><button class="filter-chip" type="button" data-topic="全部" aria-pressed="true">全部</button><button class="filter-chip" type="button" data-topic="技术与产品" aria-pressed="false">技术与产品</button><button class="filter-chip" type="button" data-topic="社会与制度" aria-pressed="false">社会与制度</button><button class="filter-chip" type="button" data-topic="日常与学术" aria-pressed="false">日常与学术</button><button class="filter-chip" type="button" data-topic="医疗与自然" aria-pressed="false">医疗与自然</button></div>
 <div class="article-index">
-<a class="article-row" href="articles/01/index.html" data-topic="社会与制度">
+<a class="article-row" href="articles/01/index.html">
   <span class="article-number">第一幕</span>
-  <span class="article-title"><strong>The Corporate Crisis</strong><span class="article-sub"><em class="article-topic">职场与金融</em><span class="article-topic-tag">社会与制度</span></span></span>
+  <span class="article-title"><strong>The Corporate Crisis</strong><span class="article-sub"><em class="article-topic">职场与金融</em></span></span>
 </a>
-<a class="article-row" href="articles/02/index.html" data-topic="技术与产品">
+<a class="article-row" href="articles/02/index.html">
   <span class="article-number">第二幕</span>
-  <span class="article-title"><strong>The Tech Startup</strong><span class="article-sub"><em class="article-topic">技术与工程</em><span class="article-topic-tag">技术与产品</span></span></span>
+  <span class="article-title"><strong>The Tech Startup</strong><span class="article-sub"><em class="article-topic">技术与工程</em></span></span>
 </a>
-<a class="article-row" href="articles/03/index.html" data-topic="社会与制度">
+<a class="article-row" href="articles/03/index.html">
   <span class="article-number">第三幕</span>
-  <span class="article-title"><strong>The Political Campaign</strong><span class="article-sub"><em class="article-topic">社会与政治</em><span class="article-topic-tag">社会与制度</span></span></span>
+  <span class="article-title"><strong>The Political Campaign</strong><span class="article-sub"><em class="article-topic">社会与政治</em></span></span>
 </a>
-<a class="article-row" href="articles/04/index.html" data-topic="日常与学术">
+<a class="article-row" href="articles/04/index.html">
   <span class="article-number">第四幕</span>
-  <span class="article-title"><strong>The Long Journey</strong><span class="article-sub"><em class="article-topic">日常与出行</em><span class="article-topic-tag">日常与学术</span></span></span>
+  <span class="article-title"><strong>The Long Journey</strong><span class="article-sub"><em class="article-topic">日常与出行</em></span></span>
 </a>
-<a class="article-row" href="articles/05/index.html" data-topic="日常与学术">
+<a class="article-row" href="articles/05/index.html">
   <span class="article-number">第五幕</span>
-  <span class="article-title"><strong>The Academic Struggle</strong><span class="article-sub"><em class="article-topic">学术与心理</em><span class="article-topic-tag">日常与学术</span></span></span>
+  <span class="article-title"><strong>The Academic Struggle</strong><span class="article-sub"><em class="article-topic">学术与心理</em></span></span>
 </a>
-<a class="article-row" href="articles/06/index.html" data-topic="医疗与自然">
+<a class="article-row" href="articles/06/index.html">
   <span class="article-number">第六幕</span>
-  <span class="article-title"><strong>The Medical Mystery</strong><span class="article-sub"><em class="article-topic">医疗与自然</em><span class="article-topic-tag">医疗与自然</span></span></span>
+  <span class="article-title"><strong>The Medical Mystery</strong><span class="article-sub"><em class="article-topic">医疗与自然</em></span></span>
 </a>
-<a class="article-row" href="articles/07/index.html" data-topic="技术与产品">
+<a class="article-row" href="articles/07/index.html">
   <span class="article-number">第七幕</span>
-  <span class="article-title"><strong>The Product Lab</strong><span class="article-sub"><em class="article-topic">产品实验室</em><span class="article-topic-tag">技术与产品</span></span></span>
+  <span class="article-title"><strong>The Product Lab</strong><span class="article-sub"><em class="article-topic">产品实验室</em></span></span>
 </a>
-<a class="article-row" href="articles/08/index.html" data-topic="社会与制度">
+<a class="article-row" href="articles/08/index.html">
   <span class="article-number">第八幕</span>
-  <span class="article-title"><strong>Campus and Community</strong><span class="article-sub"><em class="article-topic">社区与校园</em><span class="article-topic-tag">社会与制度</span></span></span>
+  <span class="article-title"><strong>Campus and Community</strong><span class="article-sub"><em class="article-topic">社区与校园</em></span></span>
 </a>
-<a class="article-row" href="articles/09/index.html" data-topic="技术与产品">
+<a class="article-row" href="articles/09/index.html">
   <span class="article-number">第九幕</span>
-  <span class="article-title"><strong>Technology, Ethics and Media</strong><span class="article-sub"><em class="article-topic">技术伦理与创意产业</em><span class="article-topic-tag">技术与产品</span></span></span>
+  <span class="article-title"><strong>Technology, Ethics and Media</strong><span class="article-sub"><em class="article-topic">技术伦理与创意产业</em></span></span>
 </a>
-<a class="article-row" href="articles/10/index.html" data-topic="社会与制度">
+<a class="article-row" href="articles/10/index.html">
   <span class="article-number">第十幕</span>
-  <span class="article-title"><strong>Law and Public Life</strong><span class="article-sub"><em class="article-topic">法律危机与公共生活</em><span class="article-topic-tag">社会与制度</span></span></span>
+  <span class="article-title"><strong>Law and Public Life</strong><span class="article-sub"><em class="article-topic">法律危机与公共生活</em></span></span>
 </a>
-<a class="article-row" href="articles/11/index.html" data-topic="技术与产品">
+<a class="article-row" href="articles/11/index.html">
   <span class="article-number">第十一幕</span>
-  <span class="article-title"><strong>The Dirty Data Cleanup</strong><span class="article-sub"><em class="article-topic">脏数据清理行动</em><span class="article-topic-tag">技术与产品</span></span></span>
+  <span class="article-title"><strong>The Dirty Data Cleanup</strong><span class="article-sub"><em class="article-topic">脏数据清理行动</em></span></span>
 </a>
-<a class="article-row" href="articles/12/index.html" data-topic="技术与产品">
+<a class="article-row" href="articles/12/index.html">
   <span class="article-number">第十二幕</span>
-  <span class="article-title"><strong>Countdown to Model Launch</strong><span class="article-sub"><em class="article-topic">模型上线倒计时</em><span class="article-topic-tag">技术与产品</span></span></span>
+  <span class="article-title"><strong>Countdown to Model Launch</strong><span class="article-sub"><em class="article-topic">模型上线倒计时</em></span></span>
 </a>
-<a class="article-row" href="articles/13/index.html" data-topic="技术与产品">
+<a class="article-row" href="articles/13/index.html">
   <span class="article-number">第十三幕</span>
-  <span class="article-title"><strong>The Midnight System Repair</strong><span class="article-sub"><em class="article-topic">午夜系统抢修</em><span class="article-topic-tag">技术与产品</span></span></span>
+  <span class="article-title"><strong>The Midnight System Repair</strong><span class="article-sub"><em class="article-topic">午夜系统抢修</em></span></span>
 </a>
-<a class="article-row" href="articles/14/index.html" data-topic="技术与产品">
+<a class="article-row" href="articles/14/index.html">
   <span class="article-number">第十四幕</span>
-  <span class="article-title"><strong>The Final Decision Before Launch</strong><span class="article-sub"><em class="article-topic">发布前的最后决定</em><span class="article-topic-tag">技术与产品</span></span></span>
+  <span class="article-title"><strong>The Final Decision Before Launch</strong><span class="article-sub"><em class="article-topic">发布前的最后决定</em></span></span>
 </a>
-<a class="article-row" href="articles/15/index.html" data-topic="社会与制度">
+<a class="article-row" href="articles/15/index.html">
   <span class="article-number">第十五幕</span>
-  <span class="article-title"><strong>How the Story Reached Its Readers</strong><span class="article-sub"><em class="article-topic">报道如何抵达读者</em><span class="article-topic-tag">社会与制度</span></span></span>
+  <span class="article-title"><strong>How the Story Reached Its Readers</strong><span class="article-sub"><em class="article-topic">报道如何抵达读者</em></span></span>
 </a>
-<a class="article-row" href="articles/16/index.html" data-topic="技术与产品">
+<a class="article-row" href="articles/16/index.html">
   <span class="article-number">第十六幕</span>
-  <span class="article-title"><strong>The Payment Portal Breach</strong><span class="article-sub"><em class="article-topic">支付门户入侵案</em><span class="article-topic-tag">技术与产品</span></span></span>
+  <span class="article-title"><strong>The Payment Portal Breach</strong><span class="article-sub"><em class="article-topic">支付门户入侵案</em></span></span>
 </a>
-<a class="article-row" href="articles/17/index.html" data-topic="日常与学术">
+<a class="article-row" href="articles/17/index.html">
   <span class="article-number">第十七幕</span>
-  <span class="article-title"><strong>A Journey Through the City</strong><span class="article-sub"><em class="article-topic">穿城之旅</em><span class="article-topic-tag">日常与学术</span></span></span>
+  <span class="article-title"><strong>A Journey Through the City</strong><span class="article-sub"><em class="article-topic">穿城之旅</em></span></span>
 </a>
-<a class="article-row" href="articles/18/index.html" data-topic="医疗与自然">
+<a class="article-row" href="articles/18/index.html">
   <span class="article-number">第十八幕</span>
-  <span class="article-title"><strong>From Forest to Clinic</strong><span class="article-sub"><em class="article-topic">从森林到诊室</em><span class="article-topic-tag">医疗与自然</span></span></span>
+  <span class="article-title"><strong>From Forest to Clinic</strong><span class="article-sub"><em class="article-topic">从森林到诊室</em></span></span>
 </a>
-<a class="article-row" href="articles/19/index.html" data-topic="社会与制度">
+<a class="article-row" href="articles/19/index.html">
   <span class="article-number">第十九幕</span>
-  <span class="article-title"><strong>The Benefits Delay Inquiry</strong><span class="article-sub"><em class="article-topic">福利延误调查</em><span class="article-topic-tag">社会与制度</span></span></span>
+  <span class="article-title"><strong>The Benefits Delay Inquiry</strong><span class="article-sub"><em class="article-topic">福利延误调查</em></span></span>
 </a>
-<a class="article-row" href="articles/20/index.html" data-topic="社会与制度">
+<a class="article-row" href="articles/20/index.html">
   <span class="article-number">第二十幕</span>
-  <span class="article-title"><strong>The Transfer After the State Dinner</strong><span class="article-sub"><em class="article-topic">国宴后的那笔转账</em><span class="article-topic-tag">社会与制度</span></span></span>
+  <span class="article-title"><strong>The Transfer After the State Dinner</strong><span class="article-sub"><em class="article-topic">国宴后的那笔转账</em></span></span>
 </a>
-<a class="article-row" href="articles/21/index.html" data-topic="技术与产品">
+<a class="article-row" href="articles/21/index.html">
   <span class="article-number">第二十一幕</span>
-  <span class="article-title"><strong>Five Minutes Before the Robot Goes On</strong><span class="article-sub"><em class="article-topic">机器人上台前五分钟</em><span class="article-topic-tag">技术与产品</span></span></span>
+  <span class="article-title"><strong>Five Minutes Before the Robot Goes On</strong><span class="article-sub"><em class="article-topic">机器人上台前五分钟</em></span></span>
 </a>
-<a class="article-row" href="articles/22/index.html" data-topic="医疗与自然">
+<a class="article-row" href="articles/22/index.html">
   <span class="article-number">第二十二幕</span>
-  <span class="article-title"><strong>The Night the City Went Dark</strong><span class="article-sub"><em class="article-topic">那晚，整座城都熄了灯</em><span class="article-topic-tag">医疗与自然</span></span></span>
+  <span class="article-title"><strong>The Night the City Went Dark</strong><span class="article-sub"><em class="article-topic">那晚，整座城都熄了灯</em></span></span>
 </a>
-<a class="article-row" href="articles/23/index.html" data-topic="社会与制度">
+<a class="article-row" href="articles/23/index.html">
   <span class="article-number">第二十三幕</span>
-  <span class="article-title"><strong>The Hall Was Still Open on Friday</strong><span class="article-sub"><em class="article-topic">周五，礼堂门还开着</em><span class="article-topic-tag">社会与制度</span></span></span>
+  <span class="article-title"><strong>The Hall Was Still Open on Friday</strong><span class="article-sub"><em class="article-topic">周五，礼堂门还开着</em></span></span>
 </a>
 </div></section>
     <div class="full-band sentence-band"><section class="sentence-archive band-inner" aria-labelledby="sentence-archive-title"><svg class="book-art" viewBox="0 0 180 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M20 30 Q50 18 90 39 Q125 17 160 30 L157 94 Q124 82 90 103 Q57 83 23 96 Z M90 39 L90 103 M28 39 Q54 33 81 47 M29 51 Q56 45 81 59 M30 63 Q53 57 81 71 M31 75 Q58 68 81 83 M101 47 Q125 34 150 40 M101 59 Q127 46 149 52 M101 71 Q125 59 148 64 M101 83 Q123 71 147 76 M15 38 L17 104 Q51 91 89 111 Q127 91 164 103 L166 37"/></g></svg><div><h2 id="sentence-archive-title"><a href="sentences/index.html">收藏句子</a></h2></div><a class="reading-link btn btn-secondary btn-lg" href="sentences/index.html">打开收藏句子 <span aria-hidden="true">→</span></a></section></div>

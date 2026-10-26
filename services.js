@@ -262,18 +262,30 @@
     });
     updateGate();
   }
+  // qa-v1: the panel no longer chases visualViewport (address-bar show/hide made it jump); its height is pure CSS.
+  // Only the compact state follows the question field's focus.
   function sizeChatViewport() {
     if (!assistant || assistant.hidden) return;
-    const viewport = window.visualViewport;
-    assistant.style.setProperty('--chat-viewport-height', `${viewport?.height || innerHeight}px`);
-    assistant.style.setProperty('--chat-viewport-top', `${viewport?.offsetTop || 0}px`);
-    assistant.classList.toggle('chat-compact', innerWidth < 900 && (viewport?.height || innerHeight) < 420 && document.activeElement === $('#assistant-question'));
+    assistant.classList.toggle('chat-compact', innerWidth < 900 && innerHeight < 420 && document.activeElement === $('#assistant-question'));
+    lockChatScroll();
+  }
+  // QA-05: on phones the open AI panel locks the page scroll (same as the library drawer), restoring scrollY on close.
+  let chatLockY = null;
+  function lockChatScroll() {
+    const want = !!assistant && !assistant.hidden && innerWidth < 900;
+    if (want && chatLockY === null) { chatLockY = window.scrollY; html.classList.add('chat-lock'); }
+    else if (!want && chatLockY !== null) unlockChatScroll();
+  }
+  function unlockChatScroll() {
+    if (chatLockY === null) return;
+    const y = chatLockY; chatLockY = null; html.classList.remove('chat-lock');
+    if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: 'instant' });
   }
   function closeChat(afterClose) {
     if (!assistant || assistant.hidden || assistant.classList.contains('closing')) return;
     const anchor = currentParagraph(), top = anchor?.getBoundingClientRect().top;
     const finish = () => {
-      assistant.close(); assistant.hidden = true; assistant.classList.remove('closing'); html.classList.remove('chat-open');
+      assistant.close(); assistant.hidden = true; assistant.classList.remove('closing'); html.classList.remove('chat-open'); unlockChatScroll();
       $$('.assistant-open').forEach(button => button.setAttribute('aria-expanded', 'false')); clearHighlight();
       requestAnimationFrame(() => {
         if (anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top-top);
@@ -477,13 +489,12 @@
     assistant.addEventListener('cancel',event=>{event.preventDefault();closeChat();});
     assistant.addEventListener('click',event=>{if(event.target!==assistant)return;const r=assistant.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeChat();});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!assistant.hidden&&!$('dialog[open]:modal')) closeChat();});
-    window.visualViewport?.addEventListener('resize',sizeChatViewport);
-    window.visualViewport?.addEventListener('scroll',sizeChatViewport);
     assistant.addEventListener('focusin',sizeChatViewport);
     assistant.addEventListener('focusout',sizeChatViewport);
     matchMedia('(min-width: 900px)').addEventListener('change',()=>{if(!assistant.hidden)sizeChatViewport();});
     // Non-modal: desktop keeps the panel while the page is used; on phones a click outside the sheet drops it.
-    document.addEventListener('click',event=>{if(innerWidth>=900||assistant.hidden||!assistant.open||event.target.closest('.assistant-panel, .assistant-open, .library-dialog, .settings-dialog, .settings-open, #word-popover'))return;closeChat();},true);
+    // QA-07: while the login (or any modal) is over the AI panel, a click only belongs to that top layer.
+    document.addEventListener('click',event=>{if(innerWidth>=900||assistant.hidden||!assistant.open||account?.open||$('dialog[open]:modal')||event.target.closest('.account-dialog, .assistant-panel, .assistant-open, .library-dialog, .settings-dialog, .settings-open, #word-popover'))return;closeChat();},true);
   }
   const selectionButton = $('.selection-explain'); let selectionContext = null;
   document.addEventListener('click', event => { if (event.detail > 0 && event.target.closest('.vocab') && window.getSelection()?.toString().trim()) event.stopImmediatePropagation(); }, true);

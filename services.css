@@ -213,3 +213,7 @@
   .reader-tools .assistant-open { padding-inline: 11px; }
 }
 @media (min-width: 1024px) { .account-open.btn-icon { width: auto; white-space: nowrap; } }
+
+/* qa-v1 QA-05 (Orion): phones — page scroll locked while the AI panel is open; the panel never chains scroll to the page. */
+html.chat-lock, html.chat-lock body { overflow: hidden; }
+.assistant-panel { overscroll-behavior: contain; }

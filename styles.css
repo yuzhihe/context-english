@@ -273,20 +273,15 @@ html.theme-switching *:not(.theme-knob), html.theme-switching *::before, html.th
 .archive-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 30px 0 18px; }
 .archive-heading h2 { margin: 0; font: 650 var(--fs-20)/var(--lh-20) var(--font-ui); letter-spacing: -.01em; }
 /* Contents page: one act-order list with topic chips; the act number owns a fixed 72px column. */
-.article-filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 26px; }
-.filter-chip { height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink-1); font: 560 var(--fs-13)/1 var(--font-ui); cursor: pointer; transition: background-color var(--dur-pop) var(--ease-out), color var(--dur-pop) var(--ease-out); }
-.filter-chip[aria-pressed="true"] { background: var(--ink-1); color: var(--bg); }
 .article-index { display: flex; flex-direction: column; gap: 28px; padding-bottom: 16px; }
 .article-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: 12px; border-radius: var(--r-field); text-decoration: none; transition: background-color var(--dur-1) var(--ease-out), opacity var(--dur-pop) var(--ease-out); }
 .article-row[hidden] { display: none; }
-.article-row.is-filtered { opacity: 0; }
 .article-number { padding-top: 4px; color: var(--ink-2); font: 600 var(--fs-13)/1.5 var(--font-ui); letter-spacing: .08em; white-space: nowrap; }
 .article-title { display: flex; flex-direction: column; gap: 6px; align-self: stretch; min-width: 0; }
 .article-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.article-topic { color: var(--ink-2); font: 400 var(--fs-13)/1.6 var(--font-ui); letter-spacing: 0; text-transform: none; }
-.article-topic-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink-2); font: 560 var(--fs-12)/1 var(--font-ui); white-space: nowrap; }
+.article-topic { color: var(--ink-2); font: 400 var(--fs-14)/1.6 var(--font-ui); font-style: normal; letter-spacing: 0; text-transform: none; }
 .article-title strong { font: 400 22px/1.25 var(--font-serif-en); letter-spacing: -.01em; overflow-wrap: anywhere; transition: transform var(--dur-1) var(--ease-out); }
-.article-title em { color: var(--ink-2); font: 400 13px/1.6 var(--font-ui); }
+.article-title em { color: var(--ink-2); font: 400 var(--fs-14)/1.6 var(--font-ui); font-style: normal; }
 .article-row:hover, .article-row:focus-visible { background: var(--surface-1); }
 @media (hover: hover) { .article-row:hover .article-title strong { transform: translateX(4px); } }
 /* Full-bleed bands break out of the centred frame without widening the page. */
@@ -412,9 +407,9 @@ body.english-only .translation { display: none; }
   text-decoration-thickness: 1.2px;
   text-underline-offset: 4px;
 }
-.vocab.is-word-active { border-radius: var(--r-pill); background: var(--accent-a12); }
+.vocab.is-word-active { border-radius: var(--r-pill); background-color: var(--accent-a12); }
 .vocab.is-audio-error { color: var(--danger); }
-@media (hover: hover) { .vocab:hover { background: var(--accent-a12); border-radius: var(--r-pill); } }
+@media (hover: hover) { .vocab:hover { background-color: var(--accent-a12); border-radius: var(--r-pill); } }
 .vocab[data-audio] { cursor: pointer; }
 
 /* ---------- Overlay shells: Dialog / Sheet / Drawer / Popover ---------- */
@@ -980,3 +975,28 @@ html[data-input="pointer"] .mode-controls button:focus-visible { box-shadow: non
 @media (max-width: 1199px) { .library-dialog { touch-action: pan-y pinch-zoom; } }
 @media (max-width: 899px) { .assistant-panel { touch-action: pan-y pinch-zoom; } }
 .library-dialog.is-dragging, .assistant-panel.is-dragging { will-change: translate; -webkit-user-select: none; user-select: none; }
+
+/* ===== qa-v1 logic fixes, Orion 2026-10-26 ===== */
+/* QA-02: wavy vocab underline drawn per line fragment. `round` fits a whole number of waves into each
+   fragment and `clone` restarts the wave on every line, so no half stroke at word ends or wraps. */
+.vocab {
+  text-decoration: none;
+  padding-bottom: 4px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='4' viewBox='0 0 6 4'%3E%3Cpath d='M0 2C1.5 0.2 1.5 0.2 3 2S4.5 3.8 6 2' fill='none' stroke='%238C7A5A' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: round no-repeat;
+  background-size: 6px 4px;
+  background-position: 0 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+html[data-theme="light"] .vocab { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='4' viewBox='0 0 6 4'%3E%3Cpath d='M0 2C1.5 0.2 1.5 0.2 3 2S4.5 3.8 6 2' fill='none' stroke='%23B9A27A' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+
+/* QA-08: not-found view inside the site shell (home page markup, shown only off the root path). */
+.not-found { display: none; }
+html[data-not-found] .home-main > :not(.not-found) { display: none; }
+html[data-not-found] .not-found { display: block; width: min(100%, 560px); margin: 12vh auto 16vh; font-family: var(--font-ui); }
+.not-found h1 { margin: 0; font: 650 var(--fs-32)/var(--lh-32) var(--font-ui); letter-spacing: -.01em; }
+.not-found p { margin: 12px 0 28px; color: var(--ink-2); font: 400 var(--fs-15)/1.7 var(--font-ui); }
+.not-found-actions { display: flex; flex-wrap: wrap; gap: 12px; }
