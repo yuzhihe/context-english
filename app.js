@@ -301,6 +301,60 @@ function closeOverlay(dialog) {
 }
 window.closeOverlay = closeOverlay;
 
+// Settings is a non-modal popover that hangs off the header icon at the stable position,
+// never blurs the page, and closes on Escape or on a click outside, returning focus to the icon.
+function bindSettingsPopover(dialog, selector) {
+  if (!dialog) return;
+  const buttons = [...document.querySelectorAll(selector)];
+  let opener = null;
+  const close = () => closeOverlay(dialog);
+  const place = () => {
+    if (!opener?.isConnected || !dialog.open) return;
+    // Stable geometry: under the header, right-aligned to the same rail as the icon.
+    const bottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+    const edge = 12;
+    const rail = innerWidth >= 1200 ? Math.max(24, (innerWidth - 1260) / 2) : edge;
+    const height = dialog.offsetHeight;
+    const top = Math.min(bottom + 8, Math.max(edge, innerHeight - edge - height));
+    dialog.style.right = `${rail}px`;
+    dialog.style.left = "auto";
+    dialog.style.top = `${Math.max(edge, top)}px`;
+  };
+  document.addEventListener("pointerdown", (event) => {
+    if (!dialog.open || event.target.closest(".settings-dialog, .settings-open")) return;
+    close();
+  }, true);
+  document.addEventListener("keydown", (event) => {
+    if (!dialog.open || event.key !== "Escape") return;
+    event.preventDefault();
+    // Settings is non-modal, so services.js' Escape handler would also close the AI panel.
+    event.stopPropagation();
+    close();
+  }, true);
+  // Keep the panel pinned while the page moves underneath it.
+  window.addEventListener("scroll", place, true);
+  window.addEventListener("resize", place);
+  buttons.forEach(button => {
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", () => {
+      window.clearTimeout(dialog._closeTimer);
+      dialog.classList.remove("closing");
+      opener = button;
+      if (!dialog.open) { closeWord(); dialog.show(); }
+      buttons.forEach(b => b.setAttribute("aria-expanded", String(b === button)));
+      place();
+      dialog.querySelector("[autofocus], .mode-heading")?.focus({ preventScroll: true });
+    });
+  });
+  dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
+  dialog.addEventListener("close", () => {
+    window.clearTimeout(dialog._closeTimer);
+    dialog.classList.remove("closing");
+    buttons.forEach(button => button.setAttribute("aria-expanded", "false"));
+    if (opener?.isConnected && opener.getClientRects().length) opener.focus({ preventScroll: true });
+  });
+}
+
 function bindReaderDialog(dialog, selector, closeOnLinks = false) {
   if (!dialog) return;
   let opener;
@@ -363,7 +417,7 @@ if (libraryDialog) {
     suppressLink = null;
   }, true);
 }
-bindReaderDialog(settingsDialog, ".settings-open");
+bindSettingsPopover(settingsDialog, ".settings-open");
 bindReaderDialog(mobileTocDialog, ".mobile-toc-open", true);
 bindReaderDialog(document.querySelector(".mobile-mode-dialog"), ".mobile-mode-open");
 window.matchMedia("(min-width: 1024px)").addEventListener("change", event => {

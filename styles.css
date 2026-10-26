@@ -630,10 +630,34 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
 .mobile-toc-progress strong { font-size: var(--fs-12); font-weight: 650; }
 .mobile-toc-progress span { color: var(--ink-2); font-size: var(--fs-12); }
 
-/* Settings: anchored popover on desktop, bottom sheet on phones. */
-.settings-dialog { top: 76px; right: 12px; bottom: auto; left: auto; width: min(304px, calc(100% - 64px)); max-height: calc(100dvh - 100px); }
-.settings-sheet { padding: 20px; overflow-y: auto; max-height: inherit; overscroll-behavior: contain; }
+/* Settings: non-modal popover anchored under the header icon at every breakpoint (spec-v2 D4).
+   Geometry comes from bindSettingsPopover; the shell is the Popover component. */
+.settings-dialog {
+  position: fixed;
+  z-index: 90;
+  inset: auto;
+  width: min(304px, calc(100vw - 64px));
+  max-height: calc(100dvh - 120px);
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: var(--r-popover);
+  background: var(--surface-0);
+  color: var(--ink-1);
+  box-shadow: var(--shadow-float);
+  font-family: var(--font-ui);
+  overflow: hidden;
+  transform-origin: 100% 0;
+  animation: settings-in var(--dur-pop) var(--ease-out) both;
+}
+.settings-dialog::backdrop { display: none; }
+.settings-dialog.closing { animation: settings-in var(--dur-pop) var(--ease-out) reverse both; }
+@keyframes settings-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+/* The sheet is the scroller so a long settings list never grows past the viewport. */
+.settings-sheet { max-height: calc(100dvh - 120px); overflow-y: auto; overscroll-behavior: contain; }
 .settings-sheet .ov-handle { display: none; }
+.settings-sheet .mobile-toc-head { padding: 0; }
+.settings-sheet .mobile-toc-head h2 { margin: 0 0 4px; font: 600 var(--fs-17)/var(--lh-17) var(--font-ui); }
 .mobile-toc-dialog, .mobile-mode-dialog { left: 0; }
 .mobile-toc-sheet, .mobile-mode-sheet { overflow-y: auto; max-height: inherit; overscroll-behavior: contain; padding: 0 20px 20px; }
 html:has(dialog[open]:modal) { overflow: hidden; }
