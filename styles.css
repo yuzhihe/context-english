@@ -29,6 +29,9 @@
   --scene-muted: #A3A7AE;
   --scene-btn-bg: #E9E6E0;
   --scene-btn-ink: #15171B;
+  /* Secondary band exit: --surface-2 stepped up from --scene-bg, with its own ink. */
+  --scene-btn-2-bg: #32363D;
+  --scene-btn-2-ink: #ECEAE6;
 
   /* Back-compat aliases for older rules. */
   --text: var(--ink-1);
@@ -124,6 +127,8 @@ html[data-theme="light"] {
   --scene-muted: #B4BAC4;
   --scene-btn-bg: #FAF8F4;
   --scene-btn-ink: #1F2430;
+  --scene-btn-2-bg: #E8E4DC;
+  --scene-btn-2-ink: #1F2430;
 
   --shadow-float: 0 1px 2px rgba(20, 22, 26, .06), 0 8px 24px rgba(20, 22, 26, .10);
   --shadow-overlay: 0 2px 8px rgba(20, 22, 26, .06), 0 24px 64px rgba(20, 22, 26, .16);
@@ -322,22 +327,27 @@ body.english-only .translation { display: none; }
 .collocations .guidance::before { left: 1.05rem; content: "↳"; }
 .collocations strong { color: var(--ink-1); font-family: var(--font-serif-en); font-size: .95rem; font-weight: 600; }
 
-/* Article end: text button above, full-bleed "next scene" band. */
-.scene-return { display: flex; justify-content: flex-start; margin: 5rem 0 14px; }
+/* Article end: one full-bleed "next scene" band carrying both exits (spec-v2 D6/D10). */
 .article-end, .next-scene { font-family: var(--font-ui); }
-.next-scene { width: 100vw; margin-inline: calc(50% - 50vw); background: var(--scene-bg); color: var(--scene-ink); }
+.next-scene { width: 100vw; margin-inline: calc(50% - 50vw); margin-top: 5rem; background: var(--scene-bg); color: var(--scene-ink); }
 .next-scene-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; width: min(100% - 96px, 1120px); margin-inline: auto; padding: 44px 0; }
 .next-scene-title { display: flex; flex-direction: column; gap: 8px; min-width: 0; color: inherit; text-decoration: none; }
 .next-scene-act { color: var(--scene-muted); font: 600 var(--fs-13)/1.5 var(--font-ui); letter-spacing: .08em; }
+.next-scene-copy { margin: 0; min-width: 0; }
+.next-scene-copy strong { font: 650 var(--fs-20)/1.35 var(--font-ui); letter-spacing: -.01em; }
+.next-scene-actions { display: flex; flex: none; align-items: center; gap: 12px; }
+/* Secondary exit sits left of the primary, inside the band: ☰ + text, h44, pill, no border. */
+.next-scene .next-scene-back { flex: none; min-height: 44px; background: var(--scene-btn-2-bg); color: var(--scene-btn-2-ink); font-size: var(--fs-15); }
+.next-scene .next-scene-back:hover { background: color-mix(in srgb, var(--scene-btn-2-bg) 88%, var(--scene-btn-2-ink)); }
 .next-scene-title strong { font: 400 clamp(26px, 3vw, 36px)/1.15 var(--font-serif-en); letter-spacing: -.01em; overflow-wrap: anywhere; }
 .next-scene-title em { color: var(--scene-muted); font: 400 var(--fs-15)/1.5 var(--font-serif-cn); font-style: normal; }
 .next-scene-title:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .next-scene .next-scene-btn { flex: none; background: var(--scene-btn-bg); color: var(--scene-btn-ink); }
 .next-scene .next-scene-btn:hover { background: color-mix(in srgb, var(--scene-btn-bg) 92%, var(--scene-bg)); }
 @media (max-width: 700px) {
-  .scene-return { margin-top: 64px; }
   .next-scene-inner { flex-direction: column; align-items: flex-start; gap: 24px; padding: 32px 0 36px; }
   .next-scene-title strong { font-size: 28px; }
+  .next-scene-actions { flex-wrap: wrap; gap: 10px; width: 100%; }
 }
 
 /* End-of-article outline: one row per Part, never a run-on line. */
