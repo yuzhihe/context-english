@@ -215,3 +215,4 @@ html[data-theme="dark"] .chat-suggestion:hover { background: var(--surface-2); }
   .mobile-mode-open { padding-inline: 8px; gap: 5px; }
   .reader-tools .assistant-open { padding-inline: 11px; }
 }
+@media (min-width: 1001px) { .account-open.btn-icon { width: auto; white-space: nowrap; } }

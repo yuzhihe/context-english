@@ -325,8 +325,8 @@ body.english-only .translation { display: none; }
 .next-scene-title strong { font: 400 clamp(26px, 3vw, 36px)/1.15 var(--font-serif-en); letter-spacing: -.01em; overflow-wrap: anywhere; }
 .next-scene-title em { color: var(--scene-muted); font: 400 var(--fs-15)/1.5 var(--font-serif-cn); font-style: normal; }
 .next-scene-title:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.next-scene-btn { flex: none; background: var(--scene-btn-bg); color: var(--scene-btn-ink); }
-.next-scene-btn:hover { background: color-mix(in srgb, var(--scene-btn-bg) 92%, var(--scene-bg)); }
+.next-scene .next-scene-btn { flex: none; background: var(--scene-btn-bg); color: var(--scene-btn-ink); }
+.next-scene .next-scene-btn:hover { background: color-mix(in srgb, var(--scene-btn-bg) 92%, var(--scene-bg)); }
 @media (max-width: 700px) {
   .scene-return { margin-top: 64px; }
   .next-scene-inner { flex-direction: column; align-items: flex-start; gap: 24px; padding: 32px 0 36px; }
