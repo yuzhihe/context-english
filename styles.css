@@ -1335,3 +1335,23 @@ html.header-on-tone .home-frame > .site-header::after { background: linear-gradi
 @media (max-width: 1023px) { .not-found .nf-code { font-size: 88px; } }
 .not-found-actions .btn { display: inline-flex; align-items: center; gap: 8px; }
 .not-found-actions .btn .i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== Lyra QA on 9c3a8bc (22:48), Orion ===== */
+/* 1 article-end buttons on phones: one row, auto | 1fr, both 48px; stacked full-width under 360px */
+@media (max-width: 700px) {
+  .next-scene-actions { display: grid; grid-template-columns: auto 1fr; gap: 10px; width: 100%; }
+  .next-scene .next-scene-actions .btn { height: 48px; min-height: 48px; justify-content: center; white-space: nowrap; }
+}
+@media (max-width: 359.98px) { .next-scene-actions { grid-template-columns: 1fr; } }
+/* 2 home: last row's Chinese title → wave top = 48px */
+.home-frame ~ .endzone, .endzone { margin-top: calc(13px + var(--endwave-h, clamp(56px, 7vw, 104px))); }
+@media (max-width: 1180px) { .endzone { margin-top: calc(17px + var(--endwave-h, clamp(56px, 7vw, 104px))); } }
+/* 3 home list titles fill up to the arrow (arrow track unchanged) */
+.home-frame .article-title strong { text-wrap: pretty; }
+.home-frame .article-title { margin-right: -12px; }
+@media (max-width: 700px) {
+  .next-scene-inner { width: calc(100% - 48px); }
+  .next-scene-actions { grid-template-columns: auto minmax(0, 1fr); }
+  .next-scene .next-scene-actions .btn { padding-inline: 14px; gap: 6px; min-width: 0; }
+}
+@media (max-width: 359.98px) { .next-scene .next-scene-actions { grid-template-columns: 1fr; } }
