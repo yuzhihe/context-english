@@ -7,7 +7,7 @@ frontend:
         # app.js index.html reading-modes.js runtime-config.js services.css services.js styles.css articles/ audio/ sentences/
         # Dev-only files (CLAUDE.md, checks/, tests-dev/, amplify.yml, .gitignore) are not published.
         - rm -rf dist && mkdir dist
-        - cp -a app.js index.html reading-modes.js runtime-config.js services.css services.js styles.css articles audio sentences dist/
+        - cp -a app.js index.html reading-modes.js runtime-config.js services.css services.js styles.css articles audio sentences favorites dist/
   artifacts:
     baseDirectory: dist
     files:

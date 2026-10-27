@@ -17,6 +17,252 @@
   let restoringSession = !!token, sessionUnavailable = false;
   let user = null, registering = false, busy = false, syncTimer, scrollTimer, syncedVersion = 0;
   let state = read('context-guest-reading', { progress: {}, preferences: null, lastArticle: null });
+  const favoritesKey = () => user ? `context-favorites:${user.email}` : 'context-guest-favorites';
+  const pendingFavKey = () => user ? `context-pending-fav:${user.email}` : 'context-pending-fav:guest';
+  let favorites = read(favoritesKey(), {});
+  let pendingFavorites = read(pendingFavKey(), {});
+  let favSyncTimer = null;
+  const favListeners = new Set();
+  function notifyFavorites() {
+    favListeners.forEach(fn => { try { fn(favorites); } catch {} });
+    window.dispatchEvent(new CustomEvent('favorites-changed'));
+  }
+
+  function extractSentence(paragraphEl, wordEl, term) {
+    if (!paragraphEl || !wordEl) return '';
+    const fullText = paragraphEl.textContent || '';
+    let wordOffset = 0;
+    try {
+      const range = document.createRange();
+      range.setStart(paragraphEl, 0);
+      range.setEndBefore(wordEl);
+      wordOffset = range.toString().length;
+    } catch {
+      wordOffset = fullText.toLowerCase().indexOf(term.toLowerCase());
+      if (wordOffset < 0) wordOffset = 0;
+    }
+
+    let start = wordOffset;
+    while (start > 0) {
+      const char = fullText[start - 1];
+      if (/[。！？\n]/.test(char)) break;
+      if (/[.!?]/.test(char) && (start === fullText.length || /\s/.test(fullText[start]))) break;
+      start--;
+    }
+    while (start < wordOffset && /[”’」』"'\s]/.test(fullText[start])) start++;
+
+    let end = wordOffset + term.length;
+    while (end < fullText.length) {
+      const char = fullText[end];
+      if (/[。！？\n]/.test(char)) {
+        end++;
+        while (end < fullText.length && /[”’」』"']/.test(fullText[end])) end++;
+        break;
+      }
+      if (/[.!?]/.test(char) && (end + 1 === fullText.length || /\s|[”’」』"']/.test(fullText[end + 1]))) {
+        end++;
+        while (end < fullText.length && /[”’」』"']/.test(fullText[end])) end++;
+        break;
+      }
+      end++;
+    }
+
+    const sentence = fullText.slice(start, end).trim();
+    return sentence.length > 0 ? sentence.slice(0, 1200) : fullText.trim().slice(0, 1200);
+  }
+
+  function toggleFromWord(wordEl) {
+    if (!wordEl) return false;
+    const term = (wordEl.dataset.term || '').trim();
+    if (!term) return false;
+    const key = term.toLowerCase();
+    const existing = favorites[key];
+    const now = Date.now();
+
+    if (existing && !existing.removed) {
+      const tombstone = { term: existing.term, removed: true, updatedAt: now };
+      favorites[key] = tombstone;
+      save(favoritesKey(), favorites);
+      if (user) {
+        pendingFavorites[key] = tombstone;
+        save(pendingFavKey(), pendingFavorites);
+        scheduleSyncFavorites();
+      }
+      notifyFavorites();
+      return false;
+    }
+
+    const articleEl = document.querySelector('.article[data-article]');
+    const articleId = articleEl?.dataset.article || '';
+    const section = wordEl.closest('.part-section');
+    const partId = section?.id || 'part-1';
+    const panel = wordEl.closest('.mode-panel');
+    const mode = wordEl.hasAttribute('data-study-block') || wordEl.closest('[data-study-block]')
+      ? 'study'
+      : panel?.dataset.panel === 'recall'
+      ? (panel.classList.contains('weave-story') ? 'weave' : 'english')
+      : (panel?.dataset.panel || 'weave');
+    const paragraphEl = wordEl.closest('p[data-paragraph], [data-study-block]');
+    const paragraphIdx = Number(paragraphEl?.dataset.paragraph ?? paragraphEl?.dataset.studyBlock ?? 0);
+    const scope = paragraphEl || panel || section || document;
+    const sameWords = [...scope.querySelectorAll('.vocab')].filter(el => (el.dataset.term || '').trim().toLowerCase() === key);
+    const occurrence = Math.max(0, sameWords.indexOf(wordEl));
+    const sentence = extractSentence(paragraphEl, wordEl, term);
+    const titleH1 = document.querySelector('.article-hero h1');
+    const title = titleH1?.getAttribute('aria-label') || titleH1?.textContent?.trim() || document.title.split(' · ')[0] || '';
+
+    const entry = {
+      term,
+      definition: wordEl.dataset.definition || '',
+      pronunciation: wordEl.dataset.pronunciation || '',
+      pronunciationLabel: wordEl.dataset.pronunciationLabel || '',
+      audio: wordEl.dataset.audio || '',
+      article: articleId,
+      title,
+      part: partId,
+      mode,
+      paragraph: paragraphIdx,
+      occurrence,
+      sentence,
+      addedAt: existing?.addedAt || now,
+      updatedAt: now
+    };
+
+    favorites[key] = entry;
+    save(favoritesKey(), favorites);
+    if (user) {
+      pendingFavorites[key] = entry;
+      save(pendingFavKey(), pendingFavorites);
+      scheduleSyncFavorites();
+    }
+    notifyFavorites();
+    return true;
+  }
+
+  function removeFavorite(term) {
+    if (!term) return;
+    const key = term.trim().toLowerCase();
+    const existing = favorites[key];
+    if (!existing || existing.removed) return;
+    const tombstone = { term: existing.term, removed: true, updatedAt: Date.now() };
+    favorites[key] = tombstone;
+    save(favoritesKey(), favorites);
+    if (user) {
+      pendingFavorites[key] = tombstone;
+      save(pendingFavKey(), pendingFavorites);
+      scheduleSyncFavorites();
+    }
+    notifyFavorites();
+  }
+
+  function listFavorites() {
+    return Object.values(favorites)
+      .filter(entry => entry && !entry.removed)
+      .sort((a, b) => (b.addedAt || b.updatedAt || 0) - (a.addedAt || a.updatedAt || 0));
+  }
+
+  function acceptCloudFavorites(cloud) {
+    if (!cloud || typeof cloud !== 'object') return;
+    let changed = false;
+    for (const [key, cloudEntry] of Object.entries(cloud)) {
+      if (!cloudEntry || typeof cloudEntry !== 'object') continue;
+      const localEntry = favorites[key];
+      if (!localEntry || cloudEntry.updatedAt > localEntry.updatedAt) {
+        favorites[key] = cloudEntry;
+        changed = true;
+      }
+    }
+    if (changed) {
+      save(favoritesKey(), favorites);
+      notifyFavorites();
+    }
+  }
+
+  function mergeGuestFavoritesOnLogin() {
+    const guest = read('context-guest-favorites', {});
+    const guestKeys = Object.keys(guest);
+    if (guestKeys.length === 0) return;
+    let changed = false;
+    for (const [key, guestEntry] of Object.entries(guest)) {
+      if (!guestEntry || typeof guestEntry !== 'object') continue;
+      const current = favorites[key];
+      if (!current || guestEntry.updatedAt > current.updatedAt) {
+        favorites[key] = guestEntry;
+        pendingFavorites[key] = guestEntry;
+        changed = true;
+      }
+    }
+    try { localStorage.removeItem('context-guest-favorites'); } catch {}
+    try { localStorage.removeItem('context-pending-fav:guest'); } catch {}
+    if (changed) {
+      save(favoritesKey(), favorites);
+      save(pendingFavKey(), pendingFavorites);
+      notifyFavorites();
+      scheduleSyncFavorites();
+    }
+  }
+
+  function scheduleSyncFavorites() {
+    if (!user) return;
+    clearTimeout(favSyncTimer);
+    favSyncTimer = setTimeout(() => { favSyncTimer = null; syncFavorites(); }, 1200);
+  }
+
+  async function syncFavorites(keepalive = false) {
+    if (!user || !token) return;
+    const pendingKeys = Object.keys(pendingFavorites);
+    if (pendingKeys.length === 0) return;
+
+    const batch = {};
+    for (const k of pendingKeys) {
+      if (Object.keys(batch).length >= 300) break;
+      const test = { ...batch, [k]: pendingFavorites[k] };
+      const bytes = new TextEncoder().encode(JSON.stringify({ favorites: test })).length;
+      if (bytes > 23000 && Object.keys(batch).length > 0) break;
+      batch[k] = pendingFavorites[k];
+    }
+    if (Object.keys(batch).length === 0) return;
+
+    try {
+      const result = await api('favorites', { favorites: batch }, { keepalive });
+      if (result?.favorites) {
+        acceptCloudFavorites(result.favorites);
+        for (const k of Object.keys(batch)) {
+          delete pendingFavorites[k];
+        }
+        save(pendingFavKey(), pendingFavorites);
+        if (Object.keys(pendingFavorites).length > 0) {
+          scheduleSyncFavorites();
+        }
+      }
+    } catch (error) {
+      // A rejected (malformed) batch would otherwise block every later sync.
+      if (error?.status === 400) {
+        for (const k of Object.keys(batch)) delete pendingFavorites[k];
+        save(pendingFavKey(), pendingFavorites);
+      }
+    }
+  }
+
+  window.favorites = {
+    get: (term) => (term ? favorites[term.trim().toLowerCase()] : null),
+    isFavorited: (term) => {
+      if (!term) return false;
+      const f = favorites[term.trim().toLowerCase()];
+      return Boolean(f && !f.removed);
+    },
+    toggleFromWord,
+    remove: removeFavorite,
+    list: listFavorites,
+    onChange: (fn) => { favListeners.add(fn); return () => favListeners.delete(fn); },
+    sync: syncFavorites
+  };
+  notifyFavorites();
+
+  const favRelativeHref = location.pathname.includes('/articles/') ? '../../favorites/index.html' :
+    (location.pathname.includes('/sentences/') || location.pathname.includes('/favorites/')) ? '../favorites/index.html' :
+    'favorites/index.html';
+  $$('.account-fav-link').forEach(link => { if (!link.hasAttribute('href') || link.getAttribute('href') === '#') link.href = favRelativeHref; });
   let context = null, lastContext = null, referenceId = 0, conversation = [], aiBusy = false, pendingAction = null, chatCloseTimer;
   let opener = null, assistantOpener = null, aiController = null, contextVersion = 0;
   const initialScrollY = scrollY;
@@ -75,7 +321,7 @@
       const data = await response.json().catch(() => null);
       if (!response.ok || !data) {
         if (response.status === 401 && !['login','register'].includes(path) && token && token === requestToken) { endLocalSession(); }
-        throw new Error(data?.error || '账号服务暂时不可用，请稍后再试。');
+        const failure = new Error(data?.error || '账号服务暂时不可用，请稍后再试。'); failure.status = response.status; throw failure;
       }
       return data;
     } catch (error) {
@@ -188,16 +434,26 @@
     busy = true; $('.auth-submit').disabled = true; status('.auth-status', registering ? '正在创建账号…' : '正在登录…');
     try {
       const result = await api(registering ? 'register' : 'login', { email: $('#auth-email').value.trim(), password: $('#auth-password').value, remember: $('#auth-remember').checked });
-      setSession(result.token, result.user, $('#auth-remember').checked, result.expiresAt); restoreChat(); $('#auth-password').value = '';
-      await acceptCloudState(result.state); updateAccount(); status('.auth-status', ''); window.closeOverlay(account);
+      setSession(result.token, result.user, $('#auth-remember').checked, result.expiresAt);
+      favorites = read(favoritesKey(), {});
+      pendingFavorites = read(pendingFavKey(), {});
+      restoreChat(); $('#auth-password').value = '';
+      await acceptCloudState(result.state);
+      if (result.favorites) acceptCloudFavorites(result.favorites);
+      mergeGuestFavoritesOnLogin();
+      updateAccount(); status('.auth-status', ''); window.closeOverlay(account);
       updateGate(); if (pendingAction) { const action = pendingAction; pendingAction = null; sendMessage(action); }
     } catch (error) { status('.auth-status', error.message, true); }
     finally { busy = false; $('.auth-submit').disabled = false; }
   });
   function endLocalSession() {
     clearTimeout(syncTimer); syncTimer = null; syncedVersion++;
+    clearTimeout(favSyncTimer); favSyncTimer = null;
     setSession('', null); resetChat();
     state = read('context-guest-reading', { progress: {}, preferences: null, lastArticle: null });
+    favorites = read('context-guest-favorites', {});
+    pendingFavorites = read('context-pending-fav:guest', {});
+    notifyFavorites();
     updateAccount();
   }
   $('.account-logout').addEventListener('click', () => {
@@ -280,13 +536,29 @@
   // Only font size and theme are synchronized; existing modes stay local.
   new MutationObserver(() => { state.preferences = { theme: html.dataset.theme, size: html.dataset.readingSize || 'normal', updatedAt: Date.now() }; persist(); scheduleSync(); }).observe(html, { attributes: true, attributeFilter: ['data-theme', 'data-reading-size'] });
   window.addEventListener('scroll', () => { if (!scrollTimer) scrollTimer = setTimeout(() => { scrollTimer = null; recordPosition(); }, 600); }, { passive: true });
-  window.addEventListener('online', () => { if (user) sync(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { recordPosition(); clearTimeout(syncTimer); sync(true); } });
-  window.addEventListener('pagehide', () => { recordPosition(); clearTimeout(syncTimer); sync(true); });
+  window.addEventListener('online', () => { if (user) { sync(); syncFavorites(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { recordPosition(); clearTimeout(syncTimer); sync(true); syncFavorites(true); } });
+  window.addEventListener('pagehide', () => { recordPosition(); clearTimeout(syncTimer); sync(true); syncFavorites(true); });
   const paragraphQuery = Number(url.searchParams.get('paragraph'));
   if (url.searchParams.has('paragraph') && location.hash && Number.isInteger(paragraphQuery)) document.fonts.ready.then(() => {
     if (readingStarted) return;
     const part = document.getElementById(location.hash.slice(1));
+    const wordQuery = url.searchParams.get('word');
+    if (wordQuery) {
+      const modeQuery = url.searchParams.get('mode');
+      const panel = part?.querySelector(`[data-panel="${modeQuery}"]`) || part?.querySelector('[data-panel]:not([hidden])') || part;
+      const targetPara = panel?.querySelector(`[data-paragraph="${paragraphQuery}"]`);
+      const occIdx = Number(url.searchParams.get('occ') || 0);
+      const scope = targetPara || panel || part || document;
+      const vocabs = [...scope.querySelectorAll('.vocab')].filter(el => (el.dataset.term || '').trim().toLowerCase() === wordQuery.trim().toLowerCase());
+      const targetWord = vocabs[occIdx] || vocabs[0];
+      if (targetWord) {
+        targetWord.scrollIntoView({ block: 'center', behavior: 'instant' });
+        targetWord.classList.add('is-jump-highlight');
+        setTimeout(() => targetWord.classList.remove('is-jump-highlight'), 1200);
+        return;
+      }
+    }
     const study = Number(url.searchParams.get('study'));
     const target = url.searchParams.has('study') && Number.isInteger(study) ? part?.querySelector(`[data-study-block="${study}"]`) : part?.querySelector(`[data-panel]:not([hidden]) [data-paragraph="${paragraphQuery}"]`);
     (target || part)?.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -583,8 +855,8 @@
   }
   const selectionButton = $('.selection-explain'); let selectionContext = null;
   document.addEventListener('click', event => { if (event.detail > 0 && event.target.closest('.vocab') && window.getSelection()?.toString().trim()) event.stopImmediatePropagation(); }, true);
-  // Native buttons consume mouse drags even with user-select:text. Keep clicks for audio,
-  // but turn an intentional drag starting on a vocabulary button into text selection.
+  // Vocab terms are inline spans now; this still keeps a drag that starts on a word as text selection
+  // (across words and paragraphs) while plain clicks still open the word card.
   let wordDrag = null;
   const caretAt = (x,y) => {
     if (document.caretPositionFromPoint) { const point = document.caretPositionFromPoint(x,y); return point && { node: point.offsetNode, offset: point.offset }; }
@@ -672,7 +944,15 @@
     try {
       const result = await api('session');
       if (token !== initialToken) return;
-      if (result.user) { setSession(token, result.user); restoreChat(); await acceptCloudState(result.state, true); }
+      if (result.user) {
+        setSession(token, result.user);
+        favorites = read(favoritesKey(), {});
+        pendingFavorites = read(pendingFavKey(), {});
+        restoreChat();
+        await acceptCloudState(result.state, true);
+        if (result.favorites) acceptCloudFavorites(result.favorites);
+        mergeGuestFavoritesOnLogin();
+      }
       else { setSession('', null); }
     } catch { if (token === initialToken) sessionUnavailable = !!token; }
     finally {
