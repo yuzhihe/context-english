@@ -518,7 +518,7 @@ function playWord(word) {
 }
 speakButton?.addEventListener("click", () => playWord(activeWord));
 
-// Settings: 点词自动发音 (default on). Off = clicking a word only opens the card; its speak button still plays.
+// Settings: 自动发音 (default on). Off = clicking a word only opens the card; its speak button still plays.
 const AUTO_SPEAK_KEY = "context-auto-speak";
 const autoSpeakSwitch = document.getElementById("auto-speak");
 let autoSpeak = true;
