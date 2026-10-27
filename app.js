@@ -1334,6 +1334,9 @@ window.addEventListener("scroll", updateScroll, { passive: true });
     const defP = document.createElement("p");
     defP.className = "fav-definition";
     defP.textContent = entry.definition;
+    // No-op listener makes the definition line its own tap target, so mobile touch adjustment
+    // never snaps a tap on it to the nearby speaker button; the click still bubbles to the row toggle.
+    defP.addEventListener("click", () => {});
 
     meta.appendChild(line1);
     meta.appendChild(defP);

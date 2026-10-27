@@ -1512,7 +1512,8 @@ html:not([data-theme="light"]) .usage-band { background: #1D1E21; }
 .fav-phonetic { font-family: var(--font-ui); font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--ink-3); }
 
 /* Speaker button: 16px icon, ink-3, 44x44 click target */
-.fav-speaker-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -12px -10px -12px -4px; padding: 0; border: 0; background: transparent; color: var(--ink-3); cursor: pointer; border-radius: var(--r-pill); transition: color 150ms var(--ease-out); }
+/* Tap area: ~44px wide, but vertically only the headword/phonetic line so it never reaches into the definition line. */
+.fav-speaker-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: auto; align-self: stretch; margin: 0 -10px 0 -4px; padding: 0; border: 0; background: transparent; color: var(--ink-3); cursor: pointer; border-radius: var(--r-pill); transition: color 150ms var(--ease-out); }
 .fav-speaker-btn svg { width: 16px; height: 16px; fill: currentColor; transition: transform 120ms var(--ease-out); }
 .fav-speaker-btn:hover { color: var(--ink-1); }
 .fav-speaker-btn:active svg { transform: scale(.92); }
