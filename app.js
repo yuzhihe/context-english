@@ -807,34 +807,640 @@ window.addEventListener("scroll", updateScroll, { passive: true });
   const listEl = document.querySelector("#favorites-list");
   const countEl = document.querySelector("#favorites-count");
   const emptyEl = document.querySelector("#favorites-empty");
+  const backSectionEl = document.querySelector("#fav-back-section");
+  const toastEl = document.querySelector("#fav-toast");
+  const toastMsgEl = document.querySelector("#fav-toast-msg");
+  const toastUndoBtn = document.querySelector("#fav-toast-undo");
   const favAudio = new Audio();
   const audioBase = new URL("../audio/", document.querySelector('script[src$="app.js"]')?.src ?? location.href);
+  const articleCache = new Map();
+  let localAnimatingCount = 0;
+  const expandedSet = new Set();
+  const removedStack = [];
+  let toastTimeout = null;
+
+  function updateEmptyState(isEmpty) {
+    if (emptyEl) emptyEl.hidden = !isEmpty;
+    if (backSectionEl) backSectionEl.hidden = isEmpty;
+  }
+
+  const ARTICLE_TITLES = {
+    "01": "The Corporate Crisis", "1": "The Corporate Crisis",
+    "02": "The Tech Startup", "2": "The Tech Startup",
+    "03": "The Political Campaign", "3": "The Political Campaign",
+    "04": "The Long Journey", "4": "The Long Journey",
+    "05": "The Academic Struggle", "5": "The Academic Struggle",
+    "06": "The Medical Mystery", "6": "The Medical Mystery",
+    "07": "The Product Lab", "7": "The Product Lab",
+    "08": "Campus and Community", "8": "Campus and Community",
+    "09": "Technology, Ethics and Media", "9": "Technology, Ethics and Media",
+    "10": "Law and Public Life",
+    "11": "The Dirty Data Cleanup",
+    "12": "Countdown to Model Launch",
+    "13": "The Midnight System Repair",
+    "14": "The Final Decision Before Launch",
+    "15": "How the Story Reached Its Readers",
+    "16": "The Payment Portal Breach",
+    "17": "A Journey Through the City",
+    "18": "From Forest to Clinic",
+    "19": "The Benefits Delay Inquiry",
+    "20": "The Transfer After the State Dinner",
+    "21": "Five Minutes Before the Robot Goes On",
+    "22": "The Night the City Went Dark",
+    "23": "The Hall Was Still Open on Friday"
+  };
+
+  function isPlaceholderTitle(title) {
+    if (!title || typeof title !== "string") return true;
+    const t = title.trim();
+    if (!t || t === "原文") return true;
+    if (/^article\s*\d+$/i.test(t)) return true;
+    if (/^文章\s*\d+$/i.test(t)) return true;
+    return false;
+  }
+
+  function resolveArticleTitle(entry) {
+    if (!entry) return "原文";
+    const artId = String(entry.article || "").trim();
+    const padId = artId.padStart(2, "0");
+    const known = ARTICLE_TITLES[artId] || ARTICLE_TITLES[padId];
+    if (known) return known;
+
+    const doc = articleCache.get(entry.article);
+    if (doc) {
+      const h1 = doc.querySelector(".article-hero h1");
+      const title = h1?.getAttribute("aria-label") || h1?.textContent?.trim() || doc.title?.split(" · ")[0]?.trim();
+      if (title && !isPlaceholderTitle(title)) return title;
+    }
+
+    if (entry.title && !isPlaceholderTitle(entry.title)) {
+      return entry.title;
+    }
+    return "原文";
+  }
+
+  function escapeRegex(str) {
+    return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function extractSentenceText(paragraphEl, wordEl, term) {
+    if (!paragraphEl) return "";
+    const fullText = paragraphEl.textContent || "";
+    let wordOffset = -1;
+    if (wordEl) {
+      try {
+        const ownerDoc = paragraphEl.ownerDocument || document;
+        const range = ownerDoc.createRange();
+        range.setStart(paragraphEl, 0);
+        range.setEndBefore(wordEl);
+        wordOffset = range.toString().length;
+      } catch {
+        wordOffset = -1;
+      }
+    }
+    if (wordOffset < 0) {
+      wordOffset = term ? fullText.toLowerCase().indexOf(term.toLowerCase()) : 0;
+      if (wordOffset < 0) wordOffset = 0;
+    }
+
+    let start = wordOffset;
+    while (start > 0) {
+      const char = fullText[start - 1];
+      if (/[。！？\n]/.test(char)) break;
+      if (/[.!?]/.test(char) && (start === fullText.length || /\s/.test(fullText[start]))) break;
+      start--;
+    }
+    while (start < wordOffset && /[”’」』"'\s]/.test(fullText[start])) start++;
+
+    let end = wordOffset + (term ? term.length : 0);
+    while (end < fullText.length) {
+      const char = fullText[end];
+      if (/[。！？\n]/.test(char)) {
+        end++;
+        while (end < fullText.length && /[”’」』"']/.test(fullText[end])) end++;
+        break;
+      }
+      if (/[.!?]/.test(char) && (end + 1 === fullText.length || /\s|[”’」』"']/.test(fullText[end + 1]))) {
+        end++;
+        while (end < fullText.length && /[”’」』"']/.test(fullText[end])) end++;
+        break;
+      }
+      end++;
+    }
+
+    const sentence = fullText.slice(start, end).trim();
+    return sentence.length > 0 ? sentence.slice(0, 1200) : fullText.trim().slice(0, 1200);
+  }
+
+  async function resolveEnglishSentence(entry) {
+    if (!entry) return "";
+    if (entry.sentence && !/[\u4e00-\u9fa5]/.test(entry.sentence)) return entry.sentence;
+    if (!entry.article || !entry.part || entry.part === "title") return "";
+
+    try {
+      let doc = articleCache.get(entry.article);
+      if (!doc) {
+        const resp = await fetch(`../articles/${entry.article}/index.html`);
+        if (!resp.ok) return "";
+        const text = await resp.text();
+        const parser = new DOMParser();
+        doc = parser.parseFromString(text, "text/html");
+        articleCache.set(entry.article, doc);
+      }
+      const section = doc.getElementById(entry.part);
+      const engPanel = section?.querySelector('[data-panel="english"]');
+      if (!engPanel) return "";
+
+      const termKey = (entry.term || "").trim().toLowerCase();
+      const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
+      const paragraphIdx = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
+
+      // 1. Check paragraph at entry.paragraph
+      const engPara = engPanel.querySelector(`p[data-paragraph="${paragraphIdx}"]`);
+      if (engPara) {
+        const sameWords = [...engPara.querySelectorAll(".vocab")].filter(
+          el => (el.dataset.term || el.textContent || "").trim().toLowerCase() === termKey
+        );
+        const targetWord = sameWords[occ] || sameWords[0];
+        if (targetWord) {
+          const engSentence = extractSentenceText(engPara, targetWord, entry.term);
+          if (engSentence && !/[\u4e00-\u9fa5]/.test(engSentence)) {
+            entry.sentence = engSentence;
+            window.favorites?.updateSentence?.(entry.term, engSentence);
+            return engSentence;
+          }
+        }
+      }
+
+      // 2. Search entire engPanel for matching vocab
+      const allWords = [...engPanel.querySelectorAll(".vocab")].filter(
+        el => (el.dataset.term || el.textContent || "").trim().toLowerCase() === termKey
+      );
+      if (allWords.length > 0) {
+        const targetWord = allWords[occ] || allWords[0];
+        const targetPara = targetWord.closest("p[data-paragraph]");
+        if (targetPara) {
+          const engSentence = extractSentenceText(targetPara, targetWord, entry.term);
+          if (engSentence && !/[\u4e00-\u9fa5]/.test(engSentence)) {
+            entry.sentence = engSentence;
+            window.favorites?.updateSentence?.(entry.term, engSentence);
+            return engSentence;
+          }
+        }
+      }
+
+      // 3. Search text in engPanel for term or variants
+      const paras = [...engPanel.querySelectorAll("p[data-paragraph]")];
+      for (const p of paras) {
+        const text = p.textContent || "";
+        const lower = text.toLowerCase();
+        let matchIdx = lower.indexOf(termKey);
+        let matchLen = termKey.length;
+        if (matchIdx === -1 && termKey.length >= 4) {
+          const stem = termKey.replace(/(ing|ed|es|s|ion|tion|able|ible)$/i, "");
+          if (stem.length >= 3) {
+            const stemMatch = new RegExp(`\\b${escapeRegex(stem)}[a-z]*\\b`, "i").exec(text);
+            if (stemMatch) {
+              matchIdx = stemMatch.index;
+              matchLen = stemMatch[0].length;
+            }
+          }
+        }
+        if (matchIdx !== -1) {
+          const engSentence = extractSentenceText(p, null, text.slice(matchIdx, matchIdx + matchLen));
+          if (engSentence && !/[\u4e00-\u9fa5]/.test(engSentence)) {
+            entry.sentence = engSentence;
+            window.favorites?.updateSentence?.(entry.term, engSentence);
+            return engSentence;
+          }
+        }
+      }
+
+      // 4. Positional fallback: corresponding English paragraph and sentence
+      if (paras.length > 0) {
+        const p = paras[Math.min(paragraphIdx, paras.length - 1)];
+        const fullText = (p.textContent || "").trim();
+        const sentMatches = fullText.match(/[^.!?]+[.!?]+(["'”’\s]|$)/g);
+        if (sentMatches && sentMatches.length > 0) {
+          const engSentence = sentMatches[0].trim();
+          if (engSentence && !/[\u4e00-\u9fa5]/.test(engSentence)) {
+            entry.sentence = engSentence;
+            window.favorites?.updateSentence?.(entry.term, engSentence);
+            return engSentence;
+          }
+        }
+        if (fullText && !/[\u4e00-\u9fa5]/.test(fullText)) {
+          entry.sentence = fullText;
+          window.favorites?.updateSentence?.(entry.term, fullText);
+          return fullText;
+        }
+      }
+    } catch (e) {
+      // Fallback
+    }
+    return "";
+  }
 
   function renderSentenceWithWord(container, sentence, term) {
     container.replaceChildren();
-    if (!sentence) {
-      const strong = document.createElement("strong");
-      strong.className = "fav-sentence-word";
-      strong.textContent = term;
-      container.append(strong);
+    if (!sentence || /[\u4e00-\u9fa5]/.test(sentence)) {
+      if (!sentence) {
+        const strong = document.createElement("strong");
+        strong.className = "fav-sentence-word";
+        strong.textContent = term;
+        container.append(strong);
+      }
       return;
     }
-    const lowerSent = sentence.toLowerCase();
-    const lowerTerm = term.toLowerCase();
-    const idx = lowerSent.indexOf(lowerTerm);
-    if (idx === -1) {
+
+    const trimmedTerm = (term || "").trim();
+    if (!trimmedTerm) {
       container.textContent = sentence;
       return;
     }
+
+    const escaped = escapeRegex(trimmedTerm);
+    // 1. Try whole-word match first
+    let match = new RegExp(`\\b${escaped}\\b`, "i").exec(sentence);
+
+    // 2. If not found, try variant matching (e.g. specs <-> specifications, or stems)
+    if (!match) {
+      const lowerTerm = trimmedTerm.toLowerCase();
+      let variantPattern = null;
+      if (lowerTerm === "specs" || lowerTerm === "spec") {
+        variantPattern = "\\b(specifications?|specs?)\\b";
+      } else if (lowerTerm === "specifications" || lowerTerm === "specification") {
+        variantPattern = "\\b(specifications?|specs?)\\b";
+      } else if (trimmedTerm.length >= 4) {
+        const stem = trimmedTerm.replace(/(ing|ed|es|s|ion|tion|able|ible)$/i, "");
+        if (stem.length >= 3) {
+          variantPattern = `\\b${escapeRegex(stem)}[a-z]*\\b`;
+        }
+      }
+      if (variantPattern) {
+        match = new RegExp(variantPattern, "i").exec(sentence);
+      }
+    }
+
+    // 3. Fallback: substring match
+    if (!match) {
+      const idx = sentence.toLowerCase().indexOf(trimmedTerm.toLowerCase());
+      if (idx !== -1) {
+        match = { index: idx, 0: sentence.slice(idx, idx + trimmedTerm.length) };
+      }
+    }
+
+    // 4. If no match at all, show sentence unmarked
+    if (!match) {
+      container.textContent = sentence;
+      return;
+    }
+
+    const idx = match.index;
+    const matchLen = match[0].length;
     const before = sentence.slice(0, idx);
-    const wordText = sentence.slice(idx, idx + term.length);
-    const after = sentence.slice(idx + term.length);
+    const wordText = sentence.slice(idx, idx + matchLen);
+    const after = sentence.slice(idx + matchLen);
+
     if (before) container.append(document.createTextNode(before));
     const strong = document.createElement("strong");
     strong.className = "fav-sentence-word";
     strong.textContent = wordText;
     container.append(strong);
     if (after) container.append(document.createTextNode(after));
+  }
+
+  function playWordPronunciation(entry, btnEl) {
+    if (btnEl) btnEl.classList.add("is-playing");
+    const cleanup = () => { if (btnEl) btnEl.classList.remove("is-playing"); };
+    if (entry.audio) {
+      favAudio.pause();
+      favAudio.src = new URL(entry.audio, audioBase).href;
+      favAudio.onended = cleanup;
+      favAudio.onerror = cleanup;
+      favAudio.play().catch(() => {
+        fallbackSpeech(entry.term, btnEl);
+      });
+      return;
+    }
+    fallbackSpeech(entry.term, btnEl);
+  }
+
+  function fallbackSpeech(term, btnEl) {
+    const cleanup = () => { if (btnEl) btnEl.classList.remove("is-playing"); };
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(term);
+        utter.lang = "en-US";
+        utter.rate = 0.95;
+        utter.onend = cleanup;
+        utter.onerror = cleanup;
+        window.speechSynthesis.speak(utter);
+        setTimeout(cleanup, 1200);
+        return;
+      }
+    } catch (e) {}
+    setTimeout(cleanup, 800);
+  }
+
+  function showUndoToast(term) {
+    if (toastTimeout) clearTimeout(toastTimeout);
+    if (toastMsgEl) toastMsgEl.textContent = `已移出 ${term}`;
+    if (toastEl) toastEl.classList.add("is-shown");
+    toastTimeout = setTimeout(() => {
+      if (toastEl) toastEl.classList.remove("is-shown");
+      toastTimeout = null;
+    }, 5000);
+  }
+
+  function toggleExpand(termKey) {
+    if (expandedSet.has(termKey)) {
+      expandedSet.delete(termKey);
+    } else {
+      expandedSet.add(termKey);
+    }
+    const row = document.getElementById(`row-${termKey}`);
+    if (row) {
+      row.setAttribute("aria-expanded", String(expandedSet.has(termKey)));
+    }
+  }
+
+  function removeItem(entry) {
+    const termKey = (entry.term || "").trim().toLowerCase();
+    const wrapper = document.getElementById(`wrapper-${termKey}`);
+    const row = document.getElementById(`row-${termKey}`);
+
+    let index = 0;
+    if (wrapper && wrapper.parentNode) {
+      index = Array.from(wrapper.parentNode.children).indexOf(wrapper);
+    }
+
+    removedStack.push({
+      entry: { ...entry },
+      index,
+      wasExpanded: expandedSet.has(termKey)
+    });
+
+    expandedSet.delete(termKey);
+
+    localAnimatingCount++;
+    window.favorites?.remove(entry.term);
+
+    const remainingCount = (window.favorites?.list() || []).length;
+    if (countEl) countEl.textContent = `共 ${remainingCount} 个词`;
+
+    showUndoToast(entry.term);
+
+    const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isReduced) {
+      if (wrapper) wrapper.remove();
+      localAnimatingCount--;
+      if (remainingCount === 0) updateEmptyState(true);
+      return;
+    }
+
+    if (row) row.classList.add("is-fading");
+
+    setTimeout(() => {
+      if (wrapper) wrapper.classList.add("is-collapsing");
+      setTimeout(() => {
+        if (wrapper) wrapper.remove();
+        localAnimatingCount--;
+        if (remainingCount === 0) updateEmptyState(true);
+      }, 240);
+    }, 180);
+  }
+
+  if (toastUndoBtn) {
+    toastUndoBtn.addEventListener("click", () => {
+      if (removedStack.length === 0) return;
+      const { entry, index, wasExpanded } = removedStack.pop();
+      const termKey = (entry.term || "").trim().toLowerCase();
+
+      if (wasExpanded) {
+        expandedSet.add(termKey);
+      }
+
+      localAnimatingCount++;
+      window.favorites?.restore(entry);
+
+      render();
+
+      const wrapper = document.getElementById(`wrapper-${termKey}`);
+      const row = document.getElementById(`row-${termKey}`);
+
+      const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (isReduced || !wrapper || !row) {
+        localAnimatingCount--;
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = null;
+        if (toastEl) toastEl.classList.remove("is-shown");
+        return;
+      }
+
+      wrapper.classList.add("is-collapsing");
+      row.classList.add("is-fading");
+
+      requestAnimationFrame(() => {
+        wrapper.classList.remove("is-collapsing");
+        setTimeout(() => {
+          row.classList.remove("is-fading");
+          setTimeout(() => {
+            localAnimatingCount--;
+          }, 180);
+        }, 180);
+      });
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = null;
+      if (toastEl) toastEl.classList.remove("is-shown");
+    });
+  }
+
+  function createRowElement(entry, isExpanded) {
+    const termKey = (entry.term || "").trim().toLowerCase();
+    const isTitle = !entry.sentence?.trim() || entry.part === "title" || entry.mode === "title" || entry.paragraph < 0;
+    const hasAudio = Boolean(entry.audio && entry.hasAudio !== false && entry.audio !== "");
+    const hasPhonetic = Boolean(entry.pronunciation);
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "fav-item-wrapper";
+    wrapper.id = `wrapper-${termKey}`;
+
+    const row = document.createElement("article");
+    row.className = "fav-row";
+    row.id = `row-${termKey}`;
+    row.setAttribute("role", "button");
+    row.setAttribute("tabindex", "0");
+    row.setAttribute("aria-expanded", String(isExpanded));
+    row.setAttribute("aria-label", `${entry.term}，点击展开或收起`);
+
+    row.addEventListener("click", (e) => {
+      if (e.target.closest("button") || e.target.closest("a")) return;
+      toggleExpand(termKey);
+    });
+
+    row.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        if (e.target.closest("button") || e.target.closest("a")) return;
+        e.preventDefault();
+        toggleExpand(termKey);
+      }
+    });
+
+    const header = document.createElement("div");
+    header.className = "fav-header";
+
+    const meta = document.createElement("div");
+    meta.className = "fav-main-meta";
+
+    const line1 = document.createElement("div");
+    line1.className = "fav-line-1";
+
+    const termSpan = document.createElement("span");
+    termSpan.className = "fav-term";
+    termSpan.textContent = entry.term;
+    line1.appendChild(termSpan);
+
+    if (hasPhonetic) {
+      const phoneticSpan = document.createElement("span");
+      phoneticSpan.className = "fav-phonetic";
+      const pr = entry.pronunciation.trim();
+      phoneticSpan.textContent = pr.startsWith("/") ? pr : `/${pr}/`;
+      line1.appendChild(phoneticSpan);
+    }
+
+    if (hasAudio) {
+      const speakerBtn = document.createElement("button");
+      speakerBtn.type = "button";
+      speakerBtn.className = "fav-speaker-btn";
+      speakerBtn.setAttribute("aria-label", `播放 ${entry.term} 发音`);
+      speakerBtn.title = "发音";
+      speakerBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `;
+      speakerBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        playWordPronunciation(entry, speakerBtn);
+      });
+      line1.appendChild(speakerBtn);
+    }
+
+    const defP = document.createElement("p");
+    defP.className = "fav-definition";
+    defP.textContent = entry.definition;
+    // No-op listener makes the definition line its own tap target, so mobile touch adjustment
+    // never snaps a tap on it to the nearby speaker button; the click still bubbles to the row toggle.
+    defP.addEventListener("click", () => {});
+
+    meta.appendChild(line1);
+    meta.appendChild(defP);
+
+    const indicator = document.createElement("div");
+    indicator.className = "fav-expand-indicator";
+    indicator.setAttribute("aria-hidden", "true");
+    indicator.innerHTML = `
+      <svg class="fav-expand-arrow" viewBox="0 0 16 16">
+        <path d="M4 6l4 4 4-4"/>
+      </svg>
+    `;
+
+    header.appendChild(meta);
+    header.appendChild(indicator);
+    row.appendChild(header);
+
+    const accordion = document.createElement("div");
+    accordion.className = "fav-expand-accordion";
+    accordion.id = `expanded-${termKey}`;
+
+    const expandContent = document.createElement("div");
+    expandContent.className = "fav-expand-content";
+
+    if (isTitle) {
+      const titleNote = document.createElement("p");
+      titleNote.className = "fav-title-note";
+      titleNote.textContent = "这个词出现在文章标题里";
+      expandContent.appendChild(titleNote);
+    } else {
+      const sentenceP = document.createElement("p");
+      sentenceP.className = "fav-sentence-p";
+      if (/[\u4e00-\u9fa5]/.test(entry.sentence || "") && entry.article && entry.part) {
+        sentenceP.textContent = "";
+        resolveEnglishSentence(entry).then((engSent) => {
+          if (engSent) {
+            renderSentenceWithWord(sentenceP, engSent, entry.term);
+          }
+        });
+      } else {
+        renderSentenceWithWord(sentenceP, entry.sentence || "", entry.term);
+      }
+      expandContent.appendChild(sentenceP);
+    }
+
+    const actionBar = document.createElement("div");
+    actionBar.className = "fav-action-bar";
+
+    const realTitle = resolveArticleTitle(entry);
+    if (entry.title !== realTitle && realTitle !== "原文") {
+      entry.title = realTitle;
+      window.favorites?.updateTitle?.(entry.term, realTitle);
+    }
+
+    let sourceHref = "#";
+    if (isTitle) {
+      sourceHref = `../articles/${entry.article}/index.html?part=title&word=${encodeURIComponent(entry.term)}#title`;
+    } else {
+      const part = entry.part || "part-1";
+      const paragraph = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
+      const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
+      sourceHref = `../articles/${entry.article}/index.html?part=${part}&paragraph=${paragraph}&occ=${occ}&word=${encodeURIComponent(entry.term)}#${part}`;
+    }
+
+    const sourceCapsule = document.createElement("a");
+    sourceCapsule.className = "fav-source-capsule";
+    sourceCapsule.href = sourceHref;
+    sourceCapsule.setAttribute("aria-label", `出自《${realTitle}》`);
+    sourceCapsule.innerHTML = `
+      <svg class="fav-book-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      <span>出自《${realTitle}》</span>
+      <svg class="fav-arrow-icon" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M6 4l4 4-4 4"/>
+      </svg>
+    `;
+    sourceCapsule.addEventListener("click", (e) => e.stopPropagation());
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "fav-remove-action";
+    removeBtn.setAttribute("aria-label", `从生词本移出 ${entry.term}`);
+    removeBtn.innerHTML = `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M8 12h8"/>
+      </svg>
+      <span>移出生词本</span>
+    `;
+    removeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      removeItem(entry);
+    });
+
+    actionBar.appendChild(sourceCapsule);
+    actionBar.appendChild(removeBtn);
+    expandContent.appendChild(actionBar);
+    accordion.appendChild(expandContent);
+    row.appendChild(accordion);
+    wrapper.appendChild(row);
+
+    return wrapper;
   }
 
   function render() {
@@ -844,137 +1450,44 @@ window.addEventListener("scroll", updateScroll, { passive: true });
 
     if (items.length === 0) {
       listEl.replaceChildren();
-      if (emptyEl) emptyEl.hidden = false;
+      updateEmptyState(true);
       return;
     }
-    if (emptyEl) emptyEl.hidden = true;
+    updateEmptyState(false);
 
-    const existingStates = new Map();
-    listEl.querySelectorAll(".fav-item").forEach(el => {
-      existingStates.set(el.dataset.term, el.querySelector(".fav-expand-btn")?.getAttribute("aria-expanded") === "true");
+    // Preserve any existing open rows in expandedSet
+    listEl.querySelectorAll(".fav-row").forEach(el => {
+      if (el.getAttribute("aria-expanded") === "true") {
+        const k = el.id.replace(/^row-/, "");
+        expandedSet.add(k);
+      }
     });
 
-    listEl.replaceChildren();
-
+    const fragment = document.createDocumentFragment();
     items.forEach(entry => {
       const termKey = (entry.term || "").trim().toLowerCase();
-      const wasExpanded = existingStates.get(termKey) || false;
-
-      const article = document.createElement("article");
-      article.className = "fav-item";
-      article.dataset.term = termKey;
-
-      const main = document.createElement("div");
-      main.className = "fav-item-main";
-
-      const info = document.createElement("div");
-      info.className = "fav-item-info";
-
-      const wordHeader = document.createElement("div");
-      wordHeader.className = "fav-word-header";
-
-      const termStrong = document.createElement("strong");
-      termStrong.className = "fav-term";
-      termStrong.textContent = entry.term;
-      wordHeader.append(termStrong);
-
-      if (entry.pronunciation) {
-        const phonetic = document.createElement("span");
-        phonetic.className = "fav-phonetic";
-        phonetic.textContent = `/${entry.pronunciation}/`;
-        wordHeader.append(phonetic);
-      }
-
-      const def = document.createElement("p");
-      def.className = "fav-definition";
-      def.textContent = entry.definition;
-
-      const expandBtn = document.createElement("button");
-      expandBtn.type = "button";
-      expandBtn.className = "fav-expand-btn";
-      expandBtn.setAttribute("aria-expanded", String(wasExpanded));
-      expandBtn.setAttribute("aria-controls", `fav-sentence-${termKey}`);
-      expandBtn.innerHTML = `<span>${wasExpanded ? "收起" : "原句"}</span><svg class="fav-expand-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-
-      info.append(wordHeader, def, expandBtn);
-
-      const actions = document.createElement("div");
-      actions.className = "fav-actions";
-
-      const speakBtn = document.createElement("button");
-      speakBtn.type = "button";
-      speakBtn.className = "fav-speak-btn";
-      speakBtn.setAttribute("aria-label", `播放 ${entry.term} 发音`);
-      speakBtn.setAttribute("title", "发音");
-      speakBtn.hidden = !entry.audio;
-      speakBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
-      speakBtn.addEventListener("click", () => {
-        if (!entry.audio) return;
-        favAudio.pause();
-        favAudio.src = new URL(entry.audio, audioBase).href;
-        favAudio.play().catch(() => {});
-      });
-
-      const removeBtn = document.createElement("button");
-      removeBtn.type = "button";
-      removeBtn.className = "fav-remove-btn";
-      removeBtn.setAttribute("aria-label", `取消收藏 ${entry.term}`);
-      removeBtn.setAttribute("title", "取消收藏");
-      removeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="currentColor"/></svg>';
-      removeBtn.addEventListener("click", () => {
-        window.favorites?.remove(entry.term);
-        article.classList.add("is-removing");
-        setTimeout(() => {
-          article.remove();
-          const remaining = window.favorites?.list() || [];
-          if (countEl) countEl.textContent = `共 ${remaining.length} 个词`;
-          if (remaining.length === 0 && emptyEl) emptyEl.hidden = false;
-        }, 200);
-      });
-
-      actions.append(speakBtn, removeBtn);
-      main.append(info, actions);
-
-      const wrap = document.createElement("div");
-      wrap.className = `fav-sentence-wrap${wasExpanded ? " is-expanded" : ""}`;
-      wrap.id = `fav-sentence-${termKey}`;
-
-      const box = document.createElement("div");
-      box.className = "fav-sentence-box";
-
-      const content = document.createElement("div");
-      content.className = "fav-sentence-content";
-
-      const sentenceP = document.createElement("p");
-      sentenceP.className = "fav-sentence-text";
-      renderSentenceWithWord(sentenceP, entry.sentence || "", entry.term);
-
-      const sourceLink = document.createElement("a");
-      sourceLink.className = "fav-source-link";
-      const part = entry.part || "part-1";
-      const paragraph = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
-      const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
-      sourceLink.href = `../articles/${entry.article}/index.html?part=${part}&paragraph=${paragraph}&occ=${occ}&word=${encodeURIComponent(entry.term)}#${part}`;
-      sourceLink.innerHTML = `<span>出自《${entry.title || "原文"}》</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-
-      content.append(sentenceP, sourceLink);
-      box.append(content);
-      wrap.append(box);
-
-      expandBtn.addEventListener("click", () => {
-        const isExp = wrap.classList.toggle("is-expanded");
-        expandBtn.setAttribute("aria-expanded", String(isExp));
-        const btnText = expandBtn.querySelector("span");
-        if (btnText) btnText.textContent = isExp ? "收起" : "原句";
-      });
-
-      article.append(main, wrap);
-      listEl.append(article);
+      const isExpanded = expandedSet.has(termKey);
+      fragment.appendChild(createRowElement(entry, isExpanded));
     });
+
+    listEl.replaceChildren(fragment);
   }
 
-  render();
-  window.addEventListener("favorites-changed", render);
-  window.favorites?.onChange?.(render);
+  function safeRender() {
+    if (localAnimatingCount > 0) return;
+    render();
+  }
+
+  function onFavoritesReady() {
+    safeRender();
+  }
+
+  if (window.favorites) {
+    onFavoritesReady();
+  } else {
+    render();
+  }
+  window.addEventListener("favorites-changed", onFavoritesReady);
+  window.favorites?.onChange?.(onFavoritesReady);
 })();
 

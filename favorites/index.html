@@ -23,17 +23,30 @@
   <div class="header-end"><button class="theme-btn btn-icon" type="button" aria-label="切换到深色模式" data-tooltip="切换到深色模式"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg></button><button class="settings-open header-settings btn-icon" type="button" aria-label="阅读设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg></button><button class="account-open btn-icon" type="button" aria-label="注册或登录" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span class="account-label">登录</span></button></div>
 </header>
   <main class="favorites-page">
-    <header class="article-hero favorites-hero">
+    <header class="favorites-hero">
       <div class="favorites-title-row">
         <h1>生词本</h1>
-        <p class="favorites-count" id="favorites-count" role="status" aria-live="polite" aria-atomic="true">共 0 个词</p>
+        <p class="favorites-count" id="favorites-count" role="status" aria-live="polite">共 0 个词</p>
       </div>
     </header>
     <div class="favorites-list" id="favorites-list"></div>
-    <p class="favorites-empty" id="favorites-empty" hidden>还没有收藏的词。在文章里点开生词，就能收藏。</p>
-    <nav class="fav-back" aria-label="页面导航"><a class="fav-back-btn" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>全部文章</span></a></nav>
+    <section class="favorites-empty" id="favorites-empty" aria-label="空生词本提示" hidden>
+      <h2 class="fav-empty-title">生词本还是空的</h2>
+      <p class="fav-empty-desc">读文章时点开生词，就能收进来。</p>
+      <a class="fav-empty-action" href="../index.html">去读文章</a>
+    </section>
+    <nav class="fav-back-section" id="fav-back-section" aria-label="页面导航">
+      <a class="fav-back-btn" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>全部文章</span></a>
+    </nav>
   </main>
   <footer class="site-footer page-foot"><a class="site-name" href="../index.html" aria-label="Context English，返回首页"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#fff" stroke="#111" stroke-width=".8"/><path d="M17.5 9.2a7.8 7.8 0 1 0 0 13.6" fill="none" stroke="#111" stroke-width="2.7" stroke-linecap="round"/><path d="M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round"/></svg><span>Context English</span></a></footer>
+</div>
+
+<div class="fav-toast-container" id="fav-toast" role="alert" aria-live="assertive">
+  <div class="fav-toast">
+    <span class="fav-toast-msg" id="fav-toast-msg">已移出</span>
+    <button class="fav-toast-undo-btn" id="fav-toast-undo" type="button">撤销</button>
+  </div>
 </div>
 <dialog class="library-dialog ov-drawer from-left" aria-label="阅读库">
     <div class="library-shell">
