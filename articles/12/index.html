@@ -349,7 +349,10 @@
     <div class="popover-heading">
     <strong class="popover-term"></strong>
     <span class="popover-pronunciation" hidden></span>
-    <button class="popover-speak" type="button" aria-label="播放发音" title="播放发音" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>发音</span></button>
+    <div class="popover-actions">
+      <button class="popover-speak" type="button" aria-label="播放发音" title="播放发音" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>发音</span></button>
+      <button class="popover-fav" type="button" aria-label="收藏" aria-pressed="false"><svg class="popover-fav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="popover-fav-text">收藏</span></button>
+    </div>
     </div>
     <span class="popover-definition"></span>
     <span class="popover-audio-error" role="status" hidden>音频播放失败，请重试</span>
@@ -361,6 +364,7 @@
   <div class="account-content">
     <div class="auth-view">
       <h2 id="account-title" tabindex="-1">登录</h2>
+      <div class="account-nav"><a class="account-nav-item account-fav-link" href="../../favorites/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>生词本</span></a></div>
       <form id="auth-form" novalidate>
         <div class="auth-field-wrap"><label for="auth-email">邮箱</label><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></div>
         <div class="auth-password-row"><label for="auth-password">密码</label><input id="auth-password" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="输入密码" required></div>
@@ -374,6 +378,7 @@
     </div>
     <div class="signed-in-view" hidden>
       <h2 id="signed-account-title" tabindex="-1">账号</h2><p class="account-email"></p>
+      <div class="account-nav"><a class="account-nav-item account-fav-link" href="../../favorites/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>生词本</span></a></div>
       <div class="account-detail"><span>阅读进度与设置</span><span class="sync-status" role="status">已同步</span></div>
       <p class="account-permission">AI 助手已启用</p>
       <button class="service-text account-logout btn btn-secondary btn-sm" type="button">退出登录</button>

@@ -518,6 +518,44 @@ function playWord(word) {
 }
 speakButton?.addEventListener("click", () => playWord(activeWord));
 
+const favButton = wordPopover?.querySelector(".popover-fav");
+
+function updateFavButton(isFav, animate = false) {
+  if (!favButton) return;
+  favButton.setAttribute("aria-pressed", String(isFav));
+  favButton.classList.toggle("is-favorited", Boolean(isFav));
+  const textEl = favButton.querySelector(".popover-fav-text") || favButton.querySelector("span");
+  if (textEl) textEl.textContent = isFav ? "已收藏" : "收藏";
+  favButton.setAttribute("aria-label", isFav ? "取消收藏" : "收藏");
+  const svg = favButton.querySelector(".popover-fav-icon") || favButton.querySelector("svg");
+  if (svg) {
+    svg.innerHTML = isFav
+      ? '<path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="currentColor"/>'
+      : '<path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+    if (animate && isFav && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      svg.classList.remove("anim-pop");
+      void svg.offsetWidth;
+      svg.classList.add("anim-pop");
+    } else {
+      svg.classList.remove("anim-pop");
+    }
+  }
+}
+
+favButton?.addEventListener("click", (event) => {
+  event.stopPropagation();
+  if (!activeWord) return;
+  const nowFav = window.favorites?.toggleFromWord(activeWord);
+  updateFavButton(nowFav, true);
+});
+
+window.addEventListener("favorites-changed", () => {
+  if (activeWord && wordPopover?.open) {
+    const isFav = window.favorites?.isFavorited(activeWord.dataset.term);
+    updateFavButton(isFav, false);
+  }
+});
+
 // Settings: 自动发音 (default on). Off = clicking a word only opens the card; its speak button still plays.
 const AUTO_SPEAK_KEY = "context-auto-speak";
 const autoSpeakSwitch = document.getElementById("auto-speak");
@@ -601,6 +639,10 @@ function fillWordPopover(word) {
   wordPopover.querySelector(".popover-definition").textContent = word.dataset.definition;
   speakButton.hidden = !word.dataset.audio;
   audioError.hidden = true;
+  if (favButton) {
+    const isFav = window.favorites?.isFavorited(word.dataset.term);
+    updateFavButton(isFav, false);
+  }
 }
 
 function openWord(word, { pin = false, focus = false } = {}) {
@@ -755,5 +797,184 @@ window.addEventListener("scroll", updateScroll, { passive: true });
   const header = document.querySelector(".site-header");
   const update = () => document.documentElement.classList.toggle("header-on-tone", window.scrollY < hero.offsetHeight - (header?.offsetHeight || 72) - hero.querySelector(".hero-wave").getBoundingClientRect().height);
   update(); window.addEventListener("scroll", update, { passive: true }); window.addEventListener("resize", update);
+})();
+
+// 生词本 page controller
+(() => {
+  const favoritesPage = document.querySelector(".favorites-page");
+  if (!favoritesPage) return;
+
+  const listEl = document.querySelector("#favorites-list");
+  const countEl = document.querySelector("#favorites-count");
+  const emptyEl = document.querySelector("#favorites-empty");
+  const favAudio = new Audio();
+  const audioBase = new URL("../audio/", document.querySelector('script[src$="app.js"]')?.src ?? location.href);
+
+  function renderSentenceWithWord(container, sentence, term) {
+    container.replaceChildren();
+    if (!sentence) {
+      const strong = document.createElement("strong");
+      strong.className = "fav-sentence-word";
+      strong.textContent = term;
+      container.append(strong);
+      return;
+    }
+    const lowerSent = sentence.toLowerCase();
+    const lowerTerm = term.toLowerCase();
+    const idx = lowerSent.indexOf(lowerTerm);
+    if (idx === -1) {
+      container.textContent = sentence;
+      return;
+    }
+    const before = sentence.slice(0, idx);
+    const wordText = sentence.slice(idx, idx + term.length);
+    const after = sentence.slice(idx + term.length);
+    if (before) container.append(document.createTextNode(before));
+    const strong = document.createElement("strong");
+    strong.className = "fav-sentence-word";
+    strong.textContent = wordText;
+    container.append(strong);
+    if (after) container.append(document.createTextNode(after));
+  }
+
+  function render() {
+    const items = window.favorites?.list() || [];
+    if (countEl) countEl.textContent = `共 ${items.length} 个词`;
+    if (!listEl) return;
+
+    if (items.length === 0) {
+      listEl.replaceChildren();
+      if (emptyEl) emptyEl.hidden = false;
+      return;
+    }
+    if (emptyEl) emptyEl.hidden = true;
+
+    const existingStates = new Map();
+    listEl.querySelectorAll(".fav-item").forEach(el => {
+      existingStates.set(el.dataset.term, el.querySelector(".fav-expand-btn")?.getAttribute("aria-expanded") === "true");
+    });
+
+    listEl.replaceChildren();
+
+    items.forEach(entry => {
+      const termKey = (entry.term || "").trim().toLowerCase();
+      const wasExpanded = existingStates.get(termKey) || false;
+
+      const article = document.createElement("article");
+      article.className = "fav-item";
+      article.dataset.term = termKey;
+
+      const main = document.createElement("div");
+      main.className = "fav-item-main";
+
+      const info = document.createElement("div");
+      info.className = "fav-item-info";
+
+      const wordHeader = document.createElement("div");
+      wordHeader.className = "fav-word-header";
+
+      const termStrong = document.createElement("strong");
+      termStrong.className = "fav-term";
+      termStrong.textContent = entry.term;
+      wordHeader.append(termStrong);
+
+      if (entry.pronunciation) {
+        const phonetic = document.createElement("span");
+        phonetic.className = "fav-phonetic";
+        phonetic.textContent = `/${entry.pronunciation}/`;
+        wordHeader.append(phonetic);
+      }
+
+      const def = document.createElement("p");
+      def.className = "fav-definition";
+      def.textContent = entry.definition;
+
+      const expandBtn = document.createElement("button");
+      expandBtn.type = "button";
+      expandBtn.className = "fav-expand-btn";
+      expandBtn.setAttribute("aria-expanded", String(wasExpanded));
+      expandBtn.setAttribute("aria-controls", `fav-sentence-${termKey}`);
+      expandBtn.innerHTML = `<span>${wasExpanded ? "收起" : "原句"}</span><svg class="fav-expand-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+      info.append(wordHeader, def, expandBtn);
+
+      const actions = document.createElement("div");
+      actions.className = "fav-actions";
+
+      const speakBtn = document.createElement("button");
+      speakBtn.type = "button";
+      speakBtn.className = "fav-speak-btn";
+      speakBtn.setAttribute("aria-label", `播放 ${entry.term} 发音`);
+      speakBtn.setAttribute("title", "发音");
+      speakBtn.hidden = !entry.audio;
+      speakBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+      speakBtn.addEventListener("click", () => {
+        if (!entry.audio) return;
+        favAudio.pause();
+        favAudio.src = new URL(entry.audio, audioBase).href;
+        favAudio.play().catch(() => {});
+      });
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "fav-remove-btn";
+      removeBtn.setAttribute("aria-label", `取消收藏 ${entry.term}`);
+      removeBtn.setAttribute("title", "取消收藏");
+      removeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="currentColor"/></svg>';
+      removeBtn.addEventListener("click", () => {
+        window.favorites?.remove(entry.term);
+        article.classList.add("is-removing");
+        setTimeout(() => {
+          article.remove();
+          const remaining = window.favorites?.list() || [];
+          if (countEl) countEl.textContent = `共 ${remaining.length} 个词`;
+          if (remaining.length === 0 && emptyEl) emptyEl.hidden = false;
+        }, 200);
+      });
+
+      actions.append(speakBtn, removeBtn);
+      main.append(info, actions);
+
+      const wrap = document.createElement("div");
+      wrap.className = `fav-sentence-wrap${wasExpanded ? " is-expanded" : ""}`;
+      wrap.id = `fav-sentence-${termKey}`;
+
+      const box = document.createElement("div");
+      box.className = "fav-sentence-box";
+
+      const content = document.createElement("div");
+      content.className = "fav-sentence-content";
+
+      const sentenceP = document.createElement("p");
+      sentenceP.className = "fav-sentence-text";
+      renderSentenceWithWord(sentenceP, entry.sentence || "", entry.term);
+
+      const sourceLink = document.createElement("a");
+      sourceLink.className = "fav-source-link";
+      const part = entry.part || "part-1";
+      const paragraph = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
+      const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
+      sourceLink.href = `../articles/${entry.article}/index.html?part=${part}&paragraph=${paragraph}&occ=${occ}&word=${encodeURIComponent(entry.term)}#${part}`;
+      sourceLink.innerHTML = `<span>出自《${entry.title || "原文"}》</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+      content.append(sentenceP, sourceLink);
+      box.append(content);
+      wrap.append(box);
+
+      expandBtn.addEventListener("click", () => {
+        const isExp = wrap.classList.toggle("is-expanded");
+        expandBtn.setAttribute("aria-expanded", String(isExp));
+        const btnText = expandBtn.querySelector("span");
+        if (btnText) btnText.textContent = isExp ? "收起" : "原句";
+      });
+
+      article.append(main, wrap);
+      listEl.append(article);
+    });
+  }
+
+  render();
+  window.addEventListener("favorites-changed", render);
+  window.favorites?.onChange?.(render);
 })();
 
