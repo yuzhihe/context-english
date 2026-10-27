@@ -92,22 +92,45 @@
       return false;
     }
 
+    const isHero = Boolean(wordEl.closest('.article-hero'));
     const articleEl = document.querySelector('.article[data-article]');
     const articleId = articleEl?.dataset.article || '';
     const section = wordEl.closest('.part-section');
-    const partId = section?.id || 'part-1';
+    const partId = isHero ? 'title' : (section?.id || 'part-1');
     const panel = wordEl.closest('.mode-panel');
-    const mode = wordEl.hasAttribute('data-study-block') || wordEl.closest('[data-study-block]')
+    const mode = isHero
+      ? 'title'
+      : wordEl.hasAttribute('data-study-block') || wordEl.closest('[data-study-block]')
       ? 'study'
       : panel?.dataset.panel === 'recall'
       ? (panel.classList.contains('weave-story') ? 'weave' : 'english')
       : (panel?.dataset.panel || 'weave');
     const paragraphEl = wordEl.closest('p[data-paragraph], [data-study-block]');
-    const paragraphIdx = Number(paragraphEl?.dataset.paragraph ?? paragraphEl?.dataset.studyBlock ?? 0);
-    const scope = paragraphEl || panel || section || document;
+    const paragraphIdx = isHero ? -1 : Number(paragraphEl?.dataset.paragraph ?? paragraphEl?.dataset.studyBlock ?? 0);
+    const scope = isHero ? (wordEl.closest('.article-hero') || document) : (paragraphEl || panel || section || document);
     const sameWords = [...scope.querySelectorAll('.vocab')].filter(el => (el.dataset.term || '').trim().toLowerCase() === key);
     const occurrence = Math.max(0, sameWords.indexOf(wordEl));
-    const sentence = extractSentence(paragraphEl, wordEl, term);
+
+    let sentence = '';
+    if (!isHero) {
+      if (panel?.dataset.panel === 'english') {
+        sentence = extractSentence(paragraphEl, wordEl, term);
+      } else if (section) {
+        const engPanel = section.querySelector('[data-panel="english"]');
+        const engPara = engPanel?.querySelector(`p[data-paragraph="${paragraphIdx}"]`);
+        if (engPara) {
+          const engWords = [...engPara.querySelectorAll('.vocab')].filter(el => (el.dataset.term || '').trim().toLowerCase() === key);
+          const engWord = engWords[occurrence] || engWords[0];
+          if (engWord) {
+            sentence = extractSentence(engPara, engWord, term);
+          }
+        }
+      }
+      if (!sentence && paragraphEl) {
+        sentence = extractSentence(paragraphEl, wordEl, term);
+      }
+    }
+
     const titleH1 = document.querySelector('.article-hero h1');
     const title = titleH1?.getAttribute('aria-label') || titleH1?.textContent?.trim() || document.title.split(' · ')[0] || '';
 
@@ -153,6 +176,22 @@
       scheduleSyncFavorites();
     }
     notifyFavorites();
+  }
+
+  function updateFavoriteSentence(term, sentence) {
+    if (!term || !sentence) return;
+    const key = term.trim().toLowerCase();
+    const existing = favorites[key];
+    if (existing && !existing.removed) {
+      existing.sentence = sentence;
+      existing.updatedAt = Date.now();
+      save(favoritesKey(), favorites);
+      if (user) {
+        pendingFavorites[key] = existing;
+        save(pendingFavKey(), pendingFavorites);
+        scheduleSyncFavorites();
+      }
+    }
   }
 
   function listFavorites() {
@@ -253,6 +292,7 @@
     },
     toggleFromWord,
     remove: removeFavorite,
+    updateSentence: updateFavoriteSentence,
     list: listFavorites,
     onChange: (fn) => { favListeners.add(fn); return () => favListeners.delete(fn); },
     sync: syncFavorites
@@ -540,9 +580,30 @@
   window.addEventListener('online', () => { if (user) { sync(); syncFavorites(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { recordPosition(); clearTimeout(syncTimer); sync(true); syncFavorites(true); } });
   window.addEventListener('pagehide', () => { recordPosition(); clearTimeout(syncTimer); sync(true); syncFavorites(true); });
+  const partQuery = url.searchParams.get('part');
+  const isTitleJump = partQuery === 'title' || location.hash === '#title';
   const paragraphQuery = Number(url.searchParams.get('paragraph'));
-  if (url.searchParams.has('paragraph') && location.hash && Number.isInteger(paragraphQuery)) document.fonts.ready.then(() => {
+  if ((isTitleJump || (url.searchParams.has('paragraph') && location.hash && Number.isInteger(paragraphQuery))) && !readingStarted) document.fonts.ready.then(() => {
     if (readingStarted) return;
+    if (isTitleJump) {
+      const wordQuery = url.searchParams.get('word');
+      const hero = document.querySelector('.article-hero');
+      let targetWord = null;
+      if (wordQuery && hero) {
+        const vocabs = [...hero.querySelectorAll('.vocab')].filter(el => (el.dataset.term || '').trim().toLowerCase() === wordQuery.trim().toLowerCase());
+        targetWord = vocabs[0];
+      }
+      if (targetWord) {
+        targetWord.scrollIntoView({ block: 'center', behavior: 'instant' });
+        targetWord.classList.add('is-jump-highlight');
+        setTimeout(() => targetWord.classList.remove('is-jump-highlight'), 1200);
+        return;
+      }
+      if (hero) {
+        hero.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      return;
+    }
     const part = document.getElementById(location.hash.slice(1));
     const wordQuery = url.searchParams.get('word');
     if (wordQuery) {

@@ -807,8 +807,104 @@ window.addEventListener("scroll", updateScroll, { passive: true });
   const listEl = document.querySelector("#favorites-list");
   const countEl = document.querySelector("#favorites-count");
   const emptyEl = document.querySelector("#favorites-empty");
+  const navBack = document.querySelector(".fav-back");
   const favAudio = new Audio();
   const audioBase = new URL("../audio/", document.querySelector('script[src$="app.js"]')?.src ?? location.href);
+  const articleCache = new Map();
+  let localAnimatingCount = 0;
+
+  function updateEmptyState(isEmpty) {
+    if (emptyEl) emptyEl.hidden = !isEmpty;
+    if (navBack) navBack.hidden = isEmpty;
+  }
+
+  function extractSentenceText(paragraphEl, wordEl, term) {
+    if (!paragraphEl || !wordEl) return "";
+    const fullText = paragraphEl.textContent || "";
+    let wordOffset = -1;
+    try {
+      const ownerDoc = paragraphEl.ownerDocument || document;
+      const range = ownerDoc.createRange();
+      range.setStart(paragraphEl, 0);
+      range.setEndBefore(wordEl);
+      wordOffset = range.toString().length;
+    } catch {
+      wordOffset = -1;
+    }
+    if (wordOffset < 0) {
+      wordOffset = fullText.toLowerCase().indexOf(term.toLowerCase());
+      if (wordOffset < 0) wordOffset = 0;
+    }
+
+    let start = wordOffset;
+    while (start > 0) {
+      const char = fullText[start - 1];
+      if (/[。！？\n]/.test(char)) break;
+      if (/[.!?]/.test(char) && (start === fullText.length || /\s/.test(fullText[start]))) break;
+      start--;
+    }
+    while (start < wordOffset && /[”’」』"'\s]/.test(fullText[start])) start++;
+
+    let end = wordOffset + term.length;
+    while (end < fullText.length) {
+      const char = fullText[end];
+      if (/[。！？\n]/.test(char)) {
+        end++;
+        while (end < fullText.length && /[”’」』"']/.test(fullText[end])) end++;
+        break;
+      }
+      if (/[.!?]/.test(char) && (end + 1 === fullText.length || /\s|[”’」』"']/.test(fullText[end + 1]))) {
+        end++;
+        while (end < fullText.length && /[”’」』"']/.test(fullText[end])) end++;
+        break;
+      }
+      end++;
+    }
+
+    const sentence = fullText.slice(start, end).trim();
+    return sentence.length > 0 ? sentence.slice(0, 1200) : fullText.trim().slice(0, 1200);
+  }
+
+  async function resolveEnglishSentence(entry) {
+    if (!entry || !entry.sentence) return "";
+    if (!/[\u4e00-\u9fa5]/.test(entry.sentence)) return entry.sentence;
+    if (!entry.article || !entry.part) return entry.sentence;
+
+    try {
+      let doc = articleCache.get(entry.article);
+      if (!doc) {
+        const resp = await fetch(`../articles/${entry.article}/index.html`);
+        if (!resp.ok) return entry.sentence;
+        const text = await resp.text();
+        const parser = new DOMParser();
+        doc = parser.parseFromString(text, "text/html");
+        articleCache.set(entry.article, doc);
+      }
+      const section = doc.getElementById(entry.part);
+      const engPanel = section?.querySelector('[data-panel="english"]');
+      const paragraphIdx = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
+      const engPara = engPanel?.querySelector(`p[data-paragraph="${paragraphIdx}"]`);
+      if (engPara) {
+        const termKey = (entry.term || "").trim().toLowerCase();
+        const sameWords = [...engPara.querySelectorAll(".vocab")].filter(
+          el => (el.dataset.term || "").trim().toLowerCase() === termKey
+        );
+        const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
+        const targetWord = sameWords[occ] || sameWords[0];
+        if (targetWord) {
+          const engSentence = extractSentenceText(engPara, targetWord, entry.term);
+          if (engSentence) {
+            entry.sentence = engSentence;
+            window.favorites?.updateSentence?.(entry.term, engSentence);
+            return engSentence;
+          }
+        }
+      }
+    } catch (e) {
+      // Fallback to stored sentence
+    }
+    return entry.sentence;
+  }
 
   function renderSentenceWithWord(container, sentence, term) {
     container.replaceChildren();
@@ -837,6 +933,14 @@ window.addEventListener("scroll", updateScroll, { passive: true });
     if (after) container.append(document.createTextNode(after));
   }
 
+  function createSourceBtn(href, title) {
+    const sourceLink = document.createElement("a");
+    sourceLink.className = "fav-source-btn";
+    sourceLink.href = href;
+    sourceLink.innerHTML = `<svg class="fav-source-book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2C10.3 5.8 7.6 5.2 4 5.4v12.8c3.6-.2 6.3.4 8 1.8 1.7-1.4 4.4-2 8-1.8V5.4c-3.6-.2-6.3.4-8 1.8zM12 7.2V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>出自《${title || "原文"}》</span><svg class="fav-source-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    return sourceLink;
+  }
+
   function render() {
     const items = window.favorites?.list() || [];
     if (countEl) countEl.textContent = `共 ${items.length} 个词`;
@@ -844,10 +948,10 @@ window.addEventListener("scroll", updateScroll, { passive: true });
 
     if (items.length === 0) {
       listEl.replaceChildren();
-      if (emptyEl) emptyEl.hidden = false;
+      updateEmptyState(true);
       return;
     }
-    if (emptyEl) emptyEl.hidden = true;
+    updateEmptyState(false);
 
     const existingStates = new Map();
     listEl.querySelectorAll(".fav-item").forEach(el => {
@@ -859,6 +963,7 @@ window.addEventListener("scroll", updateScroll, { passive: true });
     items.forEach(entry => {
       const termKey = (entry.term || "").trim().toLowerCase();
       const wasExpanded = existingStates.get(termKey) || false;
+      const isTitle = !entry.sentence?.trim() || entry.part === "title" || entry.mode === "title" || entry.paragraph < 0;
 
       const article = document.createElement("article");
       article.className = "fav-item";
@@ -889,15 +994,6 @@ window.addEventListener("scroll", updateScroll, { passive: true });
       def.className = "fav-definition";
       def.textContent = entry.definition;
 
-      const expandBtn = document.createElement("button");
-      expandBtn.type = "button";
-      expandBtn.className = "fav-expand-btn";
-      expandBtn.setAttribute("aria-expanded", String(wasExpanded));
-      expandBtn.setAttribute("aria-controls", `fav-sentence-${termKey}`);
-      expandBtn.innerHTML = `<span>${wasExpanded ? "收起" : "原句"}</span><svg class="fav-expand-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-
-      info.append(wordHeader, def, expandBtn);
-
       const actions = document.createElement("div");
       actions.className = "fav-actions";
 
@@ -905,9 +1001,8 @@ window.addEventListener("scroll", updateScroll, { passive: true });
       speakBtn.type = "button";
       speakBtn.className = "fav-speak-btn";
       speakBtn.setAttribute("aria-label", `播放 ${entry.term} 发音`);
-      speakBtn.setAttribute("title", "发音");
       speakBtn.hidden = !entry.audio;
-      speakBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+      speakBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>发音</span>';
       speakBtn.addEventListener("click", () => {
         if (!entry.audio) return;
         favAudio.pause();
@@ -919,62 +1014,118 @@ window.addEventListener("scroll", updateScroll, { passive: true });
       removeBtn.type = "button";
       removeBtn.className = "fav-remove-btn";
       removeBtn.setAttribute("aria-label", `取消收藏 ${entry.term}`);
-      removeBtn.setAttribute("title", "取消收藏");
-      removeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="currentColor"/></svg>';
+      removeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z"/></svg><span>已收藏</span>';
       removeBtn.addEventListener("click", () => {
-        window.favorites?.remove(entry.term);
-        article.classList.add("is-removing");
-        setTimeout(() => {
+        const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (isReduced) {
+          window.favorites?.remove(entry.term);
           article.remove();
           const remaining = window.favorites?.list() || [];
           if (countEl) countEl.textContent = `共 ${remaining.length} 个词`;
-          if (remaining.length === 0 && emptyEl) emptyEl.hidden = false;
-        }, 200);
+          if (remaining.length === 0) updateEmptyState(true);
+          return;
+        }
+
+        localAnimatingCount++;
+        article.classList.add("is-fading-out");
+
+        setTimeout(() => {
+          const currentHeight = article.offsetHeight;
+          article.style.height = `${currentHeight}px`;
+          article.offsetHeight; // force reflow
+
+          article.classList.add("is-collapsing");
+          article.style.height = "0px";
+          article.style.marginBottom = "-20px";
+          article.style.paddingTop = "0px";
+          article.style.paddingBottom = "0px";
+
+          setTimeout(() => {
+            window.favorites?.remove(entry.term);
+            article.remove();
+            localAnimatingCount--;
+            const remaining = window.favorites?.list() || [];
+            if (countEl) countEl.textContent = `共 ${remaining.length} 个词`;
+            if (remaining.length === 0) updateEmptyState(true);
+          }, 240);
+        }, 180);
       });
 
       actions.append(speakBtn, removeBtn);
-      main.append(info, actions);
 
-      const wrap = document.createElement("div");
-      wrap.className = `fav-sentence-wrap${wasExpanded ? " is-expanded" : ""}`;
-      wrap.id = `fav-sentence-${termKey}`;
+      if (isTitle) {
+        // Item 8: No expand button for title words. Attach source capsule directly below definition.
+        const titleHref = `../articles/${entry.article}/index.html?part=title&word=${encodeURIComponent(entry.term)}#title`;
+        const sourceBtn = createSourceBtn(titleHref, entry.title);
+        info.append(wordHeader, def, sourceBtn);
+        main.append(info, actions);
+        article.append(main);
+      } else {
+        const expandBtn = document.createElement("button");
+        expandBtn.type = "button";
+        expandBtn.className = "fav-expand-btn";
+        expandBtn.setAttribute("aria-expanded", String(wasExpanded));
+        expandBtn.setAttribute("aria-controls", `fav-sentence-${termKey}`);
+        expandBtn.innerHTML = `<span>${wasExpanded ? "收起" : "原句"}</span><svg class="fav-expand-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-      const box = document.createElement("div");
-      box.className = "fav-sentence-box";
+        info.append(wordHeader, def, expandBtn);
+        main.append(info, actions);
 
-      const content = document.createElement("div");
-      content.className = "fav-sentence-content";
+        const wrap = document.createElement("div");
+        wrap.className = `fav-sentence-wrap${wasExpanded ? " is-expanded" : ""}`;
+        wrap.id = `fav-sentence-${termKey}`;
 
-      const sentenceP = document.createElement("p");
-      sentenceP.className = "fav-sentence-text";
-      renderSentenceWithWord(sentenceP, entry.sentence || "", entry.term);
+        const box = document.createElement("div");
+        box.className = "fav-sentence-box";
 
-      const sourceLink = document.createElement("a");
-      sourceLink.className = "fav-source-link";
-      const part = entry.part || "part-1";
-      const paragraph = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
-      const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
-      sourceLink.href = `../articles/${entry.article}/index.html?part=${part}&paragraph=${paragraph}&occ=${occ}&word=${encodeURIComponent(entry.term)}#${part}`;
-      sourceLink.innerHTML = `<span>出自《${entry.title || "原文"}》</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        const content = document.createElement("div");
+        content.className = "fav-sentence-content";
 
-      content.append(sentenceP, sourceLink);
-      box.append(content);
-      wrap.append(box);
+        const sentenceP = document.createElement("p");
+        sentenceP.className = "fav-sentence-text";
 
-      expandBtn.addEventListener("click", () => {
-        const isExp = wrap.classList.toggle("is-expanded");
-        expandBtn.setAttribute("aria-expanded", String(isExp));
-        const btnText = expandBtn.querySelector("span");
-        if (btnText) btnText.textContent = isExp ? "收起" : "原句";
-      });
+        if (/[\u4e00-\u9fa5]/.test(entry.sentence || "") && entry.article && entry.part) {
+          renderSentenceWithWord(sentenceP, entry.sentence, entry.term);
+          resolveEnglishSentence(entry).then(engSent => {
+            if (engSent) {
+              renderSentenceWithWord(sentenceP, engSent, entry.term);
+            }
+          });
+        } else {
+          renderSentenceWithWord(sentenceP, entry.sentence || "", entry.term);
+        }
 
-      article.append(main, wrap);
+        const part = entry.part || "part-1";
+        const paragraph = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
+        const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
+        const sourceHref = `../articles/${entry.article}/index.html?part=${part}&paragraph=${paragraph}&occ=${occ}&word=${encodeURIComponent(entry.term)}#${part}`;
+        const sourceBtn = createSourceBtn(sourceHref, entry.title);
+
+        content.append(sentenceP, sourceBtn);
+        box.append(content);
+        wrap.append(box);
+
+        expandBtn.addEventListener("click", () => {
+          const isExp = wrap.classList.toggle("is-expanded");
+          expandBtn.setAttribute("aria-expanded", String(isExp));
+          const btnText = expandBtn.querySelector("span");
+          if (btnText) btnText.textContent = isExp ? "收起" : "原句";
+        });
+
+        article.append(main, wrap);
+      }
+
       listEl.append(article);
     });
   }
 
+  function safeRender() {
+    if (localAnimatingCount > 0) return;
+    render();
+  }
+
   render();
-  window.addEventListener("favorites-changed", render);
-  window.favorites?.onChange?.(render);
+  window.addEventListener("favorites-changed", safeRender);
+  window.favorites?.onChange?.(safeRender);
 })();
 
