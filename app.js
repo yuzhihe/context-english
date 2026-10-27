@@ -937,7 +937,8 @@ window.addEventListener("scroll", updateScroll, { passive: true });
     const sourceLink = document.createElement("a");
     sourceLink.className = "fav-source-btn";
     sourceLink.href = href;
-    sourceLink.innerHTML = `<svg class="fav-source-book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2C10.3 5.8 7.6 5.2 4 5.4v12.8c3.6-.2 6.3.4 8 1.8 1.7-1.4 4.4-2 8-1.8V5.4c-3.6-.2-6.3.4-8 1.8zM12 7.2V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>出自《${title || "原文"}》</span><svg class="fav-source-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    sourceLink.innerHTML = `<svg class="fav-source-book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2C10.3 5.8 7.6 5.2 4 5.4v12.8c3.6-.2 6.3.4 8 1.8 1.7-1.4 4.4-2 8-1.8V5.4c-3.6-.2-6.3.4-8 1.8zM12 7.2V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span><svg class="fav-source-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    sourceLink.querySelector("span").textContent = `出自《${title || "原文"}》`;
     return sourceLink;
   }
 

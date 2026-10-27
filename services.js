@@ -98,15 +98,16 @@
     const section = wordEl.closest('.part-section');
     const partId = isHero ? 'title' : (section?.id || 'part-1');
     const panel = wordEl.closest('.mode-panel');
+    // Title words: part 'title' marks them; mode/paragraph stay within what the API accepts.
     const mode = isHero
-      ? 'title'
+      ? 'english'
       : wordEl.hasAttribute('data-study-block') || wordEl.closest('[data-study-block]')
       ? 'study'
       : panel?.dataset.panel === 'recall'
       ? (panel.classList.contains('weave-story') ? 'weave' : 'english')
       : (panel?.dataset.panel || 'weave');
     const paragraphEl = wordEl.closest('p[data-paragraph], [data-study-block]');
-    const paragraphIdx = isHero ? -1 : Number(paragraphEl?.dataset.paragraph ?? paragraphEl?.dataset.studyBlock ?? 0);
+    const paragraphIdx = isHero ? 0 : Number(paragraphEl?.dataset.paragraph ?? paragraphEl?.dataset.studyBlock ?? 0);
     const scope = isHero ? (wordEl.closest('.article-hero') || document) : (paragraphEl || panel || section || document);
     const sameWords = [...scope.querySelectorAll('.vocab')].filter(el => (el.dataset.term || '').trim().toLowerCase() === key);
     const occurrence = Math.max(0, sameWords.indexOf(wordEl));
@@ -182,15 +183,11 @@
     if (!term || !sentence) return;
     const key = term.trim().toLowerCase();
     const existing = favorites[key];
-    if (existing && !existing.removed) {
+    // Display-only upgrade of an old mixed sentence: keep updatedAt and don't sync,
+    // so it can never win over a newer change (e.g. a removal) from another device.
+    if (existing && !existing.removed && existing.sentence !== sentence) {
       existing.sentence = sentence;
-      existing.updatedAt = Date.now();
       save(favoritesKey(), favorites);
-      if (user) {
-        pendingFavorites[key] = existing;
-        save(pendingFavKey(), pendingFavorites);
-        scheduleSyncFavorites();
-      }
     }
   }
 
