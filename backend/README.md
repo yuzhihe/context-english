@@ -8,8 +8,6 @@ Infrastructure (function, role, table, URL) was created by CloudFormation stack 
 - This folder is not published to the website (amplify.yml copies an explicit file list).
 
 ## Deploy
-> Status 2026-10-27: the workflow file `.github/workflows/deploy-backend.yml` is waiting to be pushed (needs GitHub `workflow` permission). Until it lands, deploy by hand: zip the files as the workflow does and run `aws lambda update-function-code` + `aws lambda publish-version`.
-
 Merging to `master` with changes under `backend/` runs `.github/workflows/deploy-backend.yml`: `npm ci`, zip, `update-function-code`, then `publish-version` (description `git <sha>`). It can also be run by hand from the Actions tab (workflow_dispatch).
 GitHub signs in to AWS with OIDC as role `gh-deploy-context-english-api` (can only update/publish/read this one function, only from master). No AWS keys are stored in GitHub.
 
