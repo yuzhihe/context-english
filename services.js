@@ -438,6 +438,7 @@
       favorites = read(favoritesKey(), {});
       pendingFavorites = read(pendingFavKey(), {});
       restoreChat(); $('#auth-password').value = '';
+      notifyFavorites();
       await acceptCloudState(result.state);
       if (result.favorites) acceptCloudFavorites(result.favorites);
       mergeGuestFavoritesOnLogin();
@@ -949,6 +950,7 @@
         favorites = read(favoritesKey(), {});
         pendingFavorites = read(pendingFavKey(), {});
         restoreChat();
+        notifyFavorites();
         await acceptCloudState(result.state, true);
         if (result.favorites) acceptCloudFavorites(result.favorites);
         mergeGuestFavoritesOnLogin();
