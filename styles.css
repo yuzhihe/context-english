@@ -1474,16 +1474,23 @@ html:not([data-theme="light"]) .usage-band { background: #1D1E21; }
 }
 
 /* 生词本 page */
-.favorites-page { width: min(100%, 860px); margin: 5vh auto 12vh; min-height: 50vh; }
-@media (max-width: 1023px) { .favorites-page { margin: 3vh auto 8vh; } }
+.site-frame:has(> .favorites-page) { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.favorites-page { flex: 1 0 auto; width: min(100%, 860px); margin: 5vh auto 32px; }
+@media (max-width: 1023px) { .favorites-page { margin: 3vh auto 24px; } }
 .favorites-hero { width: 100%; margin-bottom: 28px; }
 .favorites-title-row { display: flex; flex-direction: column; gap: 6px; }
-.favorites-hero h1 { margin: 0; color: var(--ink-1); font: 700 var(--fs-44)/var(--lh-44) var(--font-serif-cn); letter-spacing: -.02em; }
+.favorites-hero h1 { margin: 0; color: var(--ink-1); font: 650 34px/1.15 var(--font-ui); letter-spacing: -.01em; }
+@media (max-width: 1023px) { .favorites-hero h1 { font-size: 28px; } }
 .favorites-count { margin: 0; color: var(--ink-2); font: 400 var(--fs-13)/1.5 var(--font-ui); font-variant-numeric: tabular-nums; }
 .favorites-list { display: flex; flex-direction: column; gap: 20px; }
 .favorites-empty { padding: 48px 0; color: var(--ink-2); font: 400 var(--fs-15)/1.6 var(--font-ui); text-align: left; }
 .favorites-empty[hidden] { display: none; }
 
+.fav-back { margin-top: 48px; }
+.fav-back-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink-1); font: 560 15px/1 var(--font-ui); text-decoration: none; transition: background-color var(--dur-1) var(--ease-out), transform 100ms var(--ease-out); }
+.fav-back-btn:hover { background: color-mix(in srgb, var(--surface-2) 82%, var(--ink-1)); }
+.fav-back-btn:active { transform: scale(.96); }
+.fav-back-btn svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fav-item { transition: opacity 200ms var(--ease-out); }
 .fav-item.is-removing { opacity: 0; pointer-events: none; }
 .fav-item-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
