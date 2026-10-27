@@ -1,3 +1,4 @@
+# Trigger: push to master under backend/ or manual run.
 # Deploys backend/ to Lambda context-english-api when master changes under backend/.
 # Code only: env vars / secrets / runtime config stay in the Lambda console (manual).
 # Each deploy publishes a new Lambda version, so rollback = re-deploy a previous version's code.
