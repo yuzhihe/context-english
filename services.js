@@ -28,17 +28,62 @@
     window.dispatchEvent(new CustomEvent('favorites-changed'));
   }
 
+  const ARTICLE_TITLES = {
+    '01': 'The Corporate Crisis', '1': 'The Corporate Crisis',
+    '02': 'The Tech Startup', '2': 'The Tech Startup',
+    '03': 'The Political Campaign', '3': 'The Political Campaign',
+    '04': 'The Long Journey', '4': 'The Long Journey',
+    '05': 'The Academic Struggle', '5': 'The Academic Struggle',
+    '06': 'The Medical Mystery', '6': 'The Medical Mystery',
+    '07': 'The Product Lab', '7': 'The Product Lab',
+    '08': 'Campus and Community', '8': 'Campus and Community',
+    '09': 'Technology, Ethics and Media', '9': 'Technology, Ethics and Media',
+    '10': 'Law and Public Life',
+    '11': 'The Dirty Data Cleanup',
+    '12': 'Countdown to Model Launch',
+    '13': 'The Midnight System Repair',
+    '14': 'The Final Decision Before Launch',
+    '15': 'How the Story Reached Its Readers',
+    '16': 'The Payment Portal Breach',
+    '17': 'A Journey Through the City',
+    '18': 'From Forest to Clinic',
+    '19': 'The Benefits Delay Inquiry',
+    '20': 'The Transfer After the State Dinner',
+    '21': 'Five Minutes Before the Robot Goes On',
+    '22': 'The Night the City Went Dark',
+    '23': 'The Hall Was Still Open on Friday'
+  };
+
+  function isPlaceholderTitle(title) {
+    if (!title || typeof title !== 'string') return true;
+    const t = title.trim();
+    if (!t || t === '原文') return true;
+    if (/^article\s*\d+$/i.test(t)) return true;
+    if (/^文章\s*\d+$/i.test(t)) return true;
+    return false;
+  }
+
+  function escapeRegex(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
   function extractSentence(paragraphEl, wordEl, term) {
-    if (!paragraphEl || !wordEl) return '';
+    if (!paragraphEl) return '';
     const fullText = paragraphEl.textContent || '';
-    let wordOffset = 0;
-    try {
-      const range = document.createRange();
-      range.setStart(paragraphEl, 0);
-      range.setEndBefore(wordEl);
-      wordOffset = range.toString().length;
-    } catch {
-      wordOffset = fullText.toLowerCase().indexOf(term.toLowerCase());
+    let wordOffset = -1;
+    if (wordEl) {
+      try {
+        const doc = paragraphEl.ownerDocument || document;
+        const range = doc.createRange();
+        range.setStart(paragraphEl, 0);
+        range.setEndBefore(wordEl);
+        wordOffset = range.toString().length;
+      } catch {
+        wordOffset = -1;
+      }
+    }
+    if (wordOffset < 0) {
+      wordOffset = term ? fullText.toLowerCase().indexOf(term.toLowerCase()) : 0;
       if (wordOffset < 0) wordOffset = 0;
     }
 
@@ -51,7 +96,7 @@
     }
     while (start < wordOffset && /[”’」』"'\s]/.test(fullText[start])) start++;
 
-    let end = wordOffset + term.length;
+    let end = wordOffset + (term ? term.length : 0);
     while (end < fullText.length) {
       const char = fullText[end];
       if (/[。！？\n]/.test(char)) {
@@ -115,25 +160,83 @@
     let sentence = '';
     if (!isHero) {
       if (panel?.dataset.panel === 'english') {
-        sentence = extractSentence(paragraphEl, wordEl, term);
+        const cand = extractSentence(paragraphEl, wordEl, term);
+        if (cand && !/[\u4e00-\u9fa5]/.test(cand)) sentence = cand;
       } else if (section) {
         const engPanel = section.querySelector('[data-panel="english"]');
-        const engPara = engPanel?.querySelector(`p[data-paragraph="${paragraphIdx}"]`);
-        if (engPara) {
-          const engWords = [...engPara.querySelectorAll('.vocab')].filter(el => (el.dataset.term || '').trim().toLowerCase() === key);
-          const engWord = engWords[occurrence] || engWords[0];
-          if (engWord) {
-            sentence = extractSentence(engPara, engWord, term);
+        if (engPanel) {
+          // 1. Same paragraph index
+          const engPara = engPanel.querySelector(`p[data-paragraph="${paragraphIdx}"]`);
+          if (engPara) {
+            const engWords = [...engPara.querySelectorAll('.vocab')].filter(el => (el.dataset.term || el.textContent || '').trim().toLowerCase() === key);
+            const engWord = engWords[occurrence] || engWords[0];
+            if (engWord) {
+              const cand = extractSentence(engPara, engWord, term);
+              if (cand && !/[\u4e00-\u9fa5]/.test(cand)) sentence = cand;
+            }
+          }
+          // 2. Anywhere in section's English panel
+          if (!sentence) {
+            const allEngWords = [...engPanel.querySelectorAll('.vocab')].filter(el => (el.dataset.term || el.textContent || '').trim().toLowerCase() === key);
+            const engWord = allEngWords[occurrence] || allEngWords[0];
+            if (engWord) {
+              const targetPara = engWord.closest('p[data-paragraph]');
+              if (targetPara) {
+                const cand = extractSentence(targetPara, engWord, term);
+                if (cand && !/[\u4e00-\u9fa5]/.test(cand)) sentence = cand;
+              }
+            }
+          }
+          // 3. Search English text for term or stem/variant
+          if (!sentence) {
+            const paras = [...engPanel.querySelectorAll('p[data-paragraph]')];
+            for (const p of paras) {
+              const text = p.textContent || '';
+              const lower = text.toLowerCase();
+              let mIdx = lower.indexOf(key);
+              let mLen = key.length;
+              if (mIdx === -1 && key.length >= 4) {
+                const stem = key.replace(/(ing|ed|es|s|ion|tion|able|ible)$/i, '');
+                if (stem.length >= 3) {
+                  const m = new RegExp(`\\b${escapeRegex(stem)}[a-z]*\\b`, 'i').exec(text);
+                  if (m) { mIdx = m.index; mLen = m[0].length; }
+                }
+              }
+              if (mIdx !== -1) {
+                const cand = extractSentence(p, null, text.slice(mIdx, mIdx + mLen));
+                if (cand && !/[\u4e00-\u9fa5]/.test(cand)) {
+                  sentence = cand;
+                  break;
+                }
+              }
+            }
+          }
+          // 4. Positional fallback to English paragraph & sentence
+          if (!sentence) {
+            const paras = [...engPanel.querySelectorAll('p[data-paragraph]')];
+            if (paras.length > 0) {
+              const p = paras[Math.min(paragraphIdx, paras.length - 1)];
+              const fullText = (p.textContent || '').trim();
+              const sentMatches = fullText.match(/[^.!?]+[.!?]+(["'”’\s]|$)/g);
+              if (sentMatches && sentMatches.length > 0) {
+                const cand = sentMatches[0].trim();
+                if (cand && !/[\u4e00-\u9fa5]/.test(cand)) sentence = cand;
+              }
+            }
           }
         }
-      }
-      if (!sentence && paragraphEl) {
-        sentence = extractSentence(paragraphEl, wordEl, term);
       }
     }
 
     const titleH1 = document.querySelector('.article-hero h1');
-    const title = titleH1?.getAttribute('aria-label') || titleH1?.textContent?.trim() || document.title.split(' · ')[0] || '';
+    const h1Title = titleH1?.getAttribute('aria-label') || titleH1?.textContent?.trim();
+    const docTitle = document.title ? document.title.split(' · ')[0].trim() : '';
+    const normArticleId = String(articleId || '').trim();
+    const padArticleId = normArticleId.padStart(2, '0');
+    const knownTitle = ARTICLE_TITLES[normArticleId] || ARTICLE_TITLES[padArticleId];
+    const title = (h1Title && !isPlaceholderTitle(h1Title)) ? h1Title :
+                  (docTitle && !isPlaceholderTitle(docTitle)) ? docTitle :
+                  (knownTitle || '');
 
     const entry = {
       term,
@@ -185,8 +288,18 @@
     const existing = favorites[key];
     // Display-only upgrade of an old mixed sentence: keep updatedAt and don't sync,
     // so it can never win over a newer change (e.g. a removal) from another device.
-    if (existing && !existing.removed && existing.sentence !== sentence) {
+    if (existing && !existing.removed) {
       existing.sentence = sentence;
+      save(favoritesKey(), favorites);
+    }
+  }
+
+  function updateFavoriteTitle(term, title) {
+    if (!term || !title) return;
+    const key = term.trim().toLowerCase();
+    const existing = favorites[key];
+    if (existing && !existing.removed) {
+      existing.title = title;
       save(favoritesKey(), favorites);
     }
   }
@@ -290,6 +403,7 @@
     toggleFromWord,
     remove: removeFavorite,
     updateSentence: updateFavoriteSentence,
+    updateTitle: updateFavoriteTitle,
     list: listFavorites,
     onChange: (fn) => { favListeners.add(fn); return () => favListeners.delete(fn); },
     sync: syncFavorites

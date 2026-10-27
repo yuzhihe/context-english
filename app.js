@@ -818,21 +818,82 @@ window.addEventListener("scroll", updateScroll, { passive: true });
     if (navBack) navBack.hidden = isEmpty;
   }
 
+  const ARTICLE_TITLES = {
+    "01": "The Corporate Crisis", "1": "The Corporate Crisis",
+    "02": "The Tech Startup", "2": "The Tech Startup",
+    "03": "The Political Campaign", "3": "The Political Campaign",
+    "04": "The Long Journey", "4": "The Long Journey",
+    "05": "The Academic Struggle", "5": "The Academic Struggle",
+    "06": "The Medical Mystery", "6": "The Medical Mystery",
+    "07": "The Product Lab", "7": "The Product Lab",
+    "08": "Campus and Community", "8": "Campus and Community",
+    "09": "Technology, Ethics and Media", "9": "Technology, Ethics and Media",
+    "10": "Law and Public Life",
+    "11": "The Dirty Data Cleanup",
+    "12": "Countdown to Model Launch",
+    "13": "The Midnight System Repair",
+    "14": "The Final Decision Before Launch",
+    "15": "How the Story Reached Its Readers",
+    "16": "The Payment Portal Breach",
+    "17": "A Journey Through the City",
+    "18": "From Forest to Clinic",
+    "19": "The Benefits Delay Inquiry",
+    "20": "The Transfer After the State Dinner",
+    "21": "Five Minutes Before the Robot Goes On",
+    "22": "The Night the City Went Dark",
+    "23": "The Hall Was Still Open on Friday"
+  };
+
+  function isPlaceholderTitle(title) {
+    if (!title || typeof title !== "string") return true;
+    const t = title.trim();
+    if (!t || t === "原文") return true;
+    if (/^article\s*\d+$/i.test(t)) return true;
+    if (/^文章\s*\d+$/i.test(t)) return true;
+    return false;
+  }
+
+  function resolveArticleTitle(entry) {
+    if (!entry) return "原文";
+    const artId = String(entry.article || "").trim();
+    const padId = artId.padStart(2, "0");
+    const known = ARTICLE_TITLES[artId] || ARTICLE_TITLES[padId];
+    if (known) return known;
+
+    const doc = articleCache.get(entry.article);
+    if (doc) {
+      const h1 = doc.querySelector(".article-hero h1");
+      const title = h1?.getAttribute("aria-label") || h1?.textContent?.trim() || doc.title?.split(" · ")[0]?.trim();
+      if (title && !isPlaceholderTitle(title)) return title;
+    }
+
+    if (entry.title && !isPlaceholderTitle(entry.title)) {
+      return entry.title;
+    }
+    return "原文";
+  }
+
+  function escapeRegex(str) {
+    return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
   function extractSentenceText(paragraphEl, wordEl, term) {
-    if (!paragraphEl || !wordEl) return "";
+    if (!paragraphEl) return "";
     const fullText = paragraphEl.textContent || "";
     let wordOffset = -1;
-    try {
-      const ownerDoc = paragraphEl.ownerDocument || document;
-      const range = ownerDoc.createRange();
-      range.setStart(paragraphEl, 0);
-      range.setEndBefore(wordEl);
-      wordOffset = range.toString().length;
-    } catch {
-      wordOffset = -1;
+    if (wordEl) {
+      try {
+        const ownerDoc = paragraphEl.ownerDocument || document;
+        const range = ownerDoc.createRange();
+        range.setStart(paragraphEl, 0);
+        range.setEndBefore(wordEl);
+        wordOffset = range.toString().length;
+      } catch {
+        wordOffset = -1;
+      }
     }
     if (wordOffset < 0) {
-      wordOffset = fullText.toLowerCase().indexOf(term.toLowerCase());
+      wordOffset = term ? fullText.toLowerCase().indexOf(term.toLowerCase()) : 0;
       if (wordOffset < 0) wordOffset = 0;
     }
 
@@ -845,7 +906,7 @@ window.addEventListener("scroll", updateScroll, { passive: true });
     }
     while (start < wordOffset && /[”’」』"'\s]/.test(fullText[start])) start++;
 
-    let end = wordOffset + term.length;
+    let end = wordOffset + (term ? term.length : 0);
     while (end < fullText.length) {
       const char = fullText[end];
       if (/[。！？\n]/.test(char)) {
@@ -866,15 +927,15 @@ window.addEventListener("scroll", updateScroll, { passive: true });
   }
 
   async function resolveEnglishSentence(entry) {
-    if (!entry || !entry.sentence) return "";
-    if (!/[\u4e00-\u9fa5]/.test(entry.sentence)) return entry.sentence;
-    if (!entry.article || !entry.part) return entry.sentence;
+    if (!entry) return "";
+    if (entry.sentence && !/[\u4e00-\u9fa5]/.test(entry.sentence)) return entry.sentence;
+    if (!entry.article || !entry.part || entry.part === "title") return "";
 
     try {
       let doc = articleCache.get(entry.article);
       if (!doc) {
         const resp = await fetch(`../articles/${entry.article}/index.html`);
-        if (!resp.ok) return entry.sentence;
+        if (!resp.ok) return "";
         const text = await resp.text();
         const parser = new DOMParser();
         doc = parser.parseFromString(text, "text/html");
@@ -882,49 +943,159 @@ window.addEventListener("scroll", updateScroll, { passive: true });
       }
       const section = doc.getElementById(entry.part);
       const engPanel = section?.querySelector('[data-panel="english"]');
+      if (!engPanel) return "";
+
+      const termKey = (entry.term || "").trim().toLowerCase();
+      const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
       const paragraphIdx = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
-      const engPara = engPanel?.querySelector(`p[data-paragraph="${paragraphIdx}"]`);
+
+      // 1. Check paragraph at entry.paragraph
+      const engPara = engPanel.querySelector(`p[data-paragraph="${paragraphIdx}"]`);
       if (engPara) {
-        const termKey = (entry.term || "").trim().toLowerCase();
         const sameWords = [...engPara.querySelectorAll(".vocab")].filter(
-          el => (el.dataset.term || "").trim().toLowerCase() === termKey
+          el => (el.dataset.term || el.textContent || "").trim().toLowerCase() === termKey
         );
-        const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
         const targetWord = sameWords[occ] || sameWords[0];
         if (targetWord) {
           const engSentence = extractSentenceText(engPara, targetWord, entry.term);
-          if (engSentence) {
+          if (engSentence && !/[\u4e00-\u9fa5]/.test(engSentence)) {
             entry.sentence = engSentence;
             window.favorites?.updateSentence?.(entry.term, engSentence);
             return engSentence;
           }
         }
       }
+
+      // 2. Search entire engPanel for matching vocab
+      const allWords = [...engPanel.querySelectorAll(".vocab")].filter(
+        el => (el.dataset.term || el.textContent || "").trim().toLowerCase() === termKey
+      );
+      if (allWords.length > 0) {
+        const targetWord = allWords[occ] || allWords[0];
+        const targetPara = targetWord.closest("p[data-paragraph]");
+        if (targetPara) {
+          const engSentence = extractSentenceText(targetPara, targetWord, entry.term);
+          if (engSentence && !/[\u4e00-\u9fa5]/.test(engSentence)) {
+            entry.sentence = engSentence;
+            window.favorites?.updateSentence?.(entry.term, engSentence);
+            return engSentence;
+          }
+        }
+      }
+
+      // 3. Search text in engPanel for term or variants
+      const paras = [...engPanel.querySelectorAll("p[data-paragraph]")];
+      for (const p of paras) {
+        const text = p.textContent || "";
+        const lower = text.toLowerCase();
+        let matchIdx = lower.indexOf(termKey);
+        let matchLen = termKey.length;
+        if (matchIdx === -1 && termKey.length >= 4) {
+          const stem = termKey.replace(/(ing|ed|es|s|ion|tion|able|ible)$/i, "");
+          if (stem.length >= 3) {
+            const stemMatch = new RegExp(`\\b${escapeRegex(stem)}[a-z]*\\b`, "i").exec(text);
+            if (stemMatch) {
+              matchIdx = stemMatch.index;
+              matchLen = stemMatch[0].length;
+            }
+          }
+        }
+        if (matchIdx !== -1) {
+          const engSentence = extractSentenceText(p, null, text.slice(matchIdx, matchIdx + matchLen));
+          if (engSentence && !/[\u4e00-\u9fa5]/.test(engSentence)) {
+            entry.sentence = engSentence;
+            window.favorites?.updateSentence?.(entry.term, engSentence);
+            return engSentence;
+          }
+        }
+      }
+
+      // 4. Positional fallback: corresponding English paragraph and sentence
+      if (paras.length > 0) {
+        const p = paras[Math.min(paragraphIdx, paras.length - 1)];
+        const fullText = (p.textContent || "").trim();
+        const sentMatches = fullText.match(/[^.!?]+[.!?]+(["'”’\s]|$)/g);
+        if (sentMatches && sentMatches.length > 0) {
+          const engSentence = sentMatches[0].trim();
+          if (engSentence && !/[\u4e00-\u9fa5]/.test(engSentence)) {
+            entry.sentence = engSentence;
+            window.favorites?.updateSentence?.(entry.term, engSentence);
+            return engSentence;
+          }
+        }
+        if (fullText && !/[\u4e00-\u9fa5]/.test(fullText)) {
+          entry.sentence = fullText;
+          window.favorites?.updateSentence?.(entry.term, fullText);
+          return fullText;
+        }
+      }
     } catch (e) {
-      // Fallback to stored sentence
+      // Fallback
     }
-    return entry.sentence;
+    return "";
   }
 
   function renderSentenceWithWord(container, sentence, term) {
     container.replaceChildren();
-    if (!sentence) {
-      const strong = document.createElement("strong");
-      strong.className = "fav-sentence-word";
-      strong.textContent = term;
-      container.append(strong);
+    if (!sentence || /[\u4e00-\u9fa5]/.test(sentence)) {
+      if (!sentence) {
+        const strong = document.createElement("strong");
+        strong.className = "fav-sentence-word";
+        strong.textContent = term;
+        container.append(strong);
+      }
       return;
     }
-    const lowerSent = sentence.toLowerCase();
-    const lowerTerm = term.toLowerCase();
-    const idx = lowerSent.indexOf(lowerTerm);
-    if (idx === -1) {
+
+    const trimmedTerm = (term || "").trim();
+    if (!trimmedTerm) {
       container.textContent = sentence;
       return;
     }
+
+    const escaped = escapeRegex(trimmedTerm);
+    // 1. Try whole-word match first
+    let match = new RegExp(`\\b${escaped}\\b`, "i").exec(sentence);
+
+    // 2. If not found, try variant matching (e.g. specs <-> specifications, or stems)
+    if (!match) {
+      const lowerTerm = trimmedTerm.toLowerCase();
+      let variantPattern = null;
+      if (lowerTerm === "specs" || lowerTerm === "spec") {
+        variantPattern = "\\b(specifications?|specs?)\\b";
+      } else if (lowerTerm === "specifications" || lowerTerm === "specification") {
+        variantPattern = "\\b(specifications?|specs?)\\b";
+      } else if (trimmedTerm.length >= 4) {
+        const stem = trimmedTerm.replace(/(ing|ed|es|s|ion|tion|able|ible)$/i, "");
+        if (stem.length >= 3) {
+          variantPattern = `\\b${escapeRegex(stem)}[a-z]*\\b`;
+        }
+      }
+      if (variantPattern) {
+        match = new RegExp(variantPattern, "i").exec(sentence);
+      }
+    }
+
+    // 3. Fallback: substring match
+    if (!match) {
+      const idx = sentence.toLowerCase().indexOf(trimmedTerm.toLowerCase());
+      if (idx !== -1) {
+        match = { index: idx, 0: sentence.slice(idx, idx + trimmedTerm.length) };
+      }
+    }
+
+    // 4. If no match at all, show that English sentence unmarked
+    if (!match) {
+      container.textContent = sentence;
+      return;
+    }
+
+    const idx = match.index;
+    const matchLen = match[0].length;
     const before = sentence.slice(0, idx);
-    const wordText = sentence.slice(idx, idx + term.length);
-    const after = sentence.slice(idx + term.length);
+    const wordText = sentence.slice(idx, idx + matchLen);
+    const after = sentence.slice(idx + matchLen);
+
     if (before) container.append(document.createTextNode(before));
     const strong = document.createElement("strong");
     strong.className = "fav-sentence-word";
@@ -1054,10 +1225,16 @@ window.addEventListener("scroll", updateScroll, { passive: true });
 
       actions.append(speakBtn, removeBtn);
 
+      const realTitle = resolveArticleTitle(entry);
+      if (entry.title !== realTitle && realTitle !== "原文") {
+        entry.title = realTitle;
+        window.favorites?.updateTitle?.(entry.term, realTitle);
+      }
+
       if (isTitle) {
         // Item 8: No expand button for title words. Attach source capsule directly below definition.
         const titleHref = `../articles/${entry.article}/index.html?part=title&word=${encodeURIComponent(entry.term)}#title`;
-        const sourceBtn = createSourceBtn(titleHref, entry.title);
+        const sourceBtn = createSourceBtn(titleHref, realTitle);
         info.append(wordHeader, def, sourceBtn);
         main.append(info, actions);
         article.append(main);
@@ -1086,7 +1263,7 @@ window.addEventListener("scroll", updateScroll, { passive: true });
         sentenceP.className = "fav-sentence-text";
 
         if (/[\u4e00-\u9fa5]/.test(entry.sentence || "") && entry.article && entry.part) {
-          renderSentenceWithWord(sentenceP, entry.sentence, entry.term);
+          sentenceP.textContent = "";
           resolveEnglishSentence(entry).then(engSent => {
             if (engSent) {
               renderSentenceWithWord(sentenceP, engSent, entry.term);
@@ -1100,7 +1277,7 @@ window.addEventListener("scroll", updateScroll, { passive: true });
         const paragraph = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
         const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
         const sourceHref = `../articles/${entry.article}/index.html?part=${part}&paragraph=${paragraph}&occ=${occ}&word=${encodeURIComponent(entry.term)}#${part}`;
-        const sourceBtn = createSourceBtn(sourceHref, entry.title);
+        const sourceBtn = createSourceBtn(sourceHref, realTitle);
 
         content.append(sentenceP, sourceBtn);
         box.append(content);
