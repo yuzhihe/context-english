@@ -282,6 +282,36 @@
     notifyFavorites();
   }
 
+  function restoreFavorite(entry) {
+    if (!entry || !entry.term) return;
+    const key = entry.term.trim().toLowerCase();
+    const now = Date.now();
+    const restored = {
+      term: entry.term,
+      definition: entry.definition || '',
+      pronunciation: entry.pronunciation || '',
+      pronunciationLabel: entry.pronunciationLabel || '',
+      audio: entry.audio || '',
+      article: entry.article,
+      title: entry.title || '',
+      part: entry.part || 'part-1',
+      mode: entry.mode || 'english',
+      paragraph: Number.isInteger(entry.paragraph) ? entry.paragraph : 0,
+      occurrence: Number.isInteger(entry.occurrence) ? entry.occurrence : 0,
+      sentence: entry.sentence || '',
+      addedAt: Number.isFinite(entry.addedAt) ? entry.addedAt : now,
+      updatedAt: now
+    };
+    favorites[key] = restored;
+    save(favoritesKey(), favorites);
+    if (user) {
+      pendingFavorites[key] = restored;
+      save(pendingFavKey(), pendingFavorites);
+      scheduleSyncFavorites();
+    }
+    notifyFavorites();
+  }
+
   function updateFavoriteSentence(term, sentence) {
     if (!term || !sentence) return;
     const key = term.trim().toLowerCase();
@@ -402,6 +432,8 @@
     },
     toggleFromWord,
     remove: removeFavorite,
+    restore: restoreFavorite,
+    undo: restoreFavorite,
     updateSentence: updateFavoriteSentence,
     updateTitle: updateFavoriteTitle,
     list: listFavorites,
