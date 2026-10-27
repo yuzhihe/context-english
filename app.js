@@ -518,6 +518,19 @@ function playWord(word) {
 }
 speakButton?.addEventListener("click", () => playWord(activeWord));
 
+// Settings: 点词自动发音 (default on). Off = clicking a word only opens the card; its speak button still plays.
+const AUTO_SPEAK_KEY = "context-auto-speak";
+const autoSpeakSwitch = document.getElementById("auto-speak");
+let autoSpeak = true;
+try { autoSpeak = localStorage.getItem(AUTO_SPEAK_KEY) !== "off"; } catch { /* storage blocked: default on */ }
+const autoSpeakEnabled = () => autoSpeak;
+autoSpeakSwitch?.setAttribute("aria-checked", String(autoSpeak));
+autoSpeakSwitch?.addEventListener("click", () => {
+  autoSpeak = !autoSpeak;
+  autoSpeakSwitch.setAttribute("aria-checked", String(autoSpeak));
+  try { localStorage.setItem(AUTO_SPEAK_KEY, autoSpeak ? "on" : "off"); } catch { /* this tab only */ }
+});
+
 let wordHoverTimer = 0, wordPinned = false, wordCloseTimer = 0, wordLeaveTimer = 0;
 let wordOpenScrollY = 0, cancelWordExit = null;
 const HOVER_DELAY = 300;
@@ -633,6 +646,8 @@ document.querySelectorAll(".vocab").forEach((word) => {
     window.clearTimeout(wordHoverTimer);
     window.clearTimeout(wordLeaveTimer);
     if (activeWord === word && wordPopover?.open) return;
+    // A click-pinned card stays put: hovering another word never swaps it.
+    if (wordPinned && wordPopover?.open && !wordPopover.classList.contains("closing")) return;
     wordHoverTimer = window.setTimeout(() => openWord(word), HOVER_DELAY);
   });
   word.addEventListener("pointerleave", (event) => {
@@ -641,15 +656,24 @@ document.querySelectorAll(".vocab").forEach((word) => {
     if (activeWord !== word || !wordPopover?.open) return;
     scheduleWordLeaveClose();
   });
-  word.addEventListener("click", (event) => {
-    if (!wordPopover) return;
-    if (activeWord === word && wordPopover.open && wordPinned && !wordPopover.classList.contains("closing")) { closeWord(); return; }
-    const wasClosing = wordPopover.classList.contains("closing") && activeWord === word;
-    openWord(word, { pin: true });
-    if (wasClosing) wordPinned = true;
-    if (word.dataset.audio) playWord(word);
+  word.addEventListener("click", () => activateWord(word));
+  // Vocabulary terms are inline spans (role=button) so long phrases wrap like body text; keep keyboard activation.
+  word.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    if (event.repeat) return;
+    activateWord(word);
   });
 });
+
+function activateWord(word) {
+  if (!wordPopover) return;
+  if (activeWord === word && wordPopover.open && wordPinned && !wordPopover.classList.contains("closing")) { closeWord(); return; }
+  const wasClosing = wordPopover.classList.contains("closing") && activeWord === word;
+  openWord(word, { pin: true });
+  if (wasClosing) wordPinned = true;
+  if (word.dataset.audio && autoSpeakEnabled()) playWord(word);
+}
 
 wordPopover?.addEventListener("pointerenter", () => {
   if (!mouseLookup.matches) return;
@@ -663,8 +687,18 @@ wordPopover?.addEventListener("pointerleave", (event) => {
 document.querySelector(".popover-close")?.addEventListener("click", () => closeWord(true));
 // Other scripts (reading-modes.js) close the card through this instead of the hidden button.
 window.closeWordPopover = closeWord;
+// Owner rule: while a card is open, a tap/click anywhere outside it (another word included) only closes it.
+// The click is swallowed so nothing else reacts; the next tap on a word opens that word.
+// Exceptions: the active word itself (its own handler toggles it closed), a card already playing its
+// close animation, and a desktop hover card that was never clicked (clicking another word opens that one).
 document.addEventListener("click", (event) => {
-  if (wordPopover?.open && !wordPopover.contains(event.target) && !event.target.closest(".vocab")) closeWord();
+  if (!wordPopover?.open || wordPopover.classList.contains("closing") || wordPopover.contains(event.target)) return;
+  const word = event.target.closest?.(".vocab");
+  if (word && word === activeWord) return;
+  if (word && !wordPinned) return;
+  closeWord();
+  event.preventDefault();
+  event.stopImmediatePropagation();
 }, true);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && wordPopover?.open) { event.preventDefault(); closeWord(true); }

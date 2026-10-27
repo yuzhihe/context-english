@@ -583,8 +583,8 @@
   }
   const selectionButton = $('.selection-explain'); let selectionContext = null;
   document.addEventListener('click', event => { if (event.detail > 0 && event.target.closest('.vocab') && window.getSelection()?.toString().trim()) event.stopImmediatePropagation(); }, true);
-  // Native buttons consume mouse drags even with user-select:text. Keep clicks for audio,
-  // but turn an intentional drag starting on a vocabulary button into text selection.
+  // Vocab terms are inline spans now; this still keeps a drag that starts on a word as text selection
+  // (across words and paragraphs) while plain clicks still open the word card.
   let wordDrag = null;
   const caretAt = (x,y) => {
     if (document.caretPositionFromPoint) { const point = document.caretPositionFromPoint(x,y); return point && { node: point.offsetNode, offset: point.offset }; }
