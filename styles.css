@@ -1430,3 +1430,13 @@ html:not([data-theme="light"]) .article-content .usage-band h3 { color: #C49A62;
 .usage-band { padding: 26px 28px 28px; border-radius: 22px; background: #F4EEE3; }
 html:not([data-theme="light"]) .usage-band { background: #1D1E21; }
 @media (max-width:760px){ .usage-band { padding: 22px 20px 24px; border-radius: 18px; } }
+
+/* Vocab terms are inline <span role="button"> (not <button>, which mobile browsers lay out as an
+   unbreakable inline-block), so long phrases wrap mid-phrase like body text. */
+.vocab { -webkit-tap-highlight-color: transparent; }
+/* Settings 点词自动发音: same option-switch component, track sized to match the 深浅色 toggle beside it;
+   44px hit area kept, negative block margin keeps the row height equal to the other setting rows. */
+.settings-rows .option-switch { margin-block: -9px; }
+.settings-rows .switch-track { width: 44px; height: 26px; }
+.settings-rows .switch-track::before { width: 20px; height: 20px; transition-duration: var(--dur-knob); }
+.settings-rows .option-switch[aria-checked="true"] .switch-track::before { transform: translateX(18px); }
