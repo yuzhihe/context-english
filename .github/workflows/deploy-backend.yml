@@ -1,0 +1,46 @@
+# Deploys backend/ to Lambda context-english-api when master changes under backend/.
+# Code only: env vars / secrets / runtime config stay in the Lambda console (manual).
+# Each deploy publishes a new Lambda version, so rollback = re-deploy a previous version's code.
+name: Deploy backend (Lambda)
+on:
+  push:
+    branches: [master]
+    paths: ['backend/**', '.github/workflows/deploy-backend.yml']
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false
+env:
+  AWS_REGION: us-west-2
+  FUNCTION: context-english-api
+  ROLE: arn:aws:iam::102001484447:role/gh-deploy-context-english-api
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '24' }
+      - name: Install production dependencies (from package-lock.json)
+        working-directory: backend
+        run: npm ci --omit=dev --no-audit --no-fund
+      - name: Syntax check
+        working-directory: backend
+        run: for f in *.mjs; do node --check "$f"; done
+      - name: Build zip
+        working-directory: backend
+        run: zip -qr -X ../function.zip lambda.mjs config.mjs service.mjs store.mjs content.json package.json package-lock.json node_modules
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ env.ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Update Lambda code and publish version
+        run: |
+          set -euo pipefail
+          aws lambda update-function-code --function-name "$FUNCTION" --zip-file fileb://function.zip --query CodeSha256 --output text
+          aws lambda wait function-updated --function-name "$FUNCTION"
+          V=$(aws lambda publish-version --function-name "$FUNCTION" --description "git ${GITHUB_SHA::7}" --query Version --output text)
+          echo "Published version $V" | tee -a "$GITHUB_STEP_SUMMARY"
