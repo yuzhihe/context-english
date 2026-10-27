@@ -30,3 +30,6 @@ Publishing: amplify.yml copies an explicit list of files/folders into the site �
 - Long vocab phrases wrap inline like body text.
 - Keep existing features working: theme toggle, drawers/sheets (swipe to close), settings (incl. 自动发音), login/account, AI panel, reading modes, table of contents, sentences search, progress, font size.
 - Act numbers are Chinese numerals (「第五幕」); two-digit "01" only for Part numbers and the dock counter. Breakpoint: desktop ≥1024px, mobile ≤1023px. On mobile the theme toggle lives only in the settings popover.
+
+## Backend
+- The backend (Lambda `context-english-api`) lives in `backend/`; merging to master deploys (via `.github/workflows/deploy-backend.yml`) it automatically (see `backend/README.md`). Agents may edit it when a task needs; env vars/secrets are never in git.
