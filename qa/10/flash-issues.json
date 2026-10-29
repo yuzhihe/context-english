@@ -1,0 +1,462 @@
+[
+  {
+    "id": "F001",
+    "location": "articles/10/index.html: Part 1, paragraph 1 (line 52) & backend/content.json: \"10\".parts[0].paragraphs[0]",
+    "original": "When the producer was asked about a fabricated quotation, he admitted in a message, i made it up.",
+    "dimension": 1,
+    "severity": "A",
+    "suggested_fix": "When the producer was asked about a fabricated quotation, he admitted in a message, \"I made it up.\"",
+    "reason": "英文第一人称代词 I 必须大写，且引述短信原话在逗号后缺少规范的引号。",
+    "sync_note": "articles/10/index.html (line 52) 与 backend/content.json (\"10\".parts[0].paragraphs[0]) 需同步修改。"
+  },
+  {
+    "id": "F002",
+    "location": "articles/10/index.html: Part 1, paragraph 2 (line 54) & backend/content.json: \"10\".parts[0].paragraphs[1]",
+    "original": "One technician adjusted the hearing-room camera with a remote control, while a witness joined from an international media fellowship.",
+    "dimension": 1,
+    "severity": "B",
+    "suggested_fix": "One technician adjusted the hearing-room camera with a remote control, while a witness joined remotely during her international media fellowship.",
+    "reason": "fellowship 指研修项目或奖学金身份，并非物理地点或连线平台，joined from an international media fellowship 属于概念混淆的不地道搭配。",
+    "sync_note": "articles/10/index.html (line 54) 与 backend/content.json (\"10\".parts[0].paragraphs[1]) 需同步修改。"
+  },
+  {
+    "id": "F003",
+    "location": "articles/10/index.html: Part 1, paragraph 2 (line 54) & backend/content.json: \"10\".parts[0].paragraphs[1]",
+    "original": "Lawyers advised him to plead carefully rather than minimize the damage as a teeny mistake.",
+    "dimension": 1,
+    "severity": "B",
+    "suggested_fix": "Lawyers advised him to plead carefully rather than dismiss the damage as a \"teeny\" mistake.",
+    "reason": "teeny 属于极度非正式的口语/儿语词汇，与法务听证叙述语体严重冲突；若强调引述当事人轻描淡写，应加引号标注。",
+    "sync_note": "articles/10/index.html (line 54) 与 backend/content.json (\"10\".parts[0].paragraphs[1]) 需同步修改。"
+  },
+  {
+    "id": "F004",
+    "location": "articles/10/index.html: Part 1, paragraph 2 (line 54) & backend/content.json: \"10\".parts[0].paragraphs[1]",
+    "original": "Outside, rain poured from a broken roof channel like a water spout, delaying the next witness.",
+    "dimension": 1,
+    "severity": "C",
+    "suggested_fix": "Outside, rain poured from a broken roof channel like a waterspout, delaying the next witness.",
+    "reason": "表示屋檐排水口喷出的水柱或龙吸水现象，英语标准规范拼写为单字 waterspout，分写为 water spout 属非标准拼写。",
+    "sync_note": "articles/10/index.html (line 54) 与 backend/content.json (\"10\".parts[0].paragraphs[1]) 需同步修改。"
+  },
+  {
+    "id": "F005",
+    "location": "articles/10/index.html: Part 2, paragraph 2 (line 78) & backend/content.json: \"10\".parts[1].paragraphs[1]",
+    "original": "Curators invited ideas from local youth and introduced the informal pattern bounce off: students could bounce proposals off local mentors in open workshops.",
+    "dimension": 1,
+    "severity": "B",
+    "suggested_fix": "Curators invited ideas from local youth and encouraged them to bounce proposals off local mentors in open workshops.",
+    "reason": "“introduced the informal pattern bounce off”是典型的教学提纲元语言泄漏进故事叙述中，策展人不可能向青少年“介绍非正式句式”，AI腔极重。",
+    "sync_note": "articles/10/index.html (line 78) 与 backend/content.json (\"10\".parts[1].paragraphs[1]) 需同步修改。"
+  },
+  {
+    "id": "F006",
+    "location": "articles/10/index.html: Part 2, paragraph 2 (line 78) & backend/content.json: \"10\".parts[1].paragraphs[1]",
+    "original": "A local history group contributed a respectful exhibit about the Jewish people who had once run shops in the district.",
+    "dimension": 1,
+    "severity": "B",
+    "suggested_fix": "A local history group contributed a respectful exhibit about the Jewish residents who had once run shops in the district.",
+    "reason": "“the Jewish people”在英语中是犹太民族的专有集合名词，不能用来指代特定街区开店的局部具体商户居民（中文纯译文也自行修正为了“犹太居民”）。",
+    "sync_note": "articles/10/index.html (line 78) 与 backend/content.json (\"10\".parts[1].paragraphs[1]) 需同步修改。"
+  },
+  {
+    "id": "F007",
+    "location": "articles/10/index.html: Part 1, weave paragraph 1 (line 48) & backend/content.json: \"10\".parts[0].weaveParagraphs[0]",
+    "original": "当制片人被问及一段伪造引语时，他在消息中承认：“i made it up。”",
+    "dimension": 2,
+    "severity": "C",
+    "suggested_fix": "当制片人被问及一段伪造引语时，他在消息中承认：“I made it up。”",
+    "reason": "编织译文引号内保留了小写字母 i，应同步修正为规范的大写字母 I。",
+    "sync_note": "articles/10/index.html (line 48) 与 backend/content.json (\"10\".parts[0].weaveParagraphs[0]) 需同步修改。"
+  },
+  {
+    "id": "F008",
+    "location": "articles/10/index.html: Part 1, weave paragraph 2 (line 49) & backend/content.json: \"10\".parts[0].weaveParagraphs[1]",
+    "original": "她根据 informed 资料作证，并敦促委员会针对 upcoming 的发行协议作出 informed decisions。",
+    "dimension": 2,
+    "severity": "B",
+    "suggested_fix": "她作了 informed 陈述，并敦促委员会针对 upcoming 的发行协议作出 informed decisions。",
+    "reason": "原文为“gave an informed account”（作了知情/详实的陈述），编织译文将 informed 错置修饰“资料”，扭曲了原文谓语宾语结构。",
+    "sync_note": "articles/10/index.html (line 49) 与 backend/content.json (\"10\".parts[0].weaveParagraphs[1]) 需同步修改。"
+  },
+  {
+    "id": "F009",
+    "location": "articles/10/index.html: Part 1, weave paragraph 3 (line 50) & backend/content.json: \"10\".parts[0].weaveParagraphs[2]",
+    "original": "制片人起初态度 impudently，但 eventually 承认了责任。",
+    "dimension": 2,
+    "severity": "B",
+    "suggested_fix": "制片人起初发言十分 impudently，但 eventually 承认了责任。",
+    "reason": "impudently 是副词（无礼地），直接挂在汉语名词“态度”后作表语构成“态度无礼地”，产生词性搭配语法冲突。",
+    "sync_note": "articles/10/index.html (line 50) 与 backend/content.json (\"10\".parts[0].weaveParagraphs[2]) 需同步修改。"
+  },
+  {
+    "id": "F010",
+    "location": "articles/10/index.html: Part 2, weave paragraph 2 (line 73) & backend/content.json: \"10\".parts[1].weaveParagraphs[1]",
+    "original": "介绍过去曾在这个街区经营商店的 the Jewish people。",
+    "dimension": 2,
+    "severity": "B",
+    "suggested_fix": "介绍过去曾在这个街区经营商店的 Jewish residents（犹太居民）。",
+    "reason": "编织译文将宏观概念 the Jewish people 嵌入局部街区商户语境，表意失准，且与全译本中的“犹太居民”产生矛盾。",
+    "sync_note": "articles/10/index.html (line 73) 与 backend/content.json (\"10\".parts[1].weaveParagraphs[1]) 需同步修改。"
+  },
+  {
+    "id": "F011",
+    "location": "articles/10/index.html: Part 2, weave paragraph 3 (line 74) vs translation paragraph 3 (line 81)",
+    "original": "编织译文：没有把它解释成软件按钮。 / 纯译文：没有把它臆解为软件操作。",
+    "dimension": 2,
+    "severity": "C",
+    "suggested_fix": "统一为：没有把它臆解为软件操作。",
+    "reason": "software action 译为“软件按钮”不够准确，且编织译文与原版纯译文对同一词语的译法不一致。",
+    "sync_note": "articles/10/index.html (line 74) 与 backend/content.json (\"10\".parts[1].weaveParagraphs[2]) 需统一改为“软件操作”。"
+  },
+  {
+    "id": "F012",
+    "location": "articles/10/index.html: Part 1, Term 7 (line 48/52) & backend/content.json: \"10\".parts[0].terms[6]",
+    "original": "term: \"i made it up\", definition: \"那是我编出来的\"",
+    "dimension": 3,
+    "severity": "A",
+    "suggested_fix": "term: \"I made it up\", definition: \"那是我编出来的\"",
+    "reason": "词条词头中英语第一人称代词 i 未大写，违背英语基本拼写规则。",
+    "sync_note": "articles/10/index.html (data-term 属性) 与 backend/content.json (terms 数组) 需同步将 i 改为大写 I。"
+  },
+  {
+    "id": "F013",
+    "location": "articles/10/index.html: Part 1, Term 22 (line 50/56) & backend/content.json: \"10\".parts[0].terms[21]",
+    "original": "term: \"secured\", definition: \"取得并保护好\"",
+    "dimension": 3,
+    "severity": "B",
+    "suggested_fix": "term: \"secure\", definition: \"获得并妥善保全；确保\"",
+    "reason": "词条收录了过去式 secured 而非词典原形 secure，与下方学习卡片中的搭配原形 secure original recordings 不一致。",
+    "sync_note": "articles/10/index.html (data-term 属性) 与 backend/content.json (terms 数组) 需同步还原为原形 secure。"
+  },
+  {
+    "id": "F014",
+    "location": "articles/10/index.html: Part 2, Term 9 (line 72/76) & backend/content.json: \"10\".parts[1].terms[8]",
+    "original": "term: \"get addressed\", definition: \"得到处理\"",
+    "dimension": 3,
+    "severity": "B",
+    "suggested_fix": "term: \"address\", definition: \"处理；应对\"",
+    "reason": "收录 get + 过去分词被动语态短语作为独立词条不符合词条编纂规范，应收录核心动词 address。",
+    "sync_note": "articles/10/index.html (data-term 属性) 与 backend/content.json (terms 数组) 需同步还原为核心词 address。"
+  },
+  {
+    "id": "F015",
+    "location": "articles/10/index.html: Part 2, Term 19 (line 73/78) & backend/content.json: \"10\".parts[1].terms[18]",
+    "original": "term: \"the Jewish people\", definition: \"犹太民族\"",
+    "dimension": 3,
+    "severity": "B",
+    "suggested_fix": "term: \"the Jewish people\", definition: \"犹太民族（正文中特指当地街区犹太居民/商户）\"",
+    "reason": "释义“犹太民族”是宏观专有名词，与正文指代在特定街区开店的个体商户存在语境脱节，需补充说明或联动正文调整。",
+    "sync_note": "articles/10/index.html (data-definition 属性) 与 backend/content.json (terms 数组) 需同步修正释义。"
+  },
+  {
+    "id": "F016",
+    "location": "articles/10/index.html: Part 2, Term 21 (line 74/80) & backend/content.json: \"10\".parts[1].terms[20]",
+    "original": "term: \"Indeed\", definition: \"确实\"",
+    "dimension": 3,
+    "severity": "C",
+    "suggested_fix": "term: \"indeed\", definition: \"确实\"",
+    "reason": "普通副词词条因在正文中位于句首而保留了大写 Indeed，词典式词头应还原为小写 indeed。",
+    "sync_note": "articles/10/index.html (data-term 属性) 与 backend/content.json (terms 数组) 需同步改为小写 indeed。"
+  },
+  {
+    "id": "F017",
+    "location": "articles/10/index.html: Part 2, Term 25 (line 74/80) & backend/content.json: \"10\".parts[1].terms[24]",
+    "original": "term: \"Out License\", definition: \"对外许可；标准写法通常为 out-license\"",
+    "dimension": 3,
+    "severity": "C",
+    "suggested_fix": "term: \"out-license\", definition: \"对外许可协议（权利人授权第三方商业化）\"",
+    "reason": "词条直接采用正文登记表上的大写分写 Out License 入词，建议主词头规范为标准通用连字形式 out-license。",
+    "sync_note": "articles/10/index.html (data-term 属性) 与 backend/content.json (terms 数组) 建议统一使用规范连字符写法。"
+  },
+  {
+    "id": "F018",
+    "location": "articles/10/index.html: Part 2, Term 7 (line 72/76)",
+    "original": "data-pronunciation=\"ˈjɜːrən\", data-tooltip=\"美音 /ˈjɜːrən/　尿液\"",
+    "dimension": 4,
+    "severity": "A",
+    "suggested_fix": "data-pronunciation=\"ˈjʊrɪn\", data-tooltip=\"美音 /ˈjʊrɪn/　尿液\"",
+    "reason": "元音严重错误：/ɜːr/ 是 nurse/burn 的长元音，将 urine 拼成了类似“yearn”的错误读音，美音标准发音应为 /ˈjʊrɪn/ 或 /ˈjʊrən/。",
+    "sync_note": "articles/10/index.html 中两处 span 的 data-pronunciation、data-tooltip、aria-label 需修正。"
+  },
+  {
+    "id": "F019",
+    "location": "articles/10/index.html: Part 1, Term 11 (line 49/54)",
+    "original": "data-pronunciation=\"ˌɪˈnfɔrmd\", data-tooltip=\"美音 /ˌɪˈnfɔrmd/　有充分了解的\"",
+    "dimension": 4,
+    "severity": "A",
+    "suggested_fix": "data-pronunciation=\"ɪnˈfɔrmd\", data-tooltip=\"美音 /ɪnˈfɔrmd/　有充分了解的\"",
+    "reason": "主重音符号 ˈ 错置在辅音 n 之后，且双音节前缀附加了多余的次重音 ˌ，标准美音为 /ɪnˈfɔrmd/。",
+    "sync_note": "articles/10/index.html 中两处 span 需修正。"
+  },
+  {
+    "id": "F020",
+    "location": "articles/10/index.html: Part 1, Term 12 (line 49/54)",
+    "original": "data-pronunciation=\"ˌɪˈnfɔrmd dɪˈsɪʒənz\", data-tooltip=\"美式逐词读音 /ˌɪˈnfɔrmd dɪˈsɪʒənz/　知情决策\"",
+    "dimension": 4,
+    "severity": "A",
+    "suggested_fix": "data-pronunciation=\"ɪnˈfɔrmd dɪˈsɪʒənz\", data-tooltip=\"美式逐词读音 /ɪnˈfɔrmd dɪˈsɪʒənz/　知情决策\"",
+    "reason": "逐词读音中 informed 继承了上述切分错位与冗余次重音错误，应修正为 ɪnˈfɔrmd。",
+    "sync_note": "articles/10/index.html 中两处 span 需修正。"
+  },
+  {
+    "id": "F021",
+    "location": "articles/10/index.html: Part 1, Term 26 (line 50/56)",
+    "original": "data-pronunciation=\"ˌɪˈndʒʌŋkʃən\", data-tooltip=\"美音 /ˌɪˈndʒʌŋkʃən/　法院发布的禁令\"",
+    "dimension": 4,
+    "severity": "A",
+    "suggested_fix": "data-pronunciation=\"ɪnˈdʒʌŋkʃən\", data-tooltip=\"美音 /ɪnˈdʒʌŋkʃən/　法院发布的禁令\"",
+    "reason": "重音符号 ˈ 错置在辅音 n 之后，音节切分错误且多出次重音，标准美音应为 /ɪnˈdʒʌŋkʃən/。",
+    "sync_note": "articles/10/index.html 中两处 span 需修正。"
+  },
+  {
+    "id": "F022",
+    "location": "articles/10/index.html: Part 2, Term 21 (line 74/80)",
+    "original": "data-pronunciation=\"ˌɪˈndid\", data-tooltip=\"美音 /ˌɪˈndid/　确实\"",
+    "dimension": 4,
+    "severity": "A",
+    "suggested_fix": "data-pronunciation=\"ɪnˈdid\", data-tooltip=\"美音 /ɪnˈdid/　确实\"",
+    "reason": "重音符号错置在辅音 n 之后且附加多余次重音，标准美音应为 /ɪnˈdid/。",
+    "sync_note": "articles/10/index.html 中两处 span 需修正。"
+  },
+  {
+    "id": "F023",
+    "location": "articles/10/index.html: Part 2, Term 6 (line 72/76)",
+    "original": "data-pronunciation=\"əˈngɔdli\", data-tooltip=\"美音 /əˈngɔdli/　极不合理的；骇人的\"",
+    "dimension": 4,
+    "severity": "A",
+    "suggested_fix": "data-pronunciation=\"ʌnˈgɑdli\", data-tooltip=\"美音 /ʌnˈgɑdli/　极不合理的；骇人的\"",
+    "reason": "重音符号错置导致形成英语非法的音节头 ng，且首音节元音美音应为 /ʌ/，正确为 /ʌnˈgɑdli/ 或 /ʌnˈgɔdli/。",
+    "sync_note": "articles/10/index.html 中两处 span 需修正。"
+  },
+  {
+    "id": "F024",
+    "location": "articles/10/index.html: Part 1, Term 9 (line 49/54)",
+    "original": "data-pronunciation=\"rɪˈmoʊt kəˈntroʊl\", data-tooltip=\"美式逐词读音 /rɪˈmoʊt kəˈntroʊl/　遥控器\"",
+    "dimension": 4,
+    "severity": "A",
+    "suggested_fix": "data-pronunciation=\"rɪˈmoʊt kənˈtroʊl\", data-tooltip=\"美式逐词读音 /rɪˈmoʊt kənˈtroʊl/　遥控器\"",
+    "reason": "control 的重音符号 ˈ 错置在辅音 n 之前（kəˈntroʊl），切断了音节尾，正确应为 kənˈtroʊl。",
+    "sync_note": "articles/10/index.html 中两处 span 需修正。"
+  },
+  {
+    "id": "F025",
+    "location": "articles/10/index.html: Part 1, Term 6 (line 48/52)",
+    "original": "data-pronunciation=\"ˈbæˌkslæʃ\", data-tooltip=\"美音 /ˈbæˌkslæʃ/　反斜杠\"",
+    "dimension": 4,
+    "severity": "A",
+    "suggested_fix": "data-pronunciation=\"ˈbækˌslæʃ\", data-tooltip=\"美音 /ˈbækˌslæʃ/　反斜杠\"",
+    "reason": "次重音符号 ˌ 错置在辅音 k 之前（ˈbæˌk...），拆散了复合词第一部分 back 的语素边界，应为 /ˈbækˌslæʃ/。",
+    "sync_note": "articles/10/index.html 中两处 span 需修正。"
+  },
+  {
+    "id": "F026",
+    "location": "articles/10/index.html: Part 1, Term 13 (line 49/54)",
+    "original": "data-pronunciation=\"ˈʌˌpkʌmɪŋ\", data-tooltip=\"美音 /ˈʌˌpkʌmɪŋ/　即将到来的\"",
+    "dimension": 4,
+    "severity": "A",
+    "suggested_fix": "data-pronunciation=\"ˈʌpˌkʌmɪŋ\", data-tooltip=\"美音 /ˈʌpˌkʌmɪŋ/　即将到来的\"",
+    "reason": "次重音符号 ˌ 错置在辅音 p 之前，破坏了前缀语素 up 的音节完整性，正确应为 /ˈʌpˌkʌmɪŋ/。",
+    "sync_note": "articles/10/index.html 中两处 span 需修正。"
+  },
+  {
+    "id": "F027",
+    "location": "articles/10/index.html: Part 2, Term 11 (line 73/78)",
+    "original": "data-pronunciation=\"ˈdezəˌgneɪt\", data-tooltip=\"美音 /ˈdezəˌgneɪt/　指定\"",
+    "dimension": 4,
+    "severity": "A",
+    "suggested_fix": "data-pronunciation=\"ˈdezɪgˌneɪt\", data-tooltip=\"美音 /ˈdezɪgˌneɪt/　指定\"",
+    "reason": "次重音符号 ˌ 错置在 g 之前，造成英语非法的音节头 gn，正确音标应为 /ˈdezɪgˌneɪt/。",
+    "sync_note": "articles/10/index.html 中两处 span 需修正。"
+  },
+  {
+    "id": "F028",
+    "location": "articles/10/index.html: Part 1, Term 25 (line 50/56)",
+    "original": "缺少 data-pronunciation 和 data-pronunciation-label，data-tooltip=\"无礼地\"",
+    "dimension": 4,
+    "severity": "A",
+    "suggested_fix": "data-pronunciation=\"ˈɪmpjədəntli\", data-pronunciation-label=\"美音\", data-tooltip=\"美音 /ˈɪmpjədəntli/　无礼地\"",
+    "reason": "正文核心生词完全缺失美式音标和发音类型标签。",
+    "sync_note": "articles/10/index.html 中两处 span 需补充属性。"
+  },
+  {
+    "id": "F029",
+    "location": "articles/10/index.html: Part 2, Term 16 (line 73/78)",
+    "original": "缺少 data-pronunciation 和 data-pronunciation-label，data-tooltip=\"菱形\"",
+    "dimension": 4,
+    "severity": "A",
+    "suggested_fix": "data-pronunciation=\"ˈrɑmbəs\", data-pronunciation-label=\"美音\", data-tooltip=\"美音 /ˈrɑmbəs/　菱形\"",
+    "reason": "标准几何生词完全缺失美式音标和发音类型标签。",
+    "sync_note": "articles/10/index.html 中两处 span 需补充属性。"
+  },
+  {
+    "id": "F030",
+    "location": "articles/10/index.html: Part 2, Term 3 (line 72/76)",
+    "original": "缺少 data-pronunciation 和 data-pronunciation-label，data-tooltip=\"英属维尔京群岛\"",
+    "dimension": 4,
+    "severity": "B",
+    "suggested_fix": "data-pronunciation=\"ˌbi ˌvi ˈaɪ\", data-pronunciation-label=\"美式字母读音\", data-tooltip=\"美式字母读音 /ˌbi ˌvi ˈaɪ/　英属维尔京群岛\"",
+    "reason": "首字母缩写词条缺少字母读音音标与标签。",
+    "sync_note": "articles/10/index.html 中两处 span 需补充属性。"
+  },
+  {
+    "id": "F031",
+    "location": "articles/10/index.html: Part 2, Term 25 (line 74/80)",
+    "original": "缺少 data-pronunciation 和 data-pronunciation-label，data-tooltip=\"对外许可；标准写法通常为 out-license\"",
+    "dimension": 4,
+    "severity": "B",
+    "suggested_fix": "data-pronunciation=\"ˈaʊt ˌlaɪsəns\", data-pronunciation-label=\"美式逐词读音\", data-tooltip=\"美式逐词读音 /ˈaʊt ˌlaɪsəns/　对外许可；标准写法通常为 out-license\"",
+    "reason": "复合名词词条完全缺失音标与发音标签。",
+    "sync_note": "articles/10/index.html 中两处 span 需补充属性。"
+  },
+  {
+    "id": "F032",
+    "location": "articles/10/index.html: Part 2, Term 5 (line 72/76)",
+    "original": "data-pronunciation=\"ˈfrʌˌstreɪtɪŋ\", data-tooltip=\"美音 /ˈfrʌˌstreɪtɪŋ/　令人沮丧的\"",
+    "dimension": 4,
+    "severity": "B",
+    "suggested_fix": "data-pronunciation=\"frʌˈstreɪtɪŋ\", data-tooltip=\"美音 /frʌˈstreɪtɪŋ/　令人沮丧的\"",
+    "reason": "美式主流权威词典（韦氏、牛津美音）该词主重音在第二音节 /frʌˈstreɪtɪŋ/，首音节主重音属非推荐变体。",
+    "sync_note": "articles/10/index.html 中两处 span 建议修正。"
+  },
+  {
+    "id": "F033",
+    "location": "articles/10/index.html: Part 1, usage-band (line 63) & backend/content.json: \"10\".parts[0].studyBlocks[2]",
+    "original": "<li data-study-block=\"2\" class=\"guidance\">`make up` 可表示编造，也可表示和解；必须依靠上下文判断。</li>",
+    "dimension": 5,
+    "severity": "C",
+    "suggested_fix": "<li data-study-block=\"2\" class=\"guidance\"><code>make up</code> 可表示编造，也可表示和解；必须依靠上下文判断。</li>",
+    "reason": "学习卡片中的 Markdown 反引号未渲染，在 HTML 页面中裸露展示为字符 `make up`，影响前端视觉排版。",
+    "sync_note": "articles/10/index.html (line 63) 转为 <code>，backend/content.json 决定是否保留 markdown 语法。"
+  },
+  {
+    "id": "F034",
+    "location": "articles/10/index.html: Part 2, usage-band (lines 89, 91, 93) & backend/content.json: \"10\".parts[1].studyBlocks[4, 6, 8]",
+    "original": "裸露反引号：`designate A as B`、`an idea`、`cum`",
+    "dimension": 5,
+    "severity": "C",
+    "suggested_fix": "将三处 guidance 中的原生反引号在 HTML 中替换为 <code> 标签。",
+    "reason": "Part 2 学习卡片多处指导语中包含未解析的 Markdown 反引号字符。",
+    "sync_note": "articles/10/index.html (lines 89, 91, 93) 需修正为规范 HTML 标签。"
+  },
+  {
+    "id": "F035",
+    "location": "sentences/index.html: #sentence-60 (lines 563-571)",
+    "original": "<p class=\"sentence-english\" lang=\"en\">They had a big argument, but they managed to make it up.</p>\n<p class=\"sentence-chinese\" lang=\"zh-CN\">他们大吵了一架，但最终还是和解了。</p>",
+    "dimension": 6,
+    "severity": "A",
+    "suggested_fix": "<p class=\"sentence-english\" lang=\"en\">They had a big argument, but they managed to make up.</p> (且词头规范为 make up)",
+    "reason": "两人争执后和解，英语不及物动词短语应为 make up；make it up 必须加宾语对象（如 make it up to sb 弥补某人，或 make it up with sb 与某人和好），单用 make it up 属于语法与动词短语搭配错误。",
+    "sync_note": "仅在 sentences/index.html 修改。"
+  },
+  {
+    "id": "F036",
+    "location": "sentences/index.html: #sentence-61 (lines 572-580)",
+    "original": "<h2 lang=\"en\">remote control</h2>\n<p class=\"sentence-english\" lang=\"en\">I lost the remote control for the TV.</p>\n<p class=\"sentence-chinese\" lang=\"zh-CN\">我把电视遥控器弄丢了。</p>",
+    "dimension": 6,
+    "severity": "B",
+    "suggested_fix": "替换为契合第 10 篇法律与公共生活主题的核心高价值词组，如：\n<h2 lang=\"en\">issue an injunction</h2>\n<p class=\"sentence-english\" lang=\"en\">The court issued an injunction to stop the unauthorized distribution of the film.</p>\n<p class=\"sentence-chinese\" lang=\"zh-CN\">法院发布禁令，叫停该影片的未授权发行。</p>",
+    "reason": "第 10 篇为高难度法律伦理篇章，选入小学基础词汇 remote control（电视遥控器）作为全篇仅有的 3 条例句之一，严重脱离文章难度与教学价值。",
+    "sync_note": "仅在 sentences/index.html 修改。"
+  },
+  {
+    "id": "F037",
+    "location": "sentences/index.html: data-act=\"10\" (lines 563-589)",
+    "original": "第 10 篇全篇 51 个词条，例句页仅收录 3 条（60 make it up, 61 remote control, 62 all together）",
+    "dimension": 6,
+    "severity": "B",
+    "suggested_fix": "扩充第 10 篇重点搭配例句，覆盖 enter formal liquidation、make informed decisions、bounce an idea off someone 等高价值词汇。",
+    "reason": "例句库覆盖率严重偏低，且完全遗漏了第 10 篇核心法务和公众生活专业表达。",
+    "sync_note": "在 sentences/index.html 扩充条目。"
+  },
+  {
+    "id": "F038",
+    "location": "articles/10/index.html: Part 2, paragraph 2 (line 78) & backend/content.json: \"10\".parts[1].paragraphs[1]",
+    "original": "A local history group contributed a respectful exhibit about the Jewish people who had once run shops in the district.",
+    "dimension": 7,
+    "severity": "B",
+    "suggested_fix": "A local history group contributed a respectful exhibit about the Jewish residents who had once run shops in the district.",
+    "reason": "文化历史指称失范：the Jewish people 是具有庄严历史与法律属性的犹太民族全称，用来直接限定修饰特定街区开小店的商户，文化概念尺度使用不当。",
+    "sync_note": "articles/10/index.html (line 78) 与 backend/content.json (\"10\".parts[1].paragraphs[1]) 建议同步修改。"
+  },
+  {
+    "id": "F039",
+    "location": "articles/10/index.html & backend/content.json: Term headwords casing across Part 1 & 2",
+    "original": "Part 1 Term 7: \"i made it up\"（小写 i） vs Part 2 Term 21: \"Indeed\"（大写 I） vs Part 2 Term 25: \"Out License\"（双词大写）",
+    "dimension": 8,
+    "severity": "C",
+    "suggested_fix": "建立统一的词头规范：普通单字小写（indeed），代词 I 大写（I made it up），复合词按标准字典词头（out-license）。",
+    "reason": "词条词头的大小写规范混乱，有的保留句首大写，有的违反语法小写代词，收录体例不统一。",
+    "sync_note": "articles/10/index.html (data-term) 与 backend/content.json (terms) 同步规范。"
+  },
+  {
+    "id": "F040",
+    "location": "articles/10/index.html & backend/content.json: Term lemmatization across Part 1 & 2",
+    "original": "Part 1 Term 22: \"secured\"（过去分词） vs Part 2 Term 9: \"get addressed\"（被动短语） vs 其余动词原形（secure, plead, designate）",
+    "dimension": 8,
+    "severity": "B",
+    "suggested_fix": "动词词条统一还原为原型形态：secure 与 address。",
+    "reason": "词条屈折形式与原型形态收录标准不统一，且与学习卡片中的原型搭配产生形态割裂。",
+    "sync_note": "articles/10/index.html 与 backend/content.json 同步还原原型。"
+  },
+  {
+    "id": "F041",
+    "location": "articles/10/index.html: Part 2, weave paragraph 2 (line 73) vs translation paragraph 2 (line 79)",
+    "original": "编织译文：介绍过去曾在这个街区经营商店的 the Jewish people（词条对应“犹太民族”） / 纯译文：介绍过去曾在这个街区经营商店的犹太居民。",
+    "dimension": 8,
+    "severity": "B",
+    "suggested_fix": "两份译文与词条统一对齐为“犹太居民 / Jewish residents”。",
+    "reason": "页面内编织译文（依附词条“犹太民族”）与纯译文（自行纠正为“犹太居民”）出现同一页面前后译法不一致。",
+    "sync_note": "articles/10/index.html 与 backend/content.json 同步统一。"
+  },
+  {
+    "id": "F042",
+    "location": "articles/10/index.html: Part 2, weave paragraph 3 (line 74) vs translation paragraph 3 (line 81)",
+    "original": "编织译文：没有把它解释成软件按钮。 / 纯译文：没有把它臆解为软件操作。",
+    "dimension": 8,
+    "severity": "C",
+    "suggested_fix": "统一为：没有把它臆解为软件操作。",
+    "reason": "同一原文 software action 在页面同一章节的不同阅读模式下译名不统一。",
+    "sync_note": "articles/10/index.html (line 74) 与 backend/content.json 编织段落同步统一。"
+  },
+  {
+    "id": "F043",
+    "location": "articles/10/index.html: Translation paragraphs (line 53, line 81)",
+    "original": "Trans P1: 预告片把侮辱女性的词 `whore` 当成随意的娱乐 / Trans P7: 标签写着 `Out License`",
+    "dimension": 8,
+    "severity": "C",
+    "suggested_fix": "将全译文中的反引号去除或改为统一的中文引号/书名号。",
+    "reason": "全中文段落翻译中个别词语保留了 Markdown 原生反引号，格式不规范且与其它段落排版体例不统一。",
+    "sync_note": "仅在 articles/10/index.html 的 p.translation 标签中修正。"
+  },
+  {
+    "id": "F044",
+    "location": "backend/content.json vs articles/10/index.html: 全篇 51 个词条的音标与发音标签数据",
+    "original": "articles/10/index.html 具备完整的 data-pronunciation、data-pronunciation-label、data-audio、data-tooltip，而 backend/content.json 的 terms 数组仅有 term 和 definition，完全没有音标与音频字段。",
+    "dimension": 9,
+    "severity": "A",
+    "suggested_fix": "在 backend/content.json 的 terms 对象中补充 pronunciation、pronunciationLabel、audio 字段，实现前后端数据结构对齐。",
+    "reason": "后台结构化数据源严重缺失前端展示所需的音标和音频字段，导致两份核心数据源结构性脱节，后台 AI 助手或 API 无法获取发音数据。",
+    "sync_note": "backend/content.json 需架构级扩充字段，保持与前端 HTML 数据同步。"
+  },
+  {
+    "id": "F045",
+    "location": "backend/content.json vs articles/10/index.html: 8 个段落的纯中文全文翻译",
+    "original": "articles/10/index.html 维护了完整的 8 段中文纯译文（<p class=\"translation\">），而 backend/content.json 的 parts 下仅有 paragraphs 和 weaveParagraphs，完全缺失 translations 字段。",
+    "dimension": 9,
+    "severity": "B",
+    "suggested_fix": "在 backend/content.json 的 parts 对象中增加 translations 数组字段，同步收录前端维护的 8 段中文译文。",
+    "reason": "后台数据源缺失完整的中文段落翻译，该内容目前仅在前端 HTML 中硬编码维护，无法被后台 API 或导出功能调用。",
+    "sync_note": "backend/content.json parts 需补充 translations 字段。"
+  },
+  {
+    "id": "F046",
+    "location": "backend/content.json vs articles/10/index.html: terms 数组顺序与编织译文展示顺序",
+    "original": "Part 1: content.json 为 informed -> informed decisions -> upcoming，编织译文实际出现顺序为 informed -> upcoming -> informed decisions；Part 2: content.json 为 clean up -> get addressed -> recursive，编织译文实际出现顺序为 clean up -> recursive -> get addressed。",
+    "dimension": 9,
+    "severity": "C",
+    "suggested_fix": "在数据层记录词条在编织语序中的位置索引，或保持 terms 与英文主线一致的同时对编织语序做出说明。",
+    "reason": "编织译文由于汉语句式结构调整导致词汇出现先后顺序与后台按英文段落排列的 terms 数组不一致。",
+    "sync_note": "无需强制调整数组顺序，但需在数据消费端注意语序与索引映射。"
+  }
+]

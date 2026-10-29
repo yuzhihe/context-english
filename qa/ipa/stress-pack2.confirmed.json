@@ -1,0 +1,282 @@
+[
+  {
+    "term": "workshop",
+    "current": "ˈwɜːrˌkʃɑp",
+    "verdict": "fix",
+    "fixed": "ˈwɜːrkˌʃɑp",
+    "reason": "次重音位置错误，k 属于前一音节（work），应为 ˈwɜːrkˌʃɑp"
+  },
+  {
+    "term": "tempo",
+    "current": "ˈteˌmpoʊ",
+    "verdict": "fix",
+    "fixed": "ˈtempoʊ",
+    "reason": "错误添加次重音且置于 m 前，tempo 仅首音节重读，应为 ˈtempoʊ"
+  },
+  {
+    "term": "simplistic",
+    "current": "sɪˈmplɪstɪk",
+    "verdict": "fix",
+    "fixed": "sɪmˈplɪstɪk",
+    "reason": "主重音符号位置错误，m 属于第一音节，应为 sɪmˈplɪstɪk"
+  },
+  {
+    "term": "misconception",
+    "current": "mɪskəˈnsepʃən",
+    "verdict": "fix",
+    "fixed": "ˌmɪskənˈsepʃən",
+    "reason": "主重音符号位置错误，n 属于前缀 con-，应为 ˌmɪskənˈsepʃən"
+  },
+  {
+    "term": "checkmate",
+    "current": "ˈtʃeˌkmeɪt",
+    "verdict": "fix",
+    "fixed": "ˈtʃekˌmeɪt",
+    "reason": "次重音符号位置错误，k 属于 check，应为 ˈtʃekˌmeɪt"
+  },
+  {
+    "term": "embankment",
+    "current": "eˈmbæŋkmənt",
+    "verdict": "fix",
+    "fixed": "emˈbæŋkmənt",
+    "reason": "主重音符号位置错误，m 属于前缀 em-，应为 emˈbæŋkmənt"
+  },
+  {
+    "term": "departmental",
+    "current": "dɪˌpɑˈrtmenəl",
+    "verdict": "fix",
+    "fixed": "dɪˌpɑrtˈmentəl",
+    "reason": "重音位置错误（rt 属于 part，主重音在 men）且补全辅音 t，应为 dɪˌpɑrtˈmentəl"
+  },
+  {
+    "term": "unfurl",
+    "current": "əˈnfɜːrl",
+    "verdict": "fix",
+    "fixed": "ʌnˈfɜːrl",
+    "reason": "主重音符号位置错误，n 属于前缀 un-，美式常读 ʌnˈfɜːrl"
+  },
+  {
+    "term": "charismatic",
+    "current": "kerɪˈzmætɪk",
+    "verdict": "fix",
+    "fixed": "ˌkerɪzˈmætɪk",
+    "reason": "重音位置错误，英语无 /zm/ 起首音节，z 属于前一音节，应为 ˌkerɪzˈmætɪk"
+  },
+  {
+    "term": "inhabitants",
+    "current": "ɪˈnhæbətənts",
+    "verdict": "fix",
+    "fixed": "ɪnˈhæbətənts",
+    "reason": "主重音符号位置错误，n 属于前缀 in-，应为 ɪnˈhæbətənts"
+  },
+  {
+    "term": "designated",
+    "current": "ˈdezɪˌgneɪtɪd",
+    "verdict": "fix",
+    "fixed": "ˈdezɪgˌneɪtɪd",
+    "reason": "次重音符号位置错误，g 属于第二音节，次重音在 n 前：ˈdezɪgˌneɪtɪd"
+  },
+  {
+    "term": "outsmart",
+    "current": "ˈaʊˌtsmɑrt",
+    "verdict": "fix",
+    "fixed": "ˌaʊtˈsmɑrt",
+    "reason": "重音层级与位置均错，动词 outsmart 主重音在 smart，t 属于 out-：ˌaʊtˈsmɑrt"
+  },
+  {
+    "term": "income up",
+    "current": "ˈɪˌnkʌm ˈʌp",
+    "verdict": "fix",
+    "fixed": "ˈɪnˌkʌm ˈʌp",
+    "reason": "次重音符号位置错误，n 属于第一音节，次重音在 k 前：ˈɪnˌkʌm ˈʌp"
+  },
+  {
+    "term": "backslash",
+    "current": "ˈbæˌkslæʃ",
+    "verdict": "fix",
+    "fixed": "ˈbækˌslæʃ",
+    "reason": "次重音符号位置错误，k 属于 back，应为 ˈbækˌslæʃ"
+  },
+  {
+    "term": "hashtag",
+    "current": "ˈhæˌʃtæg",
+    "verdict": "fix",
+    "fixed": "ˈhæʃˌtæg",
+    "reason": "次重音符号位置错误，ʃ 属于 hash，应为 ˈhæʃˌtæg"
+  },
+  {
+    "term": "extortion",
+    "current": "eˈkstɔrʃən",
+    "verdict": "fix",
+    "fixed": "ɪkˈstɔrʃən",
+    "reason": "主重音符号位置错误，k 属于前缀 ex-（英语无 /kst/ 音节起首），应为 ɪkˈstɔrʃən"
+  },
+  {
+    "term": "carcinogen",
+    "current": "kɑˈrsɪnədʒən",
+    "verdict": "fix",
+    "fixed": "kɑrˈsɪnədʒən",
+    "reason": "主重音符号位置错误，r 属于 car-，应为 kɑrˈsɪnədʒən"
+  },
+  {
+    "term": "intensity",
+    "current": "ɪˈntensəti",
+    "verdict": "fix",
+    "fixed": "ɪnˈtensəti",
+    "reason": "主重音符号位置错误，n 属于前缀 in-，应为 ɪnˈtensəti"
+  },
+  {
+    "term": "beforehand",
+    "current": "bɪˈfɔˌrhænd",
+    "verdict": "fix",
+    "fixed": "bɪˈfɔrˌhænd",
+    "reason": "次重音符号位置错误，r 属于 fore-，应为 bɪˈfɔrˌhænd"
+  },
+  {
+    "term": "encyclopedia",
+    "current": "ɪˌnsaɪkləˈpidiə",
+    "verdict": "fix",
+    "fixed": "ɪnˌsaɪkləˈpidiə",
+    "reason": "次重音符号位置错误，n 属于 en-，应为 ɪnˌsaɪkləˈpidiə"
+  },
+  {
+    "term": "frontier",
+    "current": "frəˈntɪr",
+    "verdict": "fix",
+    "fixed": "frənˈtɪr",
+    "reason": "主重音符号位置错误，n 属于第一音节，应为 frənˈtɪr"
+  },
+  {
+    "term": "unravel",
+    "current": "əˈnrævəl",
+    "verdict": "fix",
+    "fixed": "ʌnˈrævəl",
+    "reason": "主重音符号位置错误，n 属于前缀 un-，美式常读 ʌnˈrævəl"
+  },
+  {
+    "term": "intuit",
+    "current": "ˌɪˈntuət",
+    "verdict": "fix",
+    "fixed": "ɪnˈtuət",
+    "reason": "存在多余次重音且主重音符号错位，n 属于第一音节，应为 ɪnˈtuət"
+  },
+  {
+    "term": "alongside",
+    "current": "əˈlɔˈŋsaɪd",
+    "verdict": "fix",
+    "fixed": "əˌlɔŋˈsaɪd",
+    "reason": "错误标注两个主重音且符号位于 ŋ 前，应为 əˌlɔŋˈsaɪd"
+  },
+  {
+    "term": "consistently",
+    "current": "kəˈnsɪstəntli",
+    "verdict": "fix",
+    "fixed": "kənˈsɪstəntli",
+    "reason": "主重音符号位置错误，n 属于前缀 con-，应为 kənˈsɪstəntli"
+  },
+  {
+    "term": "transcript",
+    "current": "ˈtræˌnskrɪpt",
+    "verdict": "fix",
+    "fixed": "ˈtrænskrɪpt",
+    "reason": "错误添加次重音且位置在 n 前，应为 ˈtrænskrɪpt"
+  },
+  {
+    "term": "incentive",
+    "current": "ˌɪˈnsentɪv",
+    "verdict": "fix",
+    "fixed": "ɪnˈsentɪv",
+    "reason": "多余次重音且主重音符号错位，n 属于前缀 in-，应为 ɪnˈsentɪv"
+  },
+  {
+    "term": "quarantine",
+    "current": "ˈkwɔrəˌntin",
+    "verdict": "fix",
+    "fixed": "ˈkwɔrənˌtin",
+    "reason": "次重音符号位置错误，n 属于第二音节，次重音应在 t 前：ˈkwɔrənˌtin"
+  },
+  {
+    "term": "compatible",
+    "current": "kəˈmpætəbəl",
+    "verdict": "fix",
+    "fixed": "kəmˈpætəbəl",
+    "reason": "主重音符号位置错误，m 属于前缀 com-，应为 kəmˈpætəbəl"
+  },
+  {
+    "term": "longevity",
+    "current": "lɔˈndʒevəti",
+    "verdict": "fix",
+    "fixed": "lɔnˈdʒevəti",
+    "reason": "主重音符号位置错误，n 属于第一音节，应为 lɔnˈdʒevəti"
+  },
+  {
+    "term": "conspiracy",
+    "current": "kəˈnspɪrəsi",
+    "verdict": "fix",
+    "fixed": "kənˈspɪrəsi",
+    "reason": "主重音符号位置错误，n 属于前缀 con-，应为 kənˈspɪrəsi"
+  },
+  {
+    "term": "withdrawal",
+    "current": "wɪˈðdrɔəl",
+    "verdict": "fix",
+    "fixed": "wɪðˈdrɔəl",
+    "reason": "主重音符号位置错误，ð 属于 with-，应为 wɪðˈdrɔəl"
+  },
+  {
+    "term": "sarcasm",
+    "current": "ˈsɑˌrkæzəm",
+    "verdict": "fix",
+    "fixed": "ˈsɑrkæzəm",
+    "reason": "错误添加次重音且置于 r 前，sarcasm 重音仅在首音节，应为 ˈsɑrkæzəm"
+  },
+  {
+    "term": "upset",
+    "current": "əˈpset",
+    "verdict": "fix",
+    "fixed": "ʌpˈset",
+    "reason": "主重音符号位置错误，p 属于 up-，美式动词/形容词常读 ʌpˈset"
+  },
+  {
+    "term": "steadfast",
+    "current": "ˈsteˌdfæst",
+    "verdict": "fix",
+    "fixed": "ˈstedˌfæst",
+    "reason": "次重音符号位置错误，d 属于 stead，应为 ˈstedˌfæst"
+  },
+  {
+    "term": "shortcut",
+    "current": "ˈʃɔˌrtkʌt",
+    "verdict": "fix",
+    "fixed": "ˈʃɔrtˌkʌt",
+    "reason": "次重音符号位置错误，rt 属于 short，应为 ˈʃɔrtˌkʌt"
+  },
+  {
+    "term": "pawnshop",
+    "current": "ˈpɔˌnʃɑp",
+    "verdict": "fix",
+    "fixed": "ˈpɔnˌʃɑp",
+    "reason": "次重音符号位置错误，n 属于 pawn，应为 ˈpɔnˌʃɑp"
+  },
+  {
+    "term": "godsend",
+    "current": "ˈgɑˌdsend",
+    "verdict": "fix",
+    "fixed": "ˈgɑdˌsend",
+    "reason": "次重音符号位置错误，d 属于 god，应为 ˈgɑdˌsend"
+  },
+  {
+    "term": "milestone",
+    "current": "ˈmaɪˌlstoʊn",
+    "verdict": "fix",
+    "fixed": "ˈmaɪlˌstoʊn",
+    "reason": "次重音符号位置错误，l 属于 mile，应为 ˈmaɪlˌstoʊn"
+  },
+  {
+    "term": "concession",
+    "current": "kəˈnseʃən",
+    "verdict": "fix",
+    "fixed": "kənˈseʃən",
+    "reason": "主重音符号位置错误，n 属于前缀 con-，应为 kənˈseʃən"
+  }
+]

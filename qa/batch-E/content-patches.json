@@ -1,0 +1,16 @@
+{
+  "17": {
+    "parts": [
+      {
+        "partIndex": 0,
+        "terms": [
+          {
+            "op": "upsert",
+            "term": "square feet",
+            "oldTerm": "Square Feet"
+          }
+        ]
+      }
+    ]
+  }
+}

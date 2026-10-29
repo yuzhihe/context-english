@@ -1,0 +1,62 @@
+[
+  {
+    "term": "intention",
+    "pron": "ˌɪˈntentʃən",
+    "reasons": [
+      "stress_before_cluster:nt in ˌɪˈntenʧən"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "pragmatic",
+    "pron": "præˈgmætɪk",
+    "reasons": [
+      "stress_before_cluster:gm in præˈgmætɪk"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "outcome",
+    "pron": "ˈaʊˌtkʌm",
+    "reasons": [
+      "stress_before_cluster:tk in ˈaʊˌtkʌm"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "submit",
+    "pron": "səˈbmɪt",
+    "reasons": [
+      "stress_before_cluster:bm in səˈbmɪt"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "exert an influence on",
+    "pron": "ɪˈgzɜːrt ən ˈɪnfluəns ˈɑn",
+    "reasons": [
+      "stress_before_cluster:gz in ɪˈgzɜːrt"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "transformative",
+    "pron": "ˌtræˈnsfɔrmɑˌtɪv",
+    "reasons": [
+      "stress_before_cluster:nsf in ˌtræˈnsfɔrmɑˌtɪv"
+    ],
+    "arts": [
+      "19"
+    ]
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "term": "commodity hardware",
+    "pron": "kəˈmɑdəti ˈhɑˌrdwer",
+    "reasons": [
+      "stress_before_cluster:rdw in ˈhɑˌrdwer"
+    ],
+    "arts": [
+      "14"
+    ]
+  },
+  {
+    "term": "Capstone Project",
+    "pron": "ˈkæˌpstoʊn ˈprɑdʒekt",
+    "reasons": [
+      "stress_before_cluster:pst in ˈkæˌpstoʊn"
+    ],
+    "arts": [
+      "14"
+    ]
+  },
+  {
+    "term": "transmit",
+    "pron": "træˈnzmɪt",
+    "reasons": [
+      "stress_before_cluster:nzm in træˈnzmɪt"
+    ],
+    "arts": [
+      "14"
+    ]
+  },
+  {
+    "term": "composed",
+    "pron": "kəˈmpoʊzd",
+    "reasons": [
+      "stress_before_cluster:mp in kəˈmpoʊzd"
+    ],
+    "arts": [
+      "14"
+    ]
+  },
+  {
+    "term": "adhere",
+    "pron": "əˈdhɪr",
+    "reasons": [
+      "stress_before_cluster:dh in əˈdhɪr"
+    ],
+    "arts": [
+      "14"
+    ]
+  },
+  {
+    "term": "consistent",
+    "pron": "kəˈnsɪstənt",
+    "reasons": [
+      "stress_before_cluster:ns in kəˈnsɪstənt"
+    ],
+    "arts": [
+      "14"
+    ]
+  },
+  {
+    "term": "to get acquainted with somebody",
+    "pron": "tə ˈget əˈkweɪntɪd ˈwɪð ˈsʌˌmbɑdi",
+    "reasons": [
+      "stress_before_cluster:mb in ˈsʌˌmbɑdi"
+    ],
+    "arts": [
+      "14"
+    ]
+  },
+  {
+    "term": "foreground",
+    "pron": "ˈfɔˌrgraʊnd",
+    "reasons": [
+      "stress_before_cluster:rgr in ˈfɔˌrgraʊnd"
+    ],
+    "arts": [
+      "14"
+    ]
+  },
+  {
+    "term": "exclusively",
+    "pron": "ɪˈksklusɪvli",
+    "reasons": [
+      "stress_before_cluster:kskl in ɪˈksklusɪvli"
+    ],
+    "arts": [
+      "14"
+    ]
+  },
+  {
+    "term": "as compared to",
+    "pron": "əz kəˈmperd tə",
+    "reasons": [
+      "stress_before_cluster:mp in kəˈmperd"
+    ],
+    "arts": [
+      "14"
+    ]
+  },
+  {
+    "term": "articulate",
+    "pron": "ɑˈrtɪkjəˌleɪt",
+    "reasons": [
+      "stress_before_cluster:rt in ɑˈrtɪkjəˌleɪt"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "headline",
+    "pron": "ˈheˌdlaɪn",
+    "reasons": [
+      "stress_before_cluster:dl in ˈheˌdlaɪn"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "aesthetic",
+    "pron": "eˈsθetɪk",
+    "reasons": [
+      "stress_before_cluster:sθ in eˈsθetɪk"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "thumbnail",
+    "pron": "ˈθʌˌmneɪl",
+    "reasons": [
+      "stress_before_cluster:mn in ˈθʌˌmneɪl"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "footnote",
+    "pron": "ˈfʊˌtnoʊt",
+    "reasons": [
+      "stress_before_cluster:tn in ˈfʊˌtnoʊt"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "spotlight",
+    "pron": "ˈspɑˌtlaɪt",
+    "reasons": [
+      "stress_before_cluster:tl in ˈspɑˌtlaɪt"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "incorporate",
+    "pron": "ˌɪˈnkɔrpərˌeɪt",
+    "reasons": [
+      "stress_before_cluster:nk in ˌɪˈnkɔrpərˌeɪt"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "comprise",
+    "pron": "kəˈmpraɪz",
+    "reasons": [
+      "stress_before_cluster:mpr in kəˈmpraɪz"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "concentrate",
+    "pron": "ˈkɑnsəˌntreɪt",
+    "reasons": [
+      "stress_before_cluster:ntr in ˈkɑnsəˌntreɪt"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "reconcile",
+    "pron": "ˈrekəˌnsaɪl",
+    "reasons": [
+      "stress_before_cluster:ns in ˈrekəˌnsaɪl"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "instruction",
+    "pron": "ˌɪˈnstrʌkʃən",
+    "reasons": [
+      "stress_before_cluster:nstr in ˌɪˈnstrʌkʃən"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "outline",
+    "pron": "ˈaʊˌtlaɪn",
+    "reasons": [
+      "stress_before_cluster:tl in ˈaʊˌtlaɪn"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "facsimile",
+    "pron": "fæˈksɪməli",
+    "reasons": [
+      "stress_before_cluster:ks in fæˈksɪməli"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "aesthetics",
+    "pron": "eˈsθetɪks",
+    "reasons": [
+      "stress_before_cluster:sθ in eˈsθetɪks"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "proximity",
+    "pron": "prɑˈksɪməti",
+    "reasons": [
+      "stress_before_cluster:ks in prɑˈksɪməti"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "simplicity",
+    "pron": "sɪˈmplɪsəti",
+    "reasons": [
+      "stress_before_cluster:mpl in sɪˈmplɪsəti"
+    ],
+    "arts": [
+      "15"
+    ]
+  },
+  {
+    "term": "enforce",
+    "pron": "eˈnfɔrs",
+    "reasons": [
+      "stress_before_cluster:nf in eˈnfɔrs"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "malware",
+    "pron": "ˈmæˌlwer",
+    "reasons": [
+      "stress_before_cluster:lw in ˈmæˌlwer"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "conform",
+    "pron": "kəˈnfɔrm",
+    "reasons": [
+      "stress_before_cluster:nf in kəˈnfɔrm"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "mandate",
+    "pron": "ˈmæˌndeɪt",
+    "reasons": [
+      "stress_before_cluster:nd in ˈmæˌndeɪt"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "comply",
+    "pron": "kəˈmplaɪ",
+    "reasons": [
+      "stress_before_cluster:mpl in kəˈmplaɪ"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "exploitation",
+    "pron": "ˌeˌksplɔɪˈteɪʃən",
+    "reasons": [
+      "stress_before_cluster:kspl in ˌeˌksplɔɪˈteɪʃən"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "loophole",
+    "pron": "ˈluˌphoʊl",
+    "reasons": [
+      "stress_before_cluster:ph in ˈluˌphoʊl"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "conformity",
+    "pron": "kəˈnfɔrməti",
+    "reasons": [
+      "stress_before_cluster:nf in kəˈnfɔrməti"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "compliance",
+    "pron": "kəˈmplaɪəns",
+    "reasons": [
+      "stress_before_cluster:mpl in kəˈmplaɪəns"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "compliance audit",
+    "pron": "kəˈmplaɪəns ˈɔdɪt",
+    "reasons": [
+      "stress_before_cluster:mpl in kəˈmplaɪəns"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "workhorse",
+    "pron": "ˈwɜːrˌkhɔrs",
+    "reasons": [
+      "stress_before_cluster:kh in ˈwɜːrˌkhɔrs"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "contested",
+    "pron": "kəˈntestəd",
+    "reasons": [
+      "stress_before_cluster:nt in kəˈntestəd"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "warship",
+    "pron": "ˈwɔˌrʃɪp",
+    "reasons": [
+      "stress_before_cluster:rʃ in ˈwɔˌrʃɪp"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "unprecedented",
+    "pron": "əˈnpresɪˌdentɪd",
+    "reasons": [
+      "stress_before_cluster:npr in əˈnpresɪˌdentɪd"
+    ],
+    "arts": [
+      "16"
+    ]
+  }
+]

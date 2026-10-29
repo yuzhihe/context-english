@@ -1,0 +1,282 @@
+[
+  {
+    "term": "commodity hardware",
+    "current": "kəˈmɑdəti ˈhɑˌrdwer",
+    "verdict": "fix",
+    "fixed": "kəˈmɑdəti ˈhɑrdˌwer",
+    "reason": "次重音位置错误，应在第二音节首：ˈhɑˌrdwer -> ˈhɑrdˌwer"
+  },
+  {
+    "term": "Capstone Project",
+    "current": "ˈkæˌpstoʊn ˈprɑdʒekt",
+    "verdict": "fix",
+    "fixed": "ˈkæpˌstoʊn ˈprɑdʒekt",
+    "reason": "次重音位置错误，应在第二音节首：ˈkæˌpstoʊn -> ˈkæpˌstoʊn"
+  },
+  {
+    "term": "transmit",
+    "current": "træˈnzmɪt",
+    "verdict": "fix",
+    "fixed": "trænzˈmɪt",
+    "reason": "主重音位置错误，应在第二音节首：træˈnzmɪt -> trænzˈmɪt"
+  },
+  {
+    "term": "composed",
+    "current": "kəˈmpoʊzd",
+    "verdict": "fix",
+    "fixed": "kəmˈpoʊzd",
+    "reason": "主重音位置错误，应在第二音节首：kəˈmpoʊzd -> kəmˈpoʊzd"
+  },
+  {
+    "term": "adhere",
+    "current": "əˈdhɪr",
+    "verdict": "fix",
+    "fixed": "ədˈhɪr",
+    "reason": "主重音位置错误，应在第二音节首：əˈdhɪr -> ədˈhɪr"
+  },
+  {
+    "term": "consistent",
+    "current": "kəˈnsɪstənt",
+    "verdict": "fix",
+    "fixed": "kənˈsɪstənt",
+    "reason": "主重音位置错误，应在第二音节首：kəˈnsɪstənt -> kənˈsɪstənt"
+  },
+  {
+    "term": "to get acquainted with somebody",
+    "current": "tə ˈget əˈkweɪntɪd ˈwɪð ˈsʌˌmbɑdi",
+    "verdict": "fix",
+    "fixed": "tə ˈget əˈkweɪntɪd ˈwɪð ˈsʌmˌbɑdi",
+    "reason": "次重音位置错误，应在第二音节首：ˈsʌˌmbɑdi -> ˈsʌmˌbɑdi"
+  },
+  {
+    "term": "foreground",
+    "current": "ˈfɔˌrgraʊnd",
+    "verdict": "fix",
+    "fixed": "ˈfɔrˌgraʊnd",
+    "reason": "次重音位置错误，应在第二音节首：ˈfɔˌrgraʊnd -> ˈfɔrˌgraʊnd"
+  },
+  {
+    "term": "exclusively",
+    "current": "ɪˈksklusɪvli",
+    "verdict": "fix",
+    "fixed": "ɪkˈsklusɪvli",
+    "reason": "主重音位置错误，应在第二音节首：ɪˈksklusɪvli -> ɪkˈsklusɪvli"
+  },
+  {
+    "term": "as compared to",
+    "current": "əz kəˈmperd tə",
+    "verdict": "fix",
+    "fixed": "əz kəmˈperd tə",
+    "reason": "主重音位置错误，应在第二音节首：kəˈmperd -> kəmˈperd"
+  },
+  {
+    "term": "articulate",
+    "current": "ɑˈrtɪkjəˌleɪt",
+    "verdict": "fix",
+    "fixed": "ɑrˈtɪkjəˌleɪt",
+    "reason": "主重音位置错误，应在第二音节首：ɑˈrtɪkjəˌleɪt -> ɑrˈtɪkjəˌleɪt"
+  },
+  {
+    "term": "headline",
+    "current": "ˈheˌdlaɪn",
+    "verdict": "fix",
+    "fixed": "ˈhedˌlaɪn",
+    "reason": "次重音位置错误，应在第二音节首：ˈheˌdlaɪn -> ˈhedˌlaɪn"
+  },
+  {
+    "term": "aesthetic",
+    "current": "eˈsθetɪk",
+    "verdict": "fix",
+    "fixed": "esˈθetɪk",
+    "reason": "主重音位置错误，应在第二音节首：eˈsθetɪk -> esˈθetɪk"
+  },
+  {
+    "term": "thumbnail",
+    "current": "ˈθʌˌmneɪl",
+    "verdict": "fix",
+    "fixed": "ˈθʌmˌneɪl",
+    "reason": "次重音位置错误，应在第二音节首：ˈθʌˌmneɪl -> ˈθʌmˌneɪl"
+  },
+  {
+    "term": "footnote",
+    "current": "ˈfʊˌtnoʊt",
+    "verdict": "fix",
+    "fixed": "ˈfʊtˌnoʊt",
+    "reason": "次重音位置错误，应在第二音节首：ˈfʊˌtnoʊt -> ˈfʊtˌnoʊt"
+  },
+  {
+    "term": "spotlight",
+    "current": "ˈspɑˌtlaɪt",
+    "verdict": "fix",
+    "fixed": "ˈspɑtˌlaɪt",
+    "reason": "次重音位置错误，应在第二音节首：ˈspɑˌtlaɪt -> ˈspɑtˌlaɪt"
+  },
+  {
+    "term": "incorporate",
+    "current": "ˌɪˈnkɔrpərˌeɪt",
+    "verdict": "fix",
+    "fixed": "ɪnˈkɔrpəˌreɪt",
+    "reason": "主重音位置错误且第一音节不带次重音，末音节为 -rate：ˌɪˈnkɔrpərˌeɪt -> ɪnˈkɔrpəˌreɪt"
+  },
+  {
+    "term": "comprise",
+    "current": "kəˈmpraɪz",
+    "verdict": "fix",
+    "fixed": "kəmˈpraɪz",
+    "reason": "主重音位置错误，应在第二音节首：kəˈmpraɪz -> kəmˈpraɪz"
+  },
+  {
+    "term": "concentrate",
+    "current": "ˈkɑnsəˌntreɪt",
+    "verdict": "fix",
+    "fixed": "ˈkɑnsənˌtreɪt",
+    "reason": "次重音位置错误，应在第三音节首：ˈkɑnsəˌntreɪt -> ˈkɑnsənˌtreɪt"
+  },
+  {
+    "term": "reconcile",
+    "current": "ˈrekəˌnsaɪl",
+    "verdict": "fix",
+    "fixed": "ˈrekənˌsaɪl",
+    "reason": "次重音位置错误，应在第三音节首：ˈrekəˌnsaɪl -> ˈrekənˌsaɪl"
+  },
+  {
+    "term": "instruction",
+    "current": "ˌɪˈnstrʌkʃən",
+    "verdict": "fix",
+    "fixed": "ɪnˈstrʌkʃən",
+    "reason": "主重音位置错误且首音节不应带次重音：ˌɪˈnstrʌkʃən -> ɪnˈstrʌkʃən"
+  },
+  {
+    "term": "outline",
+    "current": "ˈaʊˌtlaɪn",
+    "verdict": "fix",
+    "fixed": "ˈaʊtˌlaɪn",
+    "reason": "次重音位置错误，应在第二音节首：ˈaʊˌtlaɪn -> ˈaʊtˌlaɪn"
+  },
+  {
+    "term": "facsimile",
+    "current": "fæˈksɪməli",
+    "verdict": "fix",
+    "fixed": "fækˈsɪməli",
+    "reason": "主重音位置错误，应在第二音节首：fæˈksɪməli -> fækˈsɪməli"
+  },
+  {
+    "term": "aesthetics",
+    "current": "eˈsθetɪks",
+    "verdict": "fix",
+    "fixed": "esˈθetɪks",
+    "reason": "主重音位置错误，应在第二音节首：eˈsθetɪks -> esˈθetɪks"
+  },
+  {
+    "term": "proximity",
+    "current": "prɑˈksɪməti",
+    "verdict": "fix",
+    "fixed": "prɑkˈsɪməti",
+    "reason": "主重音位置错误，应在第二音节首：prɑˈksɪməti -> prɑkˈsɪməti"
+  },
+  {
+    "term": "simplicity",
+    "current": "sɪˈmplɪsəti",
+    "verdict": "fix",
+    "fixed": "sɪmˈplɪsəti",
+    "reason": "主重音位置错误，应在第二音节首：sɪˈmplɪsəti -> sɪmˈplɪsəti"
+  },
+  {
+    "term": "enforce",
+    "current": "eˈnfɔrs",
+    "verdict": "fix",
+    "fixed": "enˈfɔrs",
+    "reason": "主重音位置错误，应在第二音节首：eˈnfɔrs -> enˈfɔrs"
+  },
+  {
+    "term": "malware",
+    "current": "ˈmæˌlwer",
+    "verdict": "fix",
+    "fixed": "ˈmælˌwer",
+    "reason": "次重音位置错误，应在第二音节首：ˈmæˌlwer -> ˈmælˌwer"
+  },
+  {
+    "term": "conform",
+    "current": "kəˈnfɔrm",
+    "verdict": "fix",
+    "fixed": "kənˈfɔrm",
+    "reason": "主重音位置错误，应在第二音节首：kəˈnfɔrm -> kənˈfɔrm"
+  },
+  {
+    "term": "mandate",
+    "current": "ˈmæˌndeɪt",
+    "verdict": "fix",
+    "fixed": "ˈmænˌdeɪt",
+    "reason": "次重音位置错误，应在第二音节首：ˈmæˌndeɪt -> ˈmænˌdeɪt"
+  },
+  {
+    "term": "comply",
+    "current": "kəˈmplaɪ",
+    "verdict": "fix",
+    "fixed": "kəmˈplaɪ",
+    "reason": "主重音位置错误，应在第二音节首：kəˈmplaɪ -> kəmˈplaɪ"
+  },
+  {
+    "term": "exploitation",
+    "current": "ˌeˌksplɔɪˈteɪʃən",
+    "verdict": "fix",
+    "fixed": "ˌeksplɔɪˈteɪʃən",
+    "reason": "重音标记错误，次重音重复且位置错误：ˌeˌksplɔɪˈteɪʃən -> ˌeksplɔɪˈteɪʃən"
+  },
+  {
+    "term": "loophole",
+    "current": "ˈluˌphoʊl",
+    "verdict": "fix",
+    "fixed": "ˈlupˌhoʊl",
+    "reason": "次重音位置错误，应在第二音节首：ˈluˌphoʊl -> ˈlupˌhoʊl"
+  },
+  {
+    "term": "conformity",
+    "current": "kəˈnfɔrməti",
+    "verdict": "fix",
+    "fixed": "kənˈfɔrməti",
+    "reason": "主重音位置错误，应在第二音节首：kəˈnfɔrməti -> kənˈfɔrməti"
+  },
+  {
+    "term": "compliance",
+    "current": "kəˈmplaɪəns",
+    "verdict": "fix",
+    "fixed": "kəmˈplaɪəns",
+    "reason": "主重音位置错误，应在第二音节首：kəˈmplaɪəns -> kəmˈplaɪəns"
+  },
+  {
+    "term": "compliance audit",
+    "current": "kəˈmplaɪəns ˈɔdɪt",
+    "verdict": "fix",
+    "fixed": "kəmˈplaɪəns ˈɔdɪt",
+    "reason": "主重音位置错误，应在第二音节首：kəˈmplaɪəns ˈɔdɪt -> kəmˈplaɪəns ˈɔdɪt"
+  },
+  {
+    "term": "workhorse",
+    "current": "ˈwɜːrˌkhɔrs",
+    "verdict": "fix",
+    "fixed": "ˈwɜːrkˌhɔrs",
+    "reason": "次重音位置错误，应在第二音节首：ˈwɜːrˌkhɔrs -> ˈwɜːrkˌhɔrs"
+  },
+  {
+    "term": "contested",
+    "current": "kəˈntestəd",
+    "verdict": "fix",
+    "fixed": "kənˈtestəd",
+    "reason": "主重音位置错误，应在第二音节首：kəˈntestəd -> kənˈtestəd"
+  },
+  {
+    "term": "warship",
+    "current": "ˈwɔˌrʃɪp",
+    "verdict": "fix",
+    "fixed": "ˈwɔrˌʃɪp",
+    "reason": "次重音位置错误，应在第二音节首：ˈwɔˌrʃɪp -> ˈwɔrˌʃɪp"
+  },
+  {
+    "term": "unprecedented",
+    "current": "əˈnpresɪˌdentɪd",
+    "verdict": "fix",
+    "fixed": "ənˈpresɪˌdentɪd",
+    "reason": "主重音位置错误，应在第二音节首：əˈnpresɪˌdentɪd -> ənˈpresɪˌdentɪd"
+  }
+]

@@ -1,0 +1,732 @@
+[
+  {
+    "id": "ISSUE-01-001",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"impactful\" data-definition=\"有影响力的\" data-tooltip=\"有影响力的\" ...>impactful</span>",
+    "after": "补齐美音音标 ɪmˈpæktfəl，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "词条缺失音标及读音标签，导致悬浮提示与读音功能失效，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-01-002",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"CRM\" data-definition=\"客户关系管理\" data-tooltip=\"客户关系管理\" ...>CRM</span>",
+    "after": "补齐美式逐词读音 ˌsi ˌɑr ˈem，同步 data-pronunciation、data-pronunciation-label=\"美式逐词读音\"、data-tooltip、aria-label",
+    "note": "首字母缩写词 CRM 缺失逐字母音标与读音标签，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-01-003",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"intranet\" data-definition=\"内联网\" data-tooltip=\"内联网\" ...>intranet</span>",
+    "after": "补齐美音音标 ˈɪntrəˌnet，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "词条缺失音标与读音标签，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-01-004",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "最后，在公司 intranet 上核实背景没有红旗后，executive 团队在一家高档餐馆举办欢迎酒会...",
+    "after": "最后，在通过公司 intranet 核实背景确认无异常后，executive 团队在一家高档餐馆举办欢迎酒会...",
+    "note": "“没有红旗”是对英文背景调查术语 no red flags 的机械直译，在中文背调语境下极为生硬，纯译文已作“无隐患”，编织译文应调整为“确认无异常”。"
+  },
+  {
+    "id": "ISSUE-01-005",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "Specifically, there were allegations of Redlining in their lending department",
+    "after": "Specifically, there were allegations of redlining in their lending department (Redlining -> redlining)",
+    "note": "redlining 为普通名词短语（歧视性拒贷），在句中非专有名词，不应首字母大写。"
+  },
+  {
+    "id": "ISSUE-01-006",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"overages\" data-definition=\"成本超支\" data-tooltip=\"成本超支\" ...>overages</span>",
+    "after": "补齐美音音标 ˈoʊvərɪdʒəz，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "词条缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-01-007",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "一家 competing 公司最近刚对类似指控 pleaded guilty to，这最终 short circuiting 了他们的整个业务",
+    "after": "一家 competing 公司最近刚 pleaded guilty to 类似指控，这最终 short circuiting 了他们的整个业务",
+    "note": "编织译文将“对类似指控”前置，导致末尾保留的英文介词 to 悬空无宾语，破坏语序；调整为动宾直接衔接更通顺自然。"
+  },
+  {
+    "id": "ISSUE-01-008",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"short circuiting\" data-definition=\"使……陷入瘫痪\" data-tooltip=\"使……陷入瘫痪\" ...>short circuiti",
+    "after": "补齐美式逐词读音 ˌʃɔrt ˈsɜːrkətɪŋ，同步 data-pronunciation、data-pronunciation-label=\"美式逐词读音\"、data-tooltip、aria-label",
+    "note": "短语词条缺失音标，本批次予以补齐（除 ɜːr 外不加长音符）。"
+  },
+  {
+    "id": "ISSUE-01-009",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "and leading to the Devaluation of their stock.",
+    "after": "and leading to the devaluation of their stock. (Devaluation -> devaluation)",
+    "note": "devaluation 在定冠词 the 后为普通名词，不应首字母大写。"
+  },
+  {
+    "id": "ISSUE-01-010",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "The legal team worked without respite, analyzing every substance of the claims against them.",
+    "after": "The legal team worked without respite, analyzing the substance of the claims against them.",
+    "note": "在指代指控的核心实质依据时，substance 为不可数抽象名词，every substance 语法不当（将其误用为可数化学物质名词）。编织译文同步改为“分析指控背后的 substance 实质内容”。"
+  },
+  {
+    "id": "ISSUE-01-011",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"BP\" data-definition=\"英国石油公司\" data-tooltip=\"英国石油公司\" ...>BP</span>",
+    "after": "补齐美式逐词读音 ˌbi ˈpi，同步 data-pronunciation、data-pronunciation-label=\"美式逐词读音\"、data-tooltip、aria-label",
+    "note": "缩写专有名词 BP 缺失读音，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-01-012",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"MNC\" data-definition=\"跨国公司\" data-tooltip=\"跨国公司\" ...>MNC</span>",
+    "after": "补齐美式逐词读音 ˌem ˌen ˈsi，同步 data-pronunciation、data-pronunciation-label=\"美式逐词读音\"、data-tooltip、aria-label",
+    "note": "首字母缩写词 MNC 缺失音标与读音标签，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-01-013",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"stupefyingly rich\" data-definition=\"极其富有\" data-tooltip=\"极其富有\" ...>stupefyingly rich</",
+    "after": "补齐美式逐词读音 ˈstupəˌfaɪɪŋli ˈrɪtʃ，同步 data-pronunciation、data-pronunciation-label=\"美式逐词读音\"、data-tooltip、aria-label",
+    "note": "词组缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-01-014",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "因为员工士气是企业成功的 key pillar，也是 corporate 成功不可缺的支柱。",
+    "after": "深知员工士气是 corporate 成功的 key pillar。",
+    "note": "AI 塞词幻觉导致同一句话内将“企业成功的关键支柱”原意重复了两遍（“是企业成功的 key pillar，也是 corporate 成功不可缺的支柱”），英文原文仅为 knowing that employee morale was a k"
+  },
+  {
+    "id": "ISSUE-01-015",
+    "status": "applied",
+    "files_touched": [
+      "articles/01/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "这一大胆举措证明了他们抵御市场冲击的 resilience to。",
+    "after": "这一大胆举措证明了他们拥有 resilience to 市场冲击的韧性。",
+    "note": "中文“抵御市场冲击的”已包含介词宾语，末尾留置 resilience to 导致英文介词 to 悬空脱节；调整语序形成自然顺读。"
+  },
+  {
+    "id": "ISSUE-01-D01",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "executive | ɪˈgzekjətɪv",
+    "after": "ɪgˈzekjətɪv",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-01-D02",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "secondary education | ˈsekəˌnderi ˌedʒəˈkeɪʃən",
+    "after": "ˈsekənˌderi ˌedʒəˈkeɪʃən",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-01-D03",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "adventurous | æˈdventʃərəs",
+    "after": "ædˈventʃərəs",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-01-D04",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "ongoing | ˈɑˌngoʊɪŋ",
+    "after": "ˈɑnˌgoʊɪŋ",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-01-D05",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "hallmarks | ˈhɔˌlmɑrks",
+    "after": "ˈhɔlˌmɑrks",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-01-D06",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "competing | kəˈmpitɪŋ",
+    "after": "kəmˈpitɪŋ",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-01-D07",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "executives | ɪˈgzekjətɪvz",
+    "after": "ɪgˈzekjətɪvz",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-01-D08",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "confusing | kəˈnfjuzɪŋ",
+    "after": "kənˈfjuzɪŋ",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-01-D09",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "incoming | ˈɪˌnkʌmɪŋ",
+    "after": "ˈɪnˌkʌmɪŋ",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-01-D10",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "consultancy | kəˈnsʌltənsi",
+    "after": "kənˈsʌltənsi",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-01-D11",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "disburse | dɪˈsbɜːrs",
+    "after": "dɪsˈbɜːrs",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-001",
+    "status": "applied",
+    "files_touched": [
+      "articles/02/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"multimodal\" data-definition=\"多模态的\" data-tooltip=\"多模态的\" ...>multimodal</span>",
+    "after": "补齐美音音标 ˌmʌltiˈmoʊdəl，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "AI 关键术语 multimodal 缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-02-002",
+    "status": "applied",
+    "files_touched": [
+      "articles/02/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"keybindings\" data-definition=\"快捷键绑定\" data-tooltip=\"快捷键绑定\" ...>keybindings</span>",
+    "after": "补齐美音音标 ˈkiˌbaɪndɪŋz，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "开发术语 keybindings 缺失音标，本批次予以补齐（无多余长音符号）。"
+  },
+  {
+    "id": "ISSUE-02-003",
+    "status": "applied",
+    "files_touched": [
+      "articles/02/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"eval\" data-definition=\"评估\" data-tooltip=\"评估\" ...>eval</span>",
+    "after": "补齐美音音标 ˈivæl，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "技术术语 eval 缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-02-004",
+    "status": "applied",
+    "files_touched": [
+      "articles/02/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"remastered version\" data-definition=\"重制版\" data-tooltip=\"重制版\" ...>remastered version</",
+    "after": "补齐美式逐词读音 ˌriˈmæstərd ˈvɜːrʒən，同步 data-pronunciation、data-pronunciation-label=\"美式逐词读音\"、data-tooltip、aria-label",
+    "note": "词组缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-02-005",
+    "status": "applied",
+    "files_touched": [
+      "articles/02/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"involution\" data-definition=\"内卷；无意义竞争\" data-tooltip=\"内卷；无意义竞争\" ...>involution</span>",
+    "after": "补齐美音音标 ˌɪnvəˈluʃən，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "词条缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-02-006",
+    "status": "applied",
+    "files_touched": [
+      "articles/02/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "The new aluminium chassis was considered a resurrection of a canceled project from the 90s (pron: /əˈlumɪnəm/)",
+    "after": "将拼写统一为美式 aluminum，同步英文正文、编织段、span 属性及 content-patches.json terms",
+    "note": "全站规范为美式英语与美式音标。HTML 现有英式拼写 aluminium，而音标给出的却是美式 aluminum 的读音 /əˈlumɪnəm/（英式发音应为 /ˌæljəˈmɪniəm/），拼写与音标脱节矛盾，统一为美式拼写 alumin"
+  },
+  {
+    "id": "ISSUE-02-007",
+    "status": "applied",
+    "files_touched": [
+      "articles/02/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"unlistenable\" data-definition=\"难听的\" data-tooltip=\"难听的\" ...>unlistenable</span>",
+    "after": "补齐美音音标 ʌnˈlɪsənəbəl，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "词条缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-02-008",
+    "status": "applied",
+    "files_touched": [
+      "articles/02/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"Ikr\" data-definition=\"我知道，对吧/可不是\" data-tooltip=\"我知道，对吧/可不是\" ...>Ikr</span>",
+    "after": "补齐美式逐词读音 ˌaɪ ˌkeɪ ˈɑr，同步 data-pronunciation、data-pronunciation-label=\"美式逐词读音\"、data-tooltip、aria-label",
+    "note": "网络短语缩写 Ikr 缺失读音，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-02-009",
+    "status": "applied",
+    "files_touched": [
+      "articles/02/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "Despite being Dyslexic, the VP's narrative strategy was brilliant;",
+    "after": "Despite being dyslexic, the VP's narrative strategy was brilliant; (Dyslexic -> dyslexic)",
+    "note": "普通形容词在句中大写，且同段前文已使用首字母小写的 \"dyslexic writer\"，存在前后大小写不一致。"
+  },
+  {
+    "id": "ISSUE-02-010",
+    "status": "applied",
+    "files_touched": [
+      "articles/02/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"comradery\" data-definition=\"同事情谊/友爱\" data-tooltip=\"同事情谊/友爱\" ...>comradery</span>",
+    "after": "补齐美音音标 ˌkɑmˈrædəri，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "词条缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-02-011",
+    "status": "applied",
+    "files_touched": [
+      "articles/02/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"insufferably\" data-definition=\"令人难以忍受地\" data-tooltip=\"令人难以忍受地\" ...>insufferably</span",
+    "after": "补齐美音音标 ɪnˈsʌfərəbli，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "副词词条缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-02-012",
+    "status": "applied",
+    "files_touched": [
+      "articles/02/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "the alumni of the company, who used their influence sparingly... (definition: \"校友\")",
+    "after": "将释义调整为“前雇员/离职员工（公司校友）”，同步 span data-definition、data-tooltip、aria-label 及 content-patches.json",
+    "note": "在公司与商业语境下，the alumni of the company 特指“前雇员/离职老员工（企业校友）”，仅释义为“校友”在商业语境下脱节产生歧义。"
+  },
+  {
+    "id": "ISSUE-02-D01",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "interpret | ˌɪˈntɜːrprət",
+    "after": "ɪnˈtɜːrprət",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D02",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "empirically | eˈmpɪrɪkəli",
+    "after": "ɛmˈpɪrɪkəli",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D03",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "troubleshooting | ˈtrʌbəˌlʃutɪŋ",
+    "after": "ˈtrʌbəlˌʃutɪŋ",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D04",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "concatenate | kəˈnkætəˌneɪt",
+    "after": "kənˈkætəˌneɪt",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D05",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "empirical | ˌeˈmpɪrɪkəl",
+    "after": "ɛmˈpɪrɪkəl",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D06",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "intuitive | ˌɪˈntuətɪv",
+    "after": "ɪnˈtuətɪv",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D07",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "enclosure | eˈnkloʊʒər",
+    "after": "ɪnˈkloʊʒər",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D08",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "spontaneous | spɑˈnteɪniəs",
+    "after": "spɑnˈteɪniəs",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D09",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "ingredient | ˌɪˈngridiənt",
+    "after": "ɪnˈgridiənt",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D10",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "successor | səˈksesər",
+    "after": "səkˈsɛsər",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D11",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "disguise | dɪˈsgaɪz",
+    "after": "dɪsˈgaɪz",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D12",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "empower | ɪˈmpaʊər",
+    "after": "ɪmˈpaʊər",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D13",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "advisory | æˈdvaɪzəri",
+    "after": "ædˈvaɪzəri",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D14",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "admire | æˈdmaɪr",
+    "after": "ædˈmaɪr",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D15",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "executive | ɪˈgzekjətɪv",
+    "after": "ɪgˈzekjətɪv",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D16",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "alumni | əˈlʌˌmnaɪ",
+    "after": "əˈlʌmˌnaɪ",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-02-D17",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "nickname | ˈnɪˌkneɪm",
+    "after": "ˈnɪkˌneɪm",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-03-001",
+    "status": "applied",
+    "files_touched": [
+      "articles/03/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"uncapped\" data-definition=\"不设上限的\" data-tooltip=\"不设上限的\" ...>uncapped</span>",
+    "after": "补齐美音音标 ˌʌnˈkæpt，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "词条缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-03-002",
+    "status": "applied",
+    "files_touched": [
+      "articles/03/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"maxxed\" data-definition=\"达到上限\" data-tooltip=\"达到上限\" ...>maxxed</span>",
+    "after": "补齐美音音标 ˈmækst，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "词条缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-03-003",
+    "status": "applied",
+    "files_touched": [
+      "articles/03/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "大家的 key takeaway 是政治极化已经 maxxed 到达上限。",
+    "after": "大家的 key takeaway 是政治极化已经 maxxed 到极点。",
+    "note": "maxxed 释义即为“达到上限”，紧随“到达上限”导致同义语义堆砌啰嗦，优化为“已经 maxxed 到极点”。"
+  },
+  {
+    "id": "ISSUE-03-004",
+    "status": "applied",
+    "files_touched": [
+      "articles/03/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"cringy\" data-definition=\"非常令人尴尬的\" data-tooltip=\"非常令人尴尬的\" ...>cringy</span>",
+    "after": "补齐美音音标 ˈkrɪndʒi，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "俚语词条缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-03-005",
+    "status": "applied",
+    "files_touched": [
+      "articles/03/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"semicolon\" data-definition=\"分号\" data-tooltip=\"分号\" ...>semicolon</span>",
+    "after": "补齐美音音标 ˈsemiˌkoʊlən，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "标点符号术语缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-03-006",
+    "status": "applied",
+    "files_touched": [
+      "articles/03/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"triage\" data-definition=\"应急分级\" data-tooltip=\"美音 /ˈtraɪɪdʒ/　应急分级\" data-pronunciation=\"",
+    "after": "更正音素发音为 triˈɑʒ，同步更新 data-pronunciation=\"triˈɑʒ\"、data-tooltip、aria-label",
+    "note": "严重音素发音错误。英语 triage 源自法语，美式音标为 triˈɑʒ，标为 /ˈtraɪɪdʒ/ 属于根本音素质变错误，非重音位置问题，本批次必须修复。"
+  },
+  {
+    "id": "ISSUE-03-007",
+    "status": "applied",
+    "files_touched": [
+      "articles/03/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"gigawatt\" data-definition=\"千兆瓦\" data-tooltip=\"千兆瓦\" ...>gigawatt</span>",
+    "after": "补齐美音音标 ˈgɪgəˌwɑt，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "单位术语缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-03-008",
+    "status": "applied",
+    "files_touched": [
+      "articles/03/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "The local community prepared to set sail on a new cultural initiative. (definition: \"乘船出发\")",
+    "after": "将释义调整为“起航/开启（新倡议或项目）”，同步 span data-definition、data-tooltip、aria-label 及 content-patches.json terms",
+    "note": "在文化倡议语境下，set sail on 为比喻用法（学习卡片亦明确指出：常用于隐喻项目正式起航）。原释义仅写“乘船出发”脱离语境产生严重误导。"
+  },
+  {
+    "id": "ISSUE-03-009",
+    "status": "applied",
+    "files_touched": [
+      "articles/03/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"wireframe\" data-definition=\"线框图\" data-tooltip=\"线框图\" ...>wireframe</span>",
+    "after": "补齐美音音标 ˈwaɪərˌfreɪm，同步 data-pronunciation、data-pronunciation-label=\"美音\"、data-tooltip、aria-label",
+    "note": "设计术语 wireframe 缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-03-010",
+    "status": "applied",
+    "files_touched": [
+      "articles/03/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"claim offer\" data-definition=\"领取优惠（界面按钮文字）\" data-tooltip=\"领取优惠（界面按钮文字）\" ...>claim off",
+    "after": "补齐美式逐词读音 ˈkleɪm ˈɔfər，同步 data-pronunciation、data-pronunciation-label=\"美式逐词读音\"、data-tooltip、aria-label",
+    "note": "UI 短语词条缺失音标，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-03-011",
+    "status": "applied",
+    "files_touched": [
+      "articles/03/index.html",
+      "qa/batch-A/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"curate\" data-definition=\"策划\" data-tooltip=\"美音 /ˈkjʊrət/　策划\" data-pronunciation=\"ˈkjʊr",
+    "after": "更正音标为动词发音 ˈkjʊˌreɪt，同步更新 data-pronunciation=\"ˈkjʊˌreɪt\"、data-tooltip、aria-label",
+    "note": "严重词性音标混淆错误。/ˈkjʊrət/ 为名词 curate（副牧师）之读音；动词 curate（策划/策展）发音为 /ˈkjʊˌreɪt/。在正文中作为动词谓语使用，却误标为名词音标，属于音素质变错误，本批次必须纠正。"
+  },
+  {
+    "id": "ISSUE-03-D01",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "citizenship | ˈsɪtɪzəˌnʃɪp",
+    "after": "ˈsɪtəzənˌʃɪp",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-03-D02",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "race and ethnicity | ˈreɪs ən eˈθnɪsɪti",
+    "after": "ˈreɪs ən ɛθˈnɪsəti",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-03-D03",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "Extremists | eˈkstriməsts",
+    "after": "ɪkˈstriməsts",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-03-D04",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "exemption | ɪˈgzempʃən",
+    "after": "ɪgˈzɛmpʃən",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-03-D05",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "invariably | ˌɪˈnveriəbli",
+    "after": "ɪnˈvɛriəbli",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-03-D06",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "inspector | ˌɪˈnspektər",
+    "after": "ɪnˈspɛktər",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-03-D07",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "embargo | eˈmbɑrgoʊ",
+    "after": "ɛmˈbɑrgoʊ",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-03-D08",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "advisory service | æˈdvaɪzəri ˈsɜːrvəs",
+    "after": "ædˈvaɪzəri ˈsɜːrvəs",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-03-D09",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "workshops | ˈwɜːrˌkʃɑps",
+    "after": "ˈwɜːrkˌʃɑps",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-03-D10",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "intuitive sense | ˌɪˈntuətɪv ˈsens",
+    "after": "ɪnˈtuətɪv ˈsens",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  },
+  {
+    "id": "ISSUE-03-D11",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "merchandise | ˈmɜːrtʃəˌndaɪz",
+    "after": "ˈmɜːrtʃənˌdaɪz",
+    "note": "仅重音/次重音符号位置错误，标 defer_to_ipa_pass=true，留给全站音标通改集中处理"
+  }
+]

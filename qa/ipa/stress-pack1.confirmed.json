@@ -1,0 +1,282 @@
+[
+  {
+    "term": "executive",
+    "current": "ɪˈgzekjətɪv",
+    "verdict": "fix",
+    "fixed": "ɪgˈzekjətɪv",
+    "reason": "重音符号位置错误。英语音节首不出现 gz 辅音丛，/g/ 属第一音节尾，重音符号应置于 /g/ 与 /z/ 之间。"
+  },
+  {
+    "term": "secondary education",
+    "current": "ˈsekəˌnderi ˌedʒəˈkeɪʃən",
+    "verdict": "fix",
+    "fixed": "ˈsekənˌderi ˌedʒəˈkeɪʃən",
+    "reason": "secondary 音节切分错误。英语音节首不出现 nd 辅音丛，/n/ 属第二音节尾，次重音符号应在 /d/ 前。"
+  },
+  {
+    "term": "adventurous",
+    "current": "æˈdventʃərəs",
+    "verdict": "fix",
+    "fixed": "ædˈventʃərəs",
+    "reason": "重音符号位置错误。/d/ 属第一音节尾，第二音节以 /v/ 起首，重音符号应在 /v/ 前。"
+  },
+  {
+    "term": "ongoing",
+    "current": "ˈɑˌngoʊɪŋ",
+    "verdict": "fix",
+    "fixed": "ˈɑnˌgoʊɪŋ",
+    "reason": "复合词 on-going 切分错误。/n/ 属于 on，次重音符号应在 going 的首辅音 /g/ 前。"
+  },
+  {
+    "term": "hallmarks",
+    "current": "ˈhɔˌlmɑrks",
+    "verdict": "fix",
+    "fixed": "ˈhɔlˌmɑrks",
+    "reason": "复合词 hall-marks 切分错误。/l/ 属于第一部分 hall，次重音符号应在 /m/ 前。"
+  },
+  {
+    "term": "Redlining",
+    "current": "ˈreˌdlaɪnɪŋ",
+    "verdict": "fix",
+    "fixed": "ˈredˌlaɪnɪŋ",
+    "reason": "复合词 red-lining 切分错误。/d/ 属于第一部分 red，次重音符号应在 /l/ 前。"
+  },
+  {
+    "term": "competing",
+    "current": "kəˈmpitɪŋ",
+    "verdict": "fix",
+    "fixed": "kəmˈpitɪŋ",
+    "reason": "重音符号位置错误。/m/ 属于第一音节尾，重音符号应在第二音节首辅音 /p/ 前。"
+  },
+  {
+    "term": "executives",
+    "current": "ɪˈgzekjətɪvz",
+    "verdict": "fix",
+    "fixed": "ɪgˈzekjətɪvz",
+    "reason": "重音符号位置错误。英语音节首不出现 gz 辅音丛，/g/ 属第一音节尾，重音应在 /z/ 前。"
+  },
+  {
+    "term": "confusing",
+    "current": "kəˈnfjuzɪŋ",
+    "verdict": "fix",
+    "fixed": "kənˈfjuzɪŋ",
+    "reason": "重音符号位置错误。/n/ 属于第一音节尾，重音符号应在第二音节首辅音丛 /fj/ 前。"
+  },
+  {
+    "term": "incoming",
+    "current": "ˈɪˌnkʌmɪŋ",
+    "verdict": "fix",
+    "fixed": "ˈɪnˌkʌmɪŋ",
+    "reason": "复合词 in-coming 切分错误。/n/ 属于 in，次重音符号应在 coming 的首辅音 /k/ 前。"
+  },
+  {
+    "term": "consultancy",
+    "current": "kəˈnsʌltənsi",
+    "verdict": "fix",
+    "fixed": "kənˈsʌltənsi",
+    "reason": "重音符号位置错误。/n/ 属于第一音节尾，重音符号应在 /s/ 前。"
+  },
+  {
+    "term": "disburse",
+    "current": "dɪˈsbɜːrs",
+    "verdict": "fix",
+    "fixed": "dɪsˈbɜːrs",
+    "reason": "音节切分错误。英语音节首不出现 sb 辅音丛，/s/ 属前缀音节尾，重音符号应在 /b/ 前。"
+  },
+  {
+    "term": "interpret",
+    "current": "ˌɪˈntɜːrprət",
+    "verdict": "fix",
+    "fixed": "ɪnˈtɜːrprət",
+    "reason": "首音节非重读，多余次重音且主重音误置于辅音丛 nt 前；/n/ 属第一音节尾，主重音应在 /t/ 前。"
+  },
+  {
+    "term": "empirically",
+    "current": "eˈmpɪrɪkəli",
+    "verdict": "fix",
+    "fixed": "emˈpɪrɪkəli",
+    "reason": "重音符号位置错误。/m/ 属于第一音节尾，主重音符号应在 /p/ 前。"
+  },
+  {
+    "term": "troubleshooting",
+    "current": "ˈtrʌbəˌlʃutɪŋ",
+    "verdict": "fix",
+    "fixed": "ˈtrʌbəlˌʃutɪŋ",
+    "reason": "复合词 trouble-shooting 切分错误。/l/ 属于 trouble 末尾，次重音符号应置于 /ʃ/ 前。"
+  },
+  {
+    "term": "concatenate",
+    "current": "kəˈnkætəˌneɪt",
+    "verdict": "fix",
+    "fixed": "kənˈkætəˌneɪt",
+    "reason": "重音符号位置错误。/n/ 属第一音节尾，主重音应在 /k/ 前。"
+  },
+  {
+    "term": "empirical",
+    "current": "ˌeˈmpɪrɪkəl",
+    "verdict": "fix",
+    "fixed": "emˈpɪrɪkəl",
+    "reason": "首音节非重读，多余次重音且主重音误置于辅音丛 mp 前；/m/ 属第一音节尾，主重音应在 /p/ 前。"
+  },
+  {
+    "term": "intuitive",
+    "current": "ˌɪˈntuətɪv",
+    "verdict": "fix",
+    "fixed": "ɪnˈtuətɪv",
+    "reason": "首音节非重读，多余次重音且主重音误置于辅音丛 nt 前；/n/ 属第一音节尾，主重音应在 /t/ 前。"
+  },
+  {
+    "term": "enclosure",
+    "current": "eˈnkloʊʒər",
+    "verdict": "fix",
+    "fixed": "enˈkloʊʒər",
+    "reason": "重音符号位置错误。/n/ 属第一音节尾，重音符号应置于音节首辅音丛 kl 之前。"
+  },
+  {
+    "term": "spontaneous",
+    "current": "spɑˈnteɪniəs",
+    "verdict": "fix",
+    "fixed": "spɑnˈteɪniəs",
+    "reason": "重音符号位置错误。/n/ 属于第一音节尾，主重音符号应在 /t/ 前。"
+  },
+  {
+    "term": "ingredient",
+    "current": "ˌɪˈngridiənt",
+    "verdict": "fix",
+    "fixed": "ɪnˈgridiənt",
+    "reason": "首音节非重读，多余次重音且主重音误置于辅音丛 ngr 前；/n/ 属第一音节尾，主重音应在 /g/ 前。"
+  },
+  {
+    "term": "successor",
+    "current": "səˈksesər",
+    "verdict": "fix",
+    "fixed": "səkˈsesər",
+    "reason": "音节切分错误。英语音节首不出现 ks 辅音丛，/k/ 属于第一音节尾，重音符号应在 /s/ 前。"
+  },
+  {
+    "term": "disguise",
+    "current": "dɪˈsgaɪz",
+    "verdict": "fix",
+    "fixed": "dɪsˈgaɪz",
+    "reason": "音节切分错误。英语音节首不出现 sg 辅音丛，/s/ 属于前缀音节尾，重音符号应在 /g/ 前。"
+  },
+  {
+    "term": "empower",
+    "current": "ɪˈmpaʊər",
+    "verdict": "fix",
+    "fixed": "ɪmˈpaʊər",
+    "reason": "重音符号位置错误。/m/ 属于第一音节尾，重音符号应在 /p/ 前。"
+  },
+  {
+    "term": "advisory",
+    "current": "æˈdvaɪzəri",
+    "verdict": "fix",
+    "fixed": "ædˈvaɪzəri",
+    "reason": "重音符号位置错误。/d/ 属于第一音节尾，重音符号应在 /v/ 前。"
+  },
+  {
+    "term": "admire",
+    "current": "æˈdmaɪr",
+    "verdict": "fix",
+    "fixed": "ædˈmaɪr",
+    "reason": "重音符号位置错误。/d/ 属于第一音节尾，重音符号应在 /m/ 前。"
+  },
+  {
+    "term": "alumni",
+    "current": "əˈlʌˌmnaɪ",
+    "verdict": "fix",
+    "fixed": "əˈlʌmˌnaɪ",
+    "reason": "音节切分错误。英语音节首不出现 mn 辅音丛，/m/ 属于第二音节尾，次重音符号应在 /n/ 前。"
+  },
+  {
+    "term": "nickname",
+    "current": "ˈnɪˌkneɪm",
+    "verdict": "fix",
+    "fixed": "ˈnɪkˌneɪm",
+    "reason": "复合词 nick-name 切分错误。/k/ 属于第一部分 nick，次重音符号应在 /n/ 前。"
+  },
+  {
+    "term": "citizenship",
+    "current": "ˈsɪtɪzəˌnʃɪp",
+    "verdict": "fix",
+    "fixed": "ˈsɪtɪzənˌʃɪp",
+    "reason": "派生词 citizen-ship 切分错误。/n/ 属于上一音节尾，次重音符号应置于后缀 -ship 的首辅音 /ʃ/ 前。"
+  },
+  {
+    "term": "race and ethnicity",
+    "current": "ˈreɪs ən eˈθnɪsɪti",
+    "verdict": "fix",
+    "fixed": "ˈreɪs ən eθˈnɪsɪti",
+    "reason": "ethnicity 切分错误。英语音节首不出现 θn 辅音丛，/θ/ 属第一音节尾，重音符号应在 /n/ 前。"
+  },
+  {
+    "term": "Extremists",
+    "current": "eˈkstriməsts",
+    "verdict": "fix",
+    "fixed": "ekˈstriməsts",
+    "reason": "音节切分错误。英语音节首辅音丛为 str 而非 kstr，/k/ 属于第一音节尾，重音符号应在 /s/ 前。"
+  },
+  {
+    "term": "exemption",
+    "current": "ɪˈgzempʃən",
+    "verdict": "fix",
+    "fixed": "ɪgˈzempʃən",
+    "reason": "重音符号位置错误。英语音节首不出现 gz 辅音丛，/g/ 属第一音节尾，重音应在 /z/ 前。"
+  },
+  {
+    "term": "invariably",
+    "current": "ˌɪˈnveriəbli",
+    "verdict": "fix",
+    "fixed": "ɪnˈveriəbli",
+    "reason": "首音节非重读，多余次重音且主重音误置于辅音丛 nv 前；/n/ 属第一音节尾，主重音应在 /v/ 前。"
+  },
+  {
+    "term": "inspector",
+    "current": "ˌɪˈnspektər",
+    "verdict": "fix",
+    "fixed": "ɪnˈspektər",
+    "reason": "首音节非重读，多余次重音且主重音误置于辅音丛 nsp 前；/n/ 属第一音节尾，主重音应在 /s/ 前。"
+  },
+  {
+    "term": "embargo",
+    "current": "eˈmbɑrgoʊ",
+    "verdict": "fix",
+    "fixed": "emˈbɑrgoʊ",
+    "reason": "重音符号位置错误。/m/ 属于第一音节尾，重音符号应在 /b/ 前。"
+  },
+  {
+    "term": "advisory service",
+    "current": "æˈdvaɪzəri ˈsɜːrvəs",
+    "verdict": "fix",
+    "fixed": "ædˈvaɪzəri ˈsɜːrvəs",
+    "reason": "advisory 音节切分错误。/d/ 属前一音节尾，重音符号应在 /v/ 前。"
+  },
+  {
+    "term": "workshops",
+    "current": "ˈwɜːrˌkʃɑps",
+    "verdict": "fix",
+    "fixed": "ˈwɜːrkˌʃɑps",
+    "reason": "复合词 work-shops 切分错误。/k/ 属于第一部分 work，次重音符号应置于 /ʃ/ 前。"
+  },
+  {
+    "term": "intuitive sense",
+    "current": "ˌɪˈntuətɪv ˈsens",
+    "verdict": "fix",
+    "fixed": "ɪnˈtuətɪv ˈsens",
+    "reason": "intuitive 首音节非重读，多余次重音且主重音误置于辅音丛 nt 前；/n/ 属第一音节尾，主重音应在 /t/ 前。"
+  },
+  {
+    "term": "merchandise",
+    "current": "ˈmɜːrtʃəˌndaɪz",
+    "verdict": "fix",
+    "fixed": "ˈmɜːrtʃənˌdaɪz",
+    "reason": "音节切分错误。英语音节首不出现 nd 辅音丛，/n/ 属于第二音节尾，次重音符号应在 /d/ 前。"
+  },
+  {
+    "term": "banknote",
+    "current": "ˈbæˌŋknoʊt",
+    "verdict": "fix",
+    "fixed": "ˈbæŋkˌnoʊt",
+    "reason": "复合词 bank-note 切分错误。/ŋk/ 属于第一部分 bank，次重音符号应置于 note 的首辅音 /n/ 前。"
+  }
+]

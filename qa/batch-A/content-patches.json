@@ -1,0 +1,109 @@
+{
+  "01": {
+    "parts": [
+      {
+        "partIndex": 0,
+        "weaveParagraphs": {
+          "1": "面试在一座俯瞰城市的简洁玻璃 pavilion 中进行，他面对着 a bevy of 棘手问题。人力资源经理严格得像一位资深 steward，在混乱的 cabin class 中维持秩序，当场测试他对公司 discipline 的认识。他们讨论了由他负责两百名员工的 roster management，以及如何处理员工在休息室 loitering 的问题。他建议实施一套强大的 CRM 系统，trims 低效流程，并在正式发出 reprimands 前自动发送预警；他还承诺进一步 trim 部门预算而不削减核心服务。为了测试他在高压下的危机管理能力，面试官给出一个场景：偏远地区的一间简陋 shack 遭到入侵，他必须在维持日常供应链运营的同时 call in 当地执法部门。他回答得非常精彩。最后，在通过公司 intranet 核实背景确认无异常后，executive 团队在一家高档餐馆举办欢迎酒会，提供包括地道意式 Tiramisu 在内的甜点，庆祝他成功入职。"
+        }
+      },
+      {
+        "partIndex": 1,
+        "paragraphs": {
+          "0": "A few months into his tenure, the new executive uncovered a disastrous situation left behind by the previous management regime. The company was facing a severe regulatory crisis. An internal audit revealed an ongoing pattern of financial misconduct, bearing all the hallmarks of company fraud. Specifically, there were allegations of redlining in their lending department and a failure to prohibit massive cost overages on government contracts. The situation was suffocating, placing the company in a highly precarious position.",
+          "1": "The likelihood of a federal investigation was high, and the potential liability could bankrupt them. A competing firm had recently pleaded guilty to similar charges, which ended up short circuiting their entire operation and leading to the devaluation of their stock. To avoid becoming a convicted felon, the former CFO had tried to hide the evidence, but his omission of key financial data was glaring. The new executive knew he had to act fast. He initiated a rigorous due diligence process, demanding total transparency. He reminded his team of the fidelity rule, insisting that they stick to the agreed financial strategy instead of making hasty changes.",
+          "2": "\"We must face our adversary in court with clean hands,\" he stated, his words recorded verbatim in the meeting minutes. The legal team worked without respite, analyzing the substance of the claims against them. The confusing misrepresentations spun by the previous executives had painted the firm as a corporate demon in the financial press. To restore institutional trust, an independent compliance consultant previously with BP was brought in to provide external supervision. They realized they had to publicly repent for their past mistakes to save the brand."
+        },
+        "weaveParagraphs": {
+          "0": "上任几个月后，新 executive 发现了一个由前任管理 regime 遗留下来的 disastrous 混乱局面。公司正面临一场严重的 regulatory 危机。内部审计揭露了 ongoing 的财务失范行为，具备公司欺诈的所有 hallmarks。具体而言，贷款部门存在 redlining 的指控，且未能 prohibit 政府合同中巨额成本 overages。这一局面令人 suffocating，使公司处于极其 precarious 的境地。",
+          "1": "联邦调查的 likelihood 极高，潜在的法律 liability 可能让公司破产。一家 competing 公司最近刚 pleaded guilty to 类似指控，这最终 short circuiting 了他们的整个业务，并导致其 devaluation（股票贬值）。为了避免成为已定罪的重犯，前任财务总监曾试图隐瞒证据，但他对关键财务数据的 omission 实在太明显了。新任 executive 知道必须迅速行动，于是启动严格的 due diligence process，要求完全透明。他向团队重申 fidelity rule，坚持他们应遵守既定的财务策略和目标，不要仓促改变。",
+          "2": "“我们必须以干干净净的双手在法庭上直面我们的 adversary，”他陈述道，原话被 verbatim 记录在会议纪要中。法律团队毫无 respite 地工作，分析指控背后的 substance 实质内容。前几任 executives 编织的 confusing 误导性言论，让金融媒体将这家 corporate 公司描绘成一个商业 demon。为了恢复机构信任，他们请来一位此前任职于 BP 的独立合规顾问提供外部 supervision，并意识到必须公开 repent 过去的错误，才能挽救品牌。"
+        },
+        "terms": [
+          {
+            "op": "upsert",
+            "oldTerm": "Redlining",
+            "term": "redlining",
+            "definition": "歧视性拒贷"
+          },
+          {
+            "op": "upsert",
+            "oldTerm": "Devaluation",
+            "term": "devaluation",
+            "definition": "（资产/股票）贬值"
+          }
+        ]
+      },
+      {
+        "partIndex": 2,
+        "weaveParagraphs": {
+          "1": "谈判期间，首席执行官 accidentally 把机密邮件发给了 vendor 而不是财务总监，却设法 play it off，把它说成例行的 solicitation。他们当时正在为重大政府合同准备正式 tender。方案中每个标点都至关重要，一个放错位置的 colon 就可能改变法律含义并造成数百万损失；他们需要把提案 render 成无瑕的视觉呈现，以 redeem 市场声誉。由于早期股票期权，CEO 已经 stupefyingly rich，亲自监督 discretionary 预算，批准向辛勤员工 disburse 一笔 gratuity 酬金，深知员工士气是 corporate 成功的 key pillar。",
+          "2": "为了证明技术优势，他们部署了 autonomous 的 drone 机队，跨州运输 fungible goods。配送的 velocity 翻了一番，这一大胆举措证明了他们拥有 resilience to 市场冲击的韧性。作为普通 mortal，CEO 知道不可能掌控一切，但为了公司的 betterment，他仍然向前推进，把一次濒临崩溃的危机变成了辉煌复苏。"
+        }
+      }
+    ]
+  },
+  "02": {
+    "parts": [
+      {
+        "partIndex": 1,
+        "paragraphs": {
+          "1": "The main assembly process relied on real-time telemetry data to monitor stress points. When a test failed, it required a complete overhaul of the mechanical design. The secret ingredient in their new alloy was a rare earth metal; the new alloy replaced old components whose wooden housings were rotting and looked pathetic after years in storage. The calculations required solving complex quadratic equations. For the sake of brevity in their reports, they summarized the findings in charts. The new aluminum chassis was considered a resurrection of a canceled project from the 90s, representing the next stage in aerospace evolution."
+        },
+        "weaveParagraphs": {
+          "1": "总装过程依赖实时 telemetry data 来监测受力点，整个 assembly 因一次失败测试而需要彻底 overhaul。新合金中的秘密 ingredient 是一种稀土金属；这种新合金取代了那些存放多年、木质外壳已经 rotting 且看起来很 pathetic 的旧部件。计算过程需要求解复杂的 quadratic 方程；为了让报告保持 brevity，团队用图表总结结果。新的 aluminum 底盘被视为九十年代取消项目的 resurrection，代表航空航天 evolution 的下一阶段。"
+        },
+        "terms": [
+          {
+            "op": "upsert",
+            "oldTerm": "aluminium",
+            "term": "aluminum",
+            "definition": "铝"
+          }
+        ]
+      },
+      {
+        "partIndex": 2,
+        "paragraphs": {
+          "1": "The VP of Communications decided to reach out to the press. He was a dyslexic writer who used advanced voice tools to empower his editorial team. He offered a sneak peek of their upcoming product line. \"In the next turn of our product roadmap, we are launching something revolutionary,\" he promised. The product launch was imminent. A junior developer texted a friend: \"Ikr, this place is crazy right now.\" They needed a holistic approach to marketing, so they formed an advisory board. Despite being dyslexic, the VP's narrative strategy was brilliant; the competition was not even close. He worked with intense passion."
+        },
+        "weaveParagraphs": {
+          "1": "公关副总裁决定主动 reach out 联系媒体。他是一位 dyslexic 写作者，利用先进语音工具来 empower 编辑团队，并提供即将推出的产品线 sneak peek。“在产品路线图的 next turn，我们将推出革命性产品，”他承诺道；产品发布已经 imminent。一名初级开发者给朋友发短信：“Ikr，这地方现在简直疯了。”团队需要一种 holistic 的营销方法，于是组建了 advisory 委员会。尽管患有 dyslexic 障碍，副总裁的叙事策略仍极其出色，竞争对手 not even close；他始终带着强烈的 passion 工作。"
+        },
+        "terms": [
+          {
+            "op": "upsert",
+            "oldTerm": "Dyslexic",
+            "term": "dyslexic",
+            "definition": "有读写障碍的"
+          },
+          {
+            "op": "upsert",
+            "term": "alumni",
+            "definition": "前雇员/离职员工（公司校友）"
+          }
+        ]
+      }
+    ]
+  },
+  "03": {
+    "parts": [
+      {
+        "partIndex": 0,
+        "weaveParagraphs": {
+          "1": "选举日，数百万张 ballots 被投出；mail-in ballots 的 usage 飞涨，导致传统投票 booth 前排起长队。双方的 Extremists 都试图质疑每位选民的 credential。这位 progressive 候选人敦促国家 face up to history，承认过去的错误。在备受瞩目的 summit 上，大家的 key takeaway 是政治极化已经 maxxed 到极点。辩论常常令人 cringy，因为候选人拒绝 opt for moderate solutions。"
+        }
+      },
+      {
+        "partIndex": 2,
+        "terms": [
+          {
+            "op": "upsert",
+            "term": "set sail",
+            "definition": "起航/开启（新倡议或项目）"
+          }
+        ]
+      }
+    ]
+  }
+}

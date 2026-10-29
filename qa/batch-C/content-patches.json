@@ -1,0 +1,95 @@
+{
+  "04": {
+    "parts": [
+      {
+        "partIndex": 0,
+        "weaveParagraphs": {
+          "1": "我们对冒险有深深的 thirst，也很想 preserve 旅途记忆。遗憾的是，强烈的 precipitation 迫使我们 detour。车子驶过 pastoral 原野，欣赏一片长势 solid 的麦田 crop，旁边还有赛车场 circuit。一辆 trailer 停在一条 divine 小河边。从 business level 看，这趟旅行很成功，花费没有超预算。后来加入的朋友 William 吃太多路边食物，抱怨自己腹部 bloated；接近市区时，一支庞大的 motorcade 从我们身旁驶过，预示某位要员到来。这座城市展现出它独特的魅力，将工业历史与现代复兴交融在一起。"
+        },
+        "terms": [
+          {
+            "op": "upsert",
+            "term": "workshop",
+            "definition": "工坊/手工作坊"
+          },
+          {
+            "op": "upsert",
+            "term": "ramp",
+            "definition": "匝道/坡道"
+          }
+        ]
+      },
+      {
+        "partIndex": 2,
+        "paragraphs": {
+          "0": "We studied an infographic at a visitor center to bounce ideas off the staff about our next stop. We hoped to arrive in good time. We drove past a veterinary clinic and read about a local ordinance that prohibited feeding wild animals. There was a misconception that the area was a desert, but we found a cylindrical container of fresh berries near a hiking trail. We decided to hike up the mountain."
+        }
+      }
+    ]
+  },
+  "05": {
+    "parts": [
+      {
+        "partIndex": 1,
+        "weaveParagraphs": {
+          "2": "她开始仔细 annotate 参考资料。导师在会议上说：“那是个 fair point，但你需要为结论找到 optimal solution。”这所大学享有崇高 prestige，在常规课业之外，还提供 ample 的研究机会，other than coursework 本身；学校也大力招募 top talent。“这篇论文一旦完成，就 case closed 了，”她叹了口气，准备在毕业前解决 other ad hoc tasks。"
+        }
+      }
+    ]
+  },
+  "12": {
+    "parts": [
+      {
+        "partIndex": 1,
+        "paragraphs": {
+          "0": "The research group agreed on one metric for early experiments: errors per verified case. A strange, excrescent branch in the code had inflated results. Their generative adversarial networks also struggled with the heterogeneity of handwriting. A parametric baseline was easier to explain, whereas an anomalistic variable had accidentally entered from an astronomy dataset. Removing that irrelevant field restored a fair comparison."
+        },
+        "weaveParagraphs": {
+          "0": "研究小组为早期实验统一了一项 metric：每个核实案例的错误数。代码里一个异常而多余的 excrescent 分支夸大了结果。generative adversarial networks 也难以处理笔迹的 heterogeneity。parametric 基线更容易解释，而一个 anomalistic 变量竟误从天文学数据集进入。移除这个无关字段后，比较才恢复公平。",
+          "2": "他们用人工抽样 gauge 错误的严重程度。红色 indicator 显示，不同地区之间仍有明显 variation，即使已经按 head count 调整。解析器的 syntax 解释了部分问题：它把斜杠当成减号。同一管道还把过期 satellite imagery 附到新案例上。诺拉把这项调查排在 ahead of 原定周五的精美演示之前。"
+        },
+        "terms": [
+          {
+            "op": "upsert",
+            "oldTerm": "Generative adversarial networks",
+            "term": "generative adversarial networks",
+            "definition": "生成对抗网络"
+          }
+        ]
+      },
+      {
+        "partIndex": 2,
+        "weaveParagraphs": {
+          "2": "他们恢复一份 pristine 的源数据。草稿把针对时区漂移的修复称为 counter measure，但最终报告采用标准词形 countermeasure。安装在 in close proximity to 充电器位置的传感器给出更干净的读数，修订后的仪表盘开始 take shape。由于故障 infrequent，估算只能给出 vaguely 的范围。主任要求销售团队 back off，在样本扩大前不要宣称精确的可靠率。"
+        }
+      },
+      {
+        "partIndex": 3,
+        "weaveParagraphs": {
+          "1": "测试图像中的人物只有在同意且用途允许时才是 identifiable 的。系统按固定 interval 检查画面，而不是以 insanely 的频率运行，并禁止利用公共服务数据投放 targeted advertising。审计人员将 on an ongoing basis 复查。培训 scenario 围绕一名虚构操作员忽略警报的情境展开，开场白是：“This brings us to 人工判断发挥作用的时刻。”"
+        }
+      }
+    ]
+  },
+  "13": {
+    "parts": [
+      {
+        "partIndex": 3,
+        "paragraphs": {
+          "0": "Maintaining the legacy service was often a thankless task. The inventory showed a surplus of old servers, yet none could safely replace the failing database. As an engineer tried to pull up the record, a hot take appeared in the chat: “Rewrite the whole thing this weekend.” Mara asked the team to refine that thought instead. The primary database accounted for the bulk of read latency; nonetheless, replacing it without a verified plan would be irresponsible. They needed an approach that could be rolled out in a matter of seconds if a failover occurred, turning a high-risk migration into an incremental improvement."
+        },
+        "weaveParagraphs": {
+          "0": "维护旧服务往往是一项 thankless task。资产清单显示旧服务器 surplus，却没有一台能安全替换正在失效的数据库。一名工程师试图 pull up 记录时，有人抛出 hot take 这种博眼球的仓促评论：“这个周末全部重写。”玛拉则要求团队 refine 这种想法。主数据库 accounts for the bulk of 读取延迟；nonetheless，在没有经过验证的计划下替换它是极其不负责任的。他们需要一种在发生故障转移时可以在 in a matter of seconds 内完成回滚的方案，将高风险迁移转化为渐进式改进。"
+        },
+        "terms": [
+          {
+            "op": "upsert",
+            "oldTerm": "Hot take",
+            "term": "hot take",
+            "definition": "为吸引注意而仓促发表的评论"
+          }
+        ]
+      }
+    ]
+  }
+}

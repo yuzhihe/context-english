@@ -1,0 +1,38 @@
+terms with pron: 1645 suspicious: 251
+{'01': 12, '02': 17, '03': 11, '04': 8, '05': 11, '06': 11, '07': 7, '08': 10, '09': 9, '10': 10, '11': 16, '12': 19, '13': 15, '14': 19, '15': 16, '16': 17, '17': 16, '18': 9, '19': 18}
+('10', 'backslash') ˈbæˌkslæʃ
+('10', 'remote control') rɪˈmoʊt kəˈntroʊl
+('10', 'informed') ˌɪˈnfɔrmd
+('10', 'upcoming') ˈʌˌpkʌmɪŋ
+('10', 'informed decisions') ˌɪˈnfɔrmd dɪˈsɪʒənz
+('10', 'ethnicity') eˈθnɪsɪti
+('10', 'injunction') ˌɪˈndʒʌŋkʃən
+('10', 'ungodly') əˈngɔdli
+('10', 'designate') ˈdezəˌgneɪt
+('10', 'Indeed') ˌɪˈndid
+--- samples other articles
+('01', 'executive') ɪˈgzekjətɪv
+('01', 'secondary education') ˈsekəˌnderi ˌedʒəˈkeɪʃən
+('01', 'adventurous') æˈdventʃərəs
+('01', 'ongoing') ˈɑˌngoʊɪŋ
+('01', 'hallmarks') ˈhɔˌlmɑrks
+('01', 'Redlining') ˈreˌdlaɪnɪŋ
+('01', 'competing') kəˈmpitɪŋ
+('01', 'executives') ɪˈgzekjətɪvz
+('01', 'confusing') kəˈnfjuzɪŋ
+('01', 'incoming') ˈɪˌnkʌmɪŋ
+('01', 'consultancy') kəˈnsʌltənsi
+('01', 'disburse') dɪˈsbɜːrs
+('02', 'interpret') ˌɪˈntɜːrprət
+('02', 'empirically') eˈmpɪrɪkəli
+('02', 'troubleshooting') ˈtrʌbəˌlʃutɪŋ
+('02', 'concatenate') kəˈnkætəˌneɪt
+('02', 'empirical') ˌeˈmpɪrɪkəl
+('02', 'intuitive') ˌɪˈntuətɪv
+('02', 'enclosure') eˈnkloʊʒər
+('02', 'spontaneous') spɑˈnteɪniəs
+('02', 'ingredient') ˌɪˈngridiənt
+('02', 'successor') səˈksesər
+('02', 'disguise') dɪˈsgaɪz
+('02', 'empower') ɪˈmpaʊər
+('02', 'advisory') æˈdvaɪzəri

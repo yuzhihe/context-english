@@ -1,0 +1,44 @@
+[
+  {
+    "term": "intention",
+    "current": "ˌɪˈntentʃən",
+    "verdict": "fix",
+    "fixed": "ɪnˈtenʃən",
+    "reason": "音节划分与重音位置错误。存在连续重音符号（ˌɪˈn）且主重音错置于辅音丛 nt 前；美式音标主重音在第二音节，应为 /ɪnˈtenʃən/。"
+  },
+  {
+    "term": "pragmatic",
+    "current": "præˈgmætɪk",
+    "verdict": "fix",
+    "fixed": "prægˈmætɪk",
+    "reason": "重音位置错误。gm 不能构成音节首辅音丛，g 属于第一音节尾，主重音符号应置于第二音节首 m 前，应为 /prægˈmætɪk/。"
+  },
+  {
+    "term": "outcome",
+    "current": "ˈaʊˌtkʌm",
+    "verdict": "fix",
+    "fixed": "ˈaʊtˌkʌm",
+    "reason": "次重音位置错误。outcome 为复合词，t 属于第一音节 out 的音节尾，次重音符号应置于第二音节首 k 前，应为 /ˈaʊtˌkʌm/。"
+  },
+  {
+    "term": "submit",
+    "current": "səˈbmɪt",
+    "verdict": "fix",
+    "fixed": "səbˈmɪt",
+    "reason": "重音位置错误。bm 不能构成音节首辅音丛，b 属于第一音节尾，主重音符号应置于第二音节首 m 前，应为 /səbˈmɪt/。"
+  },
+  {
+    "term": "exert an influence on",
+    "current": "ɪˈgzɜːrt ən ˈɪnfluəns ˈɑn",
+    "verdict": "fix",
+    "fixed": "ɪgˈzɜːrt ən ˈɪnfluəns ˈɑn",
+    "reason": "重音位置错误。gz 不能构成音节首辅音丛，g 属于第一音节尾，主重音符号应置于第二音节首 z 前，应为 /ɪgˈzɜːrt ən ˈɪnfluəns ˈɑn/。"
+  },
+  {
+    "term": "transformative",
+    "current": "ˌtræˈnsfɔrmɑˌtɪv",
+    "verdict": "fix",
+    "fixed": "trænsˈfɔrmətɪv",
+    "reason": "重音位置与元音错误。原音标双重音相邻（ˌtræˈn）且错置于辅音丛 nsf 前，后缀非重读元音误标为 ɑ 且带错误次重音；正确美式音标应为 /trænsˈfɔrmətɪv/。"
+  }
+]

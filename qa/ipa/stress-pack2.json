@@ -1,0 +1,402 @@
+[
+  {
+    "term": "workshop",
+    "pron": "ˈwɜːrˌkʃɑp",
+    "reasons": [
+      "stress_before_cluster:kʃ in ˈwɜːrˌkʃɑp"
+    ],
+    "arts": [
+      "04"
+    ]
+  },
+  {
+    "term": "tempo",
+    "pron": "ˈteˌmpoʊ",
+    "reasons": [
+      "stress_before_cluster:mp in ˈteˌmpoʊ"
+    ],
+    "arts": [
+      "04"
+    ]
+  },
+  {
+    "term": "simplistic",
+    "pron": "sɪˈmplɪstɪk",
+    "reasons": [
+      "stress_before_cluster:mpl in sɪˈmplɪstɪk"
+    ],
+    "arts": [
+      "04"
+    ]
+  },
+  {
+    "term": "misconception",
+    "pron": "mɪskəˈnsepʃən",
+    "reasons": [
+      "stress_before_cluster:ns in mɪskəˈnsepʃən"
+    ],
+    "arts": [
+      "04"
+    ]
+  },
+  {
+    "term": "checkmate",
+    "pron": "ˈtʃeˌkmeɪt",
+    "reasons": [
+      "stress_before_cluster:km in ˈʧeˌkmeɪt"
+    ],
+    "arts": [
+      "04"
+    ]
+  },
+  {
+    "term": "embankment",
+    "pron": "eˈmbæŋkmənt",
+    "reasons": [
+      "stress_before_cluster:mb in eˈmbæŋkmənt"
+    ],
+    "arts": [
+      "04"
+    ]
+  },
+  {
+    "term": "departmental",
+    "pron": "dɪˌpɑˈrtmenəl",
+    "reasons": [
+      "stress_before_cluster:rtm in dɪˌpɑˈrtmenəl"
+    ],
+    "arts": [
+      "04"
+    ]
+  },
+  {
+    "term": "unfurl",
+    "pron": "əˈnfɜːrl",
+    "reasons": [
+      "stress_before_cluster:nf in əˈnfɜːrl"
+    ],
+    "arts": [
+      "05"
+    ]
+  },
+  {
+    "term": "charismatic",
+    "pron": "kerɪˈzmætɪk",
+    "reasons": [
+      "stress_before_cluster:zm in kerɪˈzmætɪk"
+    ],
+    "arts": [
+      "05"
+    ]
+  },
+  {
+    "term": "inhabitants",
+    "pron": "ɪˈnhæbətənts",
+    "reasons": [
+      "stress_before_cluster:nh in ɪˈnhæbətənts"
+    ],
+    "arts": [
+      "05"
+    ]
+  },
+  {
+    "term": "designated",
+    "pron": "ˈdezɪˌgneɪtɪd",
+    "reasons": [
+      "stress_before_cluster:gn in ˈdezɪˌgneɪtɪd"
+    ],
+    "arts": [
+      "05"
+    ]
+  },
+  {
+    "term": "outsmart",
+    "pron": "ˈaʊˌtsmɑrt",
+    "reasons": [
+      "stress_before_cluster:tsm in ˈaʊˌtsmɑrt"
+    ],
+    "arts": [
+      "05"
+    ]
+  },
+  {
+    "term": "income up",
+    "pron": "ˈɪˌnkʌm ˈʌp",
+    "reasons": [
+      "stress_before_cluster:nk in ˈɪˌnkʌm"
+    ],
+    "arts": [
+      "05"
+    ]
+  },
+  {
+    "term": "backslash",
+    "pron": "ˈbæˌkslæʃ",
+    "reasons": [
+      "stress_before_cluster:ksl in ˈbæˌkslæʃ"
+    ],
+    "arts": [
+      "05"
+    ]
+  },
+  {
+    "term": "hashtag",
+    "pron": "ˈhæˌʃtæg",
+    "reasons": [
+      "stress_before_cluster:ʃt in ˈhæˌʃtæg"
+    ],
+    "arts": [
+      "05"
+    ]
+  },
+  {
+    "term": "extortion",
+    "pron": "eˈkstɔrʃən",
+    "reasons": [
+      "stress_before_cluster:kst in eˈkstɔrʃən"
+    ],
+    "arts": [
+      "05"
+    ]
+  },
+  {
+    "term": "carcinogen",
+    "pron": "kɑˈrsɪnədʒən",
+    "reasons": [
+      "stress_before_cluster:rs in kɑˈrsɪnəʤən"
+    ],
+    "arts": [
+      "05"
+    ]
+  },
+  {
+    "term": "intensity",
+    "pron": "ɪˈntensəti",
+    "reasons": [
+      "stress_before_cluster:nt in ɪˈntensəti"
+    ],
+    "arts": [
+      "06"
+    ]
+  },
+  {
+    "term": "beforehand",
+    "pron": "bɪˈfɔˌrhænd",
+    "reasons": [
+      "stress_before_cluster:rh in bɪˈfɔˌrhænd"
+    ],
+    "arts": [
+      "06"
+    ]
+  },
+  {
+    "term": "encyclopedia",
+    "pron": "ɪˌnsaɪkləˈpidiə",
+    "reasons": [
+      "stress_before_cluster:ns in ɪˌnsaɪkləˈpidiə"
+    ],
+    "arts": [
+      "06"
+    ]
+  },
+  {
+    "term": "frontier",
+    "pron": "frəˈntɪr",
+    "reasons": [
+      "stress_before_cluster:nt in frəˈntɪr"
+    ],
+    "arts": [
+      "06"
+    ]
+  },
+  {
+    "term": "unravel",
+    "pron": "əˈnrævəl",
+    "reasons": [
+      "stress_before_cluster:nr in əˈnrævəl"
+    ],
+    "arts": [
+      "06"
+    ]
+  },
+  {
+    "term": "intuit",
+    "pron": "ˌɪˈntuət",
+    "reasons": [
+      "stress_before_cluster:nt in ˌɪˈntuət"
+    ],
+    "arts": [
+      "06"
+    ]
+  },
+  {
+    "term": "alongside",
+    "pron": "əˈlɔˈŋsaɪd",
+    "reasons": [
+      "stress_before_cluster:ŋs in əˈlɔˈŋsaɪd"
+    ],
+    "arts": [
+      "06"
+    ]
+  },
+  {
+    "term": "consistently",
+    "pron": "kəˈnsɪstəntli",
+    "reasons": [
+      "stress_before_cluster:ns in kəˈnsɪstəntli"
+    ],
+    "arts": [
+      "06"
+    ]
+  },
+  {
+    "term": "transcript",
+    "pron": "ˈtræˌnskrɪpt",
+    "reasons": [
+      "stress_before_cluster:nskr in ˈtræˌnskrɪpt"
+    ],
+    "arts": [
+      "06"
+    ]
+  },
+  {
+    "term": "incentive",
+    "pron": "ˌɪˈnsentɪv",
+    "reasons": [
+      "stress_before_cluster:ns in ˌɪˈnsentɪv"
+    ],
+    "arts": [
+      "06"
+    ]
+  },
+  {
+    "term": "quarantine",
+    "pron": "ˈkwɔrəˌntin",
+    "reasons": [
+      "stress_before_cluster:nt in ˈkwɔrəˌntin"
+    ],
+    "arts": [
+      "07"
+    ]
+  },
+  {
+    "term": "compatible",
+    "pron": "kəˈmpætəbəl",
+    "reasons": [
+      "stress_before_cluster:mp in kəˈmpætəbəl"
+    ],
+    "arts": [
+      "07"
+    ]
+  },
+  {
+    "term": "longevity",
+    "pron": "lɔˈndʒevəti",
+    "reasons": [
+      "stress_before_cluster:nʤ in lɔˈnʤevəti"
+    ],
+    "arts": [
+      "07"
+    ]
+  },
+  {
+    "term": "conspiracy",
+    "pron": "kəˈnspɪrəsi",
+    "reasons": [
+      "stress_before_cluster:nsp in kəˈnspɪrəsi"
+    ],
+    "arts": [
+      "07"
+    ]
+  },
+  {
+    "term": "withdrawal",
+    "pron": "wɪˈðdrɔəl",
+    "reasons": [
+      "stress_before_cluster:ðdr in wɪˈðdrɔəl"
+    ],
+    "arts": [
+      "07"
+    ]
+  },
+  {
+    "term": "sarcasm",
+    "pron": "ˈsɑˌrkæzəm",
+    "reasons": [
+      "stress_before_cluster:rk in ˈsɑˌrkæzəm"
+    ],
+    "arts": [
+      "07"
+    ]
+  },
+  {
+    "term": "upset",
+    "pron": "əˈpset",
+    "reasons": [
+      "stress_before_cluster:ps in əˈpset"
+    ],
+    "arts": [
+      "07"
+    ]
+  },
+  {
+    "term": "steadfast",
+    "pron": "ˈsteˌdfæst",
+    "reasons": [
+      "stress_before_cluster:df in ˈsteˌdfæst"
+    ],
+    "arts": [
+      "08"
+    ]
+  },
+  {
+    "term": "shortcut",
+    "pron": "ˈʃɔˌrtkʌt",
+    "reasons": [
+      "stress_before_cluster:rtk in ˈʃɔˌrtkʌt"
+    ],
+    "arts": [
+      "08"
+    ]
+  },
+  {
+    "term": "pawnshop",
+    "pron": "ˈpɔˌnʃɑp",
+    "reasons": [
+      "stress_before_cluster:nʃ in ˈpɔˌnʃɑp"
+    ],
+    "arts": [
+      "08"
+    ]
+  },
+  {
+    "term": "godsend",
+    "pron": "ˈgɑˌdsend",
+    "reasons": [
+      "stress_before_cluster:ds in ˈgɑˌdsend"
+    ],
+    "arts": [
+      "08"
+    ]
+  },
+  {
+    "term": "milestone",
+    "pron": "ˈmaɪˌlstoʊn",
+    "reasons": [
+      "stress_before_cluster:lst in ˈmaɪˌlstoʊn"
+    ],
+    "arts": [
+      "08"
+    ]
+  },
+  {
+    "term": "concession",
+    "pron": "kəˈnseʃən",
+    "reasons": [
+      "stress_before_cluster:ns in kəˈnseʃən"
+    ],
+    "arts": [
+      "08"
+    ]
+  }
+]

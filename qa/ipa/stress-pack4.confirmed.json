@@ -1,0 +1,282 @@
+[
+  {
+    "term": "composite index",
+    "current": "kəˈmpɑzət ˈɪndeks",
+    "verdict": "fix",
+    "fixed": "kəmˈpɑzət ˈɪndeks",
+    "reason": "重音符号位置错误，m属于前一音节尾，主重音应在p前：kəmˈpɑzət。"
+  },
+  {
+    "term": "gain insights into",
+    "current": "ˈgeɪn ˈɪˌnsaɪts ˈɪntu",
+    "verdict": "fix",
+    "fixed": "ˈgeɪn ˈɪnˌsaɪts ˈɪntu",
+    "reason": "次重音符号位置错误，n属于第一音节，次重音应在s前：ˈɪnˌsaɪts。"
+  },
+  {
+    "term": "syntax",
+    "current": "ˈsɪˌntæks",
+    "verdict": "fix",
+    "fixed": "ˈsɪnˌtæks",
+    "reason": "次重音符号位置错误，n属于第一音节，次重音应在t前：ˈsɪnˌtæks。"
+  },
+  {
+    "term": "straightforward",
+    "current": "ˈstreɪˈtfɔrwərd",
+    "verdict": "fix",
+    "fixed": "ˌstreɪtˈfɔrwərd",
+    "reason": "音节划分与重音错误，t属于前一音节straight，主重音在f前，首音节为次重音：ˌstreɪtˈfɔrwərd。"
+  },
+  {
+    "term": "dictate",
+    "current": "dɪˈkteɪt",
+    "verdict": "fix",
+    "fixed": "dɪkˈteɪt",
+    "reason": "重音符号位置错误，k属于第一音节dic-，重音应在t前：dɪkˈteɪt。"
+  },
+  {
+    "term": "imperative",
+    "current": "ˌɪˈmperətɪv",
+    "verdict": "fix",
+    "fixed": "ɪmˈperətɪv",
+    "reason": "重音标记错误，首音节无次重音，m属于第一音节im-，主重音在p前：ɪmˈperətɪv。"
+  },
+  {
+    "term": "expose",
+    "current": "ɪˈkspoʊz",
+    "verdict": "fix",
+    "fixed": "ɪkˈspoʊz",
+    "reason": "重音符号位置错误，k属于前缀ex-，重音应在s前：ɪkˈspoʊz。"
+  },
+  {
+    "term": "enrich",
+    "current": "eˈnrɪtʃ",
+    "verdict": "fix",
+    "fixed": "enˈrɪtʃ",
+    "reason": "重音符号位置错误，n属于前缀en-，重音应在r前：enˈrɪtʃ。"
+  },
+  {
+    "term": "invoke",
+    "current": "ˌɪˈnvoʊk",
+    "verdict": "fix",
+    "fixed": "ɪnˈvoʊk",
+    "reason": "重音标记错误，无须双重重音，n属于前缀in-，主重音在v前：ɪnˈvoʊk。"
+  },
+  {
+    "term": "onboard charger",
+    "current": "ˈɑˌnbɔrd ˈtʃɑrdʒər",
+    "verdict": "fix",
+    "fixed": "ˈɑnˌbɔrd ˈtʃɑrdʒər",
+    "reason": "次重音符号位置错误，n属于on，次重音应在b前：ˈɑnˌbɔrd ˈtʃɑrdʒər。"
+  },
+  {
+    "term": "in close proximity to",
+    "current": "ɪn ˈkloʊs prɑˈksɪməti tə",
+    "verdict": "fix",
+    "fixed": "ɪn ˈkloʊs prɑkˈsɪməti tə",
+    "reason": "重音符号位置错误，k属于第一音节prok-，重音应在s前：prɑkˈsɪməti。"
+  },
+  {
+    "term": "infrequent",
+    "current": "ˌɪˈnfrikwənt",
+    "verdict": "fix",
+    "fixed": "ɪnˈfrikwənt",
+    "reason": "重音标记错误，首音节无次重音，n属于前缀in-，主重音在f前：ɪnˈfrikwənt。"
+  },
+  {
+    "term": "emphatic",
+    "current": "eˈmfætɪk",
+    "verdict": "fix",
+    "fixed": "emˈfætɪk",
+    "reason": "重音符号位置错误，m属于第一音节em-，重音应在f前：emˈfætɪk。"
+  },
+  {
+    "term": "time-consuming",
+    "current": "ˈtaɪm kəˈnsumɪŋ",
+    "verdict": "fix",
+    "fixed": "ˈtaɪm kənˈsumɪŋ",
+    "reason": "重音符号位置错误，n属于前缀con-，重音应在s前：kənˈsumɪŋ。"
+  },
+  {
+    "term": "orthogonal direction",
+    "current": "ɔˈrθɔgənəl dərˈekʃən",
+    "verdict": "fix",
+    "fixed": "ɔrˈθɑgənəl dərˈekʃən",
+    "reason": "重音符号位置与美式元音错误，r属于第一音节or-，重音在θ前，美式第二音节为ɑ：ɔrˈθɑgənəl。"
+  },
+  {
+    "term": "on an ongoing basis",
+    "current": "ˈɑn ən ˈɑˌngoʊɪŋ ˈbeɪsəs",
+    "verdict": "fix",
+    "fixed": "ˈɑn ən ˈɑnˌgoʊɪŋ ˈbeɪsəs",
+    "reason": "次重音符号位置错误，n属于on，次重音应在g前：ˈɑnˌgoʊɪŋ。"
+  },
+  {
+    "term": "timeframe",
+    "current": "ˈtaɪˌmfreɪm",
+    "verdict": "fix",
+    "fixed": "ˈtaɪmˌfreɪm",
+    "reason": "次重音符号位置错误，m属于time，次重音应在f前：ˈtaɪmˌfreɪm。"
+  },
+  {
+    "term": "configure",
+    "current": "kəˈnfɪgjər",
+    "verdict": "fix",
+    "fixed": "kənˈfɪgjər",
+    "reason": "重音符号位置错误，n属于前缀con-，重音应在f前：kənˈfɪgjər。"
+  },
+  {
+    "term": "postpone",
+    "current": "poʊˈstpoʊn",
+    "verdict": "fix",
+    "fixed": "poʊstˈpoʊn",
+    "reason": "重音符号位置错误，st属于前缀post-，重音应在p前：poʊstˈpoʊn。"
+  },
+  {
+    "term": "fallback",
+    "current": "ˈfɔˌlbæk",
+    "verdict": "fix",
+    "fixed": "ˈfɔlˌbæk",
+    "reason": "次重音符号位置错误，l属于fall，次重音应在b前：ˈfɔlˌbæk。"
+  },
+  {
+    "term": "interpreter",
+    "current": "ˌɪˈntɜːrprətər",
+    "verdict": "fix",
+    "fixed": "ɪnˈtɜːrprətər",
+    "reason": "重音标记错误，首音节无次重音，n属于前缀in-，主重音在t前：ɪnˈtɜːrprətər。"
+  },
+  {
+    "term": "configuration",
+    "current": "kəˌnfɪgjərˈeɪʃən",
+    "verdict": "fix",
+    "fixed": "kənˌfɪgjərˈeɪʃən",
+    "reason": "次重音符号位置错误，n属于前缀con-，次重音应在f前：kənˌfɪgjərˈeɪʃən。"
+  },
+  {
+    "term": "input method",
+    "current": "ˈɪˌnpʊt ˈmeθəd",
+    "verdict": "fix",
+    "fixed": "ˈɪnˌpʊt ˈmeθəd",
+    "reason": "次重音符号位置错误，n属于in，次重音应在p前：ˈɪnˌpʊt ˈmeθəd。"
+  },
+  {
+    "term": "exclusive",
+    "current": "ɪˈksklusɪv",
+    "verdict": "fix",
+    "fixed": "ɪkˈsklusɪv",
+    "reason": "重音符号位置错误，k属于前缀ex-，重音应在s前：ɪkˈsklusɪv。"
+  },
+  {
+    "term": "encompass",
+    "current": "eˈnkʌmpəs",
+    "verdict": "fix",
+    "fixed": "enˈkʌmpəs",
+    "reason": "重音符号位置错误，n属于前缀en-，重音应在k前：enˈkʌmpəs。"
+  },
+  {
+    "term": "compelling",
+    "current": "kəˈmpelɪŋ",
+    "verdict": "fix",
+    "fixed": "kəmˈpelɪŋ",
+    "reason": "重音符号位置错误，m属于前缀com-，重音应在p前：kəmˈpelɪŋ。"
+  },
+  {
+    "term": "compel",
+    "current": "kəˈmpel",
+    "verdict": "fix",
+    "fixed": "kəmˈpel",
+    "reason": "重音符号位置错误，m属于前缀com-，重音应在p前：kəmˈpel。"
+  },
+  {
+    "term": "consideration",
+    "current": "kəˌnsɪdərˈeɪʃən",
+    "verdict": "fix",
+    "fixed": "kənˌsɪdərˈeɪʃən",
+    "reason": "次重音符号位置错误，n属于前缀con-，次重音应在s前：kənˌsɪdərˈeɪʃən。"
+  },
+  {
+    "term": "misfortune",
+    "current": "mɪˈsfɔrtʃən",
+    "verdict": "fix",
+    "fixed": "mɪsˈfɔrtʃən",
+    "reason": "重音符号位置错误，s属于前缀mis-，重音应在f前：mɪsˈfɔrtʃən。"
+  },
+  {
+    "term": "augmentation",
+    "current": "ˌɑgmeˈnteɪʃən",
+    "verdict": "fix",
+    "fixed": "ˌɑgmenˈteɪʃən",
+    "reason": "主重音符号位置错误，n属于men音节尾，主重音应在t前：ˌɑgmenˈteɪʃən。"
+  },
+  {
+    "term": "framework",
+    "current": "ˈfreɪˌmwɜːrk",
+    "verdict": "fix",
+    "fixed": "ˈfreɪmˌwɜːrk",
+    "reason": "次重音符号位置错误，m属于frame，次重音应在w前：ˈfreɪmˌwɜːrk。"
+  },
+  {
+    "term": "access management",
+    "current": "ˈæˌkses ˈmænədʒmənt",
+    "verdict": "fix",
+    "fixed": "ˈækˌses ˈmænədʒmənt",
+    "reason": "次重音符号位置错误，k属于第一音节ac-，次重音应在s前：ˈækˌses ˈmænədʒmənt。"
+  },
+  {
+    "term": "incentives",
+    "current": "ˌɪˈnsentɪvz",
+    "verdict": "fix",
+    "fixed": "ɪnˈsentɪvz",
+    "reason": "重音标记错误，首音节无次重音，n属于前缀in-，主重音在s前：ɪnˈsentɪvz。"
+  },
+  {
+    "term": "market orientation",
+    "current": "ˈmɑrkət ˌɔrieˈnteɪʃən",
+    "verdict": "fix",
+    "fixed": "ˈmɑrkət ˌɔrienˈteɪʃən",
+    "reason": "主重音符号位置错误，n属于前一音节en，主重音应在t前：ˈmɑrkət ˌɔrienˈteɪʃən。"
+  },
+  {
+    "term": "portfolio",
+    "current": "pɔˈrtfoʊliˌoʊ",
+    "verdict": "fix",
+    "fixed": "pɔrtˈfoʊliˌoʊ",
+    "reason": "主重音符号位置错误，rt属于前一音节port，主重音应在f前：pɔrtˈfoʊliˌoʊ。"
+  },
+  {
+    "term": "targeted marketing campaign",
+    "current": "ˈtɑrgətɪd ˈmɑrkətɪŋ kæˈmpeɪn",
+    "verdict": "fix",
+    "fixed": "ˈtɑrgətɪd ˈmɑrkətɪŋ kæmˈpeɪn",
+    "reason": "重音符号位置错误，m属于前一音节cam-，重音应在p前：kæmˈpeɪn。"
+  },
+  {
+    "term": "productivity",
+    "current": "ˌproʊdəˈktɪvəti",
+    "verdict": "fix",
+    "fixed": "ˌproʊdəkˈtɪvəti",
+    "reason": "主重音符号位置错误，k属于前一音节duct，主重音应在t前：ˌproʊdəkˈtɪvəti。"
+  },
+  {
+    "term": "subsidiary",
+    "current": "səˈbsɪdiˌeri",
+    "verdict": "fix",
+    "fixed": "səbˈsɪdiˌeri",
+    "reason": "主重音符号位置错误，b属于前缀sub-，主重音应在s前：səbˈsɪdiˌeri。"
+  },
+  {
+    "term": "orientation",
+    "current": "ˌɔrieˈnteɪʃən",
+    "verdict": "fix",
+    "fixed": "ˌɔrienˈteɪʃən",
+    "reason": "主重音符号位置错误，n属于前一音节en，主重音应在t前：ˌɔrienˈteɪʃən。"
+  },
+  {
+    "term": "stakeholder",
+    "current": "ˈsteɪˌkhoʊldər",
+    "verdict": "fix",
+    "fixed": "ˈsteɪkˌhoʊldər",
+    "reason": "次重音符号位置错误，k属于stake，次重音应在h前：ˈsteɪkˌhoʊldər。"
+  }
+]
