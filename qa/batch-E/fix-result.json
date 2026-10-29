@@ -1,0 +1,222 @@
+[
+  {
+    "id": "ISSUE-17-001",
+    "status": "applied",
+    "files_touched": [
+      "articles/17/index.html"
+    ],
+    "before": "data-term=\"Reserve a room of hotel\" data-definition=\"错误表达：预订酒店房间\" data-pronunciation=\"rɪˈzɜːrv ə rum əv hoʊˈtɛl\" data-pronunciation-label=\"美音\" data-tooltip=\"美音 /rɪˈzɜːrv ə rum əv hoʊˈtɛl/　错误表达：预订酒店房间\"",
+    "after": "data-term=\"Reserve a room of hotel\" data-definition=\"错误表达：预订酒店房间\" data-pronunciation=\"rɪˈzɜːrv ə rum əv hoʊˈtel\" data-pronunciation-label=\"美式逐词读音\" data-tooltip=\"美式逐词读音 /rɪˈzɜːrv ə rum əv hoʊˈtel/　错误表达",
+    "note": "data-pronunciation→rɪˈzɜːrv ə rum əv hoʊˈtel；data-pronunciation-label→美式逐词读音；data-tooltip→美式逐词读音 /rɪˈzɜːrv ə rum əv hoʊˈtel/　错误表达：预订酒店房间"
+  },
+  {
+    "id": "ISSUE-17-002",
+    "status": "applied",
+    "files_touched": [
+      "articles/17/index.html"
+    ],
+    "before": "data-term=\"illuminate\" data-definition=\"照亮\" data-tooltip=\"美音 /ˌɪˈlumɪnɪt/　照亮\" data-pronunciation=\"ˌɪˈlumɪnɪt\" data-pronunciation-label=\"美音\" data-audio=\"61fbcf5ce1d2fb73.mp3\" aria-label=\"illuminate，美音 ",
+    "after": "data-term=\"illuminate\" data-definition=\"照亮\" data-tooltip=\"美音 /ɪˈluməˌneɪt/　照亮\" data-pronunciation=\"ɪˈluməˌneɪt\" data-pronunciation-label=\"美音\" data-audio=\"61fbcf5ce1d2fb73.mp3\" aria-label=\"illuminate，美",
+    "note": "data-tooltip→美音 /ɪˈluməˌneɪt/　照亮；data-pronunciation→ɪˈluməˌneɪt"
+  },
+  {
+    "id": "ISSUE-17-003",
+    "status": "applied",
+    "files_touched": [
+      "articles/17/index.html"
+    ],
+    "before": "data-term=\"degenerate\" data-definition=\"恶化\" data-tooltip=\"美音 /dɪˈdʒenərət/　恶化\" data-pronunciation=\"dɪˈdʒenərət\" data-pronunciation-label=\"美音\" data-audio=\"a8e52e461ebaf1dc.mp3\" aria-label=\"degenerate，美",
+    "after": "data-term=\"degenerate\" data-definition=\"恶化\" data-tooltip=\"美音 /dɪˈdʒenəˌreɪt/　恶化\" data-pronunciation=\"dɪˈdʒenəˌreɪt\" data-pronunciation-label=\"美音\" data-audio=\"a8e52e461ebaf1dc.mp3\" aria-label=\"degenera",
+    "note": "data-tooltip→美音 /dɪˈdʒenəˌreɪt/　恶化；data-pronunciation→dɪˈdʒenəˌreɪt"
+  },
+  {
+    "id": "ISSUE-17-004",
+    "status": "applied",
+    "files_touched": [
+      "articles/17/index.html"
+    ],
+    "before": "data-term=\"defendable\" data-definition=\"站得住脚的\" data-pronunciation=\"dɪˈfɛndəbəl\" data-pronunciation-label=\"美音\" data-tooltip=\"美音 /dɪˈfɛndəbəl/　站得住脚的\" data-audio=\"08863e93547ff772.mp3\" aria-label=\"defend",
+    "after": "data-term=\"defendable\" data-definition=\"站得住脚的\" data-pronunciation=\"dɪˈfendəbəl\" data-pronunciation-label=\"美音\" data-tooltip=\"美音 /dɪˈfendəbəl/　站得住脚的\" data-audio=\"08863e93547ff772.mp3\" aria-label=\"defend",
+    "note": "data-pronunciation→dɪˈfendəbəl；data-tooltip→美音 /dɪˈfendəbəl/　站得住脚的"
+  },
+  {
+    "id": "ISSUE-18-005",
+    "status": "applied",
+    "files_touched": [
+      "articles/18/index.html"
+    ],
+    "before": "它<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"orbital\" data-definition=\"眼眶的\" data-tooltip=\"美音 /ˈɔrbətəl/　眼眶的\" data-pronunciation=\"ˈɔrbətəl\" data-pronunciation-label=\"美音\" data-audio=\"a24e6",
+    "after": "它眼眶周围的<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"orbital\" data-definition=\"眼眶的\" data-tooltip=\"美音 /ˈɔrbətəl/　眼眶的\" data-pronunciation=\"ˈɔrbətəl\" data-pronunciation-label=\"美音\" data-audio=\"",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-18-006",
+    "status": "applied",
+    "files_touched": [
+      "articles/18/index.html"
+    ],
+    "before": "在营地里，一名当地协调员<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"surrogate\" data-definition=\"临时代理人；替代者\" data-tooltip=\"美音 /ˈsɜːrəgət/　临时代理人；替代者\" data-pronunciation=\"ˈsɜːrəgət\" data-pronunciation-l",
+    "after": "在营地里，一名当地协调员充当<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"surrogate\" data-definition=\"临时代理人；替代者\" data-tooltip=\"美音 /ˈsɜːrəgət/　临时代理人；替代者\" data-pronunciation=\"ˈsɜːrəgət\" data-pronunciation",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-18-007",
+    "status": "applied",
+    "files_touched": [
+      "articles/18/index.html"
+    ],
+    "before": "测试过程中如有人不适，也会有护士<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"attend to\" data-definition=\"照料\" data-tooltip=\"美式逐词读音 /əˈtend tə/　照料\" data-pronunciation=\"əˈtend tə\" data-pronunciation-label=\"",
+    "after": "测试过程中如有人不适，也会有护士<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"attend to\" data-definition=\"照料\" data-tooltip=\"美式逐词读音 /əˈtend tə/　照料\" data-pronunciation=\"əˈtend tə\" data-pronunciation-label=\"",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-18-008",
+    "status": "applied",
+    "files_touched": [
+      "articles/18/index.html"
+    ],
+    "before": "陈医生读到冒犯性的旧记录时面无<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"poker face\" data-definition=\"不露声色的表情\" data-tooltip=\"美式逐词读音 /ˈpoʊkər ˈfeɪs/　不露声色的表情\" data-pronunciation=\"ˈpoʊkər ˈfeɪs\" data-pro",
+    "after": "陈医生读到冒犯性的旧记录时始终保持着<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"poker face\" data-definition=\"不露声色的表情\" data-tooltip=\"美式逐词读音 /ˈpoʊkər ˈfeɪs/　不露声色的表情\" data-pronunciation=\"ˈpoʊkər ˈfeɪs\" data-",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-18-009",
+    "status": "applied",
+    "files_touched": [
+      "articles/18/index.html"
+    ],
+    "before": "<p data-paragraph=\"0\" lang=\"zh-CN\">在社区诊所，莉娅协助把一份内容<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"extensive\" data-definition=\"广泛的\" data-tooltip=\"美音 /ɪˈkstensɪv/　广泛的\" data-pronunciation=\"ɪˈks",
+    "after": "<p data-paragraph=\"0\" lang=\"zh-CN\">在社区诊所，莉娅协助把一份内容<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"extensive\" data-definition=\"广泛的\" data-tooltip=\"美音 /ɪˈkstensɪv/　广泛的\" data-pronunciation=\"ɪˈks",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-18-010",
+    "status": "applied",
+    "files_touched": [
+      "articles/18/index.html"
+    ],
+    "before": "她不会<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"go so far as to\" data-definition=\"竟然断言\" data-tooltip=\"美式逐词读音 /ˈgoʊ ˈsoʊ ˈfɑr əz tə/　竟然断言\" data-pronunciation=\"ˈgoʊ ˈsoʊ ˈfɑr əz tə\" data-pr",
+    "after": "她不会<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"go so far as to\" data-definition=\"竟然断言\" data-tooltip=\"美式逐词读音 /ˈgoʊ ˈsoʊ ˈfɑr əz tə/　竟然断言\" data-pronunciation=\"ˈgoʊ ˈsoʊ ˈfɑr əz tə\" data-pr",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-19-011",
+    "status": "applied",
+    "files_touched": [
+      "articles/19/index.html"
+    ],
+    "before": "然而，在发布<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"prior\" data-definition=\"在……之前的；先前的\" data-tooltip=\"美音 /ˈpraɪər/　在……之前的；先前的\" data-pronunciation=\"ˈpraɪər\" data-pronunciation-label=\"美音\" da",
+    "after": "然而，早在该版本发布<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"prior\" data-definition=\"在……之前的；先前的\" data-tooltip=\"美音 /ˈpraɪər/　在……之前的；先前的\" data-pronunciation=\"ˈpraɪər\" data-pronunciation-label=\"美音",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-19-012",
+    "status": "applied",
+    "files_touched": [
+      "articles/19/index.html"
+    ],
+    "before": "但也没有哪一种不<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"improbable\" data-definition=\"不大可能的\" data-tooltip=\"美音 /ˌɪˈmprɑbəbəl/　不大可能的\" data-pronunciation=\"ˌɪˈmprɑbəbəl\" data-pronunciation-label=",
+    "after": "但也没有哪一种<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"improbable\" data-definition=\"不大可能的\" data-tooltip=\"美音 /ˌɪˈmprɑbəbəl/　不大可能的\" data-pronunciation=\"ˌɪˈmprɑbəbəl\" data-pronunciation-label=\"",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-19-013",
+    "status": "applied",
+    "files_touched": [
+      "articles/19/index.html"
+    ],
+    "before": "耗费<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"fortune\" data-definition=\"一大笔钱\" data-tooltip=\"美音 /ˈfɔrtʃən/　一大笔钱\" data-pronunciation=\"ˈfɔrtʃən\" data-pronunciation-label=\"美音\" data-audio=\"27",
+    "after": "耗费大笔<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"fortune\" data-definition=\"一大笔钱\" data-tooltip=\"美音 /ˈfɔrtʃən/　一大笔钱\" data-pronunciation=\"ˈfɔrtʃən\" data-pronunciation-label=\"美音\" data-audio=\"",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-19-014",
+    "status": "applied",
+    "files_touched": [
+      "articles/19/index.html"
+    ],
+    "before": "data-term=\"reassess\" data-definition=\"重新评估\" data-tooltip=\"美音 /riəˈses/　重新评估\" data-pronunciation=\"riəˈses\" data-pronunciation-label=\"美音\" data-audio=\"b52c009b0b653775.mp3\" aria-label=\"reassess，美音 riəˈse",
+    "after": "data-term=\"reassess\" data-definition=\"重新评估\" data-tooltip=\"美音 /ˌriəˈses/　重新评估\" data-pronunciation=\"ˌriəˈses\" data-pronunciation-label=\"美音\" data-audio=\"b52c009b0b653775.mp3\" aria-label=\"reassess，美音 ˌriə",
+    "note": "data-tooltip→美音 /ˌriəˈses/　重新评估；data-pronunciation→ˌriəˈses"
+  },
+  {
+    "id": "ISSUE-20-015",
+    "status": "applied",
+    "files_touched": [
+      "articles/20/index.html"
+    ],
+    "before": "议会里，一名议员威胁要用<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"filibuster\" data-definition=\"用冗长发言阻挠议事\" data-tooltip=\"美音 /ˈfɪləˌbʌstər/　用冗长发言阻挠议事\" data-pronunciation=\"ˈfɪləˌbʌstər\" data-pronunci",
+    "after": "议会里，一名议员威胁要<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"filibuster\" data-definition=\"用冗长发言阻挠议事\" data-tooltip=\"美音 /ˈfɪləˌbʌstər/　用冗长发言阻挠议事\" data-pronunciation=\"ˈfɪləˌbʌstər\" data-pronuncia",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-20-016",
+    "status": "applied",
+    "files_touched": [
+      "articles/20/index.html"
+    ],
+    "before": "他的律师谨慎地<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"equivocation\" data-definition=\"含糊其辞\" data-tooltip=\"美音 /ɪkwɪvəˈkeɪʃən/　含糊其辞\" data-pronunciation=\"ɪkwɪvəˈkeɪʃən\" data-pronunciation-label",
+    "after": "他的律师谨慎地进行<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"equivocation\" data-definition=\"含糊其辞\" data-tooltip=\"美音 /ɪkwɪvəˈkeɪʃən/　含糊其辞\" data-pronunciation=\"ɪkwɪvəˈkeɪʃən\" data-pronunciation-lab",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-20-017",
+    "status": "applied",
+    "files_touched": [
+      "articles/20/index.html"
+    ],
+    "before": "data-term=\"Ethereum\" data-definition=\"以太坊\" data-tooltip=\"英语读音 /ɪˈθɪəriəm/　以太坊\" data-pronunciation=\"ɪˈθɪəriəm\" data-pronunciation-label=\"英语读音\" data-audio=\"b60d7bdd334cd376.mp3\" aria-label=\"Ethereum，英语读",
+    "after": "data-term=\"Ethereum\" data-definition=\"以太坊\" data-tooltip=\"美音 /ɪˈθɪriəm/　以太坊\" data-pronunciation=\"ɪˈθɪriəm\" data-pronunciation-label=\"美音\" data-audio=\"b60d7bdd334cd376.mp3\" aria-label=\"Ethereum，美音 ɪˈθɪri",
+    "note": "ipa ɪˈθɪəriəm→ɪˈθɪriəm；label 英语读音→美音"
+  },
+  {
+    "id": "ISSUE-20-018",
+    "status": "applied",
+    "files_touched": [
+      "articles/20/index.html"
+    ],
+    "before": "但不肯把每位客户都说成<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"gullible\" data-definition=\"轻信、易受骗的\" data-tooltip=\"美音 /ˈgʌləbəl/　轻信、易受骗的\" data-pronunciation=\"ˈgʌləbəl\" data-pronunciation-label=\"美音",
+    "after": "但不肯把每位客户都说成<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"gullible\" data-definition=\"轻信、易受骗的\" data-tooltip=\"美音 /ˈgʌləbəl/　轻信、易受骗的\" data-pronunciation=\"ˈgʌləbəl\" data-pronunciation-label=\"美音",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-20-019",
+    "status": "applied",
+    "files_touched": [
+      "articles/20/index.html"
+    ],
+    "before": "编辑<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"in terms of\" data-definition=\"从……角度衡量\" data-tooltip=\"美式逐词读音 /ɪn ˈtɜːrmz ˈʌv/　从……角度衡量\" data-pronunciation=\"ɪn ˈtɜːrmz ˈʌv\" data-pronunciation",
+    "after": "编辑纯粹<span class=\"vocab\" role=\"button\" tabindex=\"0\" data-term=\"in terms of\" data-definition=\"从……角度衡量\" data-tooltip=\"美式逐词读音 /ɪn ˈtɜːrmz ˈʌv/　从……角度衡量\" data-pronunciation=\"ɪn ˈtɜːrmz ˈʌv\" data-pronunciati",
+    "note": "weave/text"
+  },
+  {
+    "id": "ISSUE-17-005",
+    "status": "applied",
+    "files_touched": [
+      "articles/17/index.html"
+    ],
+    "before": "Square Feet",
+    "after": "square feet",
+    "note": "term Square Feet→square feet"
+  },
+  {
+    "id": "ISSUE-17-006",
+    "status": "applied",
+    "files_touched": [
+      "articles/17/index.html"
+    ],
+    "before": "每次微…化",
+    "after": "每次微小…",
+    "note": "weave 微…化→微小"
+  },
+  {
+    "id": "ISSUE-17-007",
+    "status": "applied",
+    "files_touched": [
+      "articles/17/index.html"
+    ],
+    "before": "代码能否…",
+    "after": "代码是否…",
+    "note": "weave 能否→是否"
+  }
+]

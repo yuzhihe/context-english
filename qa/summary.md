@@ -12,10 +12,11 @@
 | 文章 06–09（Batch-B） | a22eaad | 13 applied / 37 deferred |
 | 文章 04/05/12/13（Batch-C） | ff9663e | 15 applied / 53 deferred |
 | IPA packs 1–7 确认 + apply 脚本 | 3eba6c7 | 246 confirmed（未应用到 HTML） |
-| 文章 11/14–16（Batch-D） | pending | 27 applied |
+| 文章 11/14–16（Batch-D） | f7e6074 | 27 applied |
+| 文章 17–20（Batch-E） | pending | ~22 applied |
 
 ## 进行中
-- **Batch-E**：17–20（agy-ce-qa-Er）
+- **Batch-F**：21–23 + sentences（agy-ce-qa-Fr）
 
 ## 排队
 - F：21–23 + sentences/UI
