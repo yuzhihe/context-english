@@ -1,0 +1,35 @@
+[
+  {
+    "id": "U001",
+    "location": "articles/10/index.html: Part 2, paragraph 1 (line 76) & backend/content.json: \"10\".parts[1].paragraphs[0]",
+    "original": "A streaming company claimed it could clean up by turning the scandal into entertainment, but a professional crew was hired to clear and disinfect the office safely.",
+    "dimension": 1,
+    "severity": "B",
+    "suggested_fix": "方案A（若意在赚钱）：While a streaming company claimed it could clean up financially by capitalizing on the scandal, the priority on-site was simply to clear and disinfect the office safely. / 方案B（若意在双关）：修整转折逻辑，并在卡片中明确指出兼具大赚一笔与打扫双关。",
+    "reason": "clean up 词条释义仅给出了“大赚一笔”，但后半句却用 but 转折实体办公室保洁消杀（clear and disinfect），造成逻辑脱节与母语者语感上的断裂。",
+    "sync_note": "需协调英文原句、中文译文以及词条释义三处。",
+    "question": "需要复核者判断：作者最初设计 clean up 时，是意在考察其俚语“大赚一笔”（与后半句构成反差但逻辑衔接生硬），还是考察双关/物理打扫？建议由懂事长决定是重写英文句子理顺逻辑，还是扩充词条释义为双关解读。"
+  },
+  {
+    "id": "U002",
+    "location": "articles/10/index.html: Part 2, paragraph 3 (line 80) & backend/content.json: \"10\".parts[1].paragraphs[2]",
+    "original": "The archive also preserved a line from an old licensing register labeled Out License. In licensing, an out-license is an agreement in which a rights holder grants a third party permission to use or commercialize intellectual property. The register did not state which rights or territory were covered, so the archive linked the label to the contract rather than inventing a software action.",
+    "dimension": 1,
+    "severity": "B",
+    "suggested_fix": "简化为自然的叙事：The archive also displayed an old register entry labeled \"Out License\"—a contract granting third-party rights to use intellectual property. Because the entry lacked specifics, curators linked the label directly to the physical agreement.",
+    "reason": "正文中直接突兀地插入了词典式定义（In licensing, an out-license is an agreement...），并在结尾声明“rather than inventing a software action / 没有把它解释成软件按钮”，带有极其明显的防大模型混淆提示词残留痕迹，AI说教腔严重。",
+    "sync_note": "需同步修改英文正文、编织译文及纯译文。",
+    "question": "需要复核者判断：本篇作为面向学习者的阅读材料，这种在叙事中直接插入辨析性科普（“不是软件按钮，是对外许可”）是否属于产品特意保留的“防坑提示”设计？如果是产品刻意设计的特色，可降级为保留；如果追求地道自然的故事叙事，则应重写去除提示词残留。"
+  },
+  {
+    "id": "U003",
+    "location": "sentences/index.html: data-act=\"10\" (lines 563-589)",
+    "original": "第 10 篇在例句页仅对应 3 条句子（#sentence-60 make it up, #sentence-61 remote control, #sentence-62 all together）。",
+    "dimension": 6,
+    "severity": "B",
+    "suggested_fix": "根据全站产品定位决定是否将第 10 篇的核心搭配（如 enter formal liquidation, make informed decisions, bounce proposals off someone 等）全面入库。",
+    "reason": "例句页中第 10 幕的 3 示例句严重偏向低阶日常口语，与第 10 篇法律危机的专业性定位严重脱节。",
+    "sync_note": "仅涉及 sentences/index.html 的例句架构与选词策略。",
+    "question": "需要复核者判断：例句库（sentences/index.html）的产品定位究竟是“全站各篇核心高价值生词的同步巩固库”，还是仅仅收录早期挑选的部分日常短语？如果是前者，当前第 10 幕的例句需要整体推倒重构；如果是后者，是否暂时维持现状？"
+  }
+]
