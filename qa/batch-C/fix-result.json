@@ -1,0 +1,591 @@
+[
+  {
+    "id": "ISSUE-04-001",
+    "status": "applied",
+    "files_touched": [
+      "articles/04/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"sparge\" data-definition=\"（酿造时）喷淋冲洗\" data-pronunciation=\"spɑrdʒ\" data-pronunciation-label=\"美音\" ...>sparge</span>",
+    "after": "补齐美音主重音符号 ˈspɑrdʒ，同步 data-pronunciation、data-tooltip、aria-label",
+    "note": "单音节词条 sparge 缺失主重音符号，导致音标格式与其他词条不一致，悬浮提示与读音标注不规范，本批次予以补齐。"
+  },
+  {
+    "id": "ISSUE-04-002",
+    "status": "applied",
+    "files_touched": [
+      "articles/04/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"sparge water\" data-definition=\"酿造冲洗水\" data-pronunciation=\"spɑrdʒ ˈwɔtər\" data-pronunciation-label=\"美音\" ...>sparge water</span>",
+    "after": "补齐首词重音并修正读音类型标签：ˈspɑrdʒ ˈwɔtər，data-pronunciation-label=\"美式逐词读音\"，同步 data-tooltip、aria-label",
+    "note": "多词短语 sparge water 首词缺失重音，且读音标签误标为单项“美音”，应修正为“美式逐词读音”并补齐重音。"
+  },
+  {
+    "id": "ISSUE-04-003",
+    "status": "applied",
+    "files_touched": [
+      "articles/04/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "接近市区时，一支庞大的 motorcade 从我们身旁驶过，预示某位要员到来。</p>",
+    "after": "接近市区时，一支庞大的 motorcade 从我们身旁驶过，预示某位要员到来。这座城市展现出它独特的魅力，将工业历史与现代复兴交融在一起。</p>",
+    "note": "英文段末尾包含 \"The city manifested its unique charm, a blend of industrial history and modern revival.\"，纯译文已完整翻译，但编织译文末句被截断丢失，遗漏了本单元重点搭配 manifest unique charm 的承载句；本批予以补齐。"
+  },
+  {
+    "id": "ISSUE-04-004",
+    "status": "applied",
+    "files_touched": [
+      "articles/04/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "我们用一张崭新的钞票付给了柜员，然后将行李塞进后备箱。",
+    "after": "出发前，我们在银行由柜员兑换了现金，递给我们一张崭新的钞票，然后将行李塞进后备箱。",
+    "note": "英文原文为 \"where a teller exchanged our cash and handed us a crisp banknote\"（柜员为我们兑换现金并递给我们崭新钞票），纯译文机械直译颠倒了交易收付方向（译为“用钞票付给柜员”），属于明显翻译错误，予以更正。"
+  },
+  {
+    "id": "ISSUE-04-005",
+    "status": "applied",
+    "files_touched": [
+      "articles/04/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "We studied an infographic at a visitor center and bounce ideas off the staff about our next stop.",
+    "after": "We studied an infographic at a visitor center to bounce ideas off the staff about our next stop.",
+    "note": "全文为过去时叙事（studied, hoped, drove, decided），and 后直接接动词原形 bounce 构成时态冲突语法错误；改为目的不定式 to bounce ideas off 既保留词条原形，又使英语语法自然严密。"
+  },
+  {
+    "id": "ISSUE-04-006",
+    "status": "applied",
+    "files_touched": [
+      "articles/04/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"workshop\" data-definition=\"车间\" ...>workshop</span>",
+    "after": "将 definition 修正为“工坊/手工作坊”，同步 data-tooltip、aria-label 与 content-patches.json terms",
+    "note": "语境为 \"a quaint workshop that served as a showcase for local art\"（展示当地艺术的古朴工坊），释义为工业“车间”不合文境且与译文脱节；调整为“工坊/手工作坊”。"
+  },
+  {
+    "id": "ISSUE-04-007",
+    "status": "applied",
+    "files_touched": [
+      "articles/04/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "<span class=\"vocab\" ... data-term=\"ramp\" data-definition=\"斜坡\" ...>ramp</span>",
+    "after": "将 definition 修正为“匝道/坡道”，同步 data-tooltip、aria-label 与 content-patches.json terms",
+    "note": "原文为 \"exit ramp\"（高速出口匝道），同段已将 gradient 释义为“斜坡”，两词均释为“斜坡”产生歧义且不精确；调整为“匝道/坡道”。"
+  },
+  {
+    "id": "ISSUE-04-D01",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "banknote | ˈbæˌŋknoʊt",
+    "after": "待全站 IPA 统一批次修复为: ˈbæŋkˌnoʊt",
+    "note": "次重音置于辅音丛 ŋkn 之间（ˈbæˌŋknoʊt），标准音节划分应为 ˈbæŋkˌnoʊt。仅重音符号位置问题，defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-04-D02",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "workshop | ˈwɜːrˌkʃɑp",
+    "after": "待全站 IPA 统一批次修复为: ˈwɜːrkˌʃɑp",
+    "note": "次重音置于辅音丛 kʃ 之间（ˈwɜːrˌkʃɑp），标准音节划分应为 ˈwɜːrkˌʃɑp。仅重音符号位置问题，defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-04-D03",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "tempo | ˈteˌmpoʊ",
+    "after": "待全站 IPA 统一批次修复为: ˈtempoʊ",
+    "note": "次重音置于辅音丛 mp 之间（ˈteˌmpoʊ），单重音单词不应拆分辅音丛。仅重音符号位置问题，defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-04-D04",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "simplistic | sɪˈmplɪstɪk",
+    "after": "待全站 IPA 统一批次修复为: sɪmˈplɪstɪk",
+    "note": "主重音置于辅音丛 mpl 之间（sɪˈmplɪstɪk），标准音节划分应为 sɪmˈplɪstɪk。仅重音符号位置问题，defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-04-D05",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "misconception | mɪskəˈnsepʃən",
+    "after": "待全站 IPA 统一批次修复为: ˌmɪskənˈsepʃən",
+    "note": "主重音置于辅音丛 ns 之间（mɪskəˈnsepʃən），标准音节划分应为 ˌmɪskənˈsepʃən。仅重音符号位置问题，defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-04-D06",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "checkmate | ˈtʃeˌkmeɪt",
+    "after": "待全站 IPA 统一批次修复为: ˈtʃekˌmeɪt",
+    "note": "次重音置于辅音丛 km 之间（ˈtʃeˌkmeɪt），标准音节划分应为 ˈtʃekˌmeɪt。仅重音符号位置问题，defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-04-D07",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "embankment | eˈmbæŋkmənt",
+    "after": "待全站 IPA 统一批次修复为: ɪmˈbæŋkmənt",
+    "note": "主重音置于辅音丛 mb 之间（eˈmbæŋkmənt），标准音节划分应为 ɪmˈbæŋkmənt 或 emˈbæŋkmənt。仅重音符号位置问题，defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-04-D08",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "departmental | dɪˌpɑˈrtmenəl",
+    "after": "待全站 IPA 统一批次修复为: ˌdipɑrtˈmentəl",
+    "note": "重音符号置于辅音丛 rtm 之间，且尾音脱落 t（dɪˌpɑˈrtmenəl）。仅重音/次重音系统性批次待统一，defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-05-001",
+    "status": "applied",
+    "files_touched": [
+      "articles/05/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "这所大学享有崇高 prestige，除了标准课程，还提供 ample 的研究机会，other than 标准课业；校方大力招募 top talent。",
+    "after": "这所大学享有崇高 prestige，在常规课业之外，还提供 ample 的研究机会，other than coursework 本身；学校也大力招募 top talent。",
+    "note": "前半句“除了标准课程”与后半句“other than 标准课业”在同一分句中机械复述，语义重复；将前半句调整为“在常规课业之外”，衔接自然通顺。"
+  },
+  {
+    "id": "ISSUE-05-D01",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "confusing | kəˈnfjuzɪŋ",
+    "after": "待全站 IPA 统一批次修复为: kənˈfjuzɪŋ",
+    "note": "主重音置于辅音丛 nfj 之间（kəˈnfjuzɪŋ），标准划分应为 kənˈfjuzɪŋ。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-05-D02",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "unfurl | əˈnfɜːrl",
+    "after": "待全站 IPA 统一批次修复为: ʌnˈfɜːrl",
+    "note": "主重音置于辅音丛 nf 之间（əˈnfɜːrl），标准划分应为 ʌnˈfɜːrl。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-05-D03",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "charismatic | kerɪˈzmætɪk",
+    "after": "待全站 IPA 统一批次修复为: ˌkerɪzˈmætɪk",
+    "note": "主重音置于辅音丛 zm 之间（kerɪˈzmætɪk），标准划分应为 ˌkerɪzˈmætɪk。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-05-D04",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "inhabitants | ɪˈnhæbətənts",
+    "after": "待全站 IPA 统一批次修复为: ɪnˈhæbətənts",
+    "note": "主重音置于辅音丛 nh 之间（ɪˈnhæbətənts），标准划分应为 ɪnˈhæbətənts。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-05-D05",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "designated | ˈdezɪˌgneɪtɪd",
+    "after": "待全站 IPA 统一批次修复为: ˈdezɪgˌneɪtɪd",
+    "note": "次重音置于辅音丛 gn 之间（ˈdezɪˌgneɪtɪd），标准划分应为 ˈdezɪgˌneɪtɪd。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-05-D06",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "outsmart | ˈaʊˌtsmɑrt",
+    "after": "待全站 IPA 统一批次修复为: ˌaʊtˈsmɑrt",
+    "note": "次重音置于辅音丛 tsm 之间（ˈaʊˌtsmɑrt），标准划分应为 ˌaʊtˈsmɑrt。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-05-D07",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "income up | ˈɪˌnkʌm ˈʌp",
+    "after": "待全站 IPA 统一批次修复为: ˈɪnkʌm ˈʌp",
+    "note": "次重音置于辅音丛 nk 之间（ˈɪˌnkʌm ˈʌp），标准划分应为 ˈɪnkʌm ˈʌp。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-05-D08",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "backslash | ˈbæˌkslæʃ",
+    "after": "待全站 IPA 统一批次修复为: ˈbækˌslæʃ",
+    "note": "次重音置于辅音丛 ksl 之间（ˈbæˌkslæʃ），标准划分应为 ˈbækˌslæʃ。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-05-D09",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "hashtag | ˈhæˌʃtæg",
+    "after": "待全站 IPA 统一批次修复为: ˈhæʃˌtæg",
+    "note": "次重音置于辅音丛 ʃt 之间（ˈhæˌʃtæg），标准划分应为 ˈhæʃˌtæg。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-05-D10",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "extortion | eˈkstɔrʃən",
+    "after": "待全站 IPA 统一批次修复为: ɪkˈstɔrʃən",
+    "note": "主重音置于辅音丛 kst 之间（eˈkstɔrʃən），标准划分应为 ɪkˈstɔrʃən。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-05-D11",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "carcinogen | kɑˈrsɪnədʒən",
+    "after": "待全站 IPA 统一批次修复为: kɑrˈsɪnədʒən",
+    "note": "主重音置于辅音丛 rs 之间（kɑˈrsɪnədʒən），且美音重音在第二音节（kɑrˈsɪnədʒən）。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-001",
+    "status": "applied",
+    "files_touched": [
+      "articles/12/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "同一管道还把过期 satellite imagery 附到新案例上。诺拉把这项调查排在原定周五的精美演示 ahead of。",
+    "after": "同一管道还把过期 satellite imagery 附到新案例上。诺拉把这项调查排在 ahead of 原定周五的精美演示之前。",
+    "note": "英文短语 ahead of 末尾的介词 of 悬空于句末无宾语（其宾语被提前），语法不通；调整为“挪到了 ahead of 原定周五的精美演示之前”，使介词宾语紧随短语。"
+  },
+  {
+    "id": "ISSUE-12-002",
+    "status": "applied",
+    "files_touched": [
+      "articles/12/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "安装在充电器 in close proximity to 的传感器给出更干净的读数，",
+    "after": "安装在 in close proximity to 充电器位置的传感器给出更干净的读数，",
+    "note": "英文介词短语 in close proximity to 末尾的 to 悬空无宾语（充电器被前置），破坏语序；调整为介词宾语紧随短语，表达自然规范。"
+  },
+  {
+    "id": "ISSUE-12-003",
+    "status": "applied",
+    "files_touched": [
+      "articles/12/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "测试图像中的人物只有在同意且用途允许时才能被 identifiable。",
+    "after": "测试图像中的人物只有在同意且用途允许时才是 identifiable 的。",
+    "note": "identifiable 为形容词（可识别的），中文“被”字不能直接接英文形容词（“被 identifiable”属于生硬中英夹杂语病）；改为“才是 identifiable 的”。"
+  },
+  {
+    "id": "ISSUE-12-004",
+    "status": "applied",
+    "files_touched": [
+      "articles/12/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "Their <span class=\"vocab\" ... data-term=\"Generative adversarial networks\" ...>Generative adversarial networks</span> also struggled with the heterogeneity of handwriting.",
+    "after": "Their <span class=\"vocab\" ... data-term=\"generative adversarial networks\" ...>generative adversarial networks</span> also struggled with the heterogeneity of handwriting.",
+    "note": "generative adversarial networks 在限定词 Their 之后为普通技术名词短语，句中首字母不应大写；正文与词条同步统一为小写规范。"
+  },
+  {
+    "id": "ISSUE-12-D01",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "forecast | ˈfɔˌrkæst",
+    "after": "待全站 IPA 统一批次修复为: ˈfɔrˌkæst",
+    "note": "次重音置于辅音丛 rk 之间（ˈfɔˌrkæst），标准划分应为 ˈfɔrˌkæst。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D02",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "synthetic | sɪˈnθetɪk",
+    "after": "待全站 IPA 统一批次修复为: sɪnˈθetɪk",
+    "note": "主重音置于辅音丛 nθ 之间（sɪˈnθetɪk），标准划分应为 sɪnˈθetɪk。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D03",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "composite index | kəˈmpɑzət ˈɪndeks",
+    "after": "待全站 IPA 统一批次修复为: kəmˈpɑzət ˈɪndeks",
+    "note": "主重音置于辅音丛 mp 之间（kəˈmpɑzət），标准划分应为 kəmˈpɑzət。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D04",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "gain insights into | ˈgeɪn ˈɪˌnsaɪts ˈɪntu",
+    "after": "待全站 IPA 统一批次修复为: ˈgeɪn ˈɪnˌsaɪts ˈɪntu",
+    "note": "次重音置于辅音丛 ns 之间（ˈɪˌnsaɪts），标准划分应为 ˈɪnˌsaɪts。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D05",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "syntax | ˈsɪˌntæks",
+    "after": "待全站 IPA 统一批次修复为: ˈsɪnˌtæks",
+    "note": "次重音置于辅音丛 nt 之间（ˈsɪˌntæks），标准划分应为 ˈsɪnˌtæks。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D06",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "straightforward | ˈstreɪˈtfɔrwərd",
+    "after": "待全站 IPA 统一批次修复为: ˌstreɪtˈfɔrwərd",
+    "note": "主重音置于辅音丛 tf 之间（ˈstreɪˈtfɔrwərd），标准划分应为 ˌstreɪtˈfɔrwərd。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D07",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "dictate | dɪˈkteɪt",
+    "after": "待全站 IPA 统一批次修复为: ˈdɪkteɪt",
+    "note": "主重音置于辅音丛 kt 之间（dɪˈkteɪt），标准划分应为 ˈdɪkteɪt。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D08",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "imperative | ˌɪˈmperətɪv",
+    "after": "待全站 IPA 统一批次修复为: ɪmˈperətɪv",
+    "note": "主重音置于辅音丛 mp 之间（ˌɪˈmperətɪv），标准划分应为 ɪmˈperətɪv。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D09",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "expose | ɪˈkspoʊz",
+    "after": "待全站 IPA 统一批次修复为: ɪkˈspoʊz",
+    "note": "主重音置于辅音丛 ksp 之间（ɪˈkspoʊz），标准划分应为 ɪkˈspoʊz。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D10",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "enrich | eˈnrɪtʃ",
+    "after": "待全站 IPA 统一批次修复为: ɪnˈrɪtʃ",
+    "note": "主重音置于辅音丛 nr 之间（eˈnrɪtʃ），标准划分应为 ɪnˈrɪtʃ。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D11",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "invoke | ˌɪˈnvoʊk",
+    "after": "待全站 IPA 统一批次修复为: ɪnˈvoʊk",
+    "note": "主重音置于辅音丛 nv 之间（ˌɪˈnvoʊk），标准划分应为 ɪnˈvoʊk。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D12",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "onboard charger | ˈɑˌnbɔrd ˈtʃɑrdʒər",
+    "after": "待全站 IPA 统一批次修复为: ˈɑnˌbɔrd ˈtʃɑrdʒər",
+    "note": "次重音置于辅音丛 nb 之间（ˈɑˌnbɔrd），标准划分应为 ˈɑnˌbɔrd。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D13",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "in close proximity to | ɪn ˈkloʊs prɑˈksɪməti tə",
+    "after": "待全站 IPA 统一批次修复为: ɪn ˈkloʊs prɑkˈsɪməti tə",
+    "note": "主重音置于辅音丛 ks 之间（prɑˈksɪməti），标准划分应为 prɑkˈsɪməti。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D14",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "infrequent | ˌɪˈnfrikwənt",
+    "after": "待全站 IPA 统一批次修复为: ɪnˈfrikwənt",
+    "note": "主重音置于辅音丛 nfr 之间（ˌɪˈnfrikwənt），标准划分应为 ɪnˈfrikwənt。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D15",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "emphatic | eˈmfætɪk",
+    "after": "待全站 IPA 统一批次修复为: emˈfætɪk",
+    "note": "主重音置于辅音丛 mf 之间（eˈmfætɪk），标准划分应为 emˈfætɪk。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D16",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "time-consuming | ˈtaɪm kəˈnsumɪŋ",
+    "after": "待全站 IPA 统一批次修复为: ˈtaɪm kənˈsumɪŋ",
+    "note": "主重音置于辅音丛 ns 之间（kəˈnsumɪŋ），标准划分应为 kənˈsumɪŋ。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D17",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "orthogonal direction | ɔˈrθɔgənəl dərˈekʃən",
+    "after": "待全站 IPA 统一批次修复为: ɔrˈθɑgənəl dərˈekʃən",
+    "note": "主重音置于辅音丛 rθ 之间（ɔˈrθɔgənəl），标准划分应为 ɔrˈθɑgənəl。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D18",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "on an ongoing basis | ˈɑn ən ˈɑˌngoʊɪŋ ˈbeɪsəs",
+    "after": "待全站 IPA 统一批次修复为: ˈɑn ən ˈɑnˌgoʊɪŋ ˈbeɪsəs",
+    "note": "次重音置于辅音丛 ng 之间（ˈɑˌngoʊɪŋ），标准划分应为 ˈɑnˌgoʊɪŋ。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-12-D19",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "timeframe | ˈtaɪˌmfreɪm",
+    "after": "待全站 IPA 统一批次修复为: ˈtaɪmˌfreɪm",
+    "note": "次重音置于辅音丛 mfr 之间（ˈtaɪˌmfreɪm），标准划分应为 ˈtaɪmˌfreɪm。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-001",
+    "status": "applied",
+    "files_touched": [
+      "articles/13/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "As an engineer tried to pull up the record, a <span class=\"vocab\" ... data-term=\"Hot take\" ...>Hot take</span> appeared in the chat:",
+    "after": "As an engineer tried to pull up the record, a <span class=\"vocab\" ... data-term=\"hot take\" ...>hot take</span> appeared in the chat:",
+    "note": "hot take 为普通名词词组，非专有名词，在句中不应首字母大写；词条与正文同步统一为小写 hot take。"
+  },
+  {
+    "id": "ISSUE-13-002",
+    "status": "applied",
+    "files_touched": [
+      "articles/13/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "一名工程师试图<span class=\"vocab\" ... data-term=\"pull up\" ...>pull up</span>记录时，有人抛出<span class=\"vocab\" ... data-term=\"Hot take\" ...>Hot take</span>眼球的仓促评论：“这个周末全部重写。”",
+    "after": "一名工程师试图 <span class=\"vocab\" ... data-term=\"pull up\" ...>pull up</span> 记录时，有人抛出 <span class=\"vocab\" ... data-term=\"hot take\" ...>hot take</span> 这种博眼球的仓促评论：“这个周末全部重写。”",
+    "note": "编织译文插入词条时漏掉了“这种博”或“吸引”，遗留了无动词搭配的残缺碎片“Hot take眼球的仓促评论”，语意不通；予以修正并补齐中英文字符间距。"
+  },
+  {
+    "id": "ISSUE-13-003",
+    "status": "applied",
+    "files_touched": [
+      "articles/13/index.html",
+      "qa/batch-C/content-patches.json"
+    ],
+    "before": "Hot take",
+    "after": "hot take",
+    "note": "content-patches.json 中通过 upsert 将 oldTerm \"Hot take\" 更新为 \"hot take\"，与正文保持完全一致。"
+  },
+  {
+    "id": "ISSUE-13-D01",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "configure | kəˈnfɪgjər",
+    "after": "待全站 IPA 统一批次修复为: kənˈfɪgjər",
+    "note": "主重音置于辅音丛 nf 之间（kəˈnfɪgjər），标准划分应为 kənˈfɪgjər。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D02",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "postpone | poʊˈstpoʊn",
+    "after": "待全站 IPA 统一批次修复为: poʊstˈpoʊn",
+    "note": "主重音置于辅音丛 stp 之间（poʊˈstpoʊn），标准划分应为 poʊstˈpoʊn。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D03",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "fallback | ˈfɔˌlbæk",
+    "after": "待全站 IPA 统一批次修复为: ˈfɔlˌbæk",
+    "note": "次重音置于辅音丛 lb 之间（ˈfɔˌlbæk），标准划分应为 ˈfɔlˌbæk。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D04",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "interpreter | ˌɪˈntɜːrprətər",
+    "after": "待全站 IPA 统一批次修复为: ɪnˈtɜːrprətər",
+    "note": "主重音置于辅音丛 nt 之间（ˌɪˈntɜːrprətər），标准划分应为 ɪnˈtɜːrprətər。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D05",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "configuration | kəˌnfɪgjərˈeɪʃən",
+    "after": "待全站 IPA 统一批次修复为: kənˌfɪgjərˈeɪʃən",
+    "note": "次重音置于辅音丛 nf 之间（kəˌnfɪgjərˈeɪʃən），标准划分应为 kənˌfɪgjərˈeɪʃən。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D06",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "input method | ˈɪˌnpʊt ˈmeθəd",
+    "after": "待全站 IPA 统一批次修复为: ˈɪnˌpʊt ˈmeθəd",
+    "note": "次重音置于辅音丛 np 之间（ˈɪˌnpʊt），标准划分应为 ˈɪnˌpʊt。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D07",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "exclusive | ɪˈksklusɪv",
+    "after": "待全站 IPA 统一批次修复为: ɪkˈsklusɪv",
+    "note": "主重音置于辅音丛 kskl 之间（ɪˈksklusɪv），标准划分应为 ɪkˈsklusɪv。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D08",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "encompass | eˈnkʌmpəs",
+    "after": "待全站 IPA 统一批次修复为: ɪnˈkʌmpəs",
+    "note": "主重音置于辅音丛 nk 之间（eˈnkʌmpəs），标准划分应为 ɪnˈkʌmpəs。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D09",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "compelling | kəˈmpelɪŋ",
+    "after": "待全站 IPA 统一批次修复为: kəmˈpelɪŋ",
+    "note": "主重音置于辅音丛 mp 之间（kəˈmpelɪŋ），标准划分应为 kəmˈpelɪŋ。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D10",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "compel | kəˈmpel",
+    "after": "待全站 IPA 统一批次修复为: kəmˈpel",
+    "note": "主重音置于辅音丛 mp 之间（kəˈmpel），标准划分应为 kəmˈpel。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D11",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "consideration | kəˌnsɪdərˈeɪʃən",
+    "after": "待全站 IPA 统一批次修复为: kənˌsɪdərˈeɪʃən",
+    "note": "次重音置于辅音丛 ns 之间（kəˌnsɪdərˈeɪʃən），标准划分应为 kənˌsɪdərˈeɪʃən。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D12",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "misfortune | mɪˈsfɔrtʃən",
+    "after": "待全站 IPA 统一批次修复为: mɪsˈfɔrtʃən",
+    "note": "主重音置于辅音丛 sf 之间（mɪˈsfɔrtʃən），标准划分应为 mɪsˈfɔrtʃən。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D13",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "augmentation | ˌɑgmeˈnteɪʃən",
+    "after": "待全站 IPA 统一批次修复为: ˌɑgmenˈteɪʃən",
+    "note": "主重音置于辅音丛 nt 之间（ˌɑgmeˈnteɪʃən），标准划分应为 ˌɑgmenˈteɪʃən。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D14",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "framework | ˈfreɪˌmwɜːrk",
+    "after": "待全站 IPA 统一批次修复为: ˈfreɪmˌwɜːrk",
+    "note": "次重音置于辅音丛 mw 之间（ˈfreɪˌmwɜːrk），标准划分应为 ˈfreɪmˌwɜːrk。defer_to_ipa_pass=true。"
+  },
+  {
+    "id": "ISSUE-13-D15",
+    "status": "deferred",
+    "files_touched": [],
+    "before": "access management | ˈæˌkses ˈmænədʒmənt",
+    "after": "待全站 IPA 统一批次修复为: ˈækˌses ˈmænədʒmənt",
+    "note": "次重音置于辅音丛 ks 之间（ˈæˌkses），标准划分应为 ˈækˌses。defer_to_ipa_pass=true。"
+  }
+]
