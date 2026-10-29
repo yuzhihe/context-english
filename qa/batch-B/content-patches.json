@@ -1,0 +1,77 @@
+{
+  "06": {
+    "parts": [
+      {
+        "partIndex": 0,
+        "weaveParagraphs": {
+          "2": "医生严密监控他的 vulnerability 和麻醉苏醒后的 impulsivity，防止他拉扯管线。他无法 wiggle 脚趾，这是神经受损的信号。医生们在 beforehand 查阅病史后，确实是在 literally 为他的生命而战；生命体征很 shaky，波动得 stupefyingly。尽管事故现场条件 atrocious，手术团队仍成功稳定了他，证明了极端压力下的技术。"
+        }
+      },
+      {
+        "partIndex": 1,
+        "weaveParagraphs": {
+          "1": "一位研究人员阅读古老的医学 encyclopedia，觉得某个理论与自己 resonate。她相信团队站在新发现的 frontier，努力 unravel 谜团，使用 progressive 方法 come up with 假设。她必须仔细 interpret 数据，学着凭直觉 intuit 孩子的行为规律。孩子喜欢收集 twigs 和各种 eclectic 小物，坐在一位观察细致、nuanced 的治疗师 alongside，对方还给出实用 tip。"
+        },
+        "terms": [
+          {
+            "op": "upsert",
+            "term": "nuanced",
+            "definition": "细致入微的"
+          }
+        ]
+      },
+      {
+        "partIndex": 2,
+        "terms": [
+          {
+            "op": "upsert",
+            "term": "ampersand",
+            "definition": "与号（& 符号）"
+          },
+          {
+            "op": "upsert",
+            "term": "procrastination",
+            "definition": "拖延"
+          }
+        ]
+      }
+    ]
+  },
+  "07": {
+    "parts": [
+      {
+        "partIndex": 0,
+        "terms": [
+          {
+            "op": "upsert",
+            "term": "trade off",
+            "definition": "权衡取舍"
+          }
+        ]
+      }
+    ]
+  },
+  "08": {
+    "parts": [
+      {
+        "partIndex": 1,
+        "weaveParagraphs": {
+          "1": "讨论首先抓住问题的 kernel：一项令人 irritating 的退款政策，被藏在原合同经过 reformulation 的文字之中。一位教授要求参与者把每句话读出声，因为 tongue 往往能发现眼睛忽略的别扭措辞。这个练习让人 grueling，但一位 prestigious 的消费者权益律师始终留到最后。这让所有人都感到 dismay：她证明所谓的简单 composite 费用其实由三笔独立收费组成。零售商试图用承诺过的 cash rebate 来 dispute 她的计算，可返还优惠写在另一条合同 clause 中。"
+        }
+      }
+    ]
+  },
+  "09": {
+    "parts": [
+      {
+        "partIndex": 0,
+        "paragraphs": {
+          "1": "The fair soon faced a different storm. A rival withdrew a misleading advertisement, and someone in the crowd said, \"I guess the backlash got to them.\" Their revised claim was way better than the first one, but regulators were investigating possible fraudulent misrepresentation. As debate began, banners started to flutter in a blistering wind outside the city Observatory. A child-safety expert then gave a sober session on how platforms must detect attempts to molest minors. The term was handled clinically and without sensationalism. Priya added the approved organizations to a verified vendor list and refused the risky shortcuts proposed by a marketing agency."
+        },
+        "weaveParagraphs": {
+          "1": "展会很快又遇到另一场风波。一家竞争对手撤下了误导性广告，人群中有人说：“I guess the backlash got to them。”修改后的说法 way better than 第一版，但监管机构仍在调查其中是否存在 fraudulent misrepresentation。讨论开始时，城市 Observatory 外的横幅在 blistering 的狂风中 flutter。随后，一位儿童安全专家严肃讲解平台应如何识别对未成年人的 molest 企图。这个词被以专业、克制的方式处理，没有被耸动化。普丽娅把获批机构加入经过核验的 vendor list，并拒绝了营销公司提出的危险 shortcuts。"
+        }
+      }
+    ]
+  }
+}

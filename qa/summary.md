@@ -1,25 +1,25 @@
 # CE Content Accuracy QA — 进度
 
-更新：2026-10-29 15:32 CST（Asia/Shanghai）
+更新：2026-10-29 16:33 CST（Asia/Shanghai）
 
 ## 已完成
 | 范围 | 提交 | 结果 |
 |------|------|------|
-| 文章 10（试点） | 5c31d24 | 38 applied / 6 skipped；含 sentences make it up→make up |
-| 文章 01–03（Batch-A） | 441363d | 38 applied / 39 deferred(IPA)；patches 未合并 |
+| 文章 10（试点） | 5c31d24 | 38 applied / 6 skipped |
+| 文章 01–03（Batch-A） | 441363d | 38 applied / 39 deferred(IPA) |
+| 缺音标 05,07–09,11–18 | a79f6d8 | missing AmE IPA |
+| 缺音标 04,06 | 51df403 | missing AmE IPA |
+| 文章 06–09（Batch-B） | pending commit | 13 applied / 37 deferred |
 
-## 进行中（2 路并行）
-- **Batch-B1**：06–08（agy-ce-qa-batch-B1）
-- **Batch-C**：04、05、12、13（agy-ce-qa-batch-C）
+## 进行中
+- **Batch-C**：04、05、12、13（agy-ce-qa-Cr）正在改 HTML
+- IPA stress 确认 packs 1–4 完成（几乎全 fix）；5–7 进行中
 
 ## 排队
-- B2：09、11
-- D：14–17
-- E：18–23
-- IPA 全站单独一路（scan 已有 qa/ipa/stress-scan.json）
-- sentences/UI；合并 content-patches；回归；PR/preview
+- D：11、14–16
+- E：17–20
+- F：21–23 + sentences/UI
+- 合并 content-patches；回归；PR/preview
 
 ## 约束
-- 仅分支 qa/content-accuracy；不上 master / 生产，待「上线」
-- 并行禁止写 content.json / sentences；用 content-patches.json
-- Gemini 3.8 Flash High 同会话排查→改；每批 3–5 篇
+仅分支 qa/content-accuracy；不上 master/生产；并行禁写 content.json。
