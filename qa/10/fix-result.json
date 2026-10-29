@@ -1,0 +1,449 @@
+[
+  {
+    "id": "F001",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "i made it up",
+    "after": "\"I made it up.\"",
+    "note": ""
+  },
+  {
+    "id": "F002",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "joined from … fellowship",
+    "after": "joined remotely during her … fellowship",
+    "note": ""
+  },
+  {
+    "id": "F005",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "introduced the informal pattern…",
+    "after": "encouraged them to bounce…",
+    "note": ""
+  },
+  {
+    "id": "F006",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "the Jewish people",
+    "after": "Jewish residents",
+    "note": ""
+  },
+  {
+    "id": "F007",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "i made it up（编织）",
+    "after": "I made it up",
+    "note": ""
+  },
+  {
+    "id": "F008",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "根据 informed 资料作证",
+    "after": "作了 informed 的陈述",
+    "note": ""
+  },
+  {
+    "id": "F009",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "态度 impudently",
+    "after": "表现得十分 impudently",
+    "note": ""
+  },
+  {
+    "id": "F010",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "编织 the Jewish people",
+    "after": "Jewish residents 词条",
+    "note": ""
+  },
+  {
+    "id": "F011",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "软件按钮",
+    "after": "软件操作",
+    "note": ""
+  },
+  {
+    "id": "F012",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "term i made it up",
+    "after": "I made it up",
+    "note": ""
+  },
+  {
+    "id": "F013",
+    "status": "skipped",
+    "files_touched": [],
+    "before": "",
+    "after": "",
+    "note": "保持 secured，体例可接受"
+  },
+  {
+    "id": "F014",
+    "status": "skipped",
+    "files_touched": [],
+    "before": "",
+    "after": "",
+    "note": "保持 get addressed"
+  },
+  {
+    "id": "F015",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "犹太民族",
+    "after": "犹太居民",
+    "note": "联动词条"
+  },
+  {
+    "id": "F016",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "Indeed",
+    "after": "indeed",
+    "note": "2 spans"
+  },
+  {
+    "id": "F018",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "urine",
+    "after": "ˈjʊrɪn",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F019",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "informed",
+    "after": "ɪnˈfɔrmd",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F020",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "informed decisions",
+    "after": "ɪnˈfɔrmd dɪˈsɪʒənz",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F021",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "injunction",
+    "after": "ɪnˈdʒʌŋkʃən",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F022",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "Indeed",
+    "after": "ɪnˈdid",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F023",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "ungodly",
+    "after": "ʌnˈɡɑdli",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F024",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "remote control",
+    "after": "rɪˈmoʊt kənˈtroʊl",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F025",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "backslash",
+    "after": "ˈbækˌslæʃ",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F026",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "upcoming",
+    "after": "ˈʌpˌkʌmɪŋ",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F027",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "designate",
+    "after": "ˈdezɪɡˌneɪt",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F028",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "impudently",
+    "after": "ˈɪmpjədəntli",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F029",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "rhombus",
+    "after": "ˈrɑmbəs",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F030",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "BVI",
+    "after": "ˌbi ˌvi ˈaɪ",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F031",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "Out License",
+    "after": "ˈaʊt ˈlaɪsəns",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "F033",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "`make up`",
+    "after": "<code>make up</code>",
+    "note": ""
+  },
+  {
+    "id": "F034",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "三处反引号",
+    "after": "<code>",
+    "note": ""
+  },
+  {
+    "id": "F035",
+    "status": "applied",
+    "files_touched": [
+      "sentences/index.html"
+    ],
+    "before": "make it up",
+    "after": "make up",
+    "note": "选更小改动"
+  },
+  {
+    "id": "F038",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "Jewish people",
+    "after": "Jewish residents",
+    "note": "同 F006"
+  },
+  {
+    "id": "F039",
+    "status": "skipped",
+    "files_touched": [],
+    "before": "",
+    "after": "",
+    "note": "大小写规则已通过 F012/F016 落实；Out License 保持原样"
+  },
+  {
+    "id": "F040",
+    "status": "skipped",
+    "files_touched": [],
+    "before": "",
+    "after": "",
+    "note": "本批不统一屈折形式体例，保持现状"
+  },
+  {
+    "id": "F041",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "不一致",
+    "after": "统一犹太居民",
+    "note": ""
+  },
+  {
+    "id": "F042",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "软件按钮",
+    "after": "软件操作",
+    "note": "同 F011"
+  },
+  {
+    "id": "F043",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "`whore`/`Out License`",
+    "after": "中文引号",
+    "note": ""
+  },
+  {
+    "id": "F044",
+    "status": "skipped",
+    "files_touched": [],
+    "before": "",
+    "after": "",
+    "note": "架构差异，不改 schema"
+  },
+  {
+    "id": "F045",
+    "status": "skipped",
+    "files_touched": [],
+    "before": "",
+    "after": "",
+    "note": "架构差异，不改 schema"
+  },
+  {
+    "id": "U001",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "clean up but…",
+    "after": "While…financially…",
+    "note": ""
+  },
+  {
+    "id": "U002",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "词典式 out-license 定义",
+    "after": "简化叙事",
+    "note": ""
+  },
+  {
+    "id": "O002",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "bounce off",
+    "after": "bounce … off",
+    "note": ""
+  },
+  {
+    "id": "O004",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html"
+    ],
+    "before": "ethnicity",
+    "after": "eθˈnɪsəti",
+    "note": "via pronunciation map"
+  },
+  {
+    "id": "O005",
+    "status": "applied",
+    "files_touched": [
+      "articles/10/index.html",
+      "backend/content.json"
+    ],
+    "before": "used the slur whore as",
+    "after": "treated the slur \"whore\" as",
+    "note": ""
+  }
+]

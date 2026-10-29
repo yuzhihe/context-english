@@ -1,0 +1,2039 @@
+{
+  "terms_with_pron": 3306,
+  "suspicious": 510,
+  "by_article": {
+    "01": 12,
+    "02": 17,
+    "03": 11,
+    "04": 8,
+    "05": 11,
+    "06": 11,
+    "07": 7,
+    "08": 10,
+    "09": 9,
+    "10": 10,
+    "11": 16,
+    "12": 19,
+    "13": 15,
+    "14": 19,
+    "15": 16,
+    "16": 17,
+    "17": 16,
+    "18": 9,
+    "19": 18
+  },
+  "items": [
+    {
+      "article": "01",
+      "term": "executive",
+      "pronunciation": "ɪˈgzekjətɪv",
+      "reasons": [
+        "stress_before_cluster:gz in ɪˈgzekjətɪv"
+      ]
+    },
+    {
+      "article": "01",
+      "term": "secondary education",
+      "pronunciation": "ˈsekəˌnderi ˌedʒəˈkeɪʃən",
+      "reasons": [
+        "stress_before_cluster:nd in ˈsekəˌnderi"
+      ]
+    },
+    {
+      "article": "01",
+      "term": "adventurous",
+      "pronunciation": "æˈdventʃərəs",
+      "reasons": [
+        "stress_before_cluster:dv in æˈdvenʧərəs"
+      ]
+    },
+    {
+      "article": "01",
+      "term": "ongoing",
+      "pronunciation": "ˈɑˌngoʊɪŋ",
+      "reasons": [
+        "stress_before_cluster:ng in ˈɑˌngoʊɪŋ"
+      ]
+    },
+    {
+      "article": "01",
+      "term": "hallmarks",
+      "pronunciation": "ˈhɔˌlmɑrks",
+      "reasons": [
+        "stress_before_cluster:lm in ˈhɔˌlmɑrks"
+      ]
+    },
+    {
+      "article": "01",
+      "term": "Redlining",
+      "pronunciation": "ˈreˌdlaɪnɪŋ",
+      "reasons": [
+        "stress_before_cluster:dl in ˈreˌdlaɪnɪŋ"
+      ]
+    },
+    {
+      "article": "01",
+      "term": "competing",
+      "pronunciation": "kəˈmpitɪŋ",
+      "reasons": [
+        "stress_before_cluster:mp in kəˈmpitɪŋ"
+      ]
+    },
+    {
+      "article": "01",
+      "term": "executives",
+      "pronunciation": "ɪˈgzekjətɪvz",
+      "reasons": [
+        "stress_before_cluster:gz in ɪˈgzekjətɪvz"
+      ]
+    },
+    {
+      "article": "01",
+      "term": "confusing",
+      "pronunciation": "kəˈnfjuzɪŋ",
+      "reasons": [
+        "stress_before_cluster:nfj in kəˈnfjuzɪŋ"
+      ]
+    },
+    {
+      "article": "01",
+      "term": "incoming",
+      "pronunciation": "ˈɪˌnkʌmɪŋ",
+      "reasons": [
+        "stress_before_cluster:nk in ˈɪˌnkʌmɪŋ"
+      ]
+    },
+    {
+      "article": "01",
+      "term": "consultancy",
+      "pronunciation": "kəˈnsʌltənsi",
+      "reasons": [
+        "stress_before_cluster:ns in kəˈnsʌltənsi"
+      ]
+    },
+    {
+      "article": "01",
+      "term": "disburse",
+      "pronunciation": "dɪˈsbɜːrs",
+      "reasons": [
+        "stress_before_cluster:sb in dɪˈsbɜːrs"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "interpret",
+      "pronunciation": "ˌɪˈntɜːrprət",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɪˈntɜːrprət"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "empirically",
+      "pronunciation": "eˈmpɪrɪkəli",
+      "reasons": [
+        "stress_before_cluster:mp in eˈmpɪrɪkəli"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "troubleshooting",
+      "pronunciation": "ˈtrʌbəˌlʃutɪŋ",
+      "reasons": [
+        "stress_before_cluster:lʃ in ˈtrʌbəˌlʃutɪŋ"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "concatenate",
+      "pronunciation": "kəˈnkætəˌneɪt",
+      "reasons": [
+        "stress_before_cluster:nk in kəˈnkætəˌneɪt"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "empirical",
+      "pronunciation": "ˌeˈmpɪrɪkəl",
+      "reasons": [
+        "stress_before_cluster:mp in ˌeˈmpɪrɪkəl"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "intuitive",
+      "pronunciation": "ˌɪˈntuətɪv",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɪˈntuətɪv"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "enclosure",
+      "pronunciation": "eˈnkloʊʒər",
+      "reasons": [
+        "stress_before_cluster:nkl in eˈnkloʊʒər"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "spontaneous",
+      "pronunciation": "spɑˈnteɪniəs",
+      "reasons": [
+        "stress_before_cluster:nt in spɑˈnteɪniəs"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "ingredient",
+      "pronunciation": "ˌɪˈngridiənt",
+      "reasons": [
+        "stress_before_cluster:ngr in ˌɪˈngridiənt"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "successor",
+      "pronunciation": "səˈksesər",
+      "reasons": [
+        "stress_before_cluster:ks in səˈksesər"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "disguise",
+      "pronunciation": "dɪˈsgaɪz",
+      "reasons": [
+        "stress_before_cluster:sg in dɪˈsgaɪz"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "empower",
+      "pronunciation": "ɪˈmpaʊər",
+      "reasons": [
+        "stress_before_cluster:mp in ɪˈmpaʊər"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "advisory",
+      "pronunciation": "æˈdvaɪzəri",
+      "reasons": [
+        "stress_before_cluster:dv in æˈdvaɪzəri"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "admire",
+      "pronunciation": "æˈdmaɪr",
+      "reasons": [
+        "stress_before_cluster:dm in æˈdmaɪr"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "executive",
+      "pronunciation": "ɪˈgzekjətɪv",
+      "reasons": [
+        "stress_before_cluster:gz in ɪˈgzekjətɪv"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "alumni",
+      "pronunciation": "əˈlʌˌmnaɪ",
+      "reasons": [
+        "stress_before_cluster:mn in əˈlʌˌmnaɪ"
+      ]
+    },
+    {
+      "article": "02",
+      "term": "nickname",
+      "pronunciation": "ˈnɪˌkneɪm",
+      "reasons": [
+        "stress_before_cluster:kn in ˈnɪˌkneɪm"
+      ]
+    },
+    {
+      "article": "03",
+      "term": "citizenship",
+      "pronunciation": "ˈsɪtɪzəˌnʃɪp",
+      "reasons": [
+        "stress_before_cluster:nʃ in ˈsɪtɪzəˌnʃɪp"
+      ]
+    },
+    {
+      "article": "03",
+      "term": "race and ethnicity",
+      "pronunciation": "ˈreɪs ən eˈθnɪsɪti",
+      "reasons": [
+        "stress_before_cluster:θn in eˈθnɪsɪti"
+      ]
+    },
+    {
+      "article": "03",
+      "term": "Extremists",
+      "pronunciation": "eˈkstriməsts",
+      "reasons": [
+        "stress_before_cluster:kstr in eˈkstriməsts"
+      ]
+    },
+    {
+      "article": "03",
+      "term": "exemption",
+      "pronunciation": "ɪˈgzempʃən",
+      "reasons": [
+        "stress_before_cluster:gz in ɪˈgzempʃən"
+      ]
+    },
+    {
+      "article": "03",
+      "term": "invariably",
+      "pronunciation": "ˌɪˈnveriəbli",
+      "reasons": [
+        "stress_before_cluster:nv in ˌɪˈnveriəbli"
+      ]
+    },
+    {
+      "article": "03",
+      "term": "inspector",
+      "pronunciation": "ˌɪˈnspektər",
+      "reasons": [
+        "stress_before_cluster:nsp in ˌɪˈnspektər"
+      ]
+    },
+    {
+      "article": "03",
+      "term": "embargo",
+      "pronunciation": "eˈmbɑrgoʊ",
+      "reasons": [
+        "stress_before_cluster:mb in eˈmbɑrgoʊ"
+      ]
+    },
+    {
+      "article": "03",
+      "term": "advisory service",
+      "pronunciation": "æˈdvaɪzəri ˈsɜːrvəs",
+      "reasons": [
+        "stress_before_cluster:dv in æˈdvaɪzəri"
+      ]
+    },
+    {
+      "article": "03",
+      "term": "workshops",
+      "pronunciation": "ˈwɜːrˌkʃɑps",
+      "reasons": [
+        "stress_before_cluster:kʃ in ˈwɜːrˌkʃɑps"
+      ]
+    },
+    {
+      "article": "03",
+      "term": "intuitive sense",
+      "pronunciation": "ˌɪˈntuətɪv ˈsens",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɪˈntuətɪv"
+      ]
+    },
+    {
+      "article": "03",
+      "term": "merchandise",
+      "pronunciation": "ˈmɜːrtʃəˌndaɪz",
+      "reasons": [
+        "stress_before_cluster:nd in ˈmɜːrʧəˌndaɪz"
+      ]
+    },
+    {
+      "article": "04",
+      "term": "banknote",
+      "pronunciation": "ˈbæˌŋknoʊt",
+      "reasons": [
+        "stress_before_cluster:ŋkn in ˈbæˌŋknoʊt"
+      ]
+    },
+    {
+      "article": "04",
+      "term": "workshop",
+      "pronunciation": "ˈwɜːrˌkʃɑp",
+      "reasons": [
+        "stress_before_cluster:kʃ in ˈwɜːrˌkʃɑp"
+      ]
+    },
+    {
+      "article": "04",
+      "term": "tempo",
+      "pronunciation": "ˈteˌmpoʊ",
+      "reasons": [
+        "stress_before_cluster:mp in ˈteˌmpoʊ"
+      ]
+    },
+    {
+      "article": "04",
+      "term": "simplistic",
+      "pronunciation": "sɪˈmplɪstɪk",
+      "reasons": [
+        "stress_before_cluster:mpl in sɪˈmplɪstɪk"
+      ]
+    },
+    {
+      "article": "04",
+      "term": "misconception",
+      "pronunciation": "mɪskəˈnsepʃən",
+      "reasons": [
+        "stress_before_cluster:ns in mɪskəˈnsepʃən"
+      ]
+    },
+    {
+      "article": "04",
+      "term": "checkmate",
+      "pronunciation": "ˈtʃeˌkmeɪt",
+      "reasons": [
+        "stress_before_cluster:km in ˈʧeˌkmeɪt"
+      ]
+    },
+    {
+      "article": "04",
+      "term": "embankment",
+      "pronunciation": "eˈmbæŋkmənt",
+      "reasons": [
+        "stress_before_cluster:mb in eˈmbæŋkmənt"
+      ]
+    },
+    {
+      "article": "04",
+      "term": "departmental",
+      "pronunciation": "dɪˌpɑˈrtmenəl",
+      "reasons": [
+        "stress_before_cluster:rtm in dɪˌpɑˈrtmenəl"
+      ]
+    },
+    {
+      "article": "05",
+      "term": "confusing",
+      "pronunciation": "kəˈnfjuzɪŋ",
+      "reasons": [
+        "stress_before_cluster:nfj in kəˈnfjuzɪŋ"
+      ]
+    },
+    {
+      "article": "05",
+      "term": "unfurl",
+      "pronunciation": "əˈnfɜːrl",
+      "reasons": [
+        "stress_before_cluster:nf in əˈnfɜːrl"
+      ]
+    },
+    {
+      "article": "05",
+      "term": "charismatic",
+      "pronunciation": "kerɪˈzmætɪk",
+      "reasons": [
+        "stress_before_cluster:zm in kerɪˈzmætɪk"
+      ]
+    },
+    {
+      "article": "05",
+      "term": "inhabitants",
+      "pronunciation": "ɪˈnhæbətənts",
+      "reasons": [
+        "stress_before_cluster:nh in ɪˈnhæbətənts"
+      ]
+    },
+    {
+      "article": "05",
+      "term": "designated",
+      "pronunciation": "ˈdezɪˌgneɪtɪd",
+      "reasons": [
+        "stress_before_cluster:gn in ˈdezɪˌgneɪtɪd"
+      ]
+    },
+    {
+      "article": "05",
+      "term": "outsmart",
+      "pronunciation": "ˈaʊˌtsmɑrt",
+      "reasons": [
+        "stress_before_cluster:tsm in ˈaʊˌtsmɑrt"
+      ]
+    },
+    {
+      "article": "05",
+      "term": "income up",
+      "pronunciation": "ˈɪˌnkʌm ˈʌp",
+      "reasons": [
+        "stress_before_cluster:nk in ˈɪˌnkʌm"
+      ]
+    },
+    {
+      "article": "05",
+      "term": "backslash",
+      "pronunciation": "ˈbæˌkslæʃ",
+      "reasons": [
+        "stress_before_cluster:ksl in ˈbæˌkslæʃ"
+      ]
+    },
+    {
+      "article": "05",
+      "term": "hashtag",
+      "pronunciation": "ˈhæˌʃtæg",
+      "reasons": [
+        "stress_before_cluster:ʃt in ˈhæˌʃtæg"
+      ]
+    },
+    {
+      "article": "05",
+      "term": "extortion",
+      "pronunciation": "eˈkstɔrʃən",
+      "reasons": [
+        "stress_before_cluster:kst in eˈkstɔrʃən"
+      ]
+    },
+    {
+      "article": "05",
+      "term": "carcinogen",
+      "pronunciation": "kɑˈrsɪnədʒən",
+      "reasons": [
+        "stress_before_cluster:rs in kɑˈrsɪnəʤən"
+      ]
+    },
+    {
+      "article": "06",
+      "term": "intensity",
+      "pronunciation": "ɪˈntensəti",
+      "reasons": [
+        "stress_before_cluster:nt in ɪˈntensəti"
+      ]
+    },
+    {
+      "article": "06",
+      "term": "beforehand",
+      "pronunciation": "bɪˈfɔˌrhænd",
+      "reasons": [
+        "stress_before_cluster:rh in bɪˈfɔˌrhænd"
+      ]
+    },
+    {
+      "article": "06",
+      "term": "encyclopedia",
+      "pronunciation": "ɪˌnsaɪkləˈpidiə",
+      "reasons": [
+        "stress_before_cluster:ns in ɪˌnsaɪkləˈpidiə"
+      ]
+    },
+    {
+      "article": "06",
+      "term": "frontier",
+      "pronunciation": "frəˈntɪr",
+      "reasons": [
+        "stress_before_cluster:nt in frəˈntɪr"
+      ]
+    },
+    {
+      "article": "06",
+      "term": "unravel",
+      "pronunciation": "əˈnrævəl",
+      "reasons": [
+        "stress_before_cluster:nr in əˈnrævəl"
+      ]
+    },
+    {
+      "article": "06",
+      "term": "interpret",
+      "pronunciation": "ˌɪˈntɜːrprət",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɪˈntɜːrprət"
+      ]
+    },
+    {
+      "article": "06",
+      "term": "intuit",
+      "pronunciation": "ˌɪˈntuət",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɪˈntuət"
+      ]
+    },
+    {
+      "article": "06",
+      "term": "alongside",
+      "pronunciation": "əˈlɔˈŋsaɪd",
+      "reasons": [
+        "stress_before_cluster:ŋs in əˈlɔˈŋsaɪd"
+      ]
+    },
+    {
+      "article": "06",
+      "term": "consistently",
+      "pronunciation": "kəˈnsɪstəntli",
+      "reasons": [
+        "stress_before_cluster:ns in kəˈnsɪstəntli"
+      ]
+    },
+    {
+      "article": "06",
+      "term": "transcript",
+      "pronunciation": "ˈtræˌnskrɪpt",
+      "reasons": [
+        "stress_before_cluster:nskr in ˈtræˌnskrɪpt"
+      ]
+    },
+    {
+      "article": "06",
+      "term": "incentive",
+      "pronunciation": "ˌɪˈnsentɪv",
+      "reasons": [
+        "stress_before_cluster:ns in ˌɪˈnsentɪv"
+      ]
+    },
+    {
+      "article": "07",
+      "term": "quarantine",
+      "pronunciation": "ˈkwɔrəˌntin",
+      "reasons": [
+        "stress_before_cluster:nt in ˈkwɔrəˌntin"
+      ]
+    },
+    {
+      "article": "07",
+      "term": "compatible",
+      "pronunciation": "kəˈmpætəbəl",
+      "reasons": [
+        "stress_before_cluster:mp in kəˈmpætəbəl"
+      ]
+    },
+    {
+      "article": "07",
+      "term": "longevity",
+      "pronunciation": "lɔˈndʒevəti",
+      "reasons": [
+        "stress_before_cluster:nʤ in lɔˈnʤevəti"
+      ]
+    },
+    {
+      "article": "07",
+      "term": "conspiracy",
+      "pronunciation": "kəˈnspɪrəsi",
+      "reasons": [
+        "stress_before_cluster:nsp in kəˈnspɪrəsi"
+      ]
+    },
+    {
+      "article": "07",
+      "term": "withdrawal",
+      "pronunciation": "wɪˈðdrɔəl",
+      "reasons": [
+        "stress_before_cluster:ðdr in wɪˈðdrɔəl"
+      ]
+    },
+    {
+      "article": "07",
+      "term": "sarcasm",
+      "pronunciation": "ˈsɑˌrkæzəm",
+      "reasons": [
+        "stress_before_cluster:rk in ˈsɑˌrkæzəm"
+      ]
+    },
+    {
+      "article": "07",
+      "term": "upset",
+      "pronunciation": "əˈpset",
+      "reasons": [
+        "stress_before_cluster:ps in əˈpset"
+      ]
+    },
+    {
+      "article": "08",
+      "term": "steadfast",
+      "pronunciation": "ˈsteˌdfæst",
+      "reasons": [
+        "stress_before_cluster:df in ˈsteˌdfæst"
+      ]
+    },
+    {
+      "article": "08",
+      "term": "shortcut",
+      "pronunciation": "ˈʃɔˌrtkʌt",
+      "reasons": [
+        "stress_before_cluster:rtk in ˈʃɔˌrtkʌt"
+      ]
+    },
+    {
+      "article": "08",
+      "term": "pawnshop",
+      "pronunciation": "ˈpɔˌnʃɑp",
+      "reasons": [
+        "stress_before_cluster:nʃ in ˈpɔˌnʃɑp"
+      ]
+    },
+    {
+      "article": "08",
+      "term": "godsend",
+      "pronunciation": "ˈgɑˌdsend",
+      "reasons": [
+        "stress_before_cluster:ds in ˈgɑˌdsend"
+      ]
+    },
+    {
+      "article": "08",
+      "term": "milestone",
+      "pronunciation": "ˈmaɪˌlstoʊn",
+      "reasons": [
+        "stress_before_cluster:lst in ˈmaɪˌlstoʊn"
+      ]
+    },
+    {
+      "article": "08",
+      "term": "concession",
+      "pronunciation": "kəˈnseʃən",
+      "reasons": [
+        "stress_before_cluster:ns in kəˈnseʃən"
+      ]
+    },
+    {
+      "article": "08",
+      "term": "confession",
+      "pronunciation": "kəˈnfeʃən",
+      "reasons": [
+        "stress_before_cluster:nf in kəˈnfeʃən"
+      ]
+    },
+    {
+      "article": "08",
+      "term": "backpack",
+      "pronunciation": "ˈbæˌkpæk",
+      "reasons": [
+        "stress_before_cluster:kp in ˈbæˌkpæk"
+      ]
+    },
+    {
+      "article": "08",
+      "term": "composite",
+      "pronunciation": "kəˈmpɑzət",
+      "reasons": [
+        "stress_before_cluster:mp in kəˈmpɑzət"
+      ]
+    },
+    {
+      "article": "08",
+      "term": "clickbait title",
+      "pronunciation": "ˈklɪˌkbeɪt ˈtaɪtəl",
+      "reasons": [
+        "stress_before_cluster:kb in ˈklɪˌkbeɪt"
+      ]
+    },
+    {
+      "article": "09",
+      "term": "workbench",
+      "pronunciation": "ˈwɜːrˌkbentʃ",
+      "reasons": [
+        "stress_before_cluster:kb in ˈwɜːrˌkbenʧ"
+      ]
+    },
+    {
+      "article": "09",
+      "term": "benchmark",
+      "pronunciation": "ˈbeˌntʃmɑrk",
+      "reasons": [
+        "stress_before_cluster:nʧm in ˈbeˌnʧmɑrk"
+      ]
+    },
+    {
+      "article": "09",
+      "term": "spreadsheet",
+      "pronunciation": "ˈspreˌdʃit",
+      "reasons": [
+        "stress_before_cluster:dʃ in ˈspreˌdʃit"
+      ]
+    },
+    {
+      "article": "09",
+      "term": "unfavorable",
+      "pronunciation": "ˌʌˈnfeɪvərəbəl",
+      "reasons": [
+        "stress_before_cluster:nf in ˌʌˈnfeɪvərəbəl"
+      ]
+    },
+    {
+      "article": "09",
+      "term": "fraudulent misrepresentation",
+      "pronunciation": "ˈfrɔdʒələnt mɪˌsreprɪzeˈnteɪʃən",
+      "reasons": [
+        "stress_before_cluster:sr in mɪˌsreprɪzeˈnteɪʃən",
+        "stress_before_cluster:nt in mɪˌsreprɪzeˈnteɪʃən"
+      ]
+    },
+    {
+      "article": "09",
+      "term": "Observatory",
+      "pronunciation": "əˈbzɜːrvəˌtɔri",
+      "reasons": [
+        "stress_before_cluster:bz in əˈbzɜːrvəˌtɔri"
+      ]
+    },
+    {
+      "article": "09",
+      "term": "shortcuts",
+      "pronunciation": "ˈʃɔˌrtkʌts",
+      "reasons": [
+        "stress_before_cluster:rtk in ˈʃɔˌrtkʌts"
+      ]
+    },
+    {
+      "article": "09",
+      "term": "encrypt",
+      "pronunciation": "eˈnkrɪpt",
+      "reasons": [
+        "stress_before_cluster:nkr in eˈnkrɪpt"
+      ]
+    },
+    {
+      "article": "09",
+      "term": "screenplay",
+      "pronunciation": "ˈskriˌnpleɪ",
+      "reasons": [
+        "stress_before_cluster:npl in ˈskriˌnpleɪ"
+      ]
+    },
+    {
+      "article": "10",
+      "term": "backslash",
+      "pronunciation": "ˈbæˌkslæʃ",
+      "reasons": [
+        "stress_before_cluster:ksl in ˈbæˌkslæʃ"
+      ]
+    },
+    {
+      "article": "10",
+      "term": "remote control",
+      "pronunciation": "rɪˈmoʊt kəˈntroʊl",
+      "reasons": [
+        "stress_before_cluster:ntr in kəˈntroʊl"
+      ]
+    },
+    {
+      "article": "10",
+      "term": "informed",
+      "pronunciation": "ˌɪˈnfɔrmd",
+      "reasons": [
+        "stress_before_cluster:nf in ˌɪˈnfɔrmd"
+      ]
+    },
+    {
+      "article": "10",
+      "term": "upcoming",
+      "pronunciation": "ˈʌˌpkʌmɪŋ",
+      "reasons": [
+        "stress_before_cluster:pk in ˈʌˌpkʌmɪŋ"
+      ]
+    },
+    {
+      "article": "10",
+      "term": "informed decisions",
+      "pronunciation": "ˌɪˈnfɔrmd dɪˈsɪʒənz",
+      "reasons": [
+        "stress_before_cluster:nf in ˌɪˈnfɔrmd"
+      ]
+    },
+    {
+      "article": "10",
+      "term": "ethnicity",
+      "pronunciation": "eˈθnɪsɪti",
+      "reasons": [
+        "stress_before_cluster:θn in eˈθnɪsɪti"
+      ]
+    },
+    {
+      "article": "10",
+      "term": "injunction",
+      "pronunciation": "ˌɪˈndʒʌŋkʃən",
+      "reasons": [
+        "stress_before_cluster:nʤ in ˌɪˈnʤʌŋkʃən"
+      ]
+    },
+    {
+      "article": "10",
+      "term": "ungodly",
+      "pronunciation": "əˈngɔdli",
+      "reasons": [
+        "stress_before_cluster:ng in əˈngɔdli"
+      ]
+    },
+    {
+      "article": "10",
+      "term": "designate",
+      "pronunciation": "ˈdezəˌgneɪt",
+      "reasons": [
+        "stress_before_cluster:gn in ˈdezəˌgneɪt"
+      ]
+    },
+    {
+      "article": "10",
+      "term": "Indeed",
+      "pronunciation": "ˌɪˈndid",
+      "reasons": [
+        "stress_before_cluster:nd in ˌɪˈndid"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "updated data",
+      "pronunciation": "əˈpdeɪtɪd ˈdeɪtə",
+      "reasons": [
+        "stress_before_cluster:pd in əˈpdeɪtɪd"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "integrity",
+      "pronunciation": "ˌɪˈntegrəti",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɪˈntegrəti"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "Data Subset",
+      "pronunciation": "ˈdeɪtə ˈsʌˌbset",
+      "reasons": [
+        "stress_before_cluster:bs in ˈsʌˌbset"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "unpack",
+      "pronunciation": "əˈnpæk",
+      "reasons": [
+        "stress_before_cluster:np in əˈnpæk"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "Transaction Amount",
+      "pronunciation": "træˈnzækʃən əˈmaʊnt",
+      "reasons": [
+        "stress_before_cluster:nz in træˈnzækʃən"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "schema-agnostic",
+      "pronunciation": "ˈskimə æˈgnɑstɪk",
+      "reasons": [
+        "stress_before_cluster:gn in æˈgnɑstɪk"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "Data Mindset",
+      "pronunciation": "ˈdeɪtə ˈmaɪˌndset",
+      "reasons": [
+        "stress_before_cluster:nds in ˈmaɪˌndset"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "subset",
+      "pronunciation": "ˈsʌˌbset",
+      "reasons": [
+        "stress_before_cluster:bs in ˈsʌˌbset"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "endorse",
+      "pronunciation": "eˈndɔrs",
+      "reasons": [
+        "stress_before_cluster:nd in eˈndɔrs"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "conventional",
+      "pronunciation": "kəˈnvenʃənəl",
+      "reasons": [
+        "stress_before_cluster:nv in kəˈnvenʃənəl"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "consolidate",
+      "pronunciation": "kəˈnsɑlɪˌdeɪt",
+      "reasons": [
+        "stress_before_cluster:ns in kəˈnsɑlɪˌdeɪt"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "augment",
+      "pronunciation": "ɔˈgment",
+      "reasons": [
+        "stress_before_cluster:gm in ɔˈgment"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "streamline",
+      "pronunciation": "ˈstriˌmlaɪn",
+      "reasons": [
+        "stress_before_cluster:ml in ˈstriˌmlaɪn"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "encircle",
+      "pronunciation": "eˈnsɜːrkəl",
+      "reasons": [
+        "stress_before_cluster:ns in eˈnsɜːrkəl"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "congestion",
+      "pronunciation": "kəˈndʒestʃən",
+      "reasons": [
+        "stress_before_cluster:nʤ in kəˈnʤesʧən"
+      ]
+    },
+    {
+      "article": "11",
+      "term": "ratepayer",
+      "pronunciation": "ˈreɪˌtpeɪər",
+      "reasons": [
+        "stress_before_cluster:tp in ˈreɪˌtpeɪər"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "forecast",
+      "pronunciation": "ˈfɔˌrkæst",
+      "reasons": [
+        "stress_before_cluster:rk in ˈfɔˌrkæst"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "synthetic",
+      "pronunciation": "sɪˈnθetɪk",
+      "reasons": [
+        "stress_before_cluster:nθ in sɪˈnθetɪk"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "composite index",
+      "pronunciation": "kəˈmpɑzət ˈɪndeks",
+      "reasons": [
+        "stress_before_cluster:mp in kəˈmpɑzət"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "gain insights into",
+      "pronunciation": "ˈgeɪn ˈɪˌnsaɪts ˈɪntu",
+      "reasons": [
+        "stress_before_cluster:ns in ˈɪˌnsaɪts"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "syntax",
+      "pronunciation": "ˈsɪˌntæks",
+      "reasons": [
+        "stress_before_cluster:nt in ˈsɪˌntæks"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "straightforward",
+      "pronunciation": "ˈstreɪˈtfɔrwərd",
+      "reasons": [
+        "stress_before_cluster:tf in ˈstreɪˈtfɔrwərd"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "dictate",
+      "pronunciation": "dɪˈkteɪt",
+      "reasons": [
+        "stress_before_cluster:kt in dɪˈkteɪt"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "imperative",
+      "pronunciation": "ˌɪˈmperətɪv",
+      "reasons": [
+        "stress_before_cluster:mp in ˌɪˈmperətɪv"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "expose",
+      "pronunciation": "ɪˈkspoʊz",
+      "reasons": [
+        "stress_before_cluster:ksp in ɪˈkspoʊz"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "enrich",
+      "pronunciation": "eˈnrɪtʃ",
+      "reasons": [
+        "stress_before_cluster:nr in eˈnrɪʧ"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "invoke",
+      "pronunciation": "ˌɪˈnvoʊk",
+      "reasons": [
+        "stress_before_cluster:nv in ˌɪˈnvoʊk"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "onboard charger",
+      "pronunciation": "ˈɑˌnbɔrd ˈtʃɑrdʒər",
+      "reasons": [
+        "stress_before_cluster:nb in ˈɑˌnbɔrd"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "in close proximity to",
+      "pronunciation": "ɪn ˈkloʊs prɑˈksɪməti tə",
+      "reasons": [
+        "stress_before_cluster:ks in prɑˈksɪməti"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "infrequent",
+      "pronunciation": "ˌɪˈnfrikwənt",
+      "reasons": [
+        "stress_before_cluster:nfr in ˌɪˈnfrikwənt"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "emphatic",
+      "pronunciation": "eˈmfætɪk",
+      "reasons": [
+        "stress_before_cluster:mf in eˈmfætɪk"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "time-consuming",
+      "pronunciation": "ˈtaɪm kəˈnsumɪŋ",
+      "reasons": [
+        "stress_before_cluster:ns in kəˈnsumɪŋ"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "orthogonal direction",
+      "pronunciation": "ɔˈrθɔgənəl dərˈekʃən",
+      "reasons": [
+        "stress_before_cluster:rθ in ɔˈrθɔgənəl"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "on an ongoing basis",
+      "pronunciation": "ˈɑn ən ˈɑˌngoʊɪŋ ˈbeɪsəs",
+      "reasons": [
+        "stress_before_cluster:ng in ˈɑˌngoʊɪŋ"
+      ]
+    },
+    {
+      "article": "12",
+      "term": "timeframe",
+      "pronunciation": "ˈtaɪˌmfreɪm",
+      "reasons": [
+        "stress_before_cluster:mfr in ˈtaɪˌmfreɪm"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "configure",
+      "pronunciation": "kəˈnfɪgjər",
+      "reasons": [
+        "stress_before_cluster:nf in kəˈnfɪgjər"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "postpone",
+      "pronunciation": "poʊˈstpoʊn",
+      "reasons": [
+        "stress_before_cluster:stp in poʊˈstpoʊn"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "fallback",
+      "pronunciation": "ˈfɔˌlbæk",
+      "reasons": [
+        "stress_before_cluster:lb in ˈfɔˌlbæk"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "interpreter",
+      "pronunciation": "ˌɪˈntɜːrprətər",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɪˈntɜːrprətər"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "configuration",
+      "pronunciation": "kəˌnfɪgjərˈeɪʃən",
+      "reasons": [
+        "stress_before_cluster:nf in kəˌnfɪgjərˈeɪʃən"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "input method",
+      "pronunciation": "ˈɪˌnpʊt ˈmeθəd",
+      "reasons": [
+        "stress_before_cluster:np in ˈɪˌnpʊt"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "exclusive",
+      "pronunciation": "ɪˈksklusɪv",
+      "reasons": [
+        "stress_before_cluster:kskl in ɪˈksklusɪv"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "encompass",
+      "pronunciation": "eˈnkʌmpəs",
+      "reasons": [
+        "stress_before_cluster:nk in eˈnkʌmpəs"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "compelling",
+      "pronunciation": "kəˈmpelɪŋ",
+      "reasons": [
+        "stress_before_cluster:mp in kəˈmpelɪŋ"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "compel",
+      "pronunciation": "kəˈmpel",
+      "reasons": [
+        "stress_before_cluster:mp in kəˈmpel"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "consideration",
+      "pronunciation": "kəˌnsɪdərˈeɪʃən",
+      "reasons": [
+        "stress_before_cluster:ns in kəˌnsɪdərˈeɪʃən"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "misfortune",
+      "pronunciation": "mɪˈsfɔrtʃən",
+      "reasons": [
+        "stress_before_cluster:sf in mɪˈsfɔrʧən"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "augmentation",
+      "pronunciation": "ˌɑgmeˈnteɪʃən",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɑgmeˈnteɪʃən"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "framework",
+      "pronunciation": "ˈfreɪˌmwɜːrk",
+      "reasons": [
+        "stress_before_cluster:mw in ˈfreɪˌmwɜːrk"
+      ]
+    },
+    {
+      "article": "13",
+      "term": "access management",
+      "pronunciation": "ˈæˌkses ˈmænədʒmənt",
+      "reasons": [
+        "stress_before_cluster:ks in ˈæˌkses"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "incentives",
+      "pronunciation": "ˌɪˈnsentɪvz",
+      "reasons": [
+        "stress_before_cluster:ns in ˌɪˈnsentɪvz"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "market orientation",
+      "pronunciation": "ˈmɑrkət ˌɔrieˈnteɪʃən",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɔrieˈnteɪʃən"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "portfolio",
+      "pronunciation": "pɔˈrtfoʊliˌoʊ",
+      "reasons": [
+        "stress_before_cluster:rtf in pɔˈrtfoʊliˌoʊ"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "targeted marketing campaign",
+      "pronunciation": "ˈtɑrgətɪd ˈmɑrkətɪŋ kæˈmpeɪn",
+      "reasons": [
+        "stress_before_cluster:mp in kæˈmpeɪn"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "productivity",
+      "pronunciation": "ˌproʊdəˈktɪvəti",
+      "reasons": [
+        "stress_before_cluster:kt in ˌproʊdəˈktɪvəti"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "subsidiary",
+      "pronunciation": "səˈbsɪdiˌeri",
+      "reasons": [
+        "stress_before_cluster:bs in səˈbsɪdiˌeri"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "orientation",
+      "pronunciation": "ˌɔrieˈnteɪʃən",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɔrieˈnteɪʃən"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "stakeholder",
+      "pronunciation": "ˈsteɪˌkhoʊldər",
+      "reasons": [
+        "stress_before_cluster:kh in ˈsteɪˌkhoʊldər"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "commodity hardware",
+      "pronunciation": "kəˈmɑdəti ˈhɑˌrdwer",
+      "reasons": [
+        "stress_before_cluster:rdw in ˈhɑˌrdwer"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "Capstone Project",
+      "pronunciation": "ˈkæˌpstoʊn ˈprɑdʒekt",
+      "reasons": [
+        "stress_before_cluster:pst in ˈkæˌpstoʊn"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "transmit",
+      "pronunciation": "træˈnzmɪt",
+      "reasons": [
+        "stress_before_cluster:nzm in træˈnzmɪt"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "composed",
+      "pronunciation": "kəˈmpoʊzd",
+      "reasons": [
+        "stress_before_cluster:mp in kəˈmpoʊzd"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "adhere",
+      "pronunciation": "əˈdhɪr",
+      "reasons": [
+        "stress_before_cluster:dh in əˈdhɪr"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "consistent",
+      "pronunciation": "kəˈnsɪstənt",
+      "reasons": [
+        "stress_before_cluster:ns in kəˈnsɪstənt"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "to get acquainted with somebody",
+      "pronunciation": "tə ˈget əˈkweɪntɪd ˈwɪð ˈsʌˌmbɑdi",
+      "reasons": [
+        "stress_before_cluster:mb in ˈsʌˌmbɑdi"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "foreground",
+      "pronunciation": "ˈfɔˌrgraʊnd",
+      "reasons": [
+        "stress_before_cluster:rgr in ˈfɔˌrgraʊnd"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "exclusively",
+      "pronunciation": "ɪˈksklusɪvli",
+      "reasons": [
+        "stress_before_cluster:kskl in ɪˈksklusɪvli"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "interpret",
+      "pronunciation": "ˌɪˈntɜːrprət",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɪˈntɜːrprət"
+      ]
+    },
+    {
+      "article": "14",
+      "term": "as compared to",
+      "pronunciation": "əz kəˈmperd tə",
+      "reasons": [
+        "stress_before_cluster:mp in kəˈmperd"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "articulate",
+      "pronunciation": "ɑˈrtɪkjəˌleɪt",
+      "reasons": [
+        "stress_before_cluster:rt in ɑˈrtɪkjəˌleɪt"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "headline",
+      "pronunciation": "ˈheˌdlaɪn",
+      "reasons": [
+        "stress_before_cluster:dl in ˈheˌdlaɪn"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "aesthetic",
+      "pronunciation": "eˈsθetɪk",
+      "reasons": [
+        "stress_before_cluster:sθ in eˈsθetɪk"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "thumbnail",
+      "pronunciation": "ˈθʌˌmneɪl",
+      "reasons": [
+        "stress_before_cluster:mn in ˈθʌˌmneɪl"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "footnote",
+      "pronunciation": "ˈfʊˌtnoʊt",
+      "reasons": [
+        "stress_before_cluster:tn in ˈfʊˌtnoʊt"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "spotlight",
+      "pronunciation": "ˈspɑˌtlaɪt",
+      "reasons": [
+        "stress_before_cluster:tl in ˈspɑˌtlaɪt"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "incorporate",
+      "pronunciation": "ˌɪˈnkɔrpərˌeɪt",
+      "reasons": [
+        "stress_before_cluster:nk in ˌɪˈnkɔrpərˌeɪt"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "comprise",
+      "pronunciation": "kəˈmpraɪz",
+      "reasons": [
+        "stress_before_cluster:mpr in kəˈmpraɪz"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "concentrate",
+      "pronunciation": "ˈkɑnsəˌntreɪt",
+      "reasons": [
+        "stress_before_cluster:ntr in ˈkɑnsəˌntreɪt"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "reconcile",
+      "pronunciation": "ˈrekəˌnsaɪl",
+      "reasons": [
+        "stress_before_cluster:ns in ˈrekəˌnsaɪl"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "instruction",
+      "pronunciation": "ˌɪˈnstrʌkʃən",
+      "reasons": [
+        "stress_before_cluster:nstr in ˌɪˈnstrʌkʃən"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "outline",
+      "pronunciation": "ˈaʊˌtlaɪn",
+      "reasons": [
+        "stress_before_cluster:tl in ˈaʊˌtlaɪn"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "facsimile",
+      "pronunciation": "fæˈksɪməli",
+      "reasons": [
+        "stress_before_cluster:ks in fæˈksɪməli"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "aesthetics",
+      "pronunciation": "eˈsθetɪks",
+      "reasons": [
+        "stress_before_cluster:sθ in eˈsθetɪks"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "proximity",
+      "pronunciation": "prɑˈksɪməti",
+      "reasons": [
+        "stress_before_cluster:ks in prɑˈksɪməti"
+      ]
+    },
+    {
+      "article": "15",
+      "term": "simplicity",
+      "pronunciation": "sɪˈmplɪsəti",
+      "reasons": [
+        "stress_before_cluster:mpl in sɪˈmplɪsəti"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "enforce",
+      "pronunciation": "eˈnfɔrs",
+      "reasons": [
+        "stress_before_cluster:nf in eˈnfɔrs"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "malware",
+      "pronunciation": "ˈmæˌlwer",
+      "reasons": [
+        "stress_before_cluster:lw in ˈmæˌlwer"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "conform",
+      "pronunciation": "kəˈnfɔrm",
+      "reasons": [
+        "stress_before_cluster:nf in kəˈnfɔrm"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "mandate",
+      "pronunciation": "ˈmæˌndeɪt",
+      "reasons": [
+        "stress_before_cluster:nd in ˈmæˌndeɪt"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "comply",
+      "pronunciation": "kəˈmplaɪ",
+      "reasons": [
+        "stress_before_cluster:mpl in kəˈmplaɪ"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "exploitation",
+      "pronunciation": "ˌeˌksplɔɪˈteɪʃən",
+      "reasons": [
+        "stress_before_cluster:kspl in ˌeˌksplɔɪˈteɪʃən"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "loophole",
+      "pronunciation": "ˈluˌphoʊl",
+      "reasons": [
+        "stress_before_cluster:ph in ˈluˌphoʊl"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "conformity",
+      "pronunciation": "kəˈnfɔrməti",
+      "reasons": [
+        "stress_before_cluster:nf in kəˈnfɔrməti"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "compliance",
+      "pronunciation": "kəˈmplaɪəns",
+      "reasons": [
+        "stress_before_cluster:mpl in kəˈmplaɪəns"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "compliance audit",
+      "pronunciation": "kəˈmplaɪəns ˈɔdɪt",
+      "reasons": [
+        "stress_before_cluster:mpl in kəˈmplaɪəns"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "workhorse",
+      "pronunciation": "ˈwɜːrˌkhɔrs",
+      "reasons": [
+        "stress_before_cluster:kh in ˈwɜːrˌkhɔrs"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "contested",
+      "pronunciation": "kəˈntestəd",
+      "reasons": [
+        "stress_before_cluster:nt in kəˈntestəd"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "warship",
+      "pronunciation": "ˈwɔˌrʃɪp",
+      "reasons": [
+        "stress_before_cluster:rʃ in ˈwɔˌrʃɪp"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "unprecedented",
+      "pronunciation": "əˈnpresɪˌdentɪd",
+      "reasons": [
+        "stress_before_cluster:npr in əˈnpresɪˌdentɪd"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "embark on",
+      "pronunciation": "eˈmbɑrk ˈɑn",
+      "reasons": [
+        "stress_before_cluster:mb in eˈmbɑrk"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "ingest",
+      "pronunciation": "ˌɪˈndʒest",
+      "reasons": [
+        "stress_before_cluster:nʤ in ˌɪˈnʤest"
+      ]
+    },
+    {
+      "article": "16",
+      "term": "to a great extent",
+      "pronunciation": "tə ə ˈgreɪt ɪˈkstent",
+      "reasons": [
+        "stress_before_cluster:kst in ɪˈkstent"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "transport",
+      "pronunciation": "træˈnspɔrt",
+      "reasons": [
+        "stress_before_cluster:nsp in træˈnspɔrt"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "Airport Shuttle",
+      "pronunciation": "ˈeˌrpɔrt ˈʃʌtəl",
+      "reasons": [
+        "stress_before_cluster:rp in ˈeˌrpɔrt"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "interior",
+      "pronunciation": "ˌɪˈntɪriər",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɪˈntɪriər"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "household outlet",
+      "pronunciation": "ˈhaʊˌshoʊld ˈaʊˌtlet",
+      "reasons": [
+        "stress_before_cluster:sh in ˈhaʊˌshoʊld",
+        "stress_before_cluster:tl in ˈaʊˌtlet"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "household",
+      "pronunciation": "ˈhaʊˌshoʊld",
+      "reasons": [
+        "stress_before_cluster:sh in ˈhaʊˌshoʊld"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "partition",
+      "pronunciation": "pɑˈrtɪʃən",
+      "reasons": [
+        "stress_before_cluster:rt in pɑˈrtɪʃən"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "impersonate",
+      "pronunciation": "ˌɪˈmpɜːrsəˌneɪt",
+      "reasons": [
+        "stress_before_cluster:mp in ˌɪˈmpɜːrsəˌneɪt"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "arcade",
+      "pronunciation": "ɑˈrkeɪd",
+      "reasons": [
+        "stress_before_cluster:rk in ɑˈrkeɪd"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "compose",
+      "pronunciation": "kəˈmpoʊz",
+      "reasons": [
+        "stress_before_cluster:mp in kəˈmpoʊz"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "consistency",
+      "pronunciation": "kəˈnsɪstənsi",
+      "reasons": [
+        "stress_before_cluster:ns in kəˈnsɪstənsi"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "dashboard",
+      "pronunciation": "ˈdæˌʃbɔrd",
+      "reasons": [
+        "stress_before_cluster:ʃb in ˈdæˌʃbɔrd"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "complaint",
+      "pronunciation": "kəˈmpleɪnt",
+      "reasons": [
+        "stress_before_cluster:mpl in kəˈmpleɪnt"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "compressed",
+      "pronunciation": "kəˈmprest",
+      "reasons": [
+        "stress_before_cluster:mpr in kəˈmprest"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "exerts",
+      "pronunciation": "ɪˈgzɜːrts",
+      "reasons": [
+        "stress_before_cluster:gz in ɪˈgzɜːrts"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "subscribe to",
+      "pronunciation": "səˈbskraɪb tə",
+      "reasons": [
+        "stress_before_cluster:bskr in səˈbskraɪb"
+      ]
+    },
+    {
+      "article": "17",
+      "term": "take advantage of",
+      "pronunciation": "ˈteɪk æˈdvæntɪdʒ əv",
+      "reasons": [
+        "stress_before_cluster:dv in æˈdvæntɪʤ"
+      ]
+    },
+    {
+      "article": "18",
+      "term": "wild chimpanzees",
+      "pronunciation": "ˈwaɪld tʃɪˈmpænziz",
+      "reasons": [
+        "stress_before_cluster:mp in ʧɪˈmpænziz"
+      ]
+    },
+    {
+      "article": "18",
+      "term": "disgust",
+      "pronunciation": "dɪˈsgʌst",
+      "reasons": [
+        "stress_before_cluster:sg in dɪˈsgʌst"
+      ]
+    },
+    {
+      "article": "18",
+      "term": "mortality",
+      "pronunciation": "mɔˈrtæləti",
+      "reasons": [
+        "stress_before_cluster:rt in mɔˈrtæləti"
+      ]
+    },
+    {
+      "article": "18",
+      "term": "homesick",
+      "pronunciation": "ˈhoʊˌmsɪk",
+      "reasons": [
+        "stress_before_cluster:ms in ˈhoʊˌmsɪk"
+      ]
+    },
+    {
+      "article": "18",
+      "term": "extensive",
+      "pronunciation": "ɪˈkstensɪv",
+      "reasons": [
+        "stress_before_cluster:kst in ɪˈkstensɪv"
+      ]
+    },
+    {
+      "article": "18",
+      "term": "designation",
+      "pronunciation": "ˌdezəˈgneɪʃən",
+      "reasons": [
+        "stress_before_cluster:gn in ˌdezəˈgneɪʃən"
+      ]
+    },
+    {
+      "article": "18",
+      "term": "unintelligible",
+      "pronunciation": "ˌʌnɪˈntelədʒəbəl",
+      "reasons": [
+        "stress_before_cluster:nt in ˌʌnɪˈnteləʤəbəl"
+      ]
+    },
+    {
+      "article": "18",
+      "term": "extent",
+      "pronunciation": "ɪˈkstent",
+      "reasons": [
+        "stress_before_cluster:kst in ɪˈkstent"
+      ]
+    },
+    {
+      "article": "18",
+      "term": "updates",
+      "pronunciation": "əˈpdeɪts",
+      "reasons": [
+        "stress_before_cluster:pd in əˈpdeɪts"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "impact",
+      "pronunciation": "ˌɪˈmpækt",
+      "reasons": [
+        "stress_before_cluster:mp in ˌɪˈmpækt"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "inspect",
+      "pronunciation": "ˌɪˈnspekt",
+      "reasons": [
+        "stress_before_cluster:nsp in ˌɪˈnspekt"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "objective",
+      "pronunciation": "əˈbdʒektɪv",
+      "reasons": [
+        "stress_before_cluster:bʤ in əˈbʤektɪv"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "imply",
+      "pronunciation": "ˌɪˈmplaɪ",
+      "reasons": [
+        "stress_before_cluster:mpl in ˌɪˈmplaɪ"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "exchange",
+      "pronunciation": "ɪˈkstʃeɪndʒ",
+      "reasons": [
+        "stress_before_cluster:ksʧ in ɪˈksʧeɪnʤ"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "uncover",
+      "pronunciation": "əˈnkʌvər",
+      "reasons": [
+        "stress_before_cluster:nk in əˈnkʌvər"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "intent",
+      "pronunciation": "ˌɪˈntent",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɪˈntent"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "intentional",
+      "pronunciation": "ˌɪˈntenʃənəl",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɪˈntenʃənəl"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "improbable",
+      "pronunciation": "ˌɪˈmprɑbəbəl",
+      "reasons": [
+        "stress_before_cluster:mpr in ˌɪˈmprɑbəbəl"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "what extent",
+      "pronunciation": "ˈwʌt ɪˈkstent",
+      "reasons": [
+        "stress_before_cluster:kst in ɪˈkstent"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "bottleneck",
+      "pronunciation": "ˈbɑtəˌlnek",
+      "reasons": [
+        "stress_before_cluster:ln in ˈbɑtəˌlnek"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "recommendation",
+      "pronunciation": "ˌrekəməˈndeɪʃən",
+      "reasons": [
+        "stress_before_cluster:nd in ˌrekəməˈndeɪʃən"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "intention",
+      "pronunciation": "ˌɪˈntentʃən",
+      "reasons": [
+        "stress_before_cluster:nt in ˌɪˈntenʧən"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "pragmatic",
+      "pronunciation": "præˈgmætɪk",
+      "reasons": [
+        "stress_before_cluster:gm in præˈgmætɪk"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "outcome",
+      "pronunciation": "ˈaʊˌtkʌm",
+      "reasons": [
+        "stress_before_cluster:tk in ˈaʊˌtkʌm"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "submit",
+      "pronunciation": "səˈbmɪt",
+      "reasons": [
+        "stress_before_cluster:bm in səˈbmɪt"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "exert an influence on",
+      "pronunciation": "ɪˈgzɜːrt ən ˈɪnfluəns ˈɑn",
+      "reasons": [
+        "stress_before_cluster:gz in ɪˈgzɜːrt"
+      ]
+    },
+    {
+      "article": "19",
+      "term": "transformative",
+      "pronunciation": "ˌtræˈnsfɔrmɑˌtɪv",
+      "reasons": [
+        "stress_before_cluster:nsf in ˌtræˈnsfɔrmɑˌtɪv"
+      ]
+    }
+  ],
+  "suspicious_unique": 251,
+  "terms_with_pron_unique": 1653
+}
