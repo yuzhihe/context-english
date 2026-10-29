@@ -1,0 +1,74 @@
+{
+  "11": {
+    "parts": [
+      {
+        "partIndex": 0,
+        "terms": [
+          {
+            "op": "upsert",
+            "term": "aggregators",
+            "oldTerm": "Aggregators"
+          },
+          {
+            "op": "upsert",
+            "term": "data subset",
+            "oldTerm": "Data Subset"
+          },
+          {
+            "op": "upsert",
+            "term": "data mindset",
+            "oldTerm": "Data Mindset"
+          },
+          {
+            "op": "upsert",
+            "term": "raw data",
+            "oldTerm": "Raw data"
+          }
+        ]
+      }
+    ]
+  },
+  "14": {
+    "parts": [
+      {
+        "partIndex": 0,
+        "terms": [
+          {
+            "op": "upsert",
+            "term": "mortgage interest rate",
+            "oldTerm": "Mortgage Interest Rate"
+          },
+          {
+            "op": "upsert",
+            "term": "navigate an e-commerce site",
+            "oldTerm": "navigate an E Commerce site"
+          },
+          {
+            "op": "upsert",
+            "term": "capstone project",
+            "oldTerm": "Capstone Project"
+          }
+        ]
+      }
+    ]
+  },
+  "15": {
+    "parts": [
+      {
+        "partIndex": 0,
+        "terms": [
+          {
+            "op": "upsert",
+            "term": "sake",
+            "definition": "缘故；起见"
+          },
+          {
+            "op": "upsert",
+            "term": "avatar",
+            "oldTerm": "Avatar"
+          }
+        ]
+      }
+    ]
+  }
+}
