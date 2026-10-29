@@ -1,0 +1,403 @@
+[
+  {
+    "term": "embark on",
+    "pron": "eˈmbɑrk ˈɑn",
+    "reasons": [
+      "stress_before_cluster:mb in eˈmbɑrk"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "ingest",
+    "pron": "ˌɪˈndʒest",
+    "reasons": [
+      "stress_before_cluster:nʤ in ˌɪˈnʤest"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "to a great extent",
+    "pron": "tə ə ˈgreɪt ɪˈkstent",
+    "reasons": [
+      "stress_before_cluster:kst in ɪˈkstent"
+    ],
+    "arts": [
+      "16"
+    ]
+  },
+  {
+    "term": "transport",
+    "pron": "træˈnspɔrt",
+    "reasons": [
+      "stress_before_cluster:nsp in træˈnspɔrt"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "Airport Shuttle",
+    "pron": "ˈeˌrpɔrt ˈʃʌtəl",
+    "reasons": [
+      "stress_before_cluster:rp in ˈeˌrpɔrt"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "interior",
+    "pron": "ˌɪˈntɪriər",
+    "reasons": [
+      "stress_before_cluster:nt in ˌɪˈntɪriər"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "household outlet",
+    "pron": "ˈhaʊˌshoʊld ˈaʊˌtlet",
+    "reasons": [
+      "stress_before_cluster:sh in ˈhaʊˌshoʊld",
+      "stress_before_cluster:tl in ˈaʊˌtlet"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "household",
+    "pron": "ˈhaʊˌshoʊld",
+    "reasons": [
+      "stress_before_cluster:sh in ˈhaʊˌshoʊld"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "partition",
+    "pron": "pɑˈrtɪʃən",
+    "reasons": [
+      "stress_before_cluster:rt in pɑˈrtɪʃən"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "impersonate",
+    "pron": "ˌɪˈmpɜːrsəˌneɪt",
+    "reasons": [
+      "stress_before_cluster:mp in ˌɪˈmpɜːrsəˌneɪt"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "arcade",
+    "pron": "ɑˈrkeɪd",
+    "reasons": [
+      "stress_before_cluster:rk in ɑˈrkeɪd"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "compose",
+    "pron": "kəˈmpoʊz",
+    "reasons": [
+      "stress_before_cluster:mp in kəˈmpoʊz"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "consistency",
+    "pron": "kəˈnsɪstənsi",
+    "reasons": [
+      "stress_before_cluster:ns in kəˈnsɪstənsi"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "dashboard",
+    "pron": "ˈdæˌʃbɔrd",
+    "reasons": [
+      "stress_before_cluster:ʃb in ˈdæˌʃbɔrd"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "complaint",
+    "pron": "kəˈmpleɪnt",
+    "reasons": [
+      "stress_before_cluster:mpl in kəˈmpleɪnt"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "compressed",
+    "pron": "kəˈmprest",
+    "reasons": [
+      "stress_before_cluster:mpr in kəˈmprest"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "exerts",
+    "pron": "ɪˈgzɜːrts",
+    "reasons": [
+      "stress_before_cluster:gz in ɪˈgzɜːrts"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "subscribe to",
+    "pron": "səˈbskraɪb tə",
+    "reasons": [
+      "stress_before_cluster:bskr in səˈbskraɪb"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "take advantage of",
+    "pron": "ˈteɪk æˈdvæntɪdʒ əv",
+    "reasons": [
+      "stress_before_cluster:dv in æˈdvæntɪʤ"
+    ],
+    "arts": [
+      "17"
+    ]
+  },
+  {
+    "term": "wild chimpanzees",
+    "pron": "ˈwaɪld tʃɪˈmpænziz",
+    "reasons": [
+      "stress_before_cluster:mp in ʧɪˈmpænziz"
+    ],
+    "arts": [
+      "18"
+    ]
+  },
+  {
+    "term": "disgust",
+    "pron": "dɪˈsgʌst",
+    "reasons": [
+      "stress_before_cluster:sg in dɪˈsgʌst"
+    ],
+    "arts": [
+      "18"
+    ]
+  },
+  {
+    "term": "mortality",
+    "pron": "mɔˈrtæləti",
+    "reasons": [
+      "stress_before_cluster:rt in mɔˈrtæləti"
+    ],
+    "arts": [
+      "18"
+    ]
+  },
+  {
+    "term": "homesick",
+    "pron": "ˈhoʊˌmsɪk",
+    "reasons": [
+      "stress_before_cluster:ms in ˈhoʊˌmsɪk"
+    ],
+    "arts": [
+      "18"
+    ]
+  },
+  {
+    "term": "extensive",
+    "pron": "ɪˈkstensɪv",
+    "reasons": [
+      "stress_before_cluster:kst in ɪˈkstensɪv"
+    ],
+    "arts": [
+      "18"
+    ]
+  },
+  {
+    "term": "designation",
+    "pron": "ˌdezəˈgneɪʃən",
+    "reasons": [
+      "stress_before_cluster:gn in ˌdezəˈgneɪʃən"
+    ],
+    "arts": [
+      "18"
+    ]
+  },
+  {
+    "term": "unintelligible",
+    "pron": "ˌʌnɪˈntelədʒəbəl",
+    "reasons": [
+      "stress_before_cluster:nt in ˌʌnɪˈnteləʤəbəl"
+    ],
+    "arts": [
+      "18"
+    ]
+  },
+  {
+    "term": "extent",
+    "pron": "ɪˈkstent",
+    "reasons": [
+      "stress_before_cluster:kst in ɪˈkstent"
+    ],
+    "arts": [
+      "18"
+    ]
+  },
+  {
+    "term": "updates",
+    "pron": "əˈpdeɪts",
+    "reasons": [
+      "stress_before_cluster:pd in əˈpdeɪts"
+    ],
+    "arts": [
+      "18"
+    ]
+  },
+  {
+    "term": "impact",
+    "pron": "ˌɪˈmpækt",
+    "reasons": [
+      "stress_before_cluster:mp in ˌɪˈmpækt"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "inspect",
+    "pron": "ˌɪˈnspekt",
+    "reasons": [
+      "stress_before_cluster:nsp in ˌɪˈnspekt"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "objective",
+    "pron": "əˈbdʒektɪv",
+    "reasons": [
+      "stress_before_cluster:bʤ in əˈbʤektɪv"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "imply",
+    "pron": "ˌɪˈmplaɪ",
+    "reasons": [
+      "stress_before_cluster:mpl in ˌɪˈmplaɪ"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "exchange",
+    "pron": "ɪˈkstʃeɪndʒ",
+    "reasons": [
+      "stress_before_cluster:ksʧ in ɪˈksʧeɪnʤ"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "uncover",
+    "pron": "əˈnkʌvər",
+    "reasons": [
+      "stress_before_cluster:nk in əˈnkʌvər"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "intent",
+    "pron": "ˌɪˈntent",
+    "reasons": [
+      "stress_before_cluster:nt in ˌɪˈntent"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "intentional",
+    "pron": "ˌɪˈntenʃənəl",
+    "reasons": [
+      "stress_before_cluster:nt in ˌɪˈntenʃənəl"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "improbable",
+    "pron": "ˌɪˈmprɑbəbəl",
+    "reasons": [
+      "stress_before_cluster:mpr in ˌɪˈmprɑbəbəl"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "what extent",
+    "pron": "ˈwʌt ɪˈkstent",
+    "reasons": [
+      "stress_before_cluster:kst in ɪˈkstent"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "bottleneck",
+    "pron": "ˈbɑtəˌlnek",
+    "reasons": [
+      "stress_before_cluster:ln in ˈbɑtəˌlnek"
+    ],
+    "arts": [
+      "19"
+    ]
+  },
+  {
+    "term": "recommendation",
+    "pron": "ˌrekəməˈndeɪʃən",
+    "reasons": [
+      "stress_before_cluster:nd in ˌrekəməˈndeɪʃən"
+    ],
+    "arts": [
+      "19"
+    ]
+  }
+]

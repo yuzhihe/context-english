@@ -1,0 +1,282 @@
+[
+  {
+    "term": "embark on",
+    "current": "eˈmbɑrk ˈɑn",
+    "verdict": "fix",
+    "fixed": "emˈbɑrk ˈɑn",
+    "reason": "重音位置错误，mb不能作音节起首辅音丛，重音符号应置于b前，应为emˈbɑrk ˈɑn。"
+  },
+  {
+    "term": "ingest",
+    "current": "ˌɪˈndʒest",
+    "verdict": "fix",
+    "fixed": "ɪnˈdʒest",
+    "reason": "主重音位置错误且首音节有多余次重音符号，ndʒ不能作音节起首，重音应在dʒ前，应为ɪnˈdʒest。"
+  },
+  {
+    "term": "to a great extent",
+    "current": "tə ə ˈgreɪt ɪˈkstent",
+    "verdict": "fix",
+    "fixed": "tə ə ˈgreɪt ɪkˈstent",
+    "reason": "重音位置错误，kst不能作音节起首，k属前一音节末尾，重音应在s前，extent应为ɪkˈstent。"
+  },
+  {
+    "term": "transport",
+    "current": "træˈnspɔrt",
+    "verdict": "fix",
+    "fixed": "trænˈspɔrt",
+    "reason": "重音位置错误，nsp不能作音节起首，重音应在s前；依原注音保留第二音节重音修正为动词trænˈspɔrt（若教学设计为名词则为ˈtrænspɔrt）。"
+  },
+  {
+    "term": "Airport Shuttle",
+    "current": "ˈeˌrpɔrt ˈʃʌtəl",
+    "verdict": "fix",
+    "fixed": "ˈerˌpɔrt ˈʃʌtəl",
+    "reason": "次重音位置错误，rp不能作音节起首，r属第一音节air-，次重音应在p前，airport应为ˈerˌpɔrt。"
+  },
+  {
+    "term": "interior",
+    "current": "ˌɪˈntɪriər",
+    "verdict": "fix",
+    "fixed": "ɪnˈtɪriər",
+    "reason": "主重音位置错误且首音节有多余次重音符号，nt不能作音节起首，重音应在t前，应为ɪnˈtɪriər。"
+  },
+  {
+    "term": "household outlet",
+    "current": "ˈhaʊˌshoʊld ˈaʊˌtlet",
+    "verdict": "fix",
+    "fixed": "ˈhaʊsˌhoʊld ˈaʊtˌlet",
+    "reason": "两处复合词次重音位置均错误：household次重音应在h前（ˈhaʊsˌhoʊld）；outlet中tl不能作起首辅音丛，次重音应在l前（ˈaʊtˌlet）。"
+  },
+  {
+    "term": "household",
+    "current": "ˈhaʊˌshoʊld",
+    "verdict": "fix",
+    "fixed": "ˈhaʊsˌhoʊld",
+    "reason": "次重音位置错误，复合词house+hold次重音应在第二词根h前，应为ˈhaʊsˌhoʊld。"
+  },
+  {
+    "term": "partition",
+    "current": "pɑˈrtɪʃən",
+    "verdict": "fix",
+    "fixed": "pɑrˈtɪʃən",
+    "reason": "重音位置错误，rt不能作音节起首，r属第一音节末尾，重音应在t前，应为pɑrˈtɪʃən。"
+  },
+  {
+    "term": "impersonate",
+    "current": "ˌɪˈmpɜːrsəˌneɪt",
+    "verdict": "fix",
+    "fixed": "ɪmˈpɜːrsəˌneɪt",
+    "reason": "主重音位置错误且首音节有多余次重音符号，mp不能作音节起首，重音应在p前，应为ɪmˈpɜːrsəˌneɪt。"
+  },
+  {
+    "term": "arcade",
+    "current": "ɑˈrkeɪd",
+    "verdict": "fix",
+    "fixed": "ɑrˈkeɪd",
+    "reason": "重音位置错误，rk不能作音节起首，r属第一音节，重音应在k前，应为ɑrˈkeɪd。"
+  },
+  {
+    "term": "compose",
+    "current": "kəˈmpoʊz",
+    "verdict": "fix",
+    "fixed": "kəmˈpoʊz",
+    "reason": "重音位置错误，mp不能作音节起首，m属前一音节末尾，重音应在p前，应为kəmˈpoʊz。"
+  },
+  {
+    "term": "consistency",
+    "current": "kəˈnsɪstənsi",
+    "verdict": "fix",
+    "fixed": "kənˈsɪstənsi",
+    "reason": "重音位置错误，ns不能作音节起首，n属第一音节末尾，重音应在s前，应为kənˈsɪstənsi。"
+  },
+  {
+    "term": "dashboard",
+    "current": "ˈdæˌʃbɔrd",
+    "verdict": "fix",
+    "fixed": "ˈdæʃˌbɔrd",
+    "reason": "次重音位置错误，复合词dash+board中ʃb不能作音节起首，次重音应在b前，应为ˈdæʃˌbɔrd。"
+  },
+  {
+    "term": "complaint",
+    "current": "kəˈmpleɪnt",
+    "verdict": "fix",
+    "fixed": "kəmˈpleɪnt",
+    "reason": "重音位置错误，mpl不能作音节起首，m属前一音节，重音应在p前，应为kəmˈpleɪnt。"
+  },
+  {
+    "term": "compressed",
+    "current": "kəˈmprest",
+    "verdict": "fix",
+    "fixed": "kəmˈprest",
+    "reason": "重音位置错误，mpr不能作音节起首，m属前一音节，重音应在p前，应为kəmˈprest。"
+  },
+  {
+    "term": "exerts",
+    "current": "ɪˈgzɜːrts",
+    "verdict": "fix",
+    "fixed": "ɪɡˈzɜːrts",
+    "reason": "重音位置错误，gz不能作音节起首辅音丛，g属前一音节末尾，重音应在z前，应为ɪɡˈzɜːrts。"
+  },
+  {
+    "term": "subscribe to",
+    "current": "səˈbskraɪb tə",
+    "verdict": "fix",
+    "fixed": "səbˈskraɪb tə",
+    "reason": "重音位置错误，bskr不能作音节起首，b属前缀sub-，重音应在s前，应为səbˈskraɪb tə。"
+  },
+  {
+    "term": "take advantage of",
+    "current": "ˈteɪk æˈdvæntɪdʒ əv",
+    "verdict": "fix",
+    "fixed": "ˈteɪk ædˈvæntɪdʒ əv",
+    "reason": "重音位置错误，dv不能作音节起首，d属前一音节，重音应在v前，advantage应为ædˈvæntɪdʒ。"
+  },
+  {
+    "term": "wild chimpanzees",
+    "current": "ˈwaɪld tʃɪˈmpænziz",
+    "verdict": "fix",
+    "fixed": "ˈwaɪld tʃɪmˈpænziz",
+    "reason": "重音位置错误，mp不能作音节起首，m属第一音节，重音应在p前，chimpanzees应为tʃɪmˈpænziz。"
+  },
+  {
+    "term": "disgust",
+    "current": "dɪˈsgʌst",
+    "verdict": "fix",
+    "fixed": "dɪsˈɡʌst",
+    "reason": "重音位置错误，英语中sg不作起首辅音丛，s属前缀dis-，重音应在g前，应为dɪsˈɡʌst。"
+  },
+  {
+    "term": "mortality",
+    "current": "mɔˈrtæləti",
+    "verdict": "fix",
+    "fixed": "mɔrˈtæləti",
+    "reason": "重音位置错误，rt不能作音节起首，r属第一音节末尾，重音应在t前，应为mɔrˈtæləti。"
+  },
+  {
+    "term": "homesick",
+    "current": "ˈhoʊˌmsɪk",
+    "verdict": "fix",
+    "fixed": "ˈhoʊmˌsɪk",
+    "reason": "次重音位置错误，复合词home+sick中ms不能作音节起首，次重音应在s前，应为ˈhoʊmˌsɪk。"
+  },
+  {
+    "term": "extensive",
+    "current": "ɪˈkstensɪv",
+    "verdict": "fix",
+    "fixed": "ɪkˈstensɪv",
+    "reason": "重音位置错误，kst不能作音节起首，k属前一音节，重音应在s前，应为ɪkˈstensɪv。"
+  },
+  {
+    "term": "designation",
+    "current": "ˌdezəˈgneɪʃən",
+    "verdict": "fix",
+    "fixed": "ˌdezəɡˈneɪʃən",
+    "reason": "重音位置错误，gn不能作音节起首，g属前一音节末尾，重音应在n前，应为ˌdezəɡˈneɪʃən。"
+  },
+  {
+    "term": "unintelligible",
+    "current": "ˌʌnɪˈntelədʒəbəl",
+    "verdict": "fix",
+    "fixed": "ˌʌnɪnˈtelədʒəbəl",
+    "reason": "主重音位置错误，nt不能作音节起首，n属第二音节in-，主重音应在t前，应为ˌʌnɪnˈtelədʒəbəl。"
+  },
+  {
+    "term": "extent",
+    "current": "ɪˈkstent",
+    "verdict": "fix",
+    "fixed": "ɪkˈstent",
+    "reason": "重音位置错误，kst不能作音节起首，k属前一音节，重音应在s前，应为ɪkˈstent。"
+  },
+  {
+    "term": "updates",
+    "current": "əˈpdeɪts",
+    "verdict": "fix",
+    "fixed": "ʌpˈdeɪts",
+    "reason": "重音位置错误，pd不能作音节起首，依原注音保留第二音节重音修正为动词ʌpˈdeɪts（若教学设计为名词则为ˈʌpdeɪts）。"
+  },
+  {
+    "term": "impact",
+    "current": "ˌɪˈmpækt",
+    "verdict": "fix",
+    "fixed": "ɪmˈpækt",
+    "reason": "重音位置错误且有多余次重音符号，mp不能作起首辅音丛，依原注音保留动词第二音节重音修复为ɪmˈpækt（若教学设计为名词则为ˈɪmpækt）。"
+  },
+  {
+    "term": "inspect",
+    "current": "ˌɪˈnspekt",
+    "verdict": "fix",
+    "fixed": "ɪnˈspekt",
+    "reason": "主重音位置错误且首音节有多余次重音符号，nsp不能作音节起首，重音应在s前，应为ɪnˈspekt。"
+  },
+  {
+    "term": "objective",
+    "current": "əˈbdʒektɪv",
+    "verdict": "fix",
+    "fixed": "əbˈdʒektɪv",
+    "reason": "重音位置错误，bdʒ不能作音节起首，b属前一音节，重音应在dʒ前，应为əbˈdʒektɪv。"
+  },
+  {
+    "term": "imply",
+    "current": "ˌɪˈmplaɪ",
+    "verdict": "fix",
+    "fixed": "ɪmˈplaɪ",
+    "reason": "主重音位置错误且首音节有多余次重音符号，mpl不能作音节起首，重音应在p前，应为ɪmˈplaɪ。"
+  },
+  {
+    "term": "exchange",
+    "current": "ɪˈkstʃeɪndʒ",
+    "verdict": "fix",
+    "fixed": "ɪksˈtʃeɪndʒ",
+    "reason": "重音位置错误，kstʃ不能作音节起首，ks属前一音节，重音应在tʃ前，应为ɪksˈtʃeɪndʒ。"
+  },
+  {
+    "term": "uncover",
+    "current": "əˈnkʌvər",
+    "verdict": "fix",
+    "fixed": "ʌnˈkʌvər",
+    "reason": "重音位置错误，nk不能作音节起首，n属前缀un-（美音通常为ʌn），重音应在k前，应为ʌnˈkʌvər。"
+  },
+  {
+    "term": "intent",
+    "current": "ˌɪˈntent",
+    "verdict": "fix",
+    "fixed": "ɪnˈtent",
+    "reason": "主重音位置错误且首音节有多余次重音符号，nt不能作音节起首，重音应在t前，应为ɪnˈtent。"
+  },
+  {
+    "term": "intentional",
+    "current": "ˌɪˈntenʃənəl",
+    "verdict": "fix",
+    "fixed": "ɪnˈtenʃənəl",
+    "reason": "主重音位置错误且首音节有多余次重音符号，nt不能作音节起首，重音应在t前，应为ɪnˈtenʃənəl。"
+  },
+  {
+    "term": "improbable",
+    "current": "ˌɪˈmprɑbəbəl",
+    "verdict": "fix",
+    "fixed": "ɪmˈprɑbəbəl",
+    "reason": "主重音位置错误且首音节有多余次重音符号，mpr不能作音节起首，重音应在p前，应为ɪmˈprɑbəbəl。"
+  },
+  {
+    "term": "what extent",
+    "current": "ˈwʌt ɪˈkstent",
+    "verdict": "fix",
+    "fixed": "ˈwʌt ɪkˈstent",
+    "reason": "重音位置错误，kst不能作音节起首，extent重音应在s前，短语应为ˈwʌt ɪkˈstent。"
+  },
+  {
+    "term": "bottleneck",
+    "current": "ˈbɑtəˌlnek",
+    "verdict": "fix",
+    "fixed": "ˈbɑtəlˌnek",
+    "reason": "次重音位置错误，ln不能作音节起首，l属bottle音节末尾，次重音应在neck的n前，应为ˈbɑtəlˌnek。"
+  },
+  {
+    "term": "recommendation",
+    "current": "ˌrekəməˈndeɪʃən",
+    "verdict": "fix",
+    "fixed": "ˌrekəmənˈdeɪʃən",
+    "reason": "重音位置错误，nd不能作音节起首，n属第三音节末尾，重音应在d前，应为ˌrekəmənˈdeɪʃən。"
+  }
+]

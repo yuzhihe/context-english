@@ -1,0 +1,282 @@
+[
+  {
+    "term": "confession",
+    "current": "kəˈnfeʃən",
+    "verdict": "fix",
+    "fixed": "kənˈfeʃən",
+    "reason": "重音位置错误，前缀 con- 的 /n/ 属于第一音节，主重音符号应在第二音节首辅音 /f/ 前"
+  },
+  {
+    "term": "backpack",
+    "current": "ˈbæˌkpæk",
+    "verdict": "fix",
+    "fixed": "ˈbækˌpæk",
+    "reason": "复合词次重音位置错误，/k/ 属于第一音节 back，次重音符号应在第二音节首辅音 /p/ 前"
+  },
+  {
+    "term": "composite",
+    "current": "kəˈmpɑzət",
+    "verdict": "fix",
+    "fixed": "kəmˈpɑzət",
+    "reason": "重音位置错误，/m/ 属于第一音节 com-，主重音符号应在第二音节首辅音 /p/ 前"
+  },
+  {
+    "term": "clickbait title",
+    "current": "ˈklɪˌkbeɪt ˈtaɪtəl",
+    "verdict": "fix",
+    "fixed": "ˈklɪkˌbeɪt ˈtaɪtəl",
+    "reason": "复合词次重音位置错误，/k/ 属于 click，次重音符号应在 bait 的首辅音 /b/ 前"
+  },
+  {
+    "term": "workbench",
+    "current": "ˈwɜːrˌkbentʃ",
+    "verdict": "fix",
+    "fixed": "ˈwɜːrkˌbentʃ",
+    "reason": "复合词次重音位置错误，/k/ 属于 work，次重音符号应在 bench 的首辅音 /b/ 前"
+  },
+  {
+    "term": "benchmark",
+    "current": "ˈbeˌntʃmɑrk",
+    "verdict": "fix",
+    "fixed": "ˈbentʃˌmɑrk",
+    "reason": "复合词次重音位置错误，/ntʃ/ 属于 bench，次重音符号应在 mark 的首辅音 /m/ 前"
+  },
+  {
+    "term": "spreadsheet",
+    "current": "ˈspreˌdʃit",
+    "verdict": "fix",
+    "fixed": "ˈspredˌʃit",
+    "reason": "复合词次重音位置错误，/d/ 属于 spread，次重音符号应在 sheet 的首辅音 /ʃ/ 前"
+  },
+  {
+    "term": "unfavorable",
+    "current": "ˌʌˈnfeɪvərəbəl",
+    "verdict": "fix",
+    "fixed": "ˌʌnˈfeɪvərəbəl",
+    "reason": "重音位置错误，前缀 un- 的 /n/ 属于第一音节，主重音符号应在 /f/ 前"
+  },
+  {
+    "term": "fraudulent misrepresentation",
+    "current": "ˈfrɔdʒələnt mɪˌsreprɪzeˈnteɪʃən",
+    "verdict": "fix",
+    "fixed": "ˈfrɔdʒələnt ˌmɪsˌreprɪzenˈteɪʃən",
+    "reason": "重音位置错误，前缀 mis- 的 /s/ 属于前一音节，zen 的 /n/ 属于倒数第二音节，主重音应在 /t/ 前，且 mis- 和 rep- 均有次重音"
+  },
+  {
+    "term": "Observatory",
+    "current": "əˈbzɜːrvəˌtɔri",
+    "verdict": "fix",
+    "fixed": "əbˈzɜːrvəˌtɔri",
+    "reason": "重音位置错误，/b/ 属于第一音节 ob-，主重音符号应在第二音节首辅音 /z/ 前"
+  },
+  {
+    "term": "shortcuts",
+    "current": "ˈʃɔˌrtkʌts",
+    "verdict": "fix",
+    "fixed": "ˈʃɔrtˌkʌts",
+    "reason": "复合词次重音位置错误，/rt/ 属于 short，次重音符号应在 cuts 的首辅音 /k/ 前"
+  },
+  {
+    "term": "encrypt",
+    "current": "eˈnkrɪpt",
+    "verdict": "fix",
+    "fixed": "enˈkrɪpt",
+    "reason": "重音位置错误，前缀 en- 的 /n/ 属于第一音节，主重音符号应在 /kr/ 前"
+  },
+  {
+    "term": "screenplay",
+    "current": "ˈskriˌnpleɪ",
+    "verdict": "fix",
+    "fixed": "ˈskrinˌpleɪ",
+    "reason": "复合词次重音位置错误，/n/ 属于 screen，次重音符号应在 play 的首辅音 /p/ 前"
+  },
+  {
+    "term": "remote control",
+    "current": "rɪˈmoʊt kəˈntroʊl",
+    "verdict": "fix",
+    "fixed": "rɪˈmoʊt kənˈtroʊl",
+    "reason": "重音位置错误，control 前缀 con- 的 /n/ 属于前一音节，主重音符号应在 /tr/ 前"
+  },
+  {
+    "term": "informed",
+    "current": "ˌɪˈnfɔrmd",
+    "verdict": "fix",
+    "fixed": "ɪnˈfɔrmd",
+    "reason": "重音位置及符号错误，前缀 in- 的 /n/ 属于第一音节，主重音应在 /f/ 前，无需前置次重音"
+  },
+  {
+    "term": "upcoming",
+    "current": "ˈʌˌpkʌmɪŋ",
+    "verdict": "fix",
+    "fixed": "ˈʌpˌkʌmɪŋ",
+    "reason": "复合词次重音位置错误，/p/ 属于 up，次重音符号应在 coming 的首辅音 /k/ 前"
+  },
+  {
+    "term": "informed decisions",
+    "current": "ˌɪˈnfɔrmd dɪˈsɪʒənz",
+    "verdict": "fix",
+    "fixed": "ɪnˈfɔrmd dɪˈsɪʒənz",
+    "reason": "重音位置及符号错误，informed 前缀 in- 的 /n/ 属于第一音节，主重音应在 /f/ 前，无需前置次重音"
+  },
+  {
+    "term": "ethnicity",
+    "current": "eˈθnɪsɪti",
+    "verdict": "fix",
+    "fixed": "eθˈnɪsɪti",
+    "reason": "重音位置错误，/θ/ 属于第一音节 eth-，第二音节以 /n/ 开头，主重音符号应在 /n/ 前"
+  },
+  {
+    "term": "injunction",
+    "current": "ˌɪˈndʒʌŋkʃən",
+    "verdict": "fix",
+    "fixed": "ɪnˈdʒʌŋkʃən",
+    "reason": "重音位置及符号错误，前缀 in- 的 /n/ 属于第一音节，主重音应在 /dʒ/ 前，无需前置次重音"
+  },
+  {
+    "term": "ungodly",
+    "current": "əˈngɔdli",
+    "verdict": "fix",
+    "fixed": "ʌnˈgɑdli",
+    "reason": "重音位置及元音错误，前缀 un- 应为 /ʌn/，其 /n/ 属于第一音节，主重音应在 /g/ 前；美式英语 god 元音为 /ɑ/"
+  },
+  {
+    "term": "designate",
+    "current": "ˈdezəˌgneɪt",
+    "verdict": "fix",
+    "fixed": "ˈdezɪgˌneɪt",
+    "reason": "次重音位置错误，/g/ 属于第二音节末，次重音符号应在第三音节首辅音 /n/ 前"
+  },
+  {
+    "term": "Indeed",
+    "current": "ˌɪˈndid",
+    "verdict": "fix",
+    "fixed": "ɪnˈdid",
+    "reason": "重音位置及符号错误，前缀 in- 的 /n/ 属于第一音节，主重音应在 /d/ 前，无需前置次重音"
+  },
+  {
+    "term": "updated data",
+    "current": "əˈpdeɪtɪd ˈdeɪtə",
+    "verdict": "fix",
+    "fixed": "ʌpˈdeɪtɪd ˈdeɪtə",
+    "reason": "重音位置及元音错误，前缀 up- 应为 /ʌp/，/p/ 属于第一音节，主重音符号应在 /d/ 前"
+  },
+  {
+    "term": "integrity",
+    "current": "ˌɪˈntegrəti",
+    "verdict": "fix",
+    "fixed": "ɪnˈtegrəti",
+    "reason": "重音位置及符号错误，前缀 in- 的 /n/ 属于第一音节，主重音应在 /t/ 前，无需前置次重音"
+  },
+  {
+    "term": "Data Subset",
+    "current": "ˈdeɪtə ˈsʌˌbset",
+    "verdict": "fix",
+    "fixed": "ˈdeɪtə ˈsʌbˌset",
+    "reason": "复合词次重音位置错误，/b/ 属于 sub，次重音符号应在 set 的首辅音 /s/ 前"
+  },
+  {
+    "term": "unpack",
+    "current": "əˈnpæk",
+    "verdict": "fix",
+    "fixed": "ʌnˈpæk",
+    "reason": "重音位置及元音错误，前缀 un- 应为 /ʌn/，其 /n/ 属于第一音节，主重音符号应在 /p/ 前"
+  },
+  {
+    "term": "Transaction Amount",
+    "current": "træˈnzækʃən əˈmaʊnt",
+    "verdict": "fix",
+    "fixed": "trænˈzækʃən əˈmaʊnt",
+    "reason": "重音位置错误，前缀 trans- 的 /n/ 属于第一音节，主重音符号应在第二音节首辅音 /z/ 前"
+  },
+  {
+    "term": "schema-agnostic",
+    "current": "ˈskimə æˈgnɑstɪk",
+    "verdict": "fix",
+    "fixed": "ˈskimə ægˈnɑstɪk",
+    "reason": "重音位置错误，/g/ 属于第一音节 ag-，主重音符号应在第二音节首辅音 /n/ 前"
+  },
+  {
+    "term": "Data Mindset",
+    "current": "ˈdeɪtə ˈmaɪˌndset",
+    "verdict": "fix",
+    "fixed": "ˈdeɪtə ˈmaɪndˌset",
+    "reason": "复合词次重音位置错误，/nd/ 属于 mind，次重音符号应在 set 的首辅音 /s/ 前"
+  },
+  {
+    "term": "subset",
+    "current": "ˈsʌˌbset",
+    "verdict": "fix",
+    "fixed": "ˈsʌbˌset",
+    "reason": "复合词次重音位置错误，/b/ 属于 sub，次重音符号应在 set 的首辅音 /s/ 前"
+  },
+  {
+    "term": "endorse",
+    "current": "eˈndɔrs",
+    "verdict": "fix",
+    "fixed": "enˈdɔrs",
+    "reason": "重音位置错误，前缀 en- 的 /n/ 属于第一音节，主重音符号应在第二音节首辅音 /d/ 前"
+  },
+  {
+    "term": "conventional",
+    "current": "kəˈnvenʃənəl",
+    "verdict": "fix",
+    "fixed": "kənˈvenʃənəl",
+    "reason": "重音位置错误，前缀 con- 的 /n/ 属于第一音节，主重音符号应在第二音节首辅音 /v/ 前"
+  },
+  {
+    "term": "consolidate",
+    "current": "kəˈnsɑlɪˌdeɪt",
+    "verdict": "fix",
+    "fixed": "kənˈsɑlɪˌdeɪt",
+    "reason": "重音位置错误，前缀 con- 的 /n/ 属于第一音节，主重音符号应在第二音节首辅音 /s/ 前"
+  },
+  {
+    "term": "augment",
+    "current": "ɔˈgment",
+    "verdict": "fix",
+    "fixed": "ɔgˈment",
+    "reason": "重音位置错误，/g/ 属于第一音节 aug-，动词主重音符号应在第二音节首辅音 /m/ 前"
+  },
+  {
+    "term": "streamline",
+    "current": "ˈstriˌmlaɪn",
+    "verdict": "fix",
+    "fixed": "ˈstrimˌlaɪn",
+    "reason": "复合词次重音位置错误，/m/ 属于 stream，次重音符号应在 line 的首辅音 /l/ 前"
+  },
+  {
+    "term": "encircle",
+    "current": "eˈnsɜːrkəl",
+    "verdict": "fix",
+    "fixed": "enˈsɜːrkəl",
+    "reason": "重音位置错误，前缀 en- 的 /n/ 属于第一音节，主重音符号应在第二音节首辅音 /s/ 前"
+  },
+  {
+    "term": "congestion",
+    "current": "kəˈndʒestʃən",
+    "verdict": "fix",
+    "fixed": "kənˈdʒestʃən",
+    "reason": "重音位置错误，前缀 con- 的 /n/ 属于第一音节，主重音符号应在第二音节首辅音 /dʒ/ 前"
+  },
+  {
+    "term": "ratepayer",
+    "current": "ˈreɪˌtpeɪər",
+    "verdict": "fix",
+    "fixed": "ˈreɪtˌpeɪər",
+    "reason": "复合词次重音位置错误，/t/ 属于 rate，次重音符号应在 payer 的首辅音 /p/ 前"
+  },
+  {
+    "term": "forecast",
+    "current": "ˈfɔˌrkæst",
+    "verdict": "fix",
+    "fixed": "ˈfɔrˌkæst",
+    "reason": "复合词次重音位置错误，/r/ 属于 fore，次重音符号应在 cast 的首辅音 /k/ 前"
+  },
+  {
+    "term": "synthetic",
+    "current": "sɪˈnθetɪk",
+    "verdict": "fix",
+    "fixed": "sɪnˈθetɪk",
+    "reason": "重音位置错误，前缀 syn- 的 /n/ 属于第一音节，主重音符号应在第二音节首辅音 /θ/ 前"
+  }
+]
