@@ -54,6 +54,12 @@ IPA = {
     'compliment': 'ˈkɑmpləmənt',
     'tannery': 'ˈtænəri',
     'Axure': 'ˈækʃər',
+    'lobotomize': 'ləˈbɑtəˌmaɪz',
+    'ellipsis': 'ɪˈlɪpsɪs',
+    'doomer': 'ˈdumər',
+    'verdure': 'ˈvɜːrdʒər',
+    'sparge': 'spɑrdʒ',
+    'ARPU': 'ˈɑrpu',
 }
 
 def patch_span(tag: str, term: str, pron: str) -> str:
