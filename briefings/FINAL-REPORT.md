@@ -51,7 +51,9 @@
 - 两份内容：以 HTML 为准同步进 `content.json`
 
 ## 预览与上线
-- 已开 PR 走 Amplify 预览（见 PR 评论/Checks 中的预览 URL）。  
+- PR：https://github.com/yuzhihe/context-english/pull/8
+- 预览：https://pr-8.d2rbq2y3lpbw0o.amplifyapp.com
+- Amplify Web Preview：**SUCCESS**（未合 master）  
 - **等懂事长明确说「上线」再合并 master。**  
 - 回滚：合并前用当前 master；合并后可用合并前 commit / 既有稳定标签策略。
 
