@@ -1,0 +1,1124 @@
+{
+  "arts": {
+    "01": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "1": {
+              "old": "面试在一座俯瞰城市的简洁玻璃 pavilion 中进行，他面对着 a bevy of 棘手问题。人力资源经理严格得像一位资深 steward，在混乱的 cabin class 中维持秩序，当场测试他对公司 discipline 的认识。他们讨论了由他负责两百名员工的 roster management，以及如何处理员工在休息室 loitering 的问题。他建议实施一套强大的 CRM 系统，tri",
+              "new": "面试在一座俯瞰城市的简洁玻璃 pavilion 中进行，他面对着 a bevy of 棘手问题。人力资源经理严格得像一位资深 steward，在混乱的 cabin class 中维持秩序，当场测试他对公司 discipline 的认识。他们讨论了由他负责两百名员工的 roster management，以及如何处理员工在休息室 loitering 的问题。他建议实施一套强大的 CRM 系统，tri"
+            }
+          },
+          "terms": []
+        },
+        {
+          "partIndex": 1,
+          "paragraphs": {
+            "0": {
+              "old": "A few months into his tenure, the new executive uncovered a disastrous situation left behind by the previous management regime. The company was facing a severe regulatory crisis. An internal audit revealed an ongoing pattern of financial misconduct, bearing all the hallmarks of company fraud. Specifically, there were allegations of Redlining in their lending department and a failure to prohibit massive cost overages on government contracts. The situation was suffocating, placing the company in a highly precarious position.",
+              "new": "A few months into his tenure, the new executive uncovered a disastrous situation left behind by the previous management regime. The company was facing a severe regulatory crisis. An internal audit revealed an ongoing pattern of financial misconduct, bearing all the hallmarks of company fraud. Specifically, there were allegations of redlining in their lending department and a failure to prohibit massive cost overages on government contracts. The situation was suffocating, placing the company in a highly precarious position."
+            },
+            "1": {
+              "old": "The likelihood of a federal investigation was high, and the potential liability could bankrupt them. A competing firm had recently pleaded guilty to similar charges, which ended up short circuiting their entire operation and leading to the Devaluation of their stock. To avoid becoming a convicted felon, the former CFO had tried to hide the evidence, but his omission of key financial data was glaring. The new executive knew he had to act fast. He initiated a rigorous due diligence process, demanding total transparency. He reminded his team of the fidelity rule, insisting that they stick to the agreed financial strategy instead of making hasty changes.",
+              "new": "The likelihood of a federal investigation was high, and the potential liability could bankrupt them. A competing firm had recently pleaded guilty to similar charges, which ended up short circuiting their entire operation and leading to the devaluation of their stock. To avoid becoming a convicted felon, the former CFO had tried to hide the evidence, but his omission of key financial data was glaring. The new executive knew he had to act fast. He initiated a rigorous due diligence process, demanding total transparency. He reminded his team of the fidelity rule, insisting that they stick to the agreed financial strategy instead of making hasty changes."
+            },
+            "2": {
+              "old": "\"We must face our adversary in court with clean hands,\" he stated, his words recorded verbatim in the meeting minutes. The legal team worked without respite, analyzing every substance of the claims against them. The confusing misrepresentations spun by the previous executives had painted the firm as a corporate demon in the financial press. To restore institutional trust, an independent compliance consultant previously with BP was brought in to provide external supervision. They realized they had to publicly repent for their past mistakes to save the brand.",
+              "new": "\"We must face our adversary in court with clean hands,\" he stated, his words recorded verbatim in the meeting minutes. The legal team worked without respite, analyzing the substance of the claims against them. The confusing misrepresentations spun by the previous executives had painted the firm as a corporate demon in the financial press. To restore institutional trust, an independent compliance consultant previously with BP was brought in to provide external supervision. They realized they had to publicly repent for their past mistakes to save the brand."
+            }
+          },
+          "weaveParagraphs": {
+            "0": {
+              "old": "上任几个月后，新 executive 发现了一个由前任管理 regime 遗留下来的 disastrous 混乱局面。公司正面临一场严重的 regulatory 危机。内部审计揭露了 ongoing 的财务失范行为，具备公司欺诈的所有 hallmarks。具体而言，贷款部门存在 Redlining 的指控，且未能 prohibit 政府合同中巨额成本 overages。这一局面令人 suffoca",
+              "new": "上任几个月后，新 executive 发现了一个由前任管理 regime 遗留下来的 disastrous 混乱局面。公司正面临一场严重的 regulatory 危机。内部审计揭露了 ongoing 的财务失范行为，具备公司欺诈的所有 hallmarks。具体而言，贷款部门存在 redlining 的指控，且未能 prohibit 政府合同中巨额成本 overages。这一局面令人 suffoca"
+            },
+            "1": {
+              "old": "联邦调查的 likelihood 极高，潜在的法律 liability 可能让公司破产。一家 competing 公司最近刚对类似指控 pleaded guilty to，这最终 short circuiting 了他们的整个业务，并导致其 Devaluation（股票贬值）。为了避免成为已定罪的重犯，前任财务总监曾试图隐瞒证据，但他对关键财务数据的 omission 实在太明显了。新任 exec",
+              "new": "联邦调查的 likelihood 极高，潜在的法律 liability 可能让公司破产。一家 competing 公司最近刚 pleaded guilty to 类似指控，这最终 short circuiting 了他们的整个业务，并导致其 devaluation（股票贬值）。为了避免成为已定罪的重犯，前任财务总监曾试图隐瞒证据，但他对关键财务数据的 omission 实在太明显了。新任 exec"
+            },
+            "2": {
+              "old": "“我们必须以干干净净的双手在法庭上直面我们的 adversary，”他陈述道，原话被 verbatim 记录在会议纪要中。法律团队毫无 respite 地工作，分析指控背后的每一项 substance。前几任 executives 编织的 confusing 误导性言论，让金融媒体将这家 corporate 公司描绘成一个商业 demon。为了恢复机构信任，他们请来一位此前任职于 BP 的独立合规",
+              "new": "“我们必须以干干净净的双手在法庭上直面我们的 adversary，”他陈述道，原话被 verbatim 记录在会议纪要中。法律团队毫无 respite 地工作，分析指控背后的 substance 实质内容。前几任 executives 编织的 confusing 误导性言论，让金融媒体将这家 corporate 公司描绘成一个商业 demon。为了恢复机构信任，他们请来一位此前任职于 BP 的独立"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "regulatory",
+                "definition": "监管的"
+              },
+              "to": {
+                "term": "Regulatory",
+                "definition": "监管"
+              }
+            },
+            {
+              "op": "update",
+              "from": {
+                "term": "Redlining",
+                "definition": "歧视性拒贷"
+              },
+              "to": {
+                "term": "redlining",
+                "definition": "歧视性拒贷"
+              }
+            },
+            {
+              "op": "update",
+              "from": {
+                "term": "Devaluation",
+                "definition": "（资产/股票）贬值"
+              },
+              "to": {
+                "term": "devaluation",
+                "definition": "（资产/股票）贬值"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 2,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "1": {
+              "old": "谈判期间，首席执行官 accidentally 把机密邮件发给了 vendor 而不是财务总监，却设法 play it off，把它说成例行的 solicitation。他们当时正在为重大政府合同准备正式 tender。方案中每个标点都至关重要，一个放错位置的 colon 就可能改变法律含义并造成数百万损失；他们需要把提案 render 成无瑕的视觉呈现，以 redeem 市场声誉。由于早期股票期",
+              "new": "谈判期间，首席执行官 accidentally 把机密邮件发给了 vendor 而不是财务总监，却设法 play it off，把它说成例行的 solicitation。他们当时正在为重大政府合同准备正式 tender。方案中每个标点都至关重要，一个放错位置的 colon 就可能改变法律含义并造成数百万损失；他们需要把提案 render 成无瑕的视觉呈现，以 redeem 市场声誉。由于早期股票期"
+            },
+            "2": {
+              "old": "为了证明技术优势，他们部署了 autonomous 的 drone 机队，跨州运输 fungible goods。配送的 velocity 翻了一番，这一大胆举措证明了他们抵御市场冲击的 resilience to。作为普通 mortal，CEO 知道不可能掌控一切，但为了公司的 betterment，他仍然向前推进，把一次濒临崩溃的危机变成了辉煌复苏。",
+              "new": "为了证明技术优势，他们部署了 autonomous 的 drone 机队，跨州运输 fungible goods。配送的 velocity 翻了一番，这一大胆举措证明了他们拥有 resilience to 市场冲击的韧性。作为普通 mortal，CEO 知道不可能掌控一切，但为了公司的 betterment，他仍然向前推进，把一次濒临崩溃的危机变成了辉煌复苏。"
+            }
+          },
+          "terms": []
+        }
+      ]
+    },
+    "02": {
+      "parts": [
+        {
+          "partIndex": 1,
+          "paragraphs": {
+            "1": {
+              "old": "The main assembly process relied on real-time telemetry data to monitor stress points. When a test failed, it required a complete overhaul of the mechanical design. The secret ingredient in their new alloy was a rare earth metal; the new alloy replaced old components whose wooden housings were rotting and looked pathetic after years in storage. The calculations required solving complex quadratic equations. For the sake of brevity in their reports, they summarized the findings in charts. The new aluminium chassis was considered a resurrection of a canceled project from the 90s, representing the next stage in aerospace evolution.",
+              "new": "The main assembly process relied on real-time telemetry data to monitor stress points. When a test failed, it required a complete overhaul of the mechanical design. The secret ingredient in their new alloy was a rare earth metal; the new alloy replaced old components whose wooden housings were rotting and looked pathetic after years in storage. The calculations required solving complex quadratic equations. For the sake of brevity in their reports, they summarized the findings in charts. The new aluminum chassis was considered a resurrection of a canceled project from the 90s, representing the next stage in aerospace evolution."
+            }
+          },
+          "weaveParagraphs": {
+            "1": {
+              "old": "总装过程依赖实时 telemetry data 来监测受力点，整个 assembly 因一次失败测试而需要彻底 overhaul。新合金中的秘密 ingredient 是一种稀土金属；这种新合金取代了那些存放多年、木质外壳已经 rotting 且看起来很 pathetic 的旧部件。计算过程需要求解复杂的 quadratic 方程；为了让报告保持 brevity，团队用图表总结结果。新的 alum",
+              "new": "总装过程依赖实时 telemetry data 来监测受力点，整个 assembly 因一次失败测试而需要彻底 overhaul。新合金中的秘密 ingredient 是一种稀土金属；这种新合金取代了那些存放多年、木质外壳已经 rotting 且看起来很 pathetic 的旧部件。计算过程需要求解复杂的 quadratic 方程；为了让报告保持 brevity，团队用图表总结结果。新的 alum"
+            }
+          },
+          "terms": [
+            {
+              "op": "add",
+              "to": {
+                "term": "aluminum",
+                "definition": "铝"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 2,
+          "paragraphs": {
+            "1": {
+              "old": "The VP of Communications decided to reach out to the press. He was a dyslexic writer who used advanced voice tools to empower his editorial team. He offered a sneak peek of their upcoming product line. \"In the next turn of our product roadmap, we are launching something revolutionary,\" he promised. The product launch was imminent. A junior developer texted a friend: \"Ikr, this place is crazy right now.\" They needed a holistic approach to marketing, so they formed an advisory board. Despite being Dyslexic, the VP's narrative strategy was brilliant; the competition was not even close. He worked with intense passion.",
+              "new": "The VP of Communications decided to reach out to the press. He was a dyslexic writer who used advanced voice tools to empower his editorial team. He offered a sneak peek of their upcoming product line. \"In the next turn of our product roadmap, we are launching something revolutionary,\" he promised. The product launch was imminent. A junior developer texted a friend: \"Ikr, this place is crazy right now.\" They needed a holistic approach to marketing, so they formed an advisory board. Despite being dyslexic, the VP's narrative strategy was brilliant; the competition was not even close. He worked with intense passion."
+            }
+          },
+          "weaveParagraphs": {
+            "1": {
+              "old": "公关副总裁决定主动 reach out 联系媒体。他是一位 dyslexic 写作者，利用先进语音工具来 empower 编辑团队，并提供即将推出的产品线 sneak peek。“在产品路线图的 next turn，我们将推出革命性产品，”他承诺道；产品发布已经 imminent。一名初级开发者给朋友发短信：“Ikr，这地方现在简直疯了。”团队需要一种 holistic 的营销方法，于是组建了 a",
+              "new": "公关副总裁决定主动 reach out 联系媒体。他是一位 dyslexic 写作者，利用先进语音工具来 empower 编辑团队，并提供即将推出的产品线 sneak peek。“在产品路线图的 next turn，我们将推出革命性产品，”他承诺道；产品发布已经 imminent。一名初级开发者给朋友发短信：“Ikr，这地方现在简直疯了。”团队需要一种 holistic 的营销方法，于是组建了 a"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "Dyslexic",
+                "definition": "有读写障碍的"
+              },
+              "to": {
+                "term": "dyslexic",
+                "definition": "有读写障碍的"
+              }
+            },
+            {
+              "op": "update",
+              "from": {
+                "term": "alumni",
+                "definition": "校友"
+              },
+              "to": {
+                "term": "alumni",
+                "definition": "前雇员/离职员工（公司校友）"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "03": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "1": {
+              "old": "选举日，数百万张 ballots 被投出；mail-in ballots 的 usage 飞涨，导致传统投票 booth 前排起长队。双方的 Extremists 都试图质疑每位选民的 credential。这位 progressive 候选人敦促国家 face up to history，承认过去的错误。在备受瞩目的 summit 上，大家的 key takeaway 是政治极化已经 maxxe",
+              "new": "选举日，数百万张 ballots 被投出；mail-in ballots 的 usage 飞涨，导致传统投票 booth 前排起长队。双方的 Extremists 都试图质疑每位选民的 credential。这位 progressive 候选人敦促国家 face up to history，承认过去的错误。在备受瞩目的 summit 上，大家的 key takeaway 是政治极化已经 maxxe"
+            }
+          },
+          "terms": []
+        },
+        {
+          "partIndex": 2,
+          "paragraphs": {},
+          "weaveParagraphs": {},
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "set sail",
+                "definition": "乘船出发"
+              },
+              "to": {
+                "term": "set sail",
+                "definition": "起航/开启（新倡议或项目）"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "04": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "1": {
+              "old": "我们对冒险有深深的 thirst，也很想 preserve 旅途记忆。遗憾的是，强烈的 precipitation 迫使我们 detour。车子驶过 pastoral 原野，欣赏一片长势 solid 的麦田 crop，旁边还有赛车场 circuit。一辆 trailer 停在一条 divine 小河边。从 business level 看，这趟旅行很成功，花费没有超预算。后来加入的朋友 Willi",
+              "new": "我们对冒险有深深的 thirst，也很想 preserve 旅途记忆。遗憾的是，强烈的 precipitation 迫使我们 detour。车子驶过 pastoral 原野，欣赏一片长势 solid 的麦田 crop，旁边还有赛车场 circuit。一辆 trailer 停在一条 divine 小河边。从 business level 看，这趟旅行很成功，花费没有超预算。后来加入的朋友 Willi"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "ramp",
+                "definition": "斜坡"
+              },
+              "to": {
+                "term": "ramp",
+                "definition": "匝道/坡道"
+              }
+            },
+            {
+              "op": "update",
+              "from": {
+                "term": "workshop",
+                "definition": "车间"
+              },
+              "to": {
+                "term": "workshop",
+                "definition": "工坊/手工作坊"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 2,
+          "paragraphs": {
+            "0": {
+              "old": "We studied an infographic at a visitor center and bounce ideas off the staff about our next stop. We hoped to arrive in good time. We drove past a veterinary clinic and read about a local ordinance that prohibited feeding wild animals. There was a misconception that the area was a desert, but we found a cylindrical container of fresh berries near a hiking trail. We decided to hike up the mountain.",
+              "new": "We studied an infographic at a visitor center to bounce ideas off the staff about our next stop. We hoped to arrive in good time. We drove past a veterinary clinic and read about a local ordinance that prohibited feeding wild animals. There was a misconception that the area was a desert, but we found a cylindrical container of fresh berries near a hiking trail. We decided to hike up the mountain."
+            }
+          },
+          "weaveParagraphs": {},
+          "terms": []
+        }
+      ]
+    },
+    "05": {
+      "parts": [
+        {
+          "partIndex": 1,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "2": {
+              "old": "她开始仔细 annotate 参考资料。导师在会议上说：“那是个 fair point，但你需要为结论找到 optimal solution。”这所大学享有崇高 prestige，除了标准课程，还提供 ample 的研究机会，other than coursework 本身；学校也大力招募 top talent。“论文完成，case closed，”她叹气道，准备在毕业前处理 other ad h",
+              "new": "她开始仔细 annotate 参考资料。导师在会议上说：“那是个 fair point，但你需要为结论找到 optimal solution。”这所大学享有崇高 prestige，在常规课业之外，还提供 ample 的研究机会，other than coursework 本身；学校也大力招募 top talent。“论文完成，case closed，”她叹气道，准备在毕业前处理 other ad "
+            }
+          },
+          "terms": []
+        }
+      ]
+    },
+    "06": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "2": {
+              "old": "医生严密监控他的 vulnerability 和麻醉苏醒后的 impulsivity，防止他拉扯管线。他无法 wiggle 脚趾，这是神经受损的信号。医生们在事先（beforehand）查阅病史后，确实是在 literally 为他的生命而战；生命体征很 shaky，波动得 stupefyingly。尽管事故现场条件 atrocious，手术团队仍成功稳定了他，证明了极端压力下的技术。",
+              "new": "医生严密监控他的 vulnerability 和麻醉苏醒后的 impulsivity，防止他拉扯管线。他无法 wiggle 脚趾，这是神经受损的信号。医生们在 beforehand 查阅病史后，确实是在 literally 为他的生命而战；生命体征很 shaky，波动得 stupefyingly。尽管事故现场条件 atrocious，手术团队仍成功稳定了他，证明了极端压力下的技术。"
+            }
+          },
+          "terms": [
+            {
+              "op": "add",
+              "to": {
+                "term": "If that&#039;s the case",
+                "definition": "如果是那样的话"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 1,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "1": {
+              "old": "一位研究人员阅读古老的医学 encyclopedia，觉得某个理论与自己产生 resonate。她相信团队站在新发现的 frontier，努力 unravel 谜团，使用 progressive 方法 come up with 假设。她必须仔细 interpret 数据，学着凭直觉 intuit 孩子的行为规律。孩子喜欢收集 twigs 和各种 eclectic 小物，坐在一位观察细致、nuanc",
+              "new": "一位研究人员阅读古老的医学 encyclopedia，觉得某个理论与自己 resonate。她相信团队站在新发现的 frontier，努力 unravel 谜团，使用 progressive 方法 come up with 假设。她必须仔细 interpret 数据，学着凭直觉 intuit 孩子的行为规律。孩子喜欢收集 twigs 和各种 eclectic 小物，坐在一位观察细致、nuanced"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "nuanced",
+                "definition": "微妙的"
+              },
+              "to": {
+                "term": "nuanced",
+                "definition": "细致入微的"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 2,
+          "paragraphs": {},
+          "weaveParagraphs": {},
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "ampersand",
+                "definition": "&的记号名称"
+              },
+              "to": {
+                "term": "ampersand",
+                "definition": "与号（&amp; 符号）"
+              }
+            },
+            {
+              "op": "update",
+              "from": {
+                "term": "procrastination",
+                "definition": "耽搁"
+              },
+              "to": {
+                "term": "procrastination",
+                "definition": "拖延"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "07": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {},
+          "weaveParagraphs": {},
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "trade off",
+                "definition": "在速度与可审计性之间作出取舍"
+              },
+              "to": {
+                "term": "trade off",
+                "definition": "权衡取舍"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "08": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {},
+          "weaveParagraphs": {},
+          "terms": [
+            {
+              "op": "add",
+              "to": {
+                "term": "what&#039;s the point",
+                "definition": "有什么意义"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 1,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "1": {
+              "old": "讨论首先抓住问题的 kernel：一项令人 irritating 的退款政策，被藏在原合同经过 reformulation 的文字之中。一位教授要求参与者把每句话读出声，因为 tongue 往往能发现眼睛忽略的别扭措辞。这个练习让人 grueling，但一位享有 prestigious 声望的消费者权益律师始终留到最后。这让所有人都感到 dismay：她证明所谓的简单 composite 费用其实",
+              "new": "讨论首先抓住问题的 kernel：一项令人 irritating 的退款政策，被藏在原合同经过 reformulation 的文字之中。一位教授要求参与者把每句话读出声，因为 tongue 往往能发现眼睛忽略的别扭措辞。这个练习让人 grueling，但一位 prestigious 的消费者权益律师始终留到最后。这让所有人都感到 dismay：她证明所谓的简单 composite 费用其实由三笔独"
+            }
+          },
+          "terms": []
+        }
+      ]
+    },
+    "09": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {
+            "1": {
+              "old": "The fair soon faced a different storm. A rival withdrew a misleading advertisement, and someone in the crowd said, I guess the backlash got to them. Their revised claim was way better than the first one, but regulators were investigating possible fraudulent misrepresentation. As debate began, banners started to flutter in a blistering wind outside the city Observatory. A child-safety expert then gave a sober session on how platforms must detect attempts to molest minors. The term was handled clinically and without sensationalism. Priya added the approved organizations to a verified vendor list and refused the risky shortcuts proposed by a marketing agency.",
+              "new": "The fair soon faced a different storm. A rival withdrew a misleading advertisement, and someone in the crowd said, \"I guess the backlash got to them.\" Their revised claim was way better than the first one, but regulators were investigating possible fraudulent misrepresentation. As debate began, banners started to flutter in a blistering wind outside the city Observatory. A child-safety expert then gave a sober session on how platforms must detect attempts to molest minors. The term was handled clinically and without sensationalism. Priya added the approved organizations to a verified vendor list and refused the risky shortcuts proposed by a marketing agency."
+            }
+          },
+          "weaveParagraphs": {
+            "1": {
+              "old": "展会很快又遇到另一场风波。一家竞争对手撤下了误导性广告，人群中有人说：“I guess the backlash got to them。”修改后的说法 way better than 第一版，但监管机构仍在调查其中是否存在 fraudulent misrepresentation。讨论开始时，城市 Observatory 外的横幅在 blistering 而猛烈的风中 flutter。随后，一位",
+              "new": "展会很快又遇到另一场风波。一家竞争对手撤下了误导性广告，人群中有人说：“I guess the backlash got to them。”修改后的说法 way better than 第一版，但监管机构仍在调查其中是否存在 fraudulent misrepresentation。讨论开始时，城市 Observatory 外的横幅在 blistering 的狂风中 flutter。随后，一位儿童"
+            }
+          },
+          "terms": []
+        }
+      ]
+    },
+    "10": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {
+            "0": {
+              "old": "The city ethics board opened a hearing about a crime series called Kinky Killers. Its trailer treated the slur \"whore\" as casual entertainment and treated every sexual preference described as kinky as evidence of guilt. For the board, the production was an enigma: it claimed to educate viewers while repeating the prejudice it supposedly criticized. The technical submission was equally careless. File paths alternated between a forward slash and a backslash, so investigators could not reproduce the editing history. When the producer was asked about a fabricated quotation, he admitted in a message, \"I made it up.\" He later tried to make it up with the interviewee, but an apology could not erase the published harm.",
+              "new": "The city ethics board opened a hearing about a crime series called Kinky Killers. Its trailer treated the slur \"whore\" as casual entertainment and treated every sexual preference described as kinky as evidence of guilt. For the board, the production was an enigma: it claimed to educate viewers while repeating the prejudice it supposedly criticized. The technical submission was equally careless. File paths alternated between a forward slash and a backslash, so investigators could not reproduce the editing history. When the producer was asked about a fabricated quotation, he admitted in a message, \"I made it up\". He later tried to make it up with the interviewee, but an apology could not erase the published harm."
+            }
+          },
+          "weaveParagraphs": {},
+          "terms": []
+        },
+        {
+          "partIndex": 1,
+          "paragraphs": {
+            "1": {
+              "old": "The board decided to designate the recovered studio as a public media archive. Its first exhibition would include a shipping manifest showing where the old equipment had gone. Curators invited ideas from local youth and encouraged them to bounce proposals off local mentors in open workshops. One room became a café-cum-gallery, while another displayed a geometric rhombus made from discarded screens. Maintenance would occur every other month, and students could enter a design contest. A local history group contributed a respectful exhibit about Jewish residents who had once run shops in the district.",
+              "new": "The board decided to designate the recovered studio as a public media archive. Its first exhibition would include a shipping manifest showing where the old equipment had gone. Curators invited ideas from local youth and encouraged them to bounce … off proposals off local mentors in open workshops. One room became a café-cum-gallery, while another displayed a geometric rhombus made from discarded screens. Maintenance would occur every other month, and students could enter a design contest. A local history group contributed a respectful exhibit about Jewish residents who had once run shops in the district."
+            },
+            "2": {
+              "old": "The volunteer who coordinated the opening became the man of the hour. Indeed, the recovery succeeded because residents worked all together rather than waiting for a celebrity. In one planning scenario, the archive considered inviting a former employee, now a convict, to contribute an oral history after release, provided that victims were consulted first. The archive also preserved a line from an old licensing register labeled Out License. Because the entry lacked specifics, curators linked the label directly to the physical agreement.",
+              "new": "The volunteer who coordinated the opening became the man of the hour. indeed, the recovery succeeded because residents worked all together rather than waiting for a celebrity. In one planning scenario, the archive considered inviting a former employee, now a convict, to contribute an oral history after release, provided that victims were consulted first. The archive also preserved a line from an old licensing register labeled Out License. Because the entry lacked specifics, curators linked the label directly to the physical agreement."
+            }
+          },
+          "weaveParagraphs": {
+            "1": {
+              "old": "委员会决定把修复后的摄影棚 designate 为公共媒体档案馆。首场展览会展示一份运输 manifest，说明旧设备被送往何处。策展人邀请当地 youth 提出想法，并鼓励他们在公开工作坊里把方案拿出来与别人 bounce off、听取反馈。其中一间房成了咖啡馆兼画廊，正是 café-cum-gallery 式的空间；另一间房则展示用废弃屏幕拼成的 rhombus 装置。场馆 every oth",
+              "new": "委员会决定把修复后的摄影棚 designate 为公共媒体档案馆。首场展览会展示一份运输 manifest，说明旧设备被送往何处。策展人邀请当地 youth 提出想法，并鼓励他们在公开工作坊里把方案拿出来与别人 bounce … off、听取反馈。其中一间房成了咖啡馆兼画廊，正是 café-cum-gallery 式的空间；另一间房则展示用废弃屏幕拼成的 rhombus 装置。场馆 every o"
+            },
+            "2": {
+              "old": "负责协调开幕活动的志愿者成了 man of the hour。Indeed，这次修复能够成功，是因为居民 all together 参与，而不是等待某位名人来解决问题。在一个规划 scenario 中，档案馆考虑邀请一名前雇员——他目前是一名 convict——在出狱后提供口述历史，但前提是先征询受害者意见。档案馆还保留了一条旧许可登记记录，标签写着 Out License。在许可业务中，标准写法",
+              "new": "负责协调开幕活动的志愿者成了 man of the hour。indeed，这次修复能够成功，是因为居民 all together 参与，而不是等待某位名人来解决问题。在一个规划 scenario 中，档案馆考虑邀请一名前雇员——他目前是一名 convict——在出狱后提供口述历史，但前提是先征询受害者意见。档案馆还保留了一条旧许可登记记录，标签写着 Out License。由于登记记录语焉不详，"
+            }
+          },
+          "terms": []
+        }
+      ]
+    },
+    "11": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {
+            "2": {
+              "old": "During the review, Lena described data governance as the set of rules around ownership, access, quality, and retention. She explained that data redundancy can provide resilience when planned, but creates confusion when accidental. The interns practised data wrangling on messy spreadsheets and compared it with data munging in an older script. They worked only on a Data Subset, so mistakes could be reversed without affecting production.",
+              "new": "During the review, Lena described data governance as the set of rules around ownership, access, quality, and retention. She explained that data redundancy can provide resilience when planned, but creates confusion when accidental. The interns practised data wrangling on messy spreadsheets and compared it with data munging in an older script. They worked only on a data subset, so mistakes could be reversed without affecting production."
+            }
+          },
+          "weaveParagraphs": {
+            "2": {
+              "old": "审查会上，莉娜把 data governance 解释为围绕所有权、访问、质量与留存制定的一组规则。她说明，有计划的 data redundancy 能增强韧性，意外产生的冗余却会制造混乱。实习生在杂乱电子表格上练习 data wrangling，并将其与旧脚本里的 data munging 作比较。他们只处理一个 Data Subset，因此错误可以撤销，不会影响生产环境。",
+              "new": "审查会上，莉娜把 data governance 解释为围绕所有权、访问、质量与留存制定的一组规则。她说明，有计划的 data redundancy 能增强韧性，意外产生的冗余却会制造混乱。实习生在杂乱电子表格上练习 data wrangling，并将其与旧脚本里的 data munging 作比较。他们只处理一个 data subset，因此错误可以撤销，不会影响生产环境。"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "Data Subset",
+                "definition": "数据子集"
+              },
+              "to": {
+                "term": "data subset",
+                "definition": "数据子集"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 1,
+          "paragraphs": {
+            "1": {
+              "old": "The architects compared several querying mechanisms using the same payment file. They treated Transaction Amount as a decimal rather than free text and proposed a schema-agnostic intake layer for unfamiliar feeds. Behind it, two data pipelines would validate and route records. A matching service flagged duplicate data before it reached reporting. Mina called this a practical Data Mindset: define what a field means before arguing about which tool should store it.",
+              "new": "The architects compared several querying mechanisms using the same payment file. They treated Transaction Amount as a decimal rather than free text and proposed a schema-agnostic intake layer for unfamiliar feeds. Behind it, two data pipelines would validate and route records. A matching service flagged duplicate data before it reached reporting. Mina called this a practical data mindset: define what a field means before arguing about which tool should store it."
+            },
+            "2": {
+              "old": "Every transformation wrote to an audit trail. Reviewers could open a pivot table for totals, then drill into a subset of disputed payments. The untouched Raw data remained available for comparison. When an auditor learned to spot a suspicious cluster, she did not immediately reject it; she asked the source department to endorse the interpretation, identify the responsible system, and explain what each code was meant to represent.",
+              "new": "Every transformation wrote to an audit trail. Reviewers could open a pivot table for totals, then drill into a subset of disputed payments. The untouched raw data remained available for comparison. When an auditor learned to spot a suspicious cluster, she did not immediately reject it; she asked the source department to endorse the interpretation, identify the responsible system, and explain what each code was meant to represent."
+            }
+          },
+          "weaveParagraphs": {
+            "1": {
+              "old": "架构师用同一份付款文件比较多种 querying mechanisms。他们把 Transaction Amount 设为小数，而不是自由文本，并为陌生数据源提出不依赖特定模式的 schema-agnostic 接入层。接入层之后，两条 data pipelines 负责校验和分流记录。匹配服务会在 duplicate data 进入报表之前标记它。米娜称这种做法体现了务实的 Data Minds",
+              "new": "架构师用同一份付款文件比较多种 querying mechanisms。他们把 Transaction Amount 设为小数，而不是自由文本，并为陌生数据源提出schema-agnostic 接入层。接入层之后，两条 data pipelines 负责校验和分流记录。匹配服务会在 duplicate data 进入报表之前标记它。米娜称这种做法体现了务实的 data mindset：先定义字段含"
+            },
+            "2": {
+              "old": "每次转换都会写入 audit trail。审查人员可以打开 pivot table 查看总量，再深入检查有争议付款的一个 subset。未经改动的 Raw data 仍可用于对照。一名审计员 spot 可疑聚集后没有立即否决，而是请来源部门 endorse 这种解释、identify 责任系统，并说明每个代码 meant to represent 什么。",
+              "new": "每次转换都会写入 audit trail。审查人员可以打开 pivot table 查看总量，再深入检查有争议付款的一个 subset。未经改动的 raw data 仍可用于对照。一名审计员 spot 可疑聚集后没有立即否决，而是请来源部门 endorse 这种解释、identify 责任系统，并说明每个代码 meant to represent 什么。"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "Data Mindset",
+                "definition": "数据思维"
+              },
+              "to": {
+                "term": "data mindset",
+                "definition": "数据思维"
+              }
+            },
+            {
+              "op": "update",
+              "from": {
+                "term": "Raw data",
+                "definition": "原始数据"
+              },
+              "to": {
+                "term": "raw data",
+                "definition": "原始数据"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 3,
+          "paragraphs": {
+            "2": {
+              "old": "The team asked whether its original thresholds still hold true. Formal validation revealed a steep learning curve for new operators and one indiscernable label; the style guide noted that indiscernible is the standard spelling. External Aggregators also sent a vast array of formats. The engineers added in-memory data caching for frequent lookups, but kept durable storage as the source of truth.",
+              "new": "The team asked whether its original thresholds still hold true. Formal validation revealed a steep learning curve for new operators and one indiscernable label; the style guide noted that indiscernible is the standard spelling. External aggregators also sent a vast array of formats. The engineers added in-memory data caching for frequent lookups, but kept durable storage as the source of truth."
+            }
+          },
+          "weaveParagraphs": {
+            "2": {
+              "old": "团队重新检验原先阈值是否 hold true。正式 validation 发现，新操作员面临陡峭的 learning curve，还有一个 indiscernable 标签；风格指南注明标准拼写应为 indiscernible。外部 Aggregators 也会发送 vast array 的格式。工程师为频繁查询加入 in-memory data caching，但仍把持久存储作为事实来源。",
+              "new": "团队重新检验原先阈值是否 hold true。正式 validation 发现，新操作员面临陡峭的 learning curve，还有一个 indiscernable 标签；风格指南注明标准拼写应为 indiscernible。外部 aggregators 也会发送 vast array 的格式。工程师为频繁查询加入 in-memory data caching，但仍把持久存储作为事实来源。"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "Aggregators",
+                "definition": "聚合服务商"
+              },
+              "to": {
+                "term": "aggregators",
+                "definition": "聚合服务商"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "12": {
+      "parts": [
+        {
+          "partIndex": 1,
+          "paragraphs": {
+            "0": {
+              "old": "The research group agreed on one metric for early experiments: errors per verified case. A strange, excrescent branch in the code had inflated results. Their Generative adversarial networks also struggled with the heterogeneity of handwriting. A parametric baseline was easier to explain, whereas an anomalistic variable had accidentally entered from an astronomy dataset. Removing that irrelevant field restored a fair comparison.",
+              "new": "The research group agreed on one metric for early experiments: errors per verified case. A strange, excrescent branch in the code had inflated results. Their generative adversarial networks also struggled with the heterogeneity of handwriting. A parametric baseline was easier to explain, whereas an anomalistic variable had accidentally entered from an astronomy dataset. Removing that irrelevant field restored a fair comparison."
+            }
+          },
+          "weaveParagraphs": {
+            "0": {
+              "old": "研究小组为早期实验统一了一项 metric：每个核实案例的错误数。代码里一个异常而多余的 excrescent 分支夸大了结果。Generative adversarial networks 也难以处理笔迹的 heterogeneity。parametric 基线更容易解释，而一个 anomalistic 变量竟误从天文学数据集进入。移除这个无关字段后，比较才恢复公平。",
+              "new": "研究小组为早期实验统一了一项 metric：每个核实案例的错误数。代码里一个异常而多余的 excrescent 分支夸大了结果。generative adversarial networks 也难以处理笔迹的 heterogeneity。parametric 基线更容易解释，而一个 anomalistic 变量竟误从天文学数据集进入。移除这个无关字段后，比较才恢复公平。"
+            },
+            "2": {
+              "old": "他们用人工抽样 gauge 错误的严重程度。红色 indicator 显示，不同地区之间仍有明显 variation，即使已经按 head count 调整。解析器的 syntax 解释了部分问题：它把斜杠当成减号。同一管道还把过期 satellite imagery 附到新案例上。诺拉把这项调查排在原定周五的精美演示 ahead of。",
+              "new": "他们用人工抽样 gauge 错误的严重程度。红色 indicator 显示，不同地区之间仍有明显 variation，即使已经按 head count 调整。解析器的 syntax 解释了部分问题：它把斜杠当成减号。同一管道还把过期 satellite imagery 附到新案例上。诺拉把这项调查排在 ahead of 原定周五的精美演示之前。"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "Generative adversarial networks",
+                "definition": "生成对抗网络"
+              },
+              "to": {
+                "term": "generative adversarial networks",
+                "definition": "生成对抗网络"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 2,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "2": {
+              "old": "他们恢复一份 pristine 的源数据。草稿把针对时区漂移的修复称为 counter measure，但最终报告采用标准词形 countermeasure。安装在充电器 in close proximity to 的传感器给出更干净的读数，修订后的仪表盘开始 take shape。由于故障 infrequent，估算只能给出 vaguely 的范围。主任要求销售团队 back off，在样本扩大",
+              "new": "他们恢复一份 pristine 的源数据。草稿把针对时区漂移的修复称为 counter measure，但最终报告采用标准词形 countermeasure。安装在 in close proximity to 充电器位置的传感器给出更干净的读数，修订后的仪表盘开始 take shape。由于故障 infrequent，估算只能给出 vaguely 的范围。主任要求销售团队 back off，在样本"
+            }
+          },
+          "terms": []
+        },
+        {
+          "partIndex": 3,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "1": {
+              "old": "测试图像中的人物只有在同意且用途允许时才能被 identifiable。系统按固定 interval 检查画面，而不是以 insanely 的频率运行，并禁止利用公共服务数据投放 targeted advertising。审计人员将 on an ongoing basis 复查。培训 scenario 围绕一名虚构操作员忽略警报的情境展开，开场白是：“This brings us to 人工判断发",
+              "new": "测试图像中的人物只有在同意且用途允许时才是 identifiable 的。系统按固定 interval 检查画面，而不是以 insanely 的频率运行，并禁止利用公共服务数据投放 targeted advertising。审计人员将 on an ongoing basis 复查。培训 scenario 围绕一名虚构操作员忽略警报的情境展开，开场白是：“This brings us to 人工判断"
+            }
+          },
+          "terms": []
+        }
+      ]
+    },
+    "13": {
+      "parts": [
+        {
+          "partIndex": 3,
+          "paragraphs": {
+            "0": {
+              "old": "Maintaining the legacy service was often a thankless task. The inventory showed a surplus of old servers, yet none could safely replace the failing database. When an engineer tried to pull up its records, a commentator offered a Hot take: “Rewrite everything this weekend.” Mara instead asked the team to refine its evidence. One outdated module accounts for the bulk of incidents, but replacing it also touched billing and identity.",
+              "new": "Maintaining the legacy service was often a thankless task. The inventory showed a surplus of old servers, yet none could safely replace the failing database. When an engineer tried to pull up its records, a commentator offered a hot take: “Rewrite everything this weekend.” Mara instead asked the team to refine its evidence. One outdated module accounts for the bulk of incidents, but replacing it also touched billing and identity."
+            }
+          },
+          "weaveParagraphs": {
+            "0": {
+              "old": "维护旧服务往往是一项thankless task。资产清单显示旧服务器surplus，却没有一台能安全替换正在失效的数据库。一名工程师试图pull up记录时，有人抛出Hot take眼球的仓促评论：“这个周末全部重写。”玛拉则要求团队refine证据。一个过时模块造成了accounts for the bulk of事故，但替换它还会影响计费和身份系统。",
+              "new": "维护旧服务往往是一项thankless task。资产清单显示旧服务器surplus，却没有一台能安全替换正在失效的数据库。一名工程师试图 pull up 记录时，有人抛出 hot take 这种博眼球的仓促评论：“这个周末全部重写。”玛拉则要求团队refine证据。一个过时模块造成了accounts for the bulk of事故，但替换它还会影响计费和身份系统。"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "Hot take",
+                "definition": "为吸引注意而仓促发表的评论"
+              },
+              "to": {
+                "term": "hot take",
+                "definition": "为吸引注意而仓促发表的评论"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "14": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {
+            "0": {
+              "old": "Maya’s team was seeking venture capital for a home-energy service, but she refused to begin with a glossy pitch. First, she asked two analysts to scour the market for cheaper sensors, government incentives, and every available installer rebate. Their research showed that customers wanted a cost-effective package, yet the price of financing mattered almost as much as the hardware. A rising Mortgage Interest Rate reduced household budgets, while a higher treasury yield made cautious investors expect better returns elsewhere.",
+              "new": "Maya’s team was seeking venture capital for a home-energy service, but she refused to begin with a glossy pitch. First, she asked two analysts to scour the market for cheaper sensors, government incentives, and every available installer rebate. Their research showed that customers wanted a cost-effective package, yet the price of financing mattered almost as much as the hardware. A rising mortgage interest rate reduced household budgets, while a higher treasury yield made cautious investors expect better returns elsewhere."
+            }
+          },
+          "weaveParagraphs": {
+            "0": {
+              "old": "玛雅的团队正在为一项家庭能源服务寻找venture capital，但她拒绝一开始就做华丽的推介。她先让两名分析师scour the market，调查更便宜的传感器、政府incentives和所有可用的安装rebate。研究表明，客户想要cost-effective套餐，但融资成本几乎和硬件价格同样重要。Mortgage Interest Rate上升会压缩家庭预算，而treasury yiel",
+              "new": "玛雅的团队正在为一项家庭能源服务寻找venture capital，但她拒绝一开始就做华丽的推介。她先让两名分析师scour the market，调查更便宜的传感器、政府incentives和所有可用的安装rebate。研究表明，客户想要cost-effective套餐，但融资成本几乎和硬件价格同样重要。mortgage interest rate上升会压缩家庭预算，而treasury yiel"
+            },
+            "1": {
+              "old": "随后，玛雅建立了一个strategic模型，而不是照搬竞争对手的strategy。公司的market orientation意味着从客户问题出发，再倒推解决方案。她strategically在lineup中安排了三种服务：基础监测器、家庭套餐和高级优化服务。竞争对手无法简单地把三档undercut全部压低而不伤害自身利润。这个模型还把在线commerce视作一个渠道，而非业务的全部，并把临时销售额",
+              "new": "随后，玛雅建立了一个strategic模型，而不是照搬竞争对手的strategy。公司的market orientation意味着从客户问题出发，再倒推解决方案。她 strategically 在 lineup 中安排了三种服务：基础监测器、家庭套餐和高级优化服务。竞争对手无法简单地 undercut 这三档而不伤害自身利润。这个模型还把在线commerce视作一个渠道，而非业务的全部，并把临时销"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "Mortgage Interest Rate",
+                "definition": "住房抵押贷款利率"
+              },
+              "to": {
+                "term": "mortgage interest rate",
+                "definition": "住房抵押贷款利率"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 1,
+          "paragraphs": {
+            "1": {
+              "old": "At a usability session, a retiree was asked to navigate an E Commerce site and buy a replacement sensor. She found the product quickly but hesitated at checkout because the point-of-sale display hid the installation fee. Maya concluded that transparent pricing was the best means of building trust. A recycling credit could be set off against the price, while simple commodity hardware would keep repairs cheap. Finance agreed to pre-approve small credits so customers would not wait days for an answer.",
+              "new": "At a usability session, a retiree was asked to navigate an e-commerce site and buy a replacement sensor. She found the product quickly but hesitated at checkout because the point-of-sale display hid the installation fee. Maya concluded that transparent pricing was the best means of building trust. A recycling credit could be set off against the price, while simple commodity hardware would keep repairs cheap. Finance agreed to pre-approve small credits so customers would not wait days for an answer."
+            },
+            "2": {
+              "old": "The team divided the offer into three business segments and wrote one concrete use case for each. A university adopted the system as a student Capstone Project, small shops used it to cut energy bills, and property managers bought centralized reporting. Maya’s robust strategy was to serve all three without pretending they had identical needs. During the pricing workshop, she wrote “Set The Price” across the whiteboard, then added: “Only after we know the customer’s avoided cost.”",
+              "new": "The team divided the offer into three business segments and wrote one concrete use case for each. A university adopted the system as a student capstone project, small shops used it to cut energy bills, and property managers bought centralized reporting. Maya’s robust strategy was to serve all three without pretending they had identical needs. During the pricing workshop, she wrote “Set The Price” across the whiteboard, then added: “Only after we know the customer’s avoided cost.”"
+            }
+          },
+          "weaveParagraphs": {
+            "1": {
+              "old": "在易用性测试中，一位退休人士被要求navigate an E Commerce site并购买替换传感器。她很快找到了产品，却在结账时犹豫，因为point-of-sale屏幕隐藏了安装费。玛雅由此判断，透明定价是建立信任的最佳means。回收旧设备所得的抵扣额可以set off against the price扣除，而使用commodity hardware则能降低维修成本。财务部门同意pre-",
+              "new": "在易用性测试中，一位退休人士被要求 navigate an e-commerce site 并购买替换传感器。她很快找到了产品，却在结账时犹豫，因为point-of-sale屏幕隐藏了安装费。玛雅由此判断，透明定价是建立信任的最佳means。回收旧设备所得的抵扣额可以set off against the price扣除，而使用commodity hardware则能降低维修成本。财务部门同意pr"
+            },
+            "2": {
+              "old": "团队把产品划分为三个business segments，并为每个板块写出一个具体use case。一所大学把系统用于学生Capstone Project，小商店用它削减能源账单，物业经理则购买集中报告服务。玛雅的robust strategy是服务这三类客户，同时承认其需求并不相同。在定价研讨会上，她在白板上写下“Set The Price”，随后补充：“只有先知道客户避免了多少成本，才能定价。”",
+              "new": "团队把产品划分为三个business segments，并为每个板块写出一个具体use case。一所大学把系统用于学生capstone project，小商店用它削减能源账单，物业经理则购买集中报告服务。玛雅的robust strategy是服务这三类客户，同时承认其需求并不相同。在定价研讨会上，她在白板上写下“Set The Price”，随后补充：“只有先知道客户避免了多少成本，才能定价。”"
+            }
+          },
+          "terms": [
+            {
+              "op": "add",
+              "to": {
+                "term": "navigate an e-commerce site",
+                "definition": "浏览电子商务网站"
+              }
+            },
+            {
+              "op": "update",
+              "from": {
+                "term": "Capstone Project",
+                "definition": "毕业综合项目"
+              },
+              "to": {
+                "term": "capstone project",
+                "definition": "毕业综合项目"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 3,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "2": {
+              "old": "财务部门仍担心计费错误会向客户overbill，并devastate信任。玛雅凭instincts认为应该延期，尽管发布协调员依旧perky。他们把延期作为一项procedural性决定：remaining测试必须全部通过才可批准。团队把准确计费称为核心differentiator，因此在仍有疑问时发布，就会违背这一承诺。",
+              "new": "财务部门仍担心计费错误会向客户overbill，并devastate信任。玛雅凭instincts认为应该延期，尽管发布协调员依旧perky。他们把延期作为一项 procedural 决定：remaining测试必须全部通过才可批准。团队把准确计费称为核心differentiator，因此在仍有疑问时发布，就会违背这一承诺。"
+            }
+          },
+          "terms": []
+        }
+      ]
+    },
+    "15": {
+      "parts": [
+        {
+          "partIndex": 2,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "2": {
+              "old": "编辑们检查文字和图像是否讲述同一个故事。编辑提醒，“公共记录”与“允许曝光”并非synonymous；戏剧化的imagery也不能取代同意。图例解释了地图上的每一种notation，而每位调查对象recipient都会看到相同的隐私通知。莉娜把活动的核心proposition概括为：参与应拓宽理解，但不能把普通人的私人生活变成内容。",
+              "new": "编辑们检查文字和图像是否讲述同一个故事。编辑提醒，“公共记录”与“允许曝光”并非synonymous；戏剧化的imagery也不能取代同意。图例解释了地图上的每一种notation，而每位 recipient 都会看到相同的隐私通知。莉娜把活动的核心proposition概括为：参与应拓宽理解，但不能把普通人的私人生活变成内容。"
+            }
+          },
+          "terms": []
+        },
+        {
+          "partIndex": 3,
+          "paragraphs": {
+            "2": {
+              "old": "One project generated a personalized Avatar for each presenter. Its visual rarity drew crowds, but Lina warned that popularity and quality worked in both directions: a clever interface could amplify careful reporting, and vice versa. Another team treated its style guide as a rigid prescript and defended every flaw with arrogance. The judges instead rewarded teams willing to get clear on the audience problem before defending their design.",
+              "new": "One project generated a personalized avatar for each presenter. Its visual rarity drew crowds, but Lina warned that popularity and quality worked in both directions: a clever interface could amplify careful reporting, and vice versa. Another team treated its style guide as a rigid prescript and defended every flaw with arrogance. The judges instead rewarded teams willing to get clear on the audience problem before defending their design."
+            }
+          },
+          "weaveParagraphs": {
+            "1": {
+              "old": "sake公平比较，每场演示都按scheduled intervals从同一个staging area开始。组织者在慢速网络下测试robustness，并记录最大可接受加载时间的critical value。仪表盘提供了a host of指标，包括准确性、速度、无障碍性和能耗；a vast array of设备则on top of相同的桌面整齐摆放。结果只有在通过这些共同条件后，才可能scale t",
+              "new": "为了公平比较的 sake，每场演示都按scheduled intervals从同一个staging area开始。组织者在慢速网络下测试robustness，并记录最大可接受加载时间的critical value。仪表盘提供了a host of指标，包括准确性、速度、无障碍性和能耗；a vast array of 设备则整齐摆放在 on top of 相同的桌面上。结果只有在通过这些共同条件后，才"
+            },
+            "2": {
+              "old": "有个项目为每位演讲者生成个性化Avatar。它在视觉上的rarity吸引了人群，但莉娜提醒，受欢迎程度与质量之间的影响是双向的：聪明的界面可以放大严谨报道，vice versa。另一个团队把风格指南当作僵硬prescript，并以arrogance态度为每个缺陷辩护。评委反而奖励那些愿意先get clear on受众问题，再为设计作解释的团队。",
+              "new": "有个项目为每位演讲者生成个性化avatar。它在视觉上的rarity吸引了人群，但莉娜提醒，受欢迎程度与质量之间的影响是双向的：聪明的界面可以放大严谨报道，vice versa。另一个团队把风格指南当作僵硬prescript，并以arrogance态度为每个缺陷辩护。评委反而奖励那些愿意先get clear on受众问题，再为设计作解释的团队。"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "sake",
+                "definition": "为了"
+              },
+              "to": {
+                "term": "sake",
+                "definition": "缘故；起见"
+              }
+            },
+            {
+              "op": "update",
+              "from": {
+                "term": "Avatar",
+                "definition": "数字化身"
+              },
+              "to": {
+                "term": "avatar",
+                "definition": "数字化身"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "16": {
+      "parts": [
+        {
+          "partIndex": 3,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "1": {
+              "old": "事故指挥官明确表示，没有任何供应商对公共记录拥有dominion。With respect to访问，每名操作员都必须证明自己具备足够proficiency，并all the way记录从诊断到恢复的每一步操作。一台stand-alone控制台可以离线工作。主平台支持身份检查、日志搜索和警报分派，to name just a few。他们只为每个岗位发放as required for当前任务所需的",
+              "new": "事故指挥官明确表示，没有任何供应商对公共记录拥有dominion。With respect to访问，每名操作员都必须证明自己具备足够proficiency，并 all the way 记录从诊断到恢复的每一步操作。一台stand-alone控制台可以离线工作。主平台支持身份检查、日志搜索和警报分派，to name just a few。他们只为每个岗位发放 as required for 当前任"
+            }
+          },
+          "terms": []
+        }
+      ]
+    },
+    "17": {
+      "parts": [
+        {
+          "partIndex": 1,
+          "paragraphs": {
+            "0": {
+              "old": "By daybreak, Maya's bus had left the highway and entered a vibrant neighborhood. Her accommodation stood only eighty meters from the stop. The lobby offered a continental breakfast, and fragrant bread made the modest room feel welcoming. A sign listed each room's area in Square Feet, which puzzled guests used to metric measurements, but the receptionist patiently converted the figures.",
+              "new": "By daybreak, Maya's bus had left the highway and entered a vibrant neighborhood. Her accommodation stood only eighty meters from the stop. The lobby offered a continental breakfast, and fragrant bread made the modest room feel welcoming. A sign listed each room's area in square feet, which puzzled guests used to metric measurements, but the receptionist patiently converted the figures."
+            }
+          },
+          "weaveParagraphs": {
+            "0": {
+              "old": "daybreak时分，玛雅乘坐的巴士驶离highway，进入一片vibrant街区。她的accommodation离车站只有八十meters。大堂供应continental早餐，fragrant面包让朴素的房间显得很温馨。一块牌子用Square Feet标出各房间面积，让习惯公制的客人有些困惑，不过前台耐心地换算了数字。",
+              "new": "daybreak时分，玛雅乘坐的巴士驶离highway，进入一片vibrant街区。她的accommodation离车站只有八十meters。大堂供应continental早餐，fragrant面包让朴素的房间显得很温馨。一块牌子用square feet标出各房间面积，让习惯公制的客人有些困惑，不过前台耐心地换算了数字。"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "Square Feet",
+                "definition": "平方英尺"
+              },
+              "to": {
+                "term": "square feet",
+                "definition": "平方英尺"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 2,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "2": {
+              "old": "她建议进行一次comprehensive复盘，不让一项投诉把讨论degenerate成相互指责。证据其实清晰可辨；“discernable” 是 “discernible” 较少见的变体：饮用水仍然scarce，标牌颜色缺乏consistency，日程中的每次微perturbation化都会让新志愿者困惑。用iterative改进的方法就能解决这些问题。玛雅很欣赏协调员务实的态度，otherwis",
+              "new": "她建议进行一次comprehensive复盘，不让一项投诉把讨论degenerate成相互指责。证据其实清晰可辨；“discernable” 是 “discernible” 较少见的变体：饮用水仍然scarce，标牌颜色缺乏consistency，日程中的每次微小perturbation都会让新志愿者困惑。用iterative改进的方法就能解决这些问题。玛雅很欣赏协调员务实的态度，otherwis"
+            }
+          },
+          "terms": []
+        },
+        {
+          "partIndex": 3,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "2": {
+              "old": "团队询问代码能否can be ported to旧设备上。玛雅说可以，前提是界面在安全审查中足够defendable，经得起质疑。她subscribe to继续使用现有硬件，让乡村机构也能take advantage of同一套警报的方案；昂贵的deluxe设备没有必要。最终演示时，团队已经用一套耐用工具取代了浮夸承诺。这个漫长项目说明，好的技术来自证据、耐心修订，以及对实际使用者的尊重。",
+              "new": "团队询问代码是否can be ported to旧设备上。玛雅说可以，前提是界面在安全审查中足够defendable，经得起质疑。她subscribe to一项继续使用现有硬件、让乡村机构也能take advantage of同一套警报的方案；昂贵的deluxe设备没有必要。最终演示时，团队已经用一套耐用工具取代了浮夸承诺。这个漫长项目说明，好的技术来自证据、耐心修订，以及对实际使用者的尊重。"
+            }
+          },
+          "terms": []
+        }
+      ]
+    },
+    "18": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "2": {
+              "old": "一只年长黑猩猩停止攀爬，似乎reluctant继续进食。野外团队联系了兽医clinician，而没有远程妄下诊断。它orbital周围的肿胀看起来令人担心，但团队没有让最初的disgust或恐惧左右判断。他们利用相机网络远距离观察动物，把这种远程观察当作判断病情的leverage，并把它的情况与当地mortality记录对照。后来，显微镜下一个正在fission的细胞看起来像裂变，但证实与此无关。",
+              "new": "一只年长黑猩猩停止攀爬，似乎reluctant继续进食。野外团队联系了兽医clinician，而没有远程妄下诊断。它眼眶周围的orbital肿胀看起来令人担心，但团队没有让最初的disgust或恐惧左右判断。他们利用相机网络远距离观察动物，把这种远程观察当作判断病情的leverage，并把它的情况与当地mortality记录对照。后来，显微镜下一个正在分裂的细胞看起来像fission，但证实与此无"
+            },
+            "4": {
+              "old": "尽管莉娅有时很homesick，定期与家人通话让她能够继续专心工作。在营地里，一名当地协调员surrogate替受伤的后勤经理，负责整理物资和许可证，直到经理返回。这些普通的支持和先进设备同样重要：它们让研究人员能够谨慎工作，也不必假装孤立、疲劳或人员空缺不会影响判断。",
+              "new": "尽管莉娅有时很homesick，定期与家人通话让她能够继续专心工作。在营地里，一名当地协调员充当surrogate，接替受伤的后勤经理，负责整理物资和许可证，直到经理返回。这些普通的支持和先进设备同样重要：它们让研究人员能够谨慎工作，也不必假装孤立、疲劳或人员空缺不会影响判断。"
+            }
+          },
+          "terms": []
+        },
+        {
+          "partIndex": 1,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "0": {
+              "old": "回到研究所后，陈医生以格外sobriety的态度开始简报。一项试点研究调查diabetes与insulin怎样影响日常生活，其中包括参与者urinate的频率。colon示意图属于另一项消化健康研究，因此她把它移走，以免大家混淆两个项目。通俗说明必须accompany每张图表，测试过程中如有人不适，也会有护士attend to。",
+              "new": "回到研究所后，陈医生以格外sobriety的态度开始简报。一项试点研究调查diabetes与insulin怎样影响日常生活，其中包括参与者urinate的频率。colon示意图属于另一项消化健康研究，因此她把它移走，以免大家混淆两个项目。通俗说明必须accompany每张图表，测试过程中如有人不适，也会有护士attend to任何感到不适的参与者。"
+            },
+            "1": {
+              "old": "伦理部分同样要求措辞精确。在医疗记录中，“intercourse”和“copulate”用于不同语境，不能随意混用。历史档案使用过带污名色彩的“prostitute”，儿童保护记录则包含法律与临床术语“pedophile”；这两个词都不该被拿来辱骂别人。陈医生读到冒犯性的旧记录时面无poker face，但她的平静并不表示ignorance或认同。准确的来源attribution要求分清患者自述、",
+              "new": "伦理部分同样要求措辞精确。在医疗记录中，“intercourse”和“copulate”用于不同语境，不能随意混用。历史档案使用过带污名色彩的“prostitute”，儿童保护记录则包含法律与临床术语“pedophile”；这两个词都不该被拿来辱骂别人。陈医生读到冒犯性的旧记录时始终保持着poker face，但她的平静并不表示ignorance或认同。准确的来源attribution要求分清患者"
+            }
+          },
+          "terms": []
+        },
+        {
+          "partIndex": 2,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "0": {
+              "old": "在社区诊所，莉娅协助把一份内容extensive研究报告整理成便于员工消化的一chunk材料。证据涵盖很广的需求spectrum，但有一个风险因素仍dominant地位。两组数据看上去identical一样，直到她发现它们使用了不同的职业designation。一组称某类员工为咨询师，另一组则称为治疗师。在这个profession里，这些称谓并不总能当作同义词使用。",
+              "new": "在社区诊所，莉娅协助把一份内容extensive的研究报告整理成便于员工消化的一大chunk材料。证据涵盖很广的需求spectrum，但有一个风险因素仍处于dominant地位。两组数据看上去identical，研究报告整理成便于员工消化的一chunk材料。证据涵盖很广的需求spectrum，但有一个风险因素仍dominant地位。两组数据看上去identical一样，直到她发现它们使用了不同的职"
+            },
+            "2": {
+              "old": "讨论中，有人引用Reuters报道，仿佛一篇新闻就能解决医学问题。陈医生在新闻报道和临床证据之间划出一条清楚的vertical line。共同症状只是common attribute，并不能证明病因相同。她不会go so far as to拒绝一切外部来源，也不会对任何知名机构盲目stand in awe of。团队成员stumble upon有用文章时，应检查它的方法、定义和计量units。门户",
+              "new": "讨论中，有人引用Reuters报道，仿佛一篇新闻就能解决医学问题。陈医生在新闻报道和临床证据之间划出一条清楚的vertical line。共同症状只是common attribute，并不能证明病因相同。她不会go so far as to拒绝一切外部来源，也不会盲目stand in awe of任何知名机构。团队成员stumble upon有用文章时，应检查它的方法、定义和计量units。门户在"
+            }
+          },
+          "terms": []
+        }
+      ]
+    },
+    "19": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "1": {
+              "old": "第一条线索是凌晨两点十四分记录的一起occurrence，时间就在软件更新之后。然而，在发布prior之前的记录里也有类似延误。诺拉提醒团队：时间上的先后不能直接imply因果；一个时间戳可能precede错误，却并未造成错误。她安排工程师与案件工作人员进行一次exchange，再请两组人validate同一批样本。双方描述不同，但这并没有立即refute任何一方；他们只是看到了流程的不同部分。",
+              "new": "第一条线索是凌晨两点十四分记录的一起occurrence，时间就在软件更新之后。然而，早在该版本发布prior，记录里就有类似延误。诺拉提醒团队：时间上的先后不能直接imply因果；一个时间戳可能precede错误，却并未造成错误。她安排工程师与案件工作人员进行一次exchange，再请两组人validate同一批样本。双方描述不同，但这并没有立即refute任何一方；他们只是看到了流程的不同部分"
+            }
+          },
+          "terms": []
+        },
+        {
+          "partIndex": 1,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "0": {
+              "old": "诺拉的团队收到三种解释。第一种认为这是intentional行为；第二种指向recurring软件故障；第三种则描述emerging人手问题。没有一种说法已经完全credible，但也没有哪一种不improbable到可以直接排除。一份问题草稿只写了 “what extent”，诺拉把它改成 “To what extent did each factor contribute?”；缺少的介词造成了",
+              "new": "诺拉的团队收到三种解释。第一种认为这是intentional行为；第二种指向recurring软件故障；第三种则描述emerging人手问题。没有一种说法已经完全credible，但也没有哪一种improbable到可以直接排除。一份问题草稿只写了 “what extent”，诺拉把它改成 “To what extent did each factor contribute?”；缺少的介词造成了本"
+            },
+            "2": {
+              "old": "为了摆脱这团tangle，团队针对排队模型进行了variational分析，每次只改变一个假设。几乎在所有情景下，工作量都是主要原因。软件也有影响，但立即替换会耗费fortune并中断服务。最pragmatic选择是分阶段测试：在最繁忙环节增派人员，在一个办事处部署补丁，再把outcome与未改动的办事处比较。明确的衡量标准能防止任何一方事后重新定义成功。",
+              "new": "为了摆脱这团tangle，团队针对排队模型进行了variational分析，每次只改变一个假设。几乎在所有情景下，工作量都是主要原因。软件也有影响，但立即替换会耗费大笔fortune并中断服务。最pragmatic的选择是分阶段测试：在最繁忙环节增派人员，在一个办事处部署补丁，再把outcome与未改动的办事处比较。明确的衡量标准能防止任何一方事后重新定义成功。"
+            }
+          },
+          "terms": []
+        }
+      ]
+    },
+    "20": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "1": {
+              "old": "外面，官方的propaganda把所有批评者都描绘成不忠于国家的人。一段广播甚至暗示有人犯了treason，却没有提供任何背叛国家的证据。莉娜看出了这种fearmongering，于是去采访一位opponent，而不是重复那个指控。议会里，一名议员威胁要用filibuster一项限制报道的提案。这场争论涉及对批评声音的suppression，并不只是程序上的争吵。午饭时，越来越强烈的public ",
+              "new": "外面，官方的propaganda把所有批评者都描绘成不忠于国家的人。一段广播甚至暗示有人犯了treason，却没有提供任何背叛国家的证据。莉娜看出了这种fearmongering，于是去采访一位opponent，而不是重复那个指控。议会里，一名议员威胁要filibuster一项限制报道的提案。这场争论涉及对批评声音的suppression，并不只是程序上的争吵。午饭时，越来越强烈的public b"
+            },
+            "2": {
+              "old": "争议的核心是一项宪法amendment。其中一条允许领导人arrogate authority to himself，绕过独立审查。另一条的范围似乎宽得足以让他arrogate all powers to himself。他的律师谨慎地equivocation，把这些变化说成既临时又永久的保障。一名证人把这位领导人比作overlord。莉娜没有把这个戏剧性的说法写进笔记。她也拒绝接受那种错误的di",
+              "new": "争议的核心是一项宪法amendment。其中一条允许领导人arrogate authority to himself，绕过独立审查。另一条的范围似乎宽得足以让他arrogate all powers to himself。他的律师谨慎地进行equivocation，把这些变化说成既临时又永久的保障。一名证人把这位领导人比作overlord。莉娜没有把这个戏剧性的说法写进笔记。她也拒绝接受那种错误的"
+            }
+          },
+          "terms": []
+        },
+        {
+          "partIndex": 1,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "1": {
+              "old": "基金声称在为strategic petroleum reservestockpile燃料。仓库记录却讲出了另一种情况：几个储存地点只存在于纸面上。它申报的workforce里，有从未在那里工作过的人，他们的姓名却出现在payroll上。一位silver-spooned董事利用家族声誉吸引投资者。调查员怀疑这是一伙fraud ring，但不肯把每位客户都说成gullible人。有些人核查过看起来真实",
+              "new": "基金声称在为strategic petroleum reservestockpile燃料。仓库记录却讲出了另一种情况：几个储存地点只存在于纸面上。它申报的workforce里，有从未在那里工作过的人，他们的姓名却出现在payroll上。一位silver-spooned董事利用家族声誉吸引投资者。调查员怀疑这是一伙fraud ring，但不肯把每位客户都说成gullible的人。有些人核查过看起来真"
+            },
+            "3": {
+              "old": "几名移民员工担心，作证会让自己遭到deportation。他们的律师请求法院把移民问题与财务证据分开。莉娜通过文章make the case，主张公平听取这些证人的陈述。即使能够know right from wrong，也不会因此摆脱威胁带来的压力。In light of新记录，编辑in terms of证据的角度评估报道，而不是考虑政治利益。诉讼或许会drag on，但仓促下结论对谁都没有好处",
+              "new": "几名移民员工担心，作证会让自己遭到deportation。他们的律师请求法院把移民问题与财务证据分开。莉娜通过文章make the case，主张公平听取这些证人的陈述。即使能够know right from wrong，也不会因此摆脱威胁带来的压力。In light of新记录，编辑纯粹in terms of证据来评估报道，而不是考虑政治利益。诉讼或许会drag on，但仓促下结论对谁都没有好处"
+            }
+          },
+          "terms": []
+        }
+      ]
+    },
+    "21": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "3": {
+              "old": "隐私审查员又提出一个caveat：公开显示的文件名含有志愿者姓名，有人可能据此doxx。艾达去掉了身份信息，把延误看作一次可以处理的setback。团队可以in a matter of days修好界面，但不会假装那天早晨已经完成。她承诺在展会结束后reengage with志愿者，准确说明哪些信息被删除了。然后，她请大家wrap up最后的检查。",
+              "new": "隐私审查员又提出一个caveat：公开显示的文件名含有志愿者姓名，有人可能据此doxx他们。艾达去掉了身份信息，把延误看作一次可以处理的setback。团队可以in a matter of days修好界面，但不会假装那天早晨已经完成。她承诺在展会结束后reengage with志愿者，准确说明哪些信息被删除了。然后，她请大家wrap up最后的检查。"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "Correlation coefficients",
+                "definition": "相关系数，复数形式"
+              },
+              "to": {
+                "term": "correlation coefficients",
+                "definition": "相关系数，复数形式"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 1,
+          "paragraphs": {},
+          "weaveParagraphs": {},
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "Piss off",
+                "definition": "粗俗：滚开"
+              },
+              "to": {
+                "term": "piss off",
+                "definition": "粗俗：滚开"
+              }
+            },
+            {
+              "op": "update",
+              "from": {
+                "term": "Way to hustle",
+                "definition": "口语赞许：干得漂亮"
+              },
+              "to": {
+                "term": "way to hustle",
+                "definition": "口语赞许：干得漂亮"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "22": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "2": {
+              "old": "两小时后，主管宣布到了lights out，不过应急灯会继续亮着。入口附近，有人打开一瓶liquor。志愿者请他收起来，他随即outburst。另一名乘客走上前，一度眼看要发生brawl。司机给两人安排了分开的座位，不肯让这场饮酒争执分散工作人员的注意力；他们还要核查没有到达的乘客。志愿者记录了事件，却没有把一个疲惫的人最糟糕的片刻变成公开的戏码。",
+              "new": "两小时后，主管宣布到了lights out，不过应急灯会继续亮着。入口附近，有人打开一瓶liquor。志愿者请他收起来，对方随即来了一场outburst。另一名乘客走上前，一度眼看要发生brawl。司机给两人安排了分开的座位，不肯让这场饮酒争执分散工作人员的注意力；他们还要核查没有到达的乘客。志愿者记录了事件，却没有把一个疲惫的人最糟糕的片刻变成公开的戏码。"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "At this point",
+                "definition": "此时此刻"
+              },
+              "to": {
+                "term": "at this point",
+                "definition": "此时此刻"
+              }
+            }
+          ]
+        },
+        {
+          "partIndex": 1,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "0": {
+              "old": "一周后，学校开设了临时诊疗站。朴医生提醒大家，overfatigue可能让筋疲力尽的居民predispose患病。拥挤房间里的咳嗽引发了对respiratory disease的担忧，因此志愿者加强通风，并提供口罩。他们检查食物储存，防范有害bacteria，其中包括一批捐赠的salmon。谁若出现危险的呼吸困难，医生就会将其hospitalize。这些实际安排帮助人们bounce back，同时",
+              "new": "一周后，学校开设了临时诊疗站。朴医生提醒大家，overfatigue可能predispose筋疲力尽的居民生病。拥挤房间里的咳嗽引发了对respiratory disease的担忧，因此志愿者加强通风，并提供口罩。他们检查食物储存，防范有害bacteria，其中包括一批捐赠的salmon。谁若出现危险的呼吸困难，医生就会将其hospitalize。这些实际安排帮助人们bounce back，同时也"
+            },
+            "1": {
+              "old": "诊疗站还收到一些与风暴伤害无关的来电。一名患者担心，自己原定通过ablate引起心律异常的组织来治疗的手术被取消。朴医生联系医院，确认新的预约，而不是在学校里临时尝试治疗。隔壁的动物救助团队讨论，在安排领养前，是否要为尚未绝育的雄犬castrate。兽医说明，这属于动物照护中另一项需要同意的决定。两个团队虽然共用一栋楼，却分别管理记录和职责，并向家庭准确说明每个服务台能够提供什么服务。",
+              "new": "诊疗站还收到一些与风暴伤害无关的来电。一名患者担心，自己原定用来ablate引起心律异常的组织的手术被取消。朴医生联系医院，确认新的预约，而不是在学校里临时尝试治疗。隔壁的动物救助团队讨论，在安排领养前，是否要为尚未绝育的雄犬进行castrate。兽医说明，这属于动物照护中另一项需要同意的决定。两个团队虽然共用一栋楼，却分别管理记录和职责，并向家庭准确说明每个服务台能够提供什么服务。"
+            },
+            "2": {
+              "old": "对一些居民来说，失去家园引发了existential crisis。一对年轻夫妇开始怀疑，自己是否仍然想procreate。咨询师没有递上一句乐观口号，而是请他们慢慢思考自身需求，保护他们的mental wellbeing。另一名居民经历了一段工作hiatus，觉得自己陷在misery之中。咨询师说：“Either way，你们下周都可以再来。”平静地承诺持续支持，比催促他们马上恢复更能带来rea",
+              "new": "对一些居民来说，失去家园引发了existential crisis。一对年轻夫妇开始怀疑，自己是否仍然想procreate。咨询师没有递上一句乐观口号，而是请他们慢慢思考自身需求，保护他们的mental wellbeing。另一名居民经历了一段工作hiatus，觉得自己陷在misery之中。咨询师说：“Either way，你下周都可以再来。”平静地承诺持续支持，比催促他们马上恢复更能带来reas"
+            },
+            "3": {
+              "old": "志愿者也有承受限度。噪声甚至会annoy平日nice护士；她发现自己在subconsciously催促一个受惊的孩子。她对孩子的母亲说：“我owe you an apology。”同事提出替她照看服务台，让她take a breather。她回答：“我owe you one。”短暂休息后，团队可以再次set to。恢复的vitality体现在小事上：耐心的解释、核查过的地址、准时安排好的预约。",
+              "new": "志愿者也有承受限度。噪声甚至会annoy平日里nice的护士；她发现自己在subconsciously催促一个受惊的孩子。她对孩子的母亲说：“我owe you an apology。”同事提出替她照看服务台，让她take a breather。她回答：“我owe you one。”短暂休息后，团队可以再次set to。恢复的vitality体现在小事上：耐心的解释、核查过的地址、准时安排好的预约。"
+            }
+          },
+          "terms": [
+            {
+              "op": "update",
+              "from": {
+                "term": "Either way",
+                "definition": "无论作何选择"
+              },
+              "to": {
+                "term": "either way",
+                "definition": "无论作何选择"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "23": {
+      "parts": [
+        {
+          "partIndex": 0,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "0": {
+              "old": "玛雅在一摞预约表下面发现了最后一封reminder。社区合作社已经困难了for quite some time，贷款方如今威胁要对抵押房产进行foreclosure。到了周五，礼堂可能就不再属于这个社区。账目inconsistent：一张表格记录了某笔付款，另一张却没有。玛雅打电话给财务负责人，索要银行记录，并取消了下午的会议。他们得先得到一个可靠的总数，才能再向大家筹钱。",
+              "new": "玛雅在一摞预约表下面发现了最后一封reminder。社区合作社陷入困境已有for quite some time，贷款方如今威胁要对抵押房产进行foreclosure。到了周五，礼堂可能就不再属于这个社区。账目inconsistent：一张表格记录了某笔付款，另一张却没有。玛雅打电话给财务负责人，索要银行记录，并取消了下午的会议。他们得先得到一个可靠的总数，才能再向大家筹钱。"
+            }
+          },
+          "terms": []
+        },
+        {
+          "partIndex": 1,
+          "paragraphs": {},
+          "weaveParagraphs": {
+            "3": {
+              "old": "稍后，一位捐款人试图把礼堂保住的结果ascribe于某一次有说服力的发言。玛雅指了指餐桌。几个月来的日常合作，已经建立起让这周的行动成为可能的bonds。虽然贷款仍需处理，她还是感到了一点closure，终于能暂时放下周四夜里那些没有答案的问题。退休会计坐在音乐人旁边，两位在会议上争论过的邻居安静地分着同一盘食物。吃饭之前，谁都不必再赢一场辩论。",
+              "new": "稍后，一位捐款人试图把礼堂保住的结果ascribe到某一次有说服力的发言上。玛雅指了指餐桌。几个月来的日常合作，已经建立起让这周的行动成为可能的bonds。虽然贷款仍需处理，她还是感到了一点closure，终于能暂时放下周四夜里那些没有答案的问题。退休会计坐在音乐人旁边，两位在会议上争论过的邻居安静地分着同一盘食物。吃饭之前，谁都不必再赢一场辩论。"
+            }
+          },
+          "terms": []
+        }
+      ]
+    }
+  },
+  "paragraph_changes": 21,
+  "weave_changes": 59,
+  "term_changes": 28,
+  "term_adds": 4
+}

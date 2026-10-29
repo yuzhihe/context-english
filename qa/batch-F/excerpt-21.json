@@ -1,0 +1,363 @@
+{
+  "art": "21",
+  "parts": [
+    {
+      "partIndex": 0,
+      "weave": [
+        {
+          "i": 0,
+          "text": "展览开门前五分钟，艾达发现一个⟦glitchy|有小故障的|ˈglɪtʃi⟧⟦widget|界面小部件|ˈwɪdʒɪt⟧显示演示已准备就绪。然而，绿色指示灯背后，一台⟦humanoid robot|人形机器人|ˈhjuməˌnɔɪd ˈroʊˌbɑt⟧还在门口犹豫。她的团队申请了⟦Y Combinator|为创业公司提供资金和指导的孵化器|waɪ ˈkɑmbɪˌneɪtər⟧，投资人会观看今天的测试。她在⟦drone industry|无人机产业|ˈdroʊn ˈɪndəstri⟧的经验告诉她：漂亮的显示界面，几乎证明不了安全性。在任何人试图向拥挤会场中的观众⟦unleash|释放；充分发挥|ənˈliʃ⟧机器的能力之前，她先请工程师⟦untangle|理清|ənˈtæŋgəl⟧相互矛盾的日志。"
+        },
+        {
+          "i": 1,
+          "text": "机器人能在标定边界内⟦autonomously|自主地|ɔːˈtɑːnəməsli⟧移动，但摄像头一旦看不到地面标记，它的⟦trajectory|运动轨迹|trəˈdʒektəri⟧就会变化。艾达核查了训练图像的⟦provenance|数据的来源及流转记录|ˈprɑvənəns⟧。几次据称⟦discrete|彼此独立、分开的|dɪˈskrit⟧录制，其实都来自同一个下午。分析员解释了光照与预测误差之间的⟦coefficient of correlation|相关系数|ˌkoʊəˈfɪʃənt ˈʌv ˌkɔrəˈleɪʃən⟧。她补充道：“⟦Correlation coefficients|相关系数，复数形式|ˌkɔrəˈleɪʃən ˌkoʊəˈfɪʃənts⟧描述的是关联，不能证明因果。”团队又用另一栋楼采集的独立⟦holdout|留出测试数据集|ˈhoʊldˌaʊt⟧进行测试。那里的关联较弱，机器人的表现也不同。"
+        },
+        {
+          "i": 2,
+          "text": "软件采用⟦composable|可以灵活组合的|kəmˈpoʊzəbəl⟧模块，因此工程师可以把运动系统与演示屏幕⟦decouple|使模块解耦、分离|diˈkʌpəl⟧。一人检查了一段用⟦assembly language|汇编语言|əˈsembli ˈlæŋgwədʒ⟧编写的程序，提出⟦modify|修改|ˈmɑdəˌfaɪ⟧其运行时序。另一人想对竞争对手的控制器进行⟦reverse engineer|通过拆解分析进行逆向研究|rɪˈvɜːrs ˈendʒəˈnɪr⟧。艾达没有同意：眼下的问题是他们自己的测试覆盖不足。无论屏幕显示什么，他们的⟦guardrails|防止危险行为的安全约束|ˈgɑrdˌreɪlz⟧都必须在能见度降低时让机器人停下。机器人留在隔离栏后，一名志愿者在三种不同灯光下重复门口测试。"
+        },
+        {
+          "i": 3,
+          "text": "隐私审查员又提出一个⟦caveat|需要注意的限制条件|ˈkeɪviˌæt⟧：公开显示的文件名含有志愿者姓名，有人可能据此⟦doxx|未经同意公开他人的私人身份信息|ˈdɑks⟧。艾达去掉了身份信息，把延误看作一次可以处理的⟦setback|挫折；暂时受阻|ˈsetˌbæk⟧。团队可以⟦in a matter of days|在几天之内|ɪn ə ˈmætər ˈʌv ˈdeɪz⟧修好界面，但不会假装那天早晨已经完成。她承诺在展会结束后⟦reengage with|重新联系、接触|ˌriɪnˈgeɪdʒ wɪð⟧志愿者，准确说明哪些信息被删除了。然后，她请大家⟦wrap up|结束；完成|ˈræp ˈʌp⟧最后的检查。"
+        },
+        {
+          "i": 4,
+          "text": "开门时，演示采用了一条更短的路线，并设置了醒目的停止按钮。艾达告诉观众这样安排的原因。投资人看到的是机器安全停下，而不是在不确定的情况下继续前进；参观者也可以比较它的宣传与实际表现。绿色指示灯终于有了具体意义：这场范围有限的演示，通过了团队愿意公开说明的检查。"
+        }
+      ],
+      "english": [
+        {
+          "i": 0,
+          "text": "Five minutes before the exhibition opened, Ada found a ⟦glitchy|有小故障的|ˈglɪtʃi⟧ ⟦widget|界面小部件|ˈwɪdʒɪt⟧ reporting that the demonstration was ready. Behind the green indicator, a ⟦humanoid robot|人形机器人|ˈhjuməˌnɔɪd ˈroʊˌbɑt⟧ still hesitated at a doorway. Her team had applied to ⟦Y Combinator|为创业公司提供资金和指导的孵化器|waɪ ˈkɑmbɪˌneɪtər⟧, and investors would watch today's trial. Experience in the ⟦drone industry|无人机产业|ˈdroʊn ˈɪndəstri⟧ had taught her that a smooth display proved little about safety. She asked an engineer to ⟦untangle|理清|ənˈtæŋgəl⟧ the conflicting logs before anyone tried to ⟦unleash|释放；充分发挥|ənˈliʃ⟧ the machine's capabilities on a crowded floor."
+        },
+        {
+          "i": 1,
+          "text": "The robot could move ⟦autonomously|自主地|ɔːˈtɑːnəməsli⟧ within marked boundaries, but its ⟦trajectory|运动轨迹|trəˈdʒektəri⟧ changed when a camera lost sight of a floor marker. Ada checked the ⟦provenance|数据的来源及流转记录|ˈprɑvənəns⟧ of the training images. Several supposedly ⟦discrete|彼此独立、分开的|dɪˈskrit⟧ recording sessions had come from the same afternoon. An analyst explained the ⟦coefficient of correlation|相关系数|ˌkoʊəˈfɪʃənt ˈʌv ˌkɔrəˈleɪʃən⟧ between lighting and prediction errors. “⟦Correlation coefficients|相关系数，复数形式|ˌkɔrəˈleɪʃən ˌkoʊəˈfɪʃənts⟧ describe association, not proof of cause,” she added. They tested a separate ⟦holdout|留出测试数据集|ˈhoʊldˌaʊt⟧ collected in another building, where the relationship was weaker and the robot behaved differently."
+        },
+        {
+          "i": 2,
+          "text": "The software used ⟦composable|可以灵活组合的|kəmˈpoʊzəbəl⟧ modules, so the engineers could ⟦decouple|使模块解耦、分离|diˈkʌpəl⟧ movement from the presentation screen. One inspected a short routine written in ⟦assembly language|汇编语言|əˈsembli ˈlæŋgwədʒ⟧ and offered to ⟦modify|修改|ˈmɑdəˌfaɪ⟧ its timing. Another wanted to ⟦reverse engineer|通过拆解分析进行逆向研究|rɪˈvɜːrs ˈendʒəˈnɪr⟧ a competitor's controller. Ada declined: the immediate problem was their own test coverage. Their ⟦guardrails|防止危险行为的安全约束|ˈgɑrdˌreɪlz⟧ had to stop movement when visibility fell, regardless of what the screen announced. The robot remained behind a barrier while a volunteer repeated the doorway test under three different lamps."
+        },
+        {
+          "i": 3,
+          "text": "A privacy reviewer added a ⟦caveat|需要注意的限制条件|ˈkeɪviˌæt⟧. The public display exposed filenames containing volunteers' names, creating a risk that someone could ⟦doxx|未经同意公开他人的私人身份信息|ˈdɑks⟧ them. Ada removed the identifiers and treated the delay as a manageable ⟦setback|挫折；暂时受阻|ˈsetˌbæk⟧. The team could repair the interface ⟦in a matter of days|在几天之内|ɪn ə ˈmætər ˈʌv ˈdeɪz⟧, but would not pretend the change was finished that morning. She promised to ⟦reengage with|重新联系、接触|ˌriɪnˈgeɪdʒ wɪð⟧ the volunteers after the exhibition and explain exactly what had been removed. Then she asked everyone to ⟦wrap up|结束；完成|ˈræp ˈʌp⟧ the final checks."
+        },
+        {
+          "i": 4,
+          "text": "When the doors opened, the demonstration used a shorter route and a visible stop button. Ada told the audience why. Investors saw a machine pause safely rather than push forward through uncertainty, while visitors could compare its claim with its behavior. The green indicator finally meant something specific: this limited demonstration had passed the checks the team was willing to describe in public."
+        }
+      ],
+      "terms": [
+        {
+          "term": "glitchy",
+          "definition": "有小故障的",
+          "ipa": "ˈglɪtʃi"
+        },
+        {
+          "term": "widget",
+          "definition": "界面小部件",
+          "ipa": "ˈwɪdʒɪt"
+        },
+        {
+          "term": "humanoid robot",
+          "definition": "人形机器人",
+          "ipa": "ˈhjuməˌnɔɪd ˈroʊˌbɑt"
+        },
+        {
+          "term": "Y Combinator",
+          "definition": "为创业公司提供资金和指导的孵化器",
+          "ipa": "waɪ ˈkɑmbɪˌneɪtər"
+        },
+        {
+          "term": "drone industry",
+          "definition": "无人机产业",
+          "ipa": "ˈdroʊn ˈɪndəstri"
+        },
+        {
+          "term": "unleash",
+          "definition": "释放；充分发挥",
+          "ipa": "ənˈliʃ"
+        },
+        {
+          "term": "untangle",
+          "definition": "理清",
+          "ipa": "ənˈtæŋgəl"
+        },
+        {
+          "term": "autonomously",
+          "definition": "自主地",
+          "ipa": "ɔːˈtɑːnəməsli"
+        },
+        {
+          "term": "trajectory",
+          "definition": "运动轨迹",
+          "ipa": "trəˈdʒektəri"
+        },
+        {
+          "term": "provenance",
+          "definition": "数据的来源及流转记录",
+          "ipa": "ˈprɑvənəns"
+        },
+        {
+          "term": "discrete",
+          "definition": "彼此独立、分开的",
+          "ipa": "dɪˈskrit"
+        },
+        {
+          "term": "coefficient of correlation",
+          "definition": "相关系数",
+          "ipa": "ˌkoʊəˈfɪʃənt ˈʌv ˌkɔrəˈleɪʃən"
+        },
+        {
+          "term": "Correlation coefficients",
+          "definition": "相关系数，复数形式",
+          "ipa": "ˌkɔrəˈleɪʃən ˌkoʊəˈfɪʃənts"
+        },
+        {
+          "term": "holdout",
+          "definition": "留出测试数据集",
+          "ipa": "ˈhoʊldˌaʊt"
+        },
+        {
+          "term": "composable",
+          "definition": "可以灵活组合的",
+          "ipa": "kəmˈpoʊzəbəl"
+        },
+        {
+          "term": "decouple",
+          "definition": "使模块解耦、分离",
+          "ipa": "diˈkʌpəl"
+        },
+        {
+          "term": "assembly language",
+          "definition": "汇编语言",
+          "ipa": "əˈsembli ˈlæŋgwədʒ"
+        },
+        {
+          "term": "modify",
+          "definition": "修改",
+          "ipa": "ˈmɑdəˌfaɪ"
+        },
+        {
+          "term": "reverse engineer",
+          "definition": "通过拆解分析进行逆向研究",
+          "ipa": "rɪˈvɜːrs ˈendʒəˈnɪr"
+        },
+        {
+          "term": "guardrails",
+          "definition": "防止危险行为的安全约束",
+          "ipa": "ˈgɑrdˌreɪlz"
+        },
+        {
+          "term": "caveat",
+          "definition": "需要注意的限制条件",
+          "ipa": "ˈkeɪviˌæt"
+        },
+        {
+          "term": "doxx",
+          "definition": "未经同意公开他人的私人身份信息",
+          "ipa": "ˈdɑks"
+        },
+        {
+          "term": "setback",
+          "definition": "挫折；暂时受阻",
+          "ipa": "ˈsetˌbæk"
+        },
+        {
+          "term": "in a matter of days",
+          "definition": "在几天之内",
+          "ipa": "ɪn ə ˈmætər ˈʌv ˈdeɪz"
+        },
+        {
+          "term": "reengage with",
+          "definition": "重新联系、接触",
+          "ipa": "ˌriɪnˈgeɪdʒ wɪð"
+        },
+        {
+          "term": "wrap up",
+          "definition": "结束；完成",
+          "ipa": "ˈræp ˈʌp"
+        }
+      ]
+    },
+    {
+      "partIndex": 1,
+      "weave": [
+        {
+          "i": 0,
+          "text": "⟦convention|大型会议；行业展会|kənˈvenʃən⟧的大厅⟦packed|挤满人的|ˈpækt⟧，一位⟦animated|充满活力的|ˈænəˌmeɪtɪd⟧主持人介绍了一位⟦renowned|著名的|rɪˈnaʊnd⟧数字艺术家。她的装置通过一组⟦exquisite|精美的|ˈekskwəzət⟧、缓缓旋转的星环影像呈现⟦Uranus|天王星|ˈjurənəs⟧。⟦vaporwave|蒸汽波艺术风格|ˈveɪpərweɪv⟧配乐，为模拟旅程营造出⟦surreal|超现实、如梦似幻的|sərˈil⟧氛围。屏幕旁，一份⟦diglot|双语出版物|ˈdaɪˌglɑt⟧用英语和中文提供同样的简短指南。观众可以先阅读，再向艺术家提问；她仔细区分了科学信息与纯粹为了视觉效果作出的艺术选择。"
+        },
+        {
+          "i": 1,
+          "text": "主持人试图用片段⟦tease|用片段预告、激起兴趣|ˈtiz⟧接下来的机器人演示。“这一定会⟦blow my mind|让我大为震撼|ˈbloʊ ˈmaɪ ˈmaɪnd⟧，”他说，随即意识到自己在为尚未看过的内容作保证。一位⟦pompous|说话浮夸、自命不凡的|ˈpɑmpəs⟧赞助商宣布，整个项目都是靠他的建议才得以实现。在⟦backstage|在后台|ˈbækˈsteɪdʒ⟧候场的艾达，看着同事的⟦ego|自负；自我膨胀|ˈigoʊ⟧与赞助商的自负撞在一起。同事把例行测试贬为⟦mundane stuff|平凡无趣的日常事务|mənˈdeɪn ˈstʌf⟧。艾达提醒他，正是这些不显眼的检查，才让机器人没有撞到参观者的脚。"
+        },
+        {
+          "i": 2,
+          "text": "一名记者开始⟦aggressively|咄咄逼人地|əˈgresɪvli⟧追问：为什么赞助商要把所有人的功劳都据为己有？赞助商变得⟦antagonistic|充满敌意的|ænˌtægəˈnɪstɪk⟧，用一句⟦obnoxious|粗鲁讨厌的|ɑbˈnɑkʃəs⟧话回应。附近有人嘀咕，记者是个爱⟦yap|贬义：不停地瞎说、唠叨|ˈjæp⟧的⟦yapper|贬义：喋喋不休的人|ˈjæpər⟧。另一个声音厉声说道：“⟦Piss off|粗俗：滚开|ˈpɪs ˈɔf⟧！”在抱怨变成公开冲突之前，艾达走到他们中间。她指了指仍然开着的话筒，要求一次只问一个问题，并直接向记者说明安全测试为什么延误。"
+        },
+        {
+          "i": 3,
+          "text": "这番解释改变了现场气氛。“谢谢⟦folks|口语：各位；大家|ˈfoʊks⟧，给工程师一点时间回答吧，”主持人说。他保留了一个轻松时刻：一张⟦hilarious|非常滑稽、令人发笑的|hɪˈleriəs⟧照片里，测试机器人礼貌地拒绝跨过一条画出的门槛。它的谨慎是有用的，而非丢脸。观众称团队的应对⟦phenomenal|非凡、出色的|fəˈnɑmənəl⟧，艾达却更喜欢一个朴素的词：“清楚。”结束后，一名志愿者说：“⟦Way to hustle|口语赞许：干得漂亮|ˈweɪ ˈtu ˈhʌsəl⟧！”艾达笑了，但解释说，有效的⟦hustle|努力工作；卖力奔忙|ˈhʌsəl⟧意味着解决正确的问题，而不是仅仅显得很忙。"
+        },
+        {
+          "i": 4,
+          "text": "离开前，记者核对了团队成员的姓名，并询问哪些细节可以引用。艾达发给他修订后的测试摘要，而不是润色过的宣传口号。报道也说明演示采用了更短的路线，并设有醒目的隔离栏。安静了许多的赞助商也同意认可工程师的贡献。没有人交出完美表演，但展会结束时，观众已经理解机器的局限，以及让它完成这段短暂旅程所付出的努力。"
+        }
+      ],
+      "english": [
+        {
+          "i": 0,
+          "text": "The ⟦convention|大型会议；行业展会|kənˈvenʃən⟧ hall was ⟦packed|挤满人的|ˈpækt⟧, and an ⟦animated|充满活力的|ˈænəˌmeɪtɪd⟧ host introduced a ⟦renowned|著名的|rɪˈnaʊnd⟧ digital artist. Her installation pictured ⟦Uranus|天王星|ˈjurənəs⟧ through an ⟦exquisite|精美的|ˈekskwəzət⟧ sequence of slowly turning rings. A ⟦vaporwave|蒸汽波艺术风格|ˈveɪpərweɪv⟧ soundtrack gave the simulated journey a ⟦surreal|超现实、如梦似幻的|sərˈil⟧ atmosphere. Beside the screen, a ⟦diglot|双语出版物|ˈdaɪˌglɑt⟧ offered the same short guide in English and Chinese. Visitors could read it before questioning the artist, who carefully distinguished the scientific information from choices made purely for visual effect."
+        },
+        {
+          "i": 1,
+          "text": "The host tried to ⟦tease|用片段预告、激起兴趣|ˈtiz⟧ the next robot demonstration. “This is going to ⟦blow my mind|让我大为震撼|ˈbloʊ ˈmaɪ ˈmaɪnd⟧,” he said, then caught himself promising something he had not seen. A ⟦pompous|说话浮夸、自命不凡的|ˈpɑmpəs⟧ sponsor announced that his advice had made the entire project possible. Ada, waiting ⟦backstage|在后台|ˈbækˈsteɪdʒ⟧, watched her colleague's ⟦ego|自负；自我膨胀|ˈigoʊ⟧ collide with the sponsor's. The colleague dismissed routine testing as ⟦mundane stuff|平凡无趣的日常事务|mənˈdeɪn ˈstʌf⟧. Ada reminded him that those unglamorous checks were the reason the robot had not driven into a visitor's feet."
+        },
+        {
+          "i": 2,
+          "text": "A reporter began speaking ⟦aggressively|咄咄逼人地|əˈgresɪvli⟧, asking why the sponsor was taking credit for everyone else's work. The sponsor became ⟦antagonistic|充满敌意的|ænˌtægəˈnɪstɪk⟧ and answered with an ⟦obnoxious|粗鲁讨厌的|ɑbˈnɑkʃəs⟧ remark. Someone nearby muttered that the reporter was a ⟦yapper|贬义：喋喋不休的人|ˈjæpər⟧ who liked to ⟦yap|贬义：不停地瞎说、唠叨|ˈjæp⟧. Another voice snapped, “⟦Piss off|粗俗：滚开|ˈpɪs ˈɔf⟧!” Ada stepped between them before a complaint became a public confrontation. She pointed to the active microphone, asked for one question at a time, and gave the reporter a direct account of the delayed safety test."
+        },
+        {
+          "i": 3,
+          "text": "The explanation changed the room. “Thanks, ⟦folks|口语：各位；大家|ˈfoʊks⟧. Let's give the engineers time to answer,” the host said. He kept one light moment: a ⟦hilarious|非常滑稽、令人发笑的|hɪˈleriəs⟧ photograph showed a test robot politely refusing to cross a painted doorway. Its caution was useful rather than embarrassing. The audience called the team's response ⟦phenomenal|非凡、出色的|fəˈnɑmənəl⟧, although Ada preferred the more modest word “clear.” Afterward, a volunteer said, “⟦Way to hustle|口语赞许：干得漂亮|ˈweɪ ˈtu ˈhʌsəl⟧!” Ada smiled but explained that productive ⟦hustle|努力工作；卖力奔忙|ˈhʌsəl⟧ meant solving the right problem, not merely looking busy."
+        },
+        {
+          "i": 4,
+          "text": "Before leaving, the reporter checked the team's names and asked which details could be quoted. Ada sent the revised test summary rather than a polished promotional slogan. The report included the demonstration's shorter route and visible barrier. The sponsor, now quieter, agreed to credit the engineers. Nobody had delivered a flawless performance, but the exhibition ended with visitors understanding both the machine's limits and the work that had made its short journey possible."
+        }
+      ],
+      "terms": [
+        {
+          "term": "convention",
+          "definition": "大型会议；行业展会",
+          "ipa": "kənˈvenʃən"
+        },
+        {
+          "term": "packed",
+          "definition": "挤满人的",
+          "ipa": "ˈpækt"
+        },
+        {
+          "term": "animated",
+          "definition": "充满活力的",
+          "ipa": "ˈænəˌmeɪtɪd"
+        },
+        {
+          "term": "renowned",
+          "definition": "著名的",
+          "ipa": "rɪˈnaʊnd"
+        },
+        {
+          "term": "exquisite",
+          "definition": "精美的",
+          "ipa": "ˈekskwəzət"
+        },
+        {
+          "term": "Uranus",
+          "definition": "天王星",
+          "ipa": "ˈjurənəs"
+        },
+        {
+          "term": "vaporwave",
+          "definition": "蒸汽波艺术风格",
+          "ipa": "ˈveɪpərweɪv"
+        },
+        {
+          "term": "surreal",
+          "definition": "超现实、如梦似幻的",
+          "ipa": "sərˈil"
+        },
+        {
+          "term": "diglot",
+          "definition": "双语出版物",
+          "ipa": "ˈdaɪˌglɑt"
+        },
+        {
+          "term": "tease",
+          "definition": "用片段预告、激起兴趣",
+          "ipa": "ˈtiz"
+        },
+        {
+          "term": "blow my mind",
+          "definition": "让我大为震撼",
+          "ipa": "ˈbloʊ ˈmaɪ ˈmaɪnd"
+        },
+        {
+          "term": "pompous",
+          "definition": "说话浮夸、自命不凡的",
+          "ipa": "ˈpɑmpəs"
+        },
+        {
+          "term": "backstage",
+          "definition": "在后台",
+          "ipa": "ˈbækˈsteɪdʒ"
+        },
+        {
+          "term": "ego",
+          "definition": "自负；自我膨胀",
+          "ipa": "ˈigoʊ"
+        },
+        {
+          "term": "mundane stuff",
+          "definition": "平凡无趣的日常事务",
+          "ipa": "mənˈdeɪn ˈstʌf"
+        },
+        {
+          "term": "aggressively",
+          "definition": "咄咄逼人地",
+          "ipa": "əˈgresɪvli"
+        },
+        {
+          "term": "antagonistic",
+          "definition": "充满敌意的",
+          "ipa": "ænˌtægəˈnɪstɪk"
+        },
+        {
+          "term": "obnoxious",
+          "definition": "粗鲁讨厌的",
+          "ipa": "ɑbˈnɑkʃəs"
+        },
+        {
+          "term": "yap",
+          "definition": "贬义：不停地瞎说、唠叨",
+          "ipa": "ˈjæp"
+        },
+        {
+          "term": "yapper",
+          "definition": "贬义：喋喋不休的人",
+          "ipa": "ˈjæpər"
+        },
+        {
+          "term": "Piss off",
+          "definition": "粗俗：滚开",
+          "ipa": "ˈpɪs ˈɔf"
+        },
+        {
+          "term": "folks",
+          "definition": "口语：各位；大家",
+          "ipa": "ˈfoʊks"
+        },
+        {
+          "term": "hilarious",
+          "definition": "非常滑稽、令人发笑的",
+          "ipa": "hɪˈleriəs"
+        },
+        {
+          "term": "phenomenal",
+          "definition": "非凡、出色的",
+          "ipa": "fəˈnɑmənəl"
+        },
+        {
+          "term": "Way to hustle",
+          "definition": "口语赞许：干得漂亮",
+          "ipa": "ˈweɪ ˈtu ˈhʌsəl"
+        },
+        {
+          "term": "hustle",
+          "definition": "努力工作；卖力奔忙",
+          "ipa": "ˈhʌsəl"
+        }
+      ]
+    }
+  ]
+}

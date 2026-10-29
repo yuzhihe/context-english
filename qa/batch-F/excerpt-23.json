@@ -1,0 +1,243 @@
+{
+  "art": "23",
+  "parts": [
+    {
+      "partIndex": 0,
+      "weave": [
+        {
+          "i": 0,
+          "text": "玛雅在一摞预约表下面发现了最后一封⟦reminder|催办通知；提醒缴款的信|riˈmaɪndər⟧。社区合作社已经困难了⟦for quite some time|相当长的一段时间|ˈfɔr ˈkwaɪt ˈsʌm ˈtaɪm⟧，贷款方如今威胁要对抵押房产进行⟦foreclosure|因贷款未偿而对抵押房产进行止赎|fɔrˈkloʊʒər⟧。到了周五，礼堂可能就不再属于这个社区。账目⟦inconsistent|前后不一致的|ˌɪnkənˈsɪstənt⟧：一张表格记录了某笔付款，另一张却没有。玛雅打电话给财务负责人，索要银行记录，并取消了下午的会议。他们得先得到一个可靠的总数，才能再向大家筹钱。"
+        },
+        {
+          "i": 1,
+          "text": "捐款页面运行在志愿者维护的⟦self-hosted|在自有服务器上运行的；自托管的|ˈself ˈhoʊstɪd⟧系统上。他们漏看了一则有关旧支付接口⟦deprecation|软件接口的弃用；不再推荐使用并将逐步淘汰|ˌdeprəˈkeɪʃən⟧的通知。一位捐款人再次尝试付款时，屏幕显示：“⟦The transaction was declined|该笔交易被拒绝了|ðə trænˈzækʃən ˈwɑz dɪˈklaɪnd⟧。”玛雅请他先别重试，等团队检查完记录再说。系统维护确实⟦sloppy|马虎、草率的|ˈslɑpi⟧，但付款失败的提示无法解释账本里的每一处差额。志愿者把收据与已经完成的转账逐一核对，随后才更正总额。"
+        },
+        {
+          "i": 2,
+          "text": "即使核对完毕，这笔⟦staggering amount|大得惊人的金额|ˈstægərˌɪŋ əˈmaʊnt⟧对一个小合作社而言仍是沉重负担。理事会可以⟦earmark|指定资金用于某一用途；划拨|ˈɪrmˌɑrk⟧新收到的、用途不受限制的捐款，用于还款，但此前承诺用于儿童课程的钱必须继续用于那些课程。一项紧急补助也无法立即解决问题：按公布的规则，合作社属于⟦ineligible|不符合申请资格的|ˌɪnˈelɪdʒəbəl⟧申请者。玛雅在公开会议上解释了这些区别。几位居民很失望，但也感谢她说清楚理事会究竟能动用哪些资金。"
+        },
+        {
+          "i": 3,
+          "text": "一位退休会计主动提出，对更正后的记录作一次⟦impartial|公正的；不偏不倚的|ˌɪmˈpɑrʃəl⟧审查。居民们还组成了一个⟦non-partisan|不支持任何特定政党的；无党派的|ˈnɑn ˈpɑrtəzən⟧委员会，邀请持不同地方政治立场的人参与。清楚的账目与已签订的场地租用合同，让他们与贷款方会面时有了更强的⟦bargaining power|谈判中争取有利条件的能力；议价能力|ˈbɑrgɪnɪŋ ˈpaʊər⟧。他们请求留出时间提交还款方案，其中列明负责人和切实可行的日期。玛雅带上了银行流水、预约记录和待解决问题清单。她希望协议建立在人人都能查阅的文件上。"
+        },
+        {
+          "i": 4,
+          "text": "周四深夜，贷款方同意在审查方案期间暂停拟议中的出售。团队在门旁贴了一张简短通知，并联系那些付款需要核查的捐款人。没有人宣布债务已经消失。周五早晨，玛雅只是打开礼堂，把整理好的收据文件夹放在前台，迎接第一堂课的学员回来。门外，两位邻居正把椅子重新排好，为午饭后到来的年长访客留出一条宽敞通道。"
+        }
+      ],
+      "english": [
+        {
+          "i": 0,
+          "text": "Maya found the final ⟦reminder|催办通知；提醒缴款的信|riˈmaɪndər⟧ beneath a pile of booking forms. The community cooperative had struggled ⟦for quite some time|相当长的一段时间|ˈfɔr ˈkwaɪt ˈsʌm ˈtaɪm⟧, and its lender was now threatening ⟦foreclosure|因贷款未偿而对抵押房产进行止赎|fɔrˈkloʊʒər⟧. On Friday, the hall might pass out of the neighborhood's hands. The accounts were ⟦inconsistent|前后不一致的|ˌɪnkənˈsɪstənt⟧: one spreadsheet showed a payment that another omitted. Maya called the treasurer, asked for the bank records, and canceled her afternoon meeting. They needed a reliable total before asking anyone for more money."
+        },
+        {
+          "i": 1,
+          "text": "Their donation page ran on a ⟦self-hosted|在自有服务器上运行的；自托管的|ˈself ˈhoʊstɪd⟧ system maintained by volunteers. A notice about the ⟦deprecation|软件接口的弃用；不再推荐使用并将逐步淘汰|ˌdeprəˈkeɪʃən⟧ of an old payment interface had been missed. When a donor tried again, the screen read, “⟦The transaction was declined|该笔交易被拒绝了|ðə trænˈzækʃən ˈwɑz dɪˈklaɪnd⟧.” Maya asked him to stop retrying until the team checked the records. The problem involved ⟦sloppy|马虎、草率的|ˈslɑpi⟧ maintenance, but a failed payment message did not explain every gap in the ledger. Volunteers compared receipts with completed transfers before correcting the total."
+        },
+        {
+          "i": 2,
+          "text": "Even after that work, the balance due was a ⟦staggering amount|大得惊人的金额|ˈstægərˌɪŋ əˈmaʊnt⟧ for a small cooperative. The board could ⟦earmark|指定资金用于某一用途；划拨|ˈɪrmˌɑrk⟧ new unrestricted donations for repayment, but money promised for children's classes had to remain available for those classes. A proposed emergency grant offered no quick solution: the cooperative was ⟦ineligible|不符合申请资格的|ˌɪnˈelɪdʒəbəl⟧ under its published rules. Maya explained the difference at an open meeting. Several residents were disappointed, yet they appreciated knowing which funds the board could actually use."
+        },
+        {
+          "i": 3,
+          "text": "A retired accountant offered an ⟦impartial|公正的；不偏不倚的|ˌɪmˈpɑrʃəl⟧ review of the corrected records. The residents also formed a ⟦non-partisan|不支持任何特定政党的；无党派的|ˈnɑn ˈpɑrtəzən⟧ committee, inviting people across local political divisions. Clean accounts and signed rental commitments improved their ⟦bargaining power|谈判中争取有利条件的能力；议价能力|ˈbɑrgɪnɪŋ ˈpaʊər⟧ when they met the lender. They requested time to present a repayment plan, with named responsibilities and realistic dates. Maya brought the bank statements, the bookings, and a list of unresolved questions. She wanted the agreement to rest on documents everyone could inspect."
+        },
+        {
+          "i": 4,
+          "text": "Late on Thursday, the lender agreed to pause the proposed sale while reviewing the plan. The team posted a short notice beside the door and called donors whose payments needed checking. No one announced that the debt had vanished. Maya simply unlocked the hall on Friday morning, put the corrected receipt folder on the front desk, and welcomed the first class back inside. Outside, two neighbors were putting the chairs back in rows, leaving a wide path for the older visitors who would arrive after lunch."
+        }
+      ],
+      "terms": [
+        {
+          "term": "reminder",
+          "definition": "催办通知；提醒缴款的信",
+          "ipa": "riˈmaɪndər"
+        },
+        {
+          "term": "for quite some time",
+          "definition": "相当长的一段时间",
+          "ipa": "ˈfɔr ˈkwaɪt ˈsʌm ˈtaɪm"
+        },
+        {
+          "term": "foreclosure",
+          "definition": "因贷款未偿而对抵押房产进行止赎",
+          "ipa": "fɔrˈkloʊʒər"
+        },
+        {
+          "term": "inconsistent",
+          "definition": "前后不一致的",
+          "ipa": "ˌɪnkənˈsɪstənt"
+        },
+        {
+          "term": "self-hosted",
+          "definition": "在自有服务器上运行的；自托管的",
+          "ipa": "ˈself ˈhoʊstɪd"
+        },
+        {
+          "term": "deprecation",
+          "definition": "软件接口的弃用；不再推荐使用并将逐步淘汰",
+          "ipa": "ˌdeprəˈkeɪʃən"
+        },
+        {
+          "term": "The transaction was declined",
+          "definition": "该笔交易被拒绝了",
+          "ipa": "ðə trænˈzækʃən ˈwɑz dɪˈklaɪnd"
+        },
+        {
+          "term": "sloppy",
+          "definition": "马虎、草率的",
+          "ipa": "ˈslɑpi"
+        },
+        {
+          "term": "staggering amount",
+          "definition": "大得惊人的金额",
+          "ipa": "ˈstægərˌɪŋ əˈmaʊnt"
+        },
+        {
+          "term": "earmark",
+          "definition": "指定资金用于某一用途；划拨",
+          "ipa": "ˈɪrmˌɑrk"
+        },
+        {
+          "term": "ineligible",
+          "definition": "不符合申请资格的",
+          "ipa": "ˌɪnˈelɪdʒəbəl"
+        },
+        {
+          "term": "impartial",
+          "definition": "公正的；不偏不倚的",
+          "ipa": "ˌɪmˈpɑrʃəl"
+        },
+        {
+          "term": "non-partisan",
+          "definition": "不支持任何特定政党的；无党派的",
+          "ipa": "ˈnɑn ˈpɑrtəzən"
+        },
+        {
+          "term": "bargaining power",
+          "definition": "谈判中争取有利条件的能力；议价能力",
+          "ipa": "ˈbɑrgɪnɪŋ ˈpaʊər"
+        }
+      ]
+    },
+    {
+      "partIndex": 1,
+      "weave": [
+        {
+          "i": 0,
+          "text": "周六，志愿者办了一场晚餐，感谢出手相助的街坊。里奥是一位⟦polymathic|通晓多门学科、知识广博的|ˌpɑliˈmæθɪk⟧退休教师：他能修椅子、解释预算，还能为小合唱团编排音乐。礼堂一直满足着⟦multifarious|多种多样的|ˌmʌltəˈferiəs⟧需要，从语言课到安静的小型聚会。他给了一个出于⟦common sense|常识；合乎情理的判断|ˈkɑmən ˈsens⟧的建议：安排座位前，先问问怎样能让来宾自在。温暖的欢迎，能够成为一个⟦potent|有力、有效的|ˈpoʊtənt⟧回应，缓解一些居民因求助而产生的难堪。"
+        },
+        {
+          "i": 1,
+          "text": "一位志愿者建议把晚餐宣传成⟦matchmaking service|婚介服务|ˈmætʃˌmeɪkɪŋ ˈsɜːrvəs⟧。玛雅笑了笑，却没有采纳：没人报名让别人替自己挑选伴侣。邀请函会改写成，这个夜晚的目的是“⟦to foster intimacy and connection|拉近关系、增进感情|ˈtu ˈfɑstər ˈɪntəməsi ənd kəˈnekʃən⟧”。来宾可以把它理解成友谊、家人间的亲近，或只是认识一位邻居。一个⟦religious|宗教的；与宗教有关的|rɪˈlɪdʒəs⟧团体提出带来食物，组织者欢迎这份贡献，同时继续向所有人开放活动。他们清楚地标注了菜品，也留出一张安静的餐桌。"
+        },
+        {
+          "i": 2,
+          "text": "晚餐开始前，一个疲惫的孩子在衣帽架旁闹起了⟦tantrum|儿童突然大发脾气|ˈtæntrəm⟧。他父亲提着两个包，还得回答有关预约的问题，感到⟦impotent|无力的；无法改变局面的|ˈɪmpətənt⟧，怎么也哄不好孩子。里奥接过包，给父子俩找了个安静的地方坐下。父亲不需要向陌生人⟦surrender|交出；放弃对某事的掌控|sərˈendər⟧局面的掌控权；他只是需要一小会儿不被大家围观。男孩回来后，有人问他要不要面包。没有人逼他解释，也没有人要求他道歉。"
+        },
+        {
+          "i": 3,
+          "text": "稍后，一位捐款人试图把礼堂保住的结果⟦ascribe|把某事归因于|əˈskraɪb⟧于某一次有说服力的发言。玛雅指了指餐桌。几个月来的日常合作，已经建立起让这周的行动成为可能的⟦bonds|人与人之间的纽带；联系|ˈbɑndz⟧。虽然贷款仍需处理，她还是感到了一点⟦closure|经历艰难事件后的了结感；释怀|ˈkloʊʒər⟧，终于能暂时放下周四夜里那些没有答案的问题。退休会计坐在音乐人旁边，两位在会议上争论过的邻居安静地分着同一盘食物。吃饭之前，谁都不必再赢一场辩论。"
+        },
+        {
+          "i": 4,
+          "text": "当晚大家承诺捐出的总额是⟦staggering|大得惊人的|ˈstægərˌɪŋ⟧，但玛雅等款项真正完成支付后，才把数字写上告示板。随后，她列出下次会议日期，以及每项工作的负责人。晚餐结束时，志愿者一起洗碗。里奥关上厨房的灯，发现大家都不急着离开门厅。他们商量着下次再来，礼堂也重新成为一个可以依靠的地方。"
+        }
+      ],
+      "english": [
+        {
+          "i": 0,
+          "text": "On Saturday, the volunteers organized a dinner to thank the neighbors who had helped. Leo, a ⟦polymathic|通晓多门学科、知识广博的|ˌpɑliˈmæθɪk⟧ retired teacher, could repair a chair, explain a budget, and arrange music for a small choir. The hall had served ⟦multifarious|多种多样的|ˌmʌltəˈferiəs⟧ needs, from language classes to quiet meetings. He offered one piece of ⟦common sense|常识；合乎情理的判断|ˈkɑmən ˈsens⟧: ask people what would make them comfortable before assigning seats. A warm welcome could be a ⟦potent|有力、有效的|ˈpoʊtənt⟧ answer to the embarrassment some residents felt about asking for help."
+        },
+        {
+          "i": 1,
+          "text": "One volunteer suggested advertising the dinner as a ⟦matchmaking service|婚介服务|ˈmætʃˌmeɪkɪŋ ˈsɜːrvəs⟧. Maya smiled but rejected the idea; nobody had signed up to have a partner chosen for them. The invitation would instead say the evening was intended “⟦to foster intimacy and connection|拉近关系、增进感情|ˈtu ˈfɑstər ˈɪntəməsi ənd kəˈnekʃən⟧.” Guests could interpret that as friendship, family closeness, or simply meeting a neighbor. A ⟦religious|宗教的；与宗教有关的|rɪˈlɪdʒəs⟧ group offered to bring food, and the organizers welcomed the contribution while keeping participation open to everyone. They labeled dishes clearly and left a quiet table available."
+        },
+        {
+          "i": 2,
+          "text": "Just before dinner, a tired child had a ⟦tantrum|儿童突然大发脾气|ˈtæntrəm⟧ beside the coat rack. His father felt ⟦impotent|无力的；无法改变局面的|ˈɪmpətənt⟧, unable to calm him while carrying two bags and answering questions about their booking. Leo took the bags and offered them a quiet place to sit. The father did not need to ⟦surrender|交出；放弃对某事的掌控|sərˈendər⟧ control of the situation to strangers; he needed a moment without an audience. When the boy returned, someone asked whether he wanted bread. Nobody demanded an explanation or an apology."
+        },
+        {
+          "i": 3,
+          "text": "Later, a donor tried to ⟦ascribe|把某事归因于|əˈskraɪb⟧ the hall's survival to one persuasive speech. Maya pointed toward the tables. Months of ordinary cooperation had created the ⟦bonds|人与人之间的纽带；联系|ˈbɑndz⟧ that made this week's response possible. She felt a little ⟦closure|经历艰难事件后的了结感；释怀|ˈkloʊʒər⟧, although the loan still required attention. She could finally set aside the unanswered questions from Thursday night. The retired accountant sat beside a musician, and two neighbors who had argued at the meeting quietly shared a plate. Neither needed to win another debate before eating."
+        },
+        {
+          "i": 4,
+          "text": "The total offered during the evening was ⟦staggering|大得惊人的|ˈstægərˌɪŋ⟧, but Maya waited for completed payments before writing a figure on the noticeboard. Then she listed the next meeting date and the person responsible for each task. The dinner ended with volunteers washing dishes together. As Leo switched off the kitchen lights, he noticed that nobody was rushing to leave the entrance. People were making plans to return, and the hall once again felt like somewhere they could rely on."
+        }
+      ],
+      "terms": [
+        {
+          "term": "polymathic",
+          "definition": "通晓多门学科、知识广博的",
+          "ipa": "ˌpɑliˈmæθɪk"
+        },
+        {
+          "term": "multifarious",
+          "definition": "多种多样的",
+          "ipa": "ˌmʌltəˈferiəs"
+        },
+        {
+          "term": "common sense",
+          "definition": "常识；合乎情理的判断",
+          "ipa": "ˈkɑmən ˈsens"
+        },
+        {
+          "term": "potent",
+          "definition": "有力、有效的",
+          "ipa": "ˈpoʊtənt"
+        },
+        {
+          "term": "matchmaking service",
+          "definition": "婚介服务",
+          "ipa": "ˈmætʃˌmeɪkɪŋ ˈsɜːrvəs"
+        },
+        {
+          "term": "to foster intimacy and connection",
+          "definition": "拉近关系、增进感情",
+          "ipa": "ˈtu ˈfɑstər ˈɪntəməsi ənd kəˈnekʃən"
+        },
+        {
+          "term": "religious",
+          "definition": "宗教的；与宗教有关的",
+          "ipa": "rɪˈlɪdʒəs"
+        },
+        {
+          "term": "tantrum",
+          "definition": "儿童突然大发脾气",
+          "ipa": "ˈtæntrəm"
+        },
+        {
+          "term": "impotent",
+          "definition": "无力的；无法改变局面的",
+          "ipa": "ˈɪmpətənt"
+        },
+        {
+          "term": "surrender",
+          "definition": "交出；放弃对某事的掌控",
+          "ipa": "sərˈendər"
+        },
+        {
+          "term": "ascribe",
+          "definition": "把某事归因于",
+          "ipa": "əˈskraɪb"
+        },
+        {
+          "term": "bonds",
+          "definition": "人与人之间的纽带；联系",
+          "ipa": "ˈbɑndz"
+        },
+        {
+          "term": "closure",
+          "definition": "经历艰难事件后的了结感；释怀",
+          "ipa": "ˈkloʊʒər"
+        },
+        {
+          "term": "staggering",
+          "definition": "大得惊人的",
+          "ipa": "ˈstægərˌɪŋ"
+        }
+      ]
+    }
+  ]
+}
