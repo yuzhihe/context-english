@@ -1,0 +1,274 @@
+{
+  "04": {
+    "missing_pron": [
+      "bestie",
+      "besties",
+      "bestie",
+      "besties",
+      "sparge water",
+      "sparge",
+      "sparge water",
+      "sparge",
+      "ARPU",
+      "verdure",
+      "ARPU",
+      "verdure"
+    ],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 178
+  },
+  "05": {
+    "missing_pron": [
+      "reframe",
+      "Reunit",
+      "reframe",
+      "Reunit",
+      "compaction",
+      "tannery",
+      "Axure",
+      "compaction",
+      "tannery",
+      "Axure"
+    ],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 180
+  },
+  "06": {
+    "missing_pron": [
+      "unreactive",
+      "creatine",
+      "impulsivity",
+      "stupefyingly",
+      "unreactive",
+      "creatine",
+      "impulsivity",
+      "stupefyingly",
+      "ellipsis",
+      "lobotomize",
+      "doomer",
+      "ellipsis",
+      "lobotomize",
+      "doomer"
+    ],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 176
+  },
+  "07": {
+    "missing_pron": [
+      "extroversion and introversion",
+      "repurpose",
+      "turd",
+      "extroversion and introversion",
+      "repurpose",
+      "turd",
+      "concurrency",
+      "cuck",
+      "OpenCode Go is now wired into Codex",
+      "concurrency",
+      "cuck",
+      "OpenCode Go is now wired into Codex"
+    ],
+    "ai_meta": [],
+    "backticks": 4,
+    "vocab_count": 104
+  },
+  "08": {
+    "missing_pron": [
+      "dedupe",
+      "canonicalize",
+      "dedupe",
+      "canonicalize",
+      "reformulation",
+      "reformulation"
+    ],
+    "ai_meta": [],
+    "backticks": 4,
+    "vocab_count": 102
+  },
+  "09": {
+    "missing_pron": [
+      "TBH",
+      "TBH",
+      "pathetical",
+      "omniscience",
+      "prepend",
+      "pathetical",
+      "omniscience",
+      "prepend"
+    ],
+    "ai_meta": [],
+    "backticks": 6,
+    "vocab_count": 104
+  },
+  "11": {
+    "missing_pron": [
+      "tabular",
+      "data munging",
+      "tabular",
+      "data munging",
+      "delimiter",
+      "querying mechanisms",
+      "delimiter",
+      "querying mechanisms",
+      "well-resourced",
+      "dusky",
+      "dept.",
+      "well-resourced",
+      "dusky",
+      "dept.",
+      "maintainability",
+      "indiscernable",
+      "Aggregators",
+      "maintainability",
+      "indiscernable",
+      "Aggregators"
+    ],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 192
+  },
+  "12": {
+    "missing_pron": [
+      "excrescent",
+      "anomalistic",
+      "eidetic",
+      "autoencoders",
+      "excrescent",
+      "anomalistic",
+      "eidetic",
+      "autoencoders",
+      "inbuilt",
+      "insanely",
+      "inbuilt",
+      "insanely"
+    ],
+    "ai_meta": [],
+    "backticks": 2,
+    "vocab_count": 192
+  },
+  "13": {
+    "missing_pron": [
+      "iterate",
+      "iterate",
+      "atomicity",
+      "delimit",
+      "atomicity",
+      "delimit",
+      "sucky",
+      "Denormalize",
+      "sucky",
+      "Denormalize"
+    ],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 192
+  },
+  "14": {
+    "missing_pron": [
+      "ROIC",
+      "ROIC",
+      "disruptor",
+      "disruptor",
+      "prescriptive",
+      "prescriptive",
+      "perceivable",
+      "differentiator",
+      "perceivable",
+      "differentiator"
+    ],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 192
+  },
+  "15": {
+    "missing_pron": [
+      "MAU",
+      "MAU",
+      "NSFW",
+      "retweet",
+      "NSFW",
+      "retweet",
+      "prescript",
+      "timestamped",
+      "prescript",
+      "timestamped"
+    ],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 192
+  },
+  "16": {
+    "missing_pron": [
+      "kart",
+      "kart",
+      "easy peasy",
+      "reach out to sb",
+      "Cypherpunks",
+      "easy peasy",
+      "reach out to sb",
+      "Cypherpunks"
+    ],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 192
+  },
+  "17": {
+    "missing_pron": [
+      "Reserve a room of hotel",
+      "Reserve a room of hotel",
+      "SVP",
+      "SVP",
+      "discernable",
+      "discernable",
+      "snaky",
+      "defendable",
+      "snaky",
+      "defendable"
+    ],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 192
+  },
+  "18": {
+    "missing_pron": [
+      "womenfolk",
+      "womenfolk"
+    ],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 144
+  },
+  "19": {
+    "missing_pron": [],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 138
+  },
+  "20": {
+    "missing_pron": [],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 104
+  },
+  "21": {
+    "missing_pron": [],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 104
+  },
+  "22": {
+    "missing_pron": [],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 102
+  },
+  "23": {
+    "missing_pron": [],
+    "ai_meta": [],
+    "backticks": [],
+    "vocab_count": 56
+  }
+}

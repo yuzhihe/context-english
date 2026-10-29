@@ -1,0 +1,43 @@
+{
+  "ipa": {
+    "07": [
+      "concurrency",
+      "cuck"
+    ],
+    "11": [
+      "Aggregators",
+      "dept.",
+      "dusky",
+      "indiscernable",
+      "maintainability",
+      "querying mechanisms",
+      "well-resourced"
+    ],
+    "12": [
+      "inbuilt",
+      "insanely"
+    ],
+    "13": [
+      "Denormalize",
+      "sucky"
+    ],
+    "14": [
+      "differentiator",
+      "perceivable"
+    ],
+    "15": [
+      "prescript",
+      "timestamped"
+    ],
+    "17": [
+      "defendable",
+      "snaky"
+    ]
+  },
+  "backticks": {
+    "07": 4,
+    "08": 4,
+    "09": 6,
+    "12": 2
+  }
+}
