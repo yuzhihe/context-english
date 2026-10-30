@@ -1335,8 +1335,8 @@ html.header-on-tone .home-frame > .site-header::after { background: linear-gradi
 .next-scene { position: relative; margin-bottom: clamp(40px, 5vw, 80px); }
 .next-scene-inner { position: relative; z-index: 1; }
 .next-scene .scene-wave { position: absolute; z-index: 0; left: 0; top: calc(100% - 1px); width: 100%; height: clamp(40px, 5vw, 80px); pointer-events: none; display: block; }
-.next-scene .scene-wave .soft { filter: blur(7px); opacity: .75; }
-.next-scene .scene-wave .edge { filter: blur(var(--wave-edge-blur)); }
+.next-scene .scene-wave .soft { display: none; }
+.next-scene .scene-wave .edge { fill: var(--scene-bg-2) !important; }
 @media (min-width: 1024px) {
   .next-scene-inner { width: min(100% - 96px, 700px); flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 24px; }
 }
