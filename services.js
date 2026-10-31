@@ -524,9 +524,25 @@
     } catch {}
   }
   function status(selector, text, error = false) { const el = $(selector); el.textContent = text; el.classList.toggle('is-error', error); }
+  const openAccountPopover = window.bindHeaderPopover(account, '.account-open', false);
+  const signedView = $('.signed-in-view');
+  const accountHead = document.createElement('div'); accountHead.className = 'account-heading';
+  accountHead.append(signedView.querySelector('h2'), signedView.querySelector('.sync-status'));
+  const identity = document.createElement('div'); identity.className = 'account-identity';
+  identity.append(signedView.querySelector('.account-email'), signedView.querySelector('.account-permission'));
+  const actions = document.createElement('div'); actions.className = 'account-actions';
+  const savedWords = signedView.querySelector('.account-fav-link');
+  const signout = signedView.querySelector('.account-logout');
+  signout.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M10 12h11m-4-4 4 4-4 4"/></svg><span>退出登录</span>';
+  actions.append(savedWords, signout);
+  signedView.querySelector('.account-detail')?.remove();
+  signedView.querySelector('.account-nav')?.remove();
+  signedView.append(accountHead, identity, actions);
+  signedView.querySelector('h2').textContent = '我的账户';
   function showDialog(dialog, trigger) {
     if (dialog === account) opener = trigger || document.activeElement; else assistantOpener = trigger || document.activeElement;
-    if (!dialog.open) dialog.showModal();
+    if (dialog === account) openAccountPopover(trigger);
+    else if (!dialog.open) dialog.showModal();
     dialog.dispatchEvent(new Event('overlay-open'));
     const heading = dialog.querySelector('.signed-in-view:not([hidden]) h2, .auth-view:not([hidden]) h2') || dialog.querySelector('h2');
     heading?.focus({ preventScroll: true });
@@ -540,21 +556,8 @@
       dialog.prepend(closeButton);
     }
   }
-  // Account modal: shared reverse-keyframe exit (Dialog on desktop, Sheet on phones).
   account.addEventListener('click', event => {
     if (event.target.closest('.ov-close, .service-close')) window.closeOverlay(account);
-    if (event.target === account) { const r = account.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) window.closeOverlay(account); }
-  });
-  account.addEventListener('cancel', event => { event.preventDefault(); window.closeOverlay(account); });
-  const reopenAccount = () => { window.clearTimeout(account._closeTimer); if (account.classList.contains('closing') && account.open) void account.offsetWidth; account.classList.remove('closing'); };
-  account.addEventListener('overlay-open', reopenAccount);
-  $$('.account-open').forEach(button => button.addEventListener('click', reopenAccount));
-  account.addEventListener('close', () => {
-    window.clearTimeout(account._closeTimer);
-    account.classList.remove('closing');
-    const trigger = opener;
-    const restore = trigger?.isConnected && trigger.getClientRects().length ? trigger : $$('.account-open').find(button => button.getClientRects().length);
-    restore?.focus({ preventScroll: true });
   });
   function configureAuth() {
     $('#account-title').textContent = registering ? '注册' : '登录';
@@ -655,7 +658,7 @@
     $$('.account-open').forEach(button => { button.disabled = restoringSession; button.setAttribute('aria-busy', String(restoringSession)); button.setAttribute('aria-label', restoringSession ? '正在验证登录状态' : sessionUnavailable ? '重试账号连接' : user ? '你的账号与同步状态' : '注册或登录'); button.querySelector('.account-label').textContent = restoringSession ? '验证中…' : sessionUnavailable ? '重试连接' : user ? '账号' : '登录'; });
     setSyncStatus(restoringSession ? '正在验证登录状态' : sessionUnavailable ? '账号连接暂时不可用' : user ? '已同步' : '登录后同步阅读设置'); updateContinue(); updateGate();
   }
-  function setSyncStatus(text) { $$('.sync-status').forEach(el => el.textContent = text); }
+  function setSyncStatus(text) { $$('.sync-status').forEach(el => { el.textContent = text; el.classList.toggle('is-synced', text === '已同步'); }); }
   function applyPreferences(preferences) {
     if (!preferences) return;
     if (["light", "dark"].includes(preferences.theme)) window.applyReaderTheme(preferences.theme);
@@ -1173,4 +1176,5 @@
   restoreSession();
   if (legacyInvite) showDialog(account, $('.account-open'));
 })();
+
 
