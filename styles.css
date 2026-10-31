@@ -2,6 +2,7 @@
 :root {
   --bg: #141518;
   --surface-0: #1E2024;
+  --capsule-surface: var(--surface-0);
   --surface-1: #1A1C20;
   --surface-2: #26292E;
   --band: #191B1F;
@@ -622,7 +623,7 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
   height: 52px;
   padding: 6px;
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--surface-0) 88%, transparent);
+  background: var(--capsule-surface);
   box-shadow: var(--shadow-float);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -1600,8 +1601,7 @@ html:not([data-theme="light"]) .usage-band { background: #1D1E21; }
 
 
 /* Shared floating capsule: the home stays whole; articles reveal reading context. */
-:root { --header-surface: #23262B; }
-html[data-theme="light"] { --header-surface: #F1EEE8; }
+:root { --header-surface: var(--capsule-surface); }
 .site-frame > .site-header.capsule-header {
   --header-tools: 88px;
   position: sticky; top: calc(12px + env(safe-area-inset-top));

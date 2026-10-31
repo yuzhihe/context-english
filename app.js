@@ -208,7 +208,7 @@ function bindDrawerSwipe(panel, direction, close, enabled) {
   const SLOP = 10, CLOSE_RATIO = vertical ? 0.22 : 0.35, FLICK_VELOCITY = vertical ? 0.3 : 0.45, FLICK_MIN = 24, SNAP_MS = 200;
   const P = t => vertical ? t.clientY : t.clientX;
   let gesture = null, snapTimer = 0;
-  const setOffset = (px) => { panel.style.translate = px ? (vertical ? `0 ${px}px` : `${px}px 0`) : ""; };
+  const setOffset = (px) => { panel.style.translate = px ? (vertical ? `0 ${px}px` : `${dir * px}px 0`) : ""; };
   const clearDrag = () => {
     window.clearTimeout(snapTimer);
     panel.classList.remove("is-dragging", "is-snapping");
