@@ -274,3 +274,45 @@ html.chat-lock, html.chat-lock body { overflow: hidden; }
   .chat-reference .context-clear { min-height: 44px; }
 }
 
+
+
+/* Shared anchored shell overrides the former account bottom sheet at every width. */
+dialog.header-popover.header-popover {
+  position: fixed; z-index: 90; inset: auto; width: min(342px, calc(100% - 24px)); max-width: none;
+  margin: 0; padding: 18px 20px 20px; border: 0; border-radius: 24px;
+  color: var(--ink-1); background: var(--surface-0); box-shadow: 0 14px 44px #0003;
+  font-family: var(--font-ui); overflow-y: auto; transform-origin: 100% 0;
+  animation: header-popover-in 180ms var(--ease-out) both;
+}
+dialog.header-popover.header-popover.closing { animation: header-popover-in 140ms var(--ease-out) reverse both; }
+@keyframes header-popover-in { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+.header-popover > .ov-close, .header-popover > .service-close { top: 18px; right: 16px; width: 32px; height: 32px; }
+.header-popover .ov-close { background: transparent; color: var(--ink-2); }
+.header-popover .ov-close:hover { background: var(--surface-2); }
+.header-popover .settings-sheet { max-height: none; overflow: visible; padding: 0; }
+.header-popover .mobile-toc-head { min-height: 32px; margin: 0 0 12px; padding: 0; display: flex; align-items: center; justify-content: space-between; }
+.header-popover .mobile-toc-head h2, .header-popover .account-content h2 { margin: 0; padding: 0; font: 600 16px/1.5 var(--font-ui); }
+.header-popover .setting-row { min-height: 58px; padding: 0; gap: 12px; font: 500 14px/1.5 var(--font-ui); }
+.header-popover .setting-label { font: inherit; }
+.header-popover .settings-rows { padding: 0; }
+.header-popover .settings-sheet > .sync-status { margin: 10px 0 0; font-size: 11px; }
+.header-popover .theme-toggle[hidden] { display: none; }
+.theme-segments, .header-popover .font-size-control { display: flex; padding: 3px; gap: 2px; border-radius: var(--r-pill); background: var(--surface-1); }
+.theme-segments button, .header-popover .font-size-control button { height: 34px; min-height: 34px; min-width: 36px; padding: 0 9px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: 500 13px var(--font-ui); cursor: pointer; }
+.theme-segments button[aria-pressed="true"], .header-popover .font-size-control button[aria-pressed="true"] { background: var(--surface-2); color: var(--ink-1); box-shadow: 0 2px 5px #0001; }
+.account-heading { display: flex; align-items: center; gap: 8px; min-height: 32px; margin-bottom: 12px; padding-right: 36px; }
+.account-heading h2 { flex: 1; white-space: nowrap; }
+.account-heading .sync-status { color: var(--ink-2); font: 500 11px/1.5 var(--font-ui); }
+.account-heading .sync-status.is-synced { color: var(--success); }
+.account-identity { margin: 0; padding: 3px 0 23px; font: 500 13px/1.9 var(--font-ui); overflow-wrap: anywhere; }
+.account-identity .account-email { display: inline; margin: 0; color: var(--ink-1); font: inherit; }
+.account-identity .account-permission { display: inline-block; vertical-align: middle; margin: 0 0 0 6px; padding: 1px 7px; border-radius: var(--r-pill); color: var(--accent); background: var(--accent-a12); font: 500 10px/1.8 var(--font-ui); }
+.account-identity .account-permission[hidden] { display: none; }
+.account-actions { display: flex; gap: 10px; }
+.account-actions .account-fav-link, .account-actions .account-logout { display: flex; align-items: center; justify-content: center; flex: 1; gap: 8px; min-width: 0; min-height: 44px; height: auto; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink-1); white-space: nowrap; font: 500 13px var(--font-ui); }
+.account-actions .account-logout { background: var(--danger-a10); color: var(--danger); }
+.account-actions svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.account-actions button:hover, .account-actions a:hover { filter: brightness(1.1); }
+.header-popover .auth-view > h2 { min-height: 32px; margin: 0 0 18px; padding-right: 36px; }
+.header-popover .auth-view .account-nav { display: inline-flex; margin: 0; }
+@media (prefers-reduced-motion: reduce) { dialog.header-popover.header-popover, dialog.header-popover.header-popover.closing { animation: none !important; } }

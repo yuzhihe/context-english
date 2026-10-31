@@ -11,6 +11,43 @@ const mobileTocButton = document.querySelector(".mobile-toc-open");
 const mobileTocDialog = document.querySelector(".mobile-toc-dialog");
 const wordPopover = document.querySelector(".word-popover");
 
+// Keep the existing controls and their event hooks inside the shared capsule shell.
+const capsuleArticle = document.querySelector('.article[data-article]');
+if (siteHeader && document.querySelector('.home-frame, .article-frame')) {
+  siteHeader.classList.add('capsule-header');
+  const pill = document.createElement('div');
+  pill.className = 'header-pill';
+  const identity = document.createElement('div');
+  identity.className = 'header-identity';
+  const brand = siteHeader.querySelector('.site-name');
+  identity.append(brand);
+  if (capsuleArticle) {
+    const context = document.createElement('a');
+    context.className = 'header-reading-context';
+    context.innerHTML = '<span class="header-act"></span><span class="header-part"></span>';
+    context.querySelector('.header-act').textContent = capsuleArticle.querySelector('.article-act')?.textContent || '';
+    context.tabIndex = -1;
+    identity.append(context);
+  }
+  pill.append(siteHeader.querySelector('.library-open'), identity);
+  siteHeader.append(pill);
+  const sizeHeader = () => siteHeader.style.setProperty('--header-viewport', `${document.body.clientWidth}px`);
+  sizeHeader();
+  window.addEventListener('resize', sizeHeader);
+  new ResizeObserver(sizeHeader).observe(document.body);
+}
+if (settingsDialog) {
+  const toggle = settingsDialog.querySelector('.theme-toggle');
+  if (toggle) {
+    const segments = document.createElement('div');
+    segments.className = 'theme-segments';
+    segments.setAttribute('role', 'group'); segments.setAttribute('aria-label', '深浅色');
+    segments.innerHTML = '<button type="button" data-theme-choice="light">浅色</button><button type="button" data-theme-choice="dark">深色</button>';
+    toggle.hidden = true;
+    toggle.after(segments);
+  }
+}
+
 // Track the input modality so focus rings only follow keyboard use, including focus
 // that is restored programmatically after a pointer-driven close.
 document.addEventListener("pointerdown", () => { root.dataset.input = "pointer"; }, true);
@@ -80,6 +117,7 @@ const syncThemeLabel = () => {
   if (themeButton) themeButton.dataset.tooltip = label;
   themeButton?.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
   themeButtons.forEach(button => { button.setAttribute("role", "switch"); button.setAttribute("aria-checked", String(root.dataset.theme === "dark")); });
+  document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === root.dataset.theme)));
 };
 syncThemeLabel();
 
@@ -123,6 +161,9 @@ const toggleTheme = (event) => {
 };
 themeButtons.forEach((button) => button.addEventListener("click", toggleTheme));
 themeButton?.addEventListener("click", toggleTheme);
+document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEventListener('click', event => {
+  if (button.dataset.themeChoice !== root.dataset.theme) toggleTheme(event);
+}));
 
 modeButton?.addEventListener("click", () => {
   const englishOnly = document.body.classList.toggle("english-only");
@@ -339,66 +380,74 @@ function closeOverlay(dialog) {
 }
 window.closeOverlay = closeOverlay;
 
-// Settings is an anchored popover with modal semantics: showModal() locks page scroll like the
-// stable build while the transparent backdrop keeps the page fully visible (spec-v2 D4 look).
-// It closes on Escape or on a click outside, returning focus to the icon, and never touches the AI panel.
-function bindSettingsPopover(dialog, selector) {
+// One anchored popover controller for settings and account, on every page.
+// Non-modal dialogs keep the two header controls available for direct switching.
+let activeHeaderPopover = null;
+function bindHeaderPopover(dialog, selector, bindButtons = true) {
   if (!dialog) return;
+  dialog.classList.add('header-popover');
+  dialog.setAttribute('aria-modal', 'false');
   const buttons = [...document.querySelectorAll(selector)];
   let opener = null;
-  const close = () => closeOverlay(dialog);
   const place = () => {
-    if (!opener?.isConnected || !dialog.open) return;
-    // Stable geometry: under the header, right-aligned to the same rail as the icon.
-    const bottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+    if (!dialog.open) return;
+    const rect = siteHeader?.getBoundingClientRect();
     const edge = 12;
-    const rail = innerWidth >= 1200 ? Math.max(24, (innerWidth - 1260) / 2) : edge;
-    const height = dialog.offsetHeight;
-    const top = Math.min(bottom + 8, Math.max(edge, innerHeight - edge - height));
-    dialog.style.right = `${rail}px`;
-    dialog.style.left = "auto";
-    dialog.style.top = `${Math.max(edge, top)}px`;
+    const bottom = Math.max(edge, rect?.bottom || opener?.getBoundingClientRect().bottom || edge);
+    const viewportWidth = document.body.clientWidth;
+    dialog.style.right = `${Math.max(edge, viewportWidth - (rect?.right || viewportWidth - edge))}px`;
+    dialog.style.left = 'auto';
+    dialog.style.top = `${bottom + 10}px`;
+    dialog.style.maxHeight = `${Math.max(80, (window.visualViewport?.height || innerHeight) - bottom - 22)}px`;
   };
-  document.addEventListener("pointerdown", (event) => {
-    if (!dialog.open || event.target.closest(".settings-dialog, .settings-open")) return;
-    close();
-  }, true);
-  document.addEventListener("keydown", (event) => {
-    if (!dialog.open || event.key !== "Escape") return;
-    event.preventDefault();
-    // The modal only owns Escape while it is open; keep services.js' handler from closing the AI panel too.
-    event.stopPropagation();
-    close();
-  }, true);
-  // Keep the panel pinned while the page moves underneath it.
-  window.addEventListener("scroll", place, true);
-  window.addEventListener("resize", place);
+  const close = () => closeOverlay(dialog);
+  const open = button => {
+    if (dialog.open && !dialog.classList.contains('closing')) { close(); return; }
+    if (activeHeaderPopover && activeHeaderPopover !== dialog) {
+      activeHeaderPopover._skipFocusRestore = true;
+      activeHeaderPopover.close();
+    }
+    opener = button || document.activeElement;
+    clearTimeout(dialog._closeTimer);
+    dialog.classList.remove('closing');
+    dialog._skipFocusRestore = false;
+    closeWord();
+    if (!dialog.open) dialog.show();
+    activeHeaderPopover = dialog;
+    buttons.forEach(b => b.setAttribute('aria-expanded', String(b === opener)));
+    place();
+    dialog.querySelector('.signed-in-view:not([hidden]) h2, .auth-view:not([hidden]) h2, [autofocus], h2')?.focus({ preventScroll: true });
+  };
   buttons.forEach(button => {
-    button.setAttribute("aria-expanded", "false");
-    button.addEventListener("click", () => {
-      window.clearTimeout(dialog._closeTimer);
-      dialog.classList.remove("closing");
-      opener = button;
-      if (!dialog.open) { closeWord(); dialog.showModal(); }
-      buttons.forEach(b => b.setAttribute("aria-expanded", String(b === button)));
-      place();
-      dialog.querySelector("[autofocus], .mode-heading")?.focus({ preventScroll: true });
-    });
+    button.setAttribute('aria-expanded', 'false');
+    if (bindButtons) button.addEventListener('click', () => open(button));
   });
-  // The modal backdrop reports the dialog itself as the event target, so judge by geometry.
-  dialog.addEventListener("click", event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
+  document.addEventListener('pointerdown', event => {
+    if (!dialog.open || dialog.contains(event.target) || event.target.closest(selector)) return;
+    dialog._skipFocusRestore = true;
+    close();
+  }, true);
+  document.addEventListener('keydown', event => {
+    if (!dialog.open || event.key !== 'Escape') return;
+    event.preventDefault(); event.stopImmediatePropagation(); close();
+  }, true);
+  dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+  dialog.addEventListener('close', () => {
+    clearTimeout(dialog._closeTimer);
+    dialog.classList.remove('closing');
+    buttons.forEach(b => b.setAttribute('aria-expanded', 'false'));
+    if (activeHeaderPopover === dialog) activeHeaderPopover = null;
+    if (!dialog._skipFocusRestore && opener?.isConnected && opener.getClientRects().length) opener.focus({ preventScroll: true });
+    dialog._skipFocusRestore = false;
   });
-  dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
-  dialog.addEventListener("close", () => {
-    window.clearTimeout(dialog._closeTimer);
-    dialog.classList.remove("closing");
-    buttons.forEach(button => button.setAttribute("aria-expanded", "false"));
-    if (opener?.isConnected && opener.getClientRects().length) opener.focus({ preventScroll: true });
-  });
+  window.addEventListener('scroll', place, true);
+  window.addEventListener('resize', place);
+  window.visualViewport?.addEventListener('resize', place);
+  siteHeader?.addEventListener('transitionend', place);
+  new ResizeObserver(place).observe(dialog);
+  return open;
 }
+window.bindHeaderPopover = bindHeaderPopover;
 
 function bindReaderDialog(dialog, selector, closeOnLinks = false) {
   if (!dialog) return;
@@ -463,7 +512,17 @@ if (libraryDialog) {
     suppressLink = null;
   }, true);
 }
-bindSettingsPopover(settingsDialog, ".settings-open");
+if (settingsDialog) {
+  const heading = settingsDialog.querySelector('.mobile-toc-head');
+  if (heading && !heading.querySelector('.ov-close')) {
+    const close = document.createElement('button');
+    close.className = 'ov-close'; close.type = 'button'; close.setAttribute('aria-label', '关闭阅读设置');
+    close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    close.addEventListener('click', () => closeOverlay(settingsDialog));
+    heading.append(close);
+  }
+}
+bindHeaderPopover(settingsDialog, '.settings-open');
 bindReaderDialog(mobileTocDialog, ".mobile-toc-open", true);
 bindReaderDialog(document.querySelector(".mobile-mode-dialog"), ".mobile-mode-open");
 window.matchMedia("(min-width: 1024px)").addEventListener("change", event => {
@@ -761,6 +820,25 @@ function updateScroll() {
   const ratio = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
   if (progress) progress.style.width = `${ratio * 100}%`;
   siteHeader?.classList.toggle("scrolled", window.scrollY > 10);
+  if (capsuleArticle && siteHeader?.classList.contains('capsule-header')) {
+    const hero = capsuleArticle.querySelector('.article-hero');
+    const compact = hero.getBoundingClientRect().bottom < siteHeader.getBoundingClientRect().bottom;
+    siteHeader.classList.toggle('is-reading', compact);
+    const context = siteHeader.querySelector('.header-reading-context');
+    const brand = siteHeader.querySelector('.site-name');
+    context.tabIndex = compact ? 0 : -1;
+    context.setAttribute('aria-hidden', String(!compact));
+    brand.tabIndex = compact ? -1 : 0;
+    brand.setAttribute('aria-hidden', String(compact));
+    let current = capsuleArticle.querySelector('.part-section');
+    capsuleArticle.querySelectorAll('.part-section').forEach(section => {
+      if (section.getBoundingClientRect().top <= innerHeight * .3) current = section;
+    });
+    if (current) {
+      context.href = `#${current.id}`;
+      context.querySelector('.header-part').textContent = current.querySelector('h2')?.textContent.replace(/^Part \d+:\s*/i, '') || '';
+    }
+  }
 
   const sections = [...document.querySelectorAll(".part-section")];
   if (sections.length && mobileTocButton) {
@@ -790,15 +868,6 @@ window.addEventListener("scroll", updateScroll, { passive: true });
   if (!dock || !band || !("IntersectionObserver" in window)) return;
   new IntersectionObserver(([entry]) => dock.classList.toggle("is-hidden", entry.isIntersecting || entry.boundingClientRect.top < 0), { threshold: 0 }).observe(band);
 })();
-// comps README: header sits on-tone (tone-a) while over the home hero, opaque --bg once scrolled past it.
-(() => {
-  const hero = document.querySelector(".home-frame .hero-band");
-  if (!hero || document.documentElement.hasAttribute("data-not-found")) return;
-  const header = document.querySelector(".site-header");
-  const update = () => document.documentElement.classList.toggle("header-on-tone", window.scrollY < hero.offsetHeight - (header?.offsetHeight || 72) - hero.querySelector(".hero-wave").getBoundingClientRect().height);
-  update(); window.addEventListener("scroll", update, { passive: true }); window.addEventListener("resize", update);
-})();
-
 // 生词本 page controller
 (() => {
   const favoritesPage = document.querySelector(".favorites-page");
@@ -1490,4 +1559,5 @@ window.addEventListener("scroll", updateScroll, { passive: true });
   window.addEventListener("favorites-changed", onFavoritesReady);
   window.favorites?.onChange?.(onFavoritesReady);
 })();
+
 
