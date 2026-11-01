@@ -23,3 +23,24 @@ Issue 23: A− / A / A+ retain their existing spacing and visual size; their hit
 Precise usage-block/mode anchors are kept in account-scoped localStorage, separate from the existing cloud `{part, paragraph, updatedAt}` contract. The cloud payload remains backward compatible. The four display preferences remain local; revealed exercise answers stay in memory for the current page visit.
 
 The hit-area check measures transparent extensions and minimum 4px spacing at both widths in both themes.
+
+## Reader header and scroll regression
+
+```sh
+CHROMIUM_PATH=/path/to/chromium node checks/reader-scroll.cjs
+```
+
+This check serves repository files through Playwright request routing; no HTTP server,
+production API or external font access is needed. It covers 360/390/1023/1024/1440px
+in both themes, stopping at the header threshold, small reverse scrolls, stable
+document geometry, the existing capsule sizes and animation timing, accessible
+links, progress, outlines, reading mode and font-size changes, visible theme
+controls, settings anchoring, library and word cards, all 23 articles, reduced
+motion, viewport resizing and shared non-article pages. Set `CE_SOURCE_DIR` to an
+unchanged checkout to verify that the regression test fails on the old header.
+
+The older `frontend-review-v2.cjs` includes an obsolete hit-target assertion for
+the now-hidden `.theme-toggle`; current master uses `.theme-segments` instead.
+That assertion fails on both unchanged master and this fix. The focused reader
+check exercises the visible theme controls without changing the product UI.
+
