@@ -31,7 +31,13 @@ if (siteHeader && document.querySelector('.home-frame, .article-frame')) {
   }
   pill.append(siteHeader.querySelector('.library-open'), identity);
   siteHeader.append(pill);
-  const sizeHeader = () => siteHeader.style.setProperty('--header-viewport', `${document.body.clientWidth}px`);
+  let headerViewport = 0;
+  const sizeHeader = () => {
+    const width = document.body.clientWidth;
+    if (width === headerViewport) return;
+    headerViewport = width;
+    siteHeader.style.setProperty('--header-viewport', `${width}px`);
+  };
   sizeHeader();
   window.addEventListener('resize', sizeHeader);
   new ResizeObserver(sizeHeader).observe(document.body);
@@ -388,12 +394,13 @@ function bindHeaderPopover(dialog, selector, bindButtons = true) {
   dialog.classList.add('header-popover');
   dialog.setAttribute('aria-modal', 'false');
   const buttons = [...document.querySelectorAll(selector)];
+  const headerSurface = siteHeader?.querySelector('.header-pill') || siteHeader;
   let opener = null;
   const place = () => {
     if (!dialog.open) return;
     const rect = siteHeader?.getBoundingClientRect();
     const edge = 12;
-    const bottom = Math.max(edge, rect?.bottom || opener?.getBoundingClientRect().bottom || edge);
+    const bottom = Math.max(edge, headerSurface?.getBoundingClientRect().bottom || opener?.getBoundingClientRect().bottom || edge);
     const viewportWidth = document.body.clientWidth;
     dialog.style.right = `${Math.max(edge, viewportWidth - (rect?.right || viewportWidth - edge))}px`;
     dialog.style.left = 'auto';
@@ -815,52 +822,92 @@ window.addEventListener("resize", () => closeWord(), { passive: true });
 window.visualViewport?.addEventListener("resize", () => closeWord(), { passive: true });
 window.visualViewport?.addEventListener("scroll", wordScrollGuard, { passive: true });
 
-function updateScroll() {
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  const ratio = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
-  if (progress) progress.style.width = `${ratio * 100}%`;
-  siteHeader?.classList.toggle("scrolled", window.scrollY > 10);
-  if (capsuleArticle && siteHeader?.classList.contains('capsule-header')) {
-    const hero = capsuleArticle.querySelector('.article-hero');
-    const compact = hero.getBoundingClientRect().bottom < siteHeader.getBoundingClientRect().bottom;
-    siteHeader.classList.toggle('is-reading', compact);
-    const context = siteHeader.querySelector('.header-reading-context');
-    const brand = siteHeader.querySelector('.site-name');
-    context.tabIndex = compact ? 0 : -1;
-    context.setAttribute('aria-hidden', String(!compact));
-    brand.tabIndex = compact ? -1 : 0;
-    brand.setAttribute('aria-hidden', String(compact));
-    let current = capsuleArticle.querySelector('.part-section');
-    capsuleArticle.querySelectorAll('.part-section').forEach(section => {
-      if (section.getBoundingClientRect().top <= innerHeight * .3) current = section;
-    });
-    if (current) {
-      context.href = `#${current.id}`;
-      context.querySelector('.header-part').textContent = current.querySelector('h2')?.textContent.replace(/^Part \d+:\s*/i, '') || '';
-    }
-  }
+// Cache the static reader markup, but measure positions afresh: reading mode,
+// font size, images and viewport changes can all move the sections.
+const readingHero = capsuleArticle?.querySelector('.article-hero');
+const readingContext = siteHeader?.querySelector('.header-reading-context');
+const readingBrand = siteHeader?.querySelector('.site-name');
+const readingPartLabel = readingContext?.querySelector('.header-part');
+const readingCounter = mobileTocButton?.querySelector('strong');
+const readingSections = [...document.querySelectorAll('.part-section')].map(section => ({
+  element: section,
+  id: section.id,
+  title: section.querySelector('h2')?.textContent.replace(/^Part \d+:\s*/i, '') || ''
+}));
+const readingTocLinks = [...document.querySelectorAll('[data-part-target]')];
+let readingCompact = null, readingScrolled = null, readingPartIndex = -1, readingRatio = -1;
+let scrollFrame = 0;
 
-  const sections = [...document.querySelectorAll(".part-section")];
-  if (sections.length && mobileTocButton) {
-    let currentIndex = 0;
-    const readingLine = window.innerHeight * 0.3;
-    sections.forEach((section, index) => {
-      if (section.getBoundingClientRect().top <= readingLine) currentIndex = index;
+function updateScroll() {
+  // Read layout before changing styles/text, avoiding repeated forced layouts
+  // within the same scroll update. The header's outer box never animates.
+  const y = window.scrollY;
+  const viewportHeight = window.innerHeight;
+  const scrollable = document.documentElement.scrollHeight - viewportHeight;
+  const ratio = scrollable > 0 ? Math.max(0, Math.min(1, y / scrollable)) : 0;
+  let compact = false;
+  if (readingHero && readingContext) {
+    const heroBottom = readingHero.getBoundingClientRect().bottom;
+    const boundary = siteHeader.getBoundingClientRect().bottom;
+    // A small return margin absorbs subpixel/touch jitter at the boundary.
+    compact = heroBottom < boundary + (readingCompact ? 6 : 0);
+  }
+  let currentIndex = 0;
+  const readingLine = viewportHeight * .3;
+  readingSections.forEach((section, index) => {
+    if (section.element.getBoundingClientRect().top <= readingLine) currentIndex = index;
+  });
+
+  if (progress && ratio !== readingRatio) {
+    progress.style.transform = `scaleX(${ratio})`;
+    readingRatio = ratio;
+  }
+  const scrolled = y > 10;
+  if (readingScrolled !== scrolled) {
+    siteHeader?.classList.toggle('scrolled', scrolled);
+    readingScrolled = scrolled;
+  }
+  if (readingContext && readingCompact !== compact) {
+    siteHeader.classList.toggle('is-reading', compact);
+    readingContext.tabIndex = compact ? 0 : -1;
+    readingContext.setAttribute('aria-hidden', String(!compact));
+    readingBrand.tabIndex = compact ? -1 : 0;
+    readingBrand.setAttribute('aria-hidden', String(compact));
+    readingCompact = compact;
+  }
+  if (readingSections.length && currentIndex !== readingPartIndex) {
+    const current = readingSections[currentIndex];
+    if (readingContext) {
+      readingContext.href = `#${current.id}`;
+      readingPartLabel.textContent = current.title;
+    }
+    if (mobileTocButton) {
+      readingCounter.textContent = String(currentIndex + 1).padStart(2, '0');
+      mobileTocButton.setAttribute('aria-label', `打开本篇大纲，当前第 ${currentIndex + 1} 部分，共 ${readingSections.length} 部分`);
+    }
+    readingTocLinks.forEach(link => {
+      const active = link.dataset.partTarget === current.id;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
     });
-    const currentNumber = String(currentIndex + 1).padStart(2, "0");
-    mobileTocButton.querySelector("strong").textContent = currentNumber;
-    mobileTocButton.setAttribute("aria-label", `打开本篇大纲，当前第 ${currentIndex + 1} 部分，共 ${sections.length} 部分`);
-    document.querySelectorAll("[data-part-target]").forEach((link) => {
-      const active = link.dataset.partTarget === sections[currentIndex].id;
-      link.classList.toggle("is-active", active);
-      if (active) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
-    });
+    readingPartIndex = currentIndex;
   }
 }
 
+function scheduleScrollUpdate() {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    updateScroll();
+  });
+}
 updateScroll();
-window.addEventListener("scroll", updateScroll, { passive: true });
+window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+window.addEventListener('pageshow', scheduleScrollUpdate);
+// Refresh even without a scroll event after font/mode/size changes.
+if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArticle);
 
 // comps README QA-12: the mobile reading dock slides away while the next-act band is on screen (no 84px reserve at page end).
 (() => {
@@ -1559,5 +1606,6 @@ window.addEventListener("scroll", updateScroll, { passive: true });
   window.addEventListener("favorites-changed", onFavoritesReady);
   window.favorites?.onChange?.(onFavoritesReady);
 })();
+
 
 
