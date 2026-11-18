@@ -102,7 +102,12 @@
     try{localStorage.setItem('context-reading-mode',mode);}catch{}
     if(!initial&&below&&position){
       const target=resolvePosition(position);
-      if(target)window.scrollBy({top:target.getBoundingClientRect().top-readingLine,behavior:'instant'});
+      if(target){
+        const margin=target.style.scrollMarginTop;
+        target.style.scrollMarginTop=`${readingLine}px`;
+        target.scrollIntoView({block:'start',behavior:'instant'});
+        target.style.scrollMarginTop=margin;
+      }
     }
     window.dispatchEvent(new Event('scroll'));
   }
