@@ -8,6 +8,11 @@ frontend:
         # Dev-only files (CLAUDE.md, checks/, tests-dev/, amplify.yml, .gitignore) are not published.
         - rm -rf dist && mkdir dist
         - cp -a app.js index.html reading-modes.js runtime-config.js services.css services.js styles.css articles audio sentences favorites dist/
+        # Give each reader script a distinct URL while keeping the legacy URL for older pages.
+        - |
+          reader_version=$(sha256sum dist/reading-modes.js | cut -c1-16)
+          cp dist/reading-modes.js "dist/reading-modes.${reader_version}.js"
+          find dist/articles -name index.html -exec sed -i "s|/reading-modes\.js\"|/reading-modes.${reader_version}.js\"|" {} +
   artifacts:
     baseDirectory: dist
     files:
