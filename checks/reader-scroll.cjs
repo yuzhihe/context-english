@@ -37,7 +37,7 @@ const geometry = page => page.evaluate(() => {
       return { context, page };
     }
 
-    for (const width of [360, 390, 1023, 1024, 1440]) for (const theme of ['light', 'dark']) {
+    for (const width of [360, 390, 1023, 1024, 1440, 1920]) for (const theme of ['light', 'dark']) {
       const { context, page } = await setup(width, theme);
       const label = `${width}/${theme}`;
       await page.goto(origin + '/articles/01/index.html');
@@ -60,6 +60,16 @@ const geometry = page => page.evaluate(() => {
       check(settled.compact && Math.abs(settled.y - during.y) < 1, label + ' no self scrolling after release');
       check(Math.abs(settled.header.height - start.header.height) < .1 && Math.abs(settled.heroY - start.heroY) < .1, label + ' stable header flow and article position');
       check(Math.abs(settled.pill.height - 52) < .1 && Math.abs(settled.tools.height - 52) < .1, label + ' original compact capsule sizes');
+      if (width >= 1024) {
+        check(await page.evaluate(() => {
+          const header = document.querySelector('.site-header');
+          const article = document.querySelector('.article').getBoundingClientRect();
+          const pill = header.querySelector('.header-pill').getBoundingClientRect();
+          const tools = header.querySelector('.header-end').getBoundingClientRect();
+          return pill.right < article.left && tools.left > article.right &&
+            !header.contains(document.elementFromPoint((article.left + article.right) / 2, pill.top + pill.height / 2));
+        }), label + ' compact controls clear the entire text column');
+      }
       const smooth = await page.evaluate(() => {
         const style = getComputedStyle(document.querySelector('.header-pill'));
         return style.transitionProperty.includes('width') && style.transitionProperty.includes('height') && style.transitionDuration.includes('0.32s');
@@ -96,6 +106,11 @@ const geometry = page => page.evaluate(() => {
       await page.locator('[data-mode="english"]').evaluate(button => button.click());
       await frame(page);
       check(await page.locator('.header-reading-context').getAttribute('href') === '#part-2', label + ' mode switch retains current section');
+      await page.locator('[data-mode="weave"]').evaluate(button => button.click());
+      await frame(page);
+      check(await page.locator('.header-reading-context').getAttribute('href') === '#part-2', label + ' reverse mode switch retains current section');
+      await page.locator('[data-mode="english"]').evaluate(button => button.click());
+      await frame(page);
       await page.locator('[data-reading-size="large"]').evaluate(button => button.click());
       await frame(page);
       check(await page.evaluate(() => document.documentElement.dataset.readingSize === 'large' && document.documentElement.scrollWidth <= innerWidth), label + ' large type and no horizontal overflow');
@@ -103,9 +118,9 @@ const geometry = page => page.evaluate(() => {
       await page.waitForTimeout(360);
       check(await page.locator('.settings-dialog').evaluate(dialog => {
         const pill = document.querySelector('.header-pill').getBoundingClientRect();
-        const header = document.querySelector('.site-header').getBoundingClientRect();
+        const tools = document.querySelector('.header-end').getBoundingClientRect();
         const rect = dialog.getBoundingClientRect();
-        return dialog.open && Math.abs(rect.top - pill.bottom - 10) < 1 && Math.abs(rect.right - header.right) < 1;
+        return dialog.open && Math.abs(rect.top - pill.bottom - 10) < 1 && Math.abs(rect.right - tools.right) < 1;
       }), label + ' settings stay below visible capsule and aligned with right controls');
       await page.locator(`[data-theme-choice="${theme === 'light' ? 'dark' : 'light'}"]`).click();
       await page.waitForTimeout(800);
@@ -154,6 +169,18 @@ const geometry = page => page.evaluate(() => {
       await shared.page.goto(`${origin}/${file}`); await scroll(shared.page, 400);
       check(await shared.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), file + ' shared scroll controller smoke test');
     }
+    await shared.page.goto(origin + '/articles/23/index.html');
+    await shared.page.locator('#part-2').evaluate(section => section.scrollIntoView());
+    await shared.page.waitForFunction(() =>
+      JSON.parse(localStorage.getItem('context-guest-reading') || '{}').progress?.['23']?.part === 'part-2');
+    await shared.page.goto(origin + '/favorites/index.html');
+    await shared.page.locator('.site-header .library-open').click();
+    const continueLink = shared.page.locator('.continue-reading');
+    const resumeUrl = new URL(await continueLink.getAttribute('href'));
+    check(resumeUrl.pathname === '/articles/23/index.html' && resumeUrl.hash === '#part-2', 'favorites link preserves the reading position at the site root');
+    await continueLink.click();
+    await shared.page.waitForURL(resumeUrl.href);
+    check(await shared.page.locator('.article[data-article="23"]').isVisible(), 'favorites link opens the saved article');
     await shared.context.close();
     check(errors.length === 0, 'no browser JavaScript errors: ' + errors.join('; '));
     console.log(`RESULT ${passed} PASS, 0 FAIL`);
