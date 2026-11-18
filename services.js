@@ -4,6 +4,7 @@
   const html = document.documentElement;
   const account = $('.account-dialog'), assistant = $('.assistant-panel');
   const article = $('.article[data-article]');
+  const siteRoot = new URL('.', document.currentScript?.src || location.origin);
   const base = String(window.CONTEXT_CONFIG?.apiBase || '').replace(/\/$/, '');
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
@@ -688,7 +689,7 @@
     const el = $('.continue-reading'); if (!el) return;
     const id = state.lastArticle, progress = state.progress?.[id]; el.replaceChildren();
     if (!id || !progress) { el.hidden = true; return; }
-    const target = new URL(`articles/${id}/index.html`, new URL(article ? '../../' : location.pathname.includes('/sentences/') ? '../' : './', location.href));
+    const target = new URL(`articles/${id}/index.html`, siteRoot);
     target.hash = progress.part;
     // A paragraph query is restored after reading mode has initialized.
     target.searchParams.set('paragraph', String(progress.paragraph));

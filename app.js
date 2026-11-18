@@ -395,10 +395,11 @@ function bindHeaderPopover(dialog, selector, bindButtons = true) {
   dialog.setAttribute('aria-modal', 'false');
   const buttons = [...document.querySelectorAll(selector)];
   const headerSurface = siteHeader?.querySelector('.header-pill') || siteHeader;
+  const headerTools = capsuleArticle ? siteHeader?.querySelector('.header-end') : siteHeader;
   let opener = null;
   const place = () => {
     if (!dialog.open) return;
-    const rect = siteHeader?.getBoundingClientRect();
+    const rect = headerTools?.getBoundingClientRect();
     const edge = 12;
     const bottom = Math.max(edge, headerSurface?.getBoundingClientRect().bottom || opener?.getBoundingClientRect().bottom || edge);
     const viewportWidth = document.body.clientWidth;
