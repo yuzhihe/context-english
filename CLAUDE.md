@@ -44,4 +44,5 @@ When adding new articles (`NN`), update all of the following in the same PR so n
 - `app.js` & `services.js`: add the new act number(s) to `ARTICLE_TITLES` (used by favorites / continue-reading).
 - `backend/content.json`: add the new act entries (2-space indented, matching `paragraphs`, `weaveParagraphs`, `studyBlocks`, and `terms`) so AI Assistant quoting and 3-question quizzes work; merging to `master` auto-deploys Lambda.
 - `audio/`: optional Piper `en_US-ljspeech-medium` MP3s keyed by `sha256(term.trim().toLowerCase()).slice(0, 16).mp3`; missing audio degrades gracefully without UI errors.
+- `data/used-vocab-index.jsonl`: append delivered targets (`article_used`) and verified body-text duplicates (`body_present`) after QA so dedup history lives in git (`data/` is not in `amplify.yml` and is never published to the site).
 - Update the article count (`xNN`) at the top of this file.
