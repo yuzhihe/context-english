@@ -36,13 +36,13 @@ Publishing: amplify.yml copies an explicit list of files/folders into the site �
 
 ## Adding new acts (content updates)
 When adding new articles (`NN`), update all of the following in the same PR so navigation, AI Assistant, and counts stay in sync:
-- `articles/NN/index.html`: follow the latest article shell (`<span class="vocab" role="button" tabindex="0">`, `usage-band` waves, `article-outline`, `desktop-toc`, `mobile-toc-list`, `next-scene`); weave and English panels must have identical vocab terms and counts per Part.
+- `articles/NN/index.html`: follow the latest article shell (`<span class="vocab" role="button" tabindex="0">`, `usage-band` waves, `article-outline`, `desktop-toc`, `mobile-toc-list`, `next-scene`); weave and English panels must have identical vocab terms and counts per Part, and every vocab span must include both IPA (`data-pronunciation`, `data-pronunciation-label`, `data-tooltip`, `aria-label`) and `data-audio` MP3 by default.
 - Previous latest article (`articles/(NN-1)/index.html`): change its `next-scene` band from "已经读到最新一幕" to link to `../NN/index.html`.
 - Library drawer (`<dialog class="library-dialog">`): append the new act(s) across `index.html`, all `articles/*/index.html`, `sentences/index.html`, and `favorites/index.html` (mark `is-current` only on the active page).
 - `index.html`: update the hero to the newest act (eyebrow, title, Chinese title, CTA, editorial SVG), update `archive-heading` count (`NN 篇 · 按幕排列`), move `<span class="article-new"> · 最新</span>` to the newest row, and update the endzone sentence count if new sentences were added.
 - `sentences/index.html`: append new native examples with sequential `sentence-N` IDs and `data-act="NN"`, and update `#sentence-count`.
 - `app.js` & `services.js`: add the new act number(s) to `ARTICLE_TITLES` (used by favorites / continue-reading).
 - `backend/content.json`: add the new act entries (2-space indented, matching `paragraphs`, `weaveParagraphs`, `studyBlocks`, and `terms`) so AI Assistant quoting and 3-question quizzes work; merging to `master` auto-deploys Lambda.
-- `audio/`: optional Piper `en_US-ljspeech-medium` MP3s keyed by `sha256(term.trim().toLowerCase()).slice(0, 16).mp3`; missing audio degrades gracefully without UI errors.
+- `audio/` & `data/phonetics.json` (required by default for every new act): run `node scripts/sync-pronunciation.mjs --articles NN` to synthesize missing Piper `en_US-ljspeech-medium` MP3s (`sha256(term.trim().toLowerCase()).slice(0, 16).mp3`) and populate AmE IPA (`data/phonetics.json` + `cmudict.dict`) plus `data-pronunciation`/`data-audio` attributes, then verify 100% coverage with `node scripts/sync-pronunciation.mjs --articles NN --check` before opening a PR. (`scripts/` and `data/` are excluded from `amplify.yml` and are never published to the site.)
 - `data/used-vocab-index.jsonl`: append delivered targets (`article_used`) and verified body-text duplicates (`body_present`) after QA so dedup history lives in git (`data/` is not in `amplify.yml` and is never published to the site).
 - Update the article count (`xNN`) at the top of this file.
