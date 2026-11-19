@@ -52,7 +52,9 @@
     '20': 'The Transfer After the State Dinner',
     '21': 'Five Minutes Before the Robot Goes On',
     '22': 'The Night the City Went Dark',
-    '23': 'The Hall Was Still Open on Friday'
+    '23': 'The Hall Was Still Open on Friday',
+    '24': 'Rain Over the Foundry',
+    '25': 'Lights Back On at the Old Observatory'
   };
 
   function isPlaceholderTitle(title) {
