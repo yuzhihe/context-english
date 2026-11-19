@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="芯片厂的那个雨夜 — Rain Over the Foundry">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Rain Over the Foundry · Context English</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23ffffff'/%3E%3Cpath d='M17.5 9.2a7.8 7.8 0 1 0 0 13.6' fill='none' stroke='%23111111' stroke-width='2.7' stroke-linecap='round'/%3E%3Cpath d='M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6' fill='none' stroke='%23111111' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../services.css">
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <div class="site-frame article-frame">
+    <header class="site-header">
+  <button class="icon-button library-open btn-icon" type="button" aria-label="打开阅读库" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="site-name" href="../../index.html" aria-label="Context English，返回首页"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#fff" stroke="#111" stroke-width=".8"/><path d="M17.5 9.2a7.8 7.8 0 1 0 0 13.6" fill="none" stroke="#111" stroke-width="2.7" stroke-linecap="round"/><path d="M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round"/></svg><span>Context English</span></a>
+  <div class="header-end"><button class="theme-btn btn-icon" type="button" aria-label="切换到深色模式" data-tooltip="切换到深色模式"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg></button><button class="settings-open header-settings btn-icon" type="button" aria-label="阅读设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg></button><button class="account-open btn-icon" type="button" aria-label="注册或登录" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span class="account-label">登录</span></button></div>
+</header>
+    <main class="article-layout">
+      <aside class="desktop-modes" aria-label="阅读方式"><div class="mode-controls">
+  <header class="mobile-toc-head"><h2 class="mode-heading" tabindex="-1" autofocus>阅读模式</h2><button class="ov-close" type="button" aria-label="关闭阅读模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <nav class="mode-list" aria-label="阅读模式">
+    <button type="button" data-mode="weave" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v12a4 4 0 0 0-4-2H4zM13 8a3 3 0 0 1 3-3h4v13h-3a4 4 0 0 0-4 2"/></svg><span>三明治阅读</span></button>
+    <button type="button" data-mode="english" aria-pressed="false"><span class="mode-letter" aria-hidden="true">Aa</span><span>英文阅读</span></button>
+    <button type="button" data-mode="recall" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6M12 8v4l3 2"/></svg><span>回忆练习</span></button>
+  </nav>
+  <div class="mode-options">
+    <div id="translation-option" class="option-row" hidden><span>中文翻译</span><button id="show-translation" class="option-switch" type="button" role="switch" aria-label="中文翻译" aria-checked="true"><span class="switch-track" aria-hidden="true"></span></button></div>
+    <div id="recall-options" hidden>
+      <div class="context-option"><span id="recall-context-label">语境</span><div class="context-segments" role="group" aria-labelledby="recall-context-label"><button type="button" class="context-button" data-recall-context="weave" aria-pressed="true">中文</button><button type="button" class="context-button" data-recall-context="english" aria-pressed="false">英文</button></div></div>
+      <div class="option-row"><span>释义提示</span><button id="show-hints" class="option-switch" type="button" role="switch" aria-label="释义提示" aria-checked="true"><span class="switch-track" aria-hidden="true"></span></button></div>
+      <button type="button" id="reset-recall">重新挖空</button>
+    </div>
+  </div>
+</div></aside>
+      <article class="article" data-article="24">
+        <header class="article-hero">
+          <p class="article-act">第二十四幕</p>
+          <h1 lang="en" aria-label="Rain Over the Foundry">Rain Over the Foundry</h1>
+          <p class="article-cn-title">芯片厂的那个雨夜</p>
+        </header>
+        <div class="article-content"><section class="part-section" id="part-1"><div class="section-rule" aria-hidden="true"></div><h2 lang="en" aria-label="Part 1: The Earnings Call">Part 1: The Earnings Call</h2><div class="mode-panel weave-story" data-panel="weave"><p data-paragraph="0" lang="zh-CN">大雨敲打着晶圆厂附楼的玻璃屋顶，克拉拉在季度财报简报会前核对着最后一版演示文稿。过去两个月里，公司的<span class="vocab" role="button" tabindex="0" data-term="market capitalization" data-definition="市值" data-tooltip="市值" aria-label="market capitalization：市值">market capitalization</span>缩水了三分之一。营收<span class="vocab" role="button" tabindex="0" data-term="YOY" data-definition="同比；按年比较" data-tooltip="同比；按年比较" aria-label="YOY：同比；按年比较">YOY</span>下降百分之十八，董事会不得不公布<span class="vocab" role="button" tabindex="0" data-term="a net loss of" data-definition="净亏损……" data-tooltip="净亏损……" aria-label="a net loss of：净亏损……">a net loss of</span>四千二百万美元。分析师此前称上一代加速芯片表现<span class="vocab" role="button" tabindex="0" data-term="underwhelming" data-definition="令人失望的；平淡无奇的" data-tooltip="美音 /ˌʌndərˈwelmɪŋ/　令人失望的；平淡无奇的" data-pronunciation="ˌʌndərˈwelmɪŋ" data-pronunciation-label="美音" aria-label="underwhelming，美音 ˌʌndərˈwelmɪŋ：令人失望的；平淡无奇的">underwhelming</span>，指出它在<span class="vocab" role="button" tabindex="0" data-term="make a debut" data-definition="首次亮相" data-tooltip="首次亮相" aria-label="make a debut：首次亮相">make a debut</span>时难以匹敌一个已经显得<span class="vocab" role="button" tabindex="0" data-term="in its own league" data-definition="独树一帜；自成一档" data-tooltip="独树一帜；自成一档" aria-label="in its own league：独树一帜；自成一档">in its own league</span>的竞争平台。克拉拉合上笔记本，朝会议室走去。</p>
+<p data-paragraph="1" lang="zh-CN">供应限制只是麻烦的一部分。各大<span class="vocab" role="button" tabindex="0" data-term="semiconductor" data-definition="半导体" data-tooltip="美音 /ˈsemikəndʌktər/　半导体" data-pronunciation="ˈsemikəndʌktər" data-pronunciation-label="美音" aria-label="semiconductor，美音 ˈsemikəndʌktər：半导体">semiconductor</span>买家都在争夺同样的<span class="vocab" role="button" tabindex="0" data-term="critical chipmaking materials" data-definition="关键芯片制造材料" data-tooltip="关键芯片制造材料" aria-label="critical chipmaking materials：关键芯片制造材料">critical chipmaking materials</span>，而这些材料仅由海外<span class="vocab" role="button" tabindex="0" data-term="a small handful of" data-definition="一小撮；寥寥几家" data-tooltip="一小撮；寥寥几家" aria-label="a small handful of：一小撮；寥寥几家">a small handful of</span>工厂精炼。只要有一批货错过清关，主板组装就可能<span class="vocab" role="button" tabindex="0" data-term="take twice as long" data-definition="花费两倍的时间" data-tooltip="花费两倍的时间" aria-label="take twice as long：花费两倍的时间">take twice as long</span>。投资者警告说，只要再延误一个季度，这家初创公司就会彻底<span class="vocab" role="button" tabindex="0" data-term="fall behind" data-definition="落后；掉队" data-tooltip="美式逐词读音 /fɔːl bɪˈhaɪnd/　落后；掉队" data-pronunciation="fɔːl bɪˈhaɪnd" data-pronunciation-label="美式逐词读音" aria-label="fall behind，美式逐词读音 fɔːl bɪˈhaɪnd：落后；掉队">fall behind</span>，甚至可能在冬天结束前被迫<span class="vocab" role="button" tabindex="0" data-term="drop out of the race" data-definition="退出竞争" data-tooltip="退出竞争" aria-label="drop out of the race：退出竞争">drop out of the race</span>，无缘数据中心合同。</p>
+<p data-paragraph="2" lang="zh-CN">不过在实验室里，克拉拉的团队已经从底层重建了软件栈。新的<span class="vocab" role="button" tabindex="0" data-term="rendering engine" data-definition="渲染引擎" data-tooltip="美式逐词读音 /ˈrendərɪŋ ˈendʒɪn/　渲染引擎" data-pronunciation="ˈrendərɪŋ ˈendʒɪn" data-pronunciation-label="美式逐词读音" aria-label="rendering engine，美式逐词读音 ˈrendərɪŋ ˈendʒɪn：渲染引擎">rendering engine</span>把帧延迟砍掉了一半，而更干净的<span class="vocab" role="button" tabindex="0" data-term="RLHF" data-definition="基于人类反馈的强化学习" data-tooltip="基于人类反馈的强化学习" aria-label="RLHF：基于人类反馈的强化学习">RLHF</span>调优流水线，也让助手模型在现场演播室测试中不再生成<span class="vocab" role="button" tabindex="0" data-term="verbose" data-definition="冗长的；啰嗦的" data-tooltip="美音 /vɜːrˈboʊs/　冗长的；啰嗦的" data-pronunciation="vɜːrˈboʊs" data-pronunciation-label="美音" aria-label="verbose，美音 vɜːrˈboʊs：冗长的；啰嗦的">verbose</span>的回答。工程师决定<span class="vocab" role="button" tabindex="0" data-term="strip out" data-definition="剔除；删去冗余部分" data-tooltip="美式逐词读音 /strɪp aʊt/　剔除；删去冗余部分" data-pronunciation="strɪp aʊt" data-pronunciation-label="美式逐词读音" aria-label="strip out，美式逐词读音 strɪp aʊt：剔除；删去冗余部分">strip out</span>拖慢内存读取的旧版诊断模块。每一项设计决定都要在峰值吞吐量与热稳定性之间仔细<span class="vocab" role="button" tabindex="0" data-term="trade-off" data-definition="权衡；取舍" data-tooltip="美音 /ˈtreɪd ɔːf/　权衡；取舍" data-pronunciation="ˈtreɪd ɔːf" data-pronunciation-label="美音" aria-label="trade-off，美音 ˈtreɪd ɔːf：权衡；取舍">trade-off</span>，但早期基准测试显示，改进后的芯片终于能在持续负载下<span class="vocab" role="button" tabindex="0" data-term="outperform" data-definition="胜过；表现优于" data-tooltip="美音 /ˌaʊtpərˈfɔːrm/　胜过；表现优于" data-pronunciation="ˌaʊtpərˈfɔːrm" data-pronunciation-label="美音" aria-label="outperform，美音 ˌaʊtpərˈfɔːrm：胜过；表现优于">outperform</span>最接近的竞争对手。</p>
+<p data-paragraph="3" lang="zh-CN">电话会议上，克拉拉省去了空洞的承诺，直接带股东查看实时遥测数据。高效推理的需求正<span class="vocab" role="button" tabindex="0" data-term="exponentially" data-definition="成倍地；以指数方式" data-tooltip="成倍地；以指数方式" aria-label="exponentially：成倍地；以指数方式">exponentially</span>攀升，要始终<span class="vocab" role="button" tabindex="0" data-term="ahead of the curve" data-definition="领先一步；走在行业前面" data-tooltip="领先一步；走在行业前面" aria-label="ahead of the curve：领先一步；走在行业前面">ahead of the curve</span>，靠的是交付可靠的工具，而不是追逐头条热度。她解释说，公司真正的<span class="vocab" role="button" tabindex="0" data-term="moat" data-definition="护城河；竞争壁垒" data-tooltip="美音 /moʊt/　护城河；竞争壁垒" data-pronunciation="moʊt" data-pronunciation-label="美音" aria-label="moat，美音 moʊt：护城河；竞争壁垒">moat</span>不是花哨的消费级<span class="vocab" role="button" tabindex="0" data-term="gadget" data-definition="小器具；电子小玩意" data-tooltip="美音 /ˈgædʒɪt/　小器具；电子小玩意" data-pronunciation="ˈgædʒɪt" data-pronunciation-label="美音" aria-label="gadget，美音 ˈgædʒɪt：小器具；电子小玩意">gadget</span>，而是制作团队早已依赖的编译器生态。只要企业客户采用下一代修订版，持续性的授权费就能把软件层变成稳定的<span class="vocab" role="button" tabindex="0" data-term="goldmine" data-definition="金矿；宝贵财源" data-tooltip="金矿；宝贵财源" aria-label="goldmine：金矿；宝贵财源">goldmine</span>。</p>
+<p data-paragraph="4" lang="zh-CN">麦克风关闭后，首席执行官问她，是否仍需要<span class="vocab" role="button" tabindex="0" data-term="lay off" data-definition="裁员；解雇" data-tooltip="裁员；解雇" aria-label="lay off：裁员；解雇">lay off</span>一部分验证团队成员。克拉拉摇摇头，把三份签好字的试点意向书放在桌上。两家广电合作伙伴已经同意<span class="vocab" role="button" tabindex="0" data-term="opt in" data-definition="选择加入" data-tooltip="选择加入" aria-label="opt in：选择加入">opt in</span>早期硬件试用，第三家则表示，只要最终热测试日志一到，他们就会<span class="vocab" role="button" tabindex="0" data-term="in a heartbeat" data-definition="毫不犹豫地；立刻" data-tooltip="毫不犹豫地；立刻" aria-label="in a heartbeat：毫不犹豫地；立刻">in a heartbeat</span>切换过来。雨水仍在院子的窗玻璃上滑落，但测试台上的灯光整夜稳定地亮着。</p></div><div class="mode-panel original-story" data-panel="english" hidden>
+<p data-paragraph="0" class="english" lang="en">Rain hammered the glass roof of the foundry annex as Clara reviewed the final slide deck before the quarterly briefing. Over the past two months, the company&#039;s <span class="vocab" role="button" tabindex="0" data-term="market capitalization" data-definition="市值" data-tooltip="市值" aria-label="market capitalization：市值">market capitalization</span> had shrunk by a third. Revenue was down eighteen percent <span class="vocab" role="button" tabindex="0" data-term="YOY" data-definition="同比；按年比较" data-tooltip="同比；按年比较" aria-label="YOY：同比；按年比较">YOY</span>, leaving the board to report <span class="vocab" role="button" tabindex="0" data-term="a net loss of" data-definition="净亏损……" data-tooltip="净亏损……" aria-label="a net loss of：净亏损……">a net loss of</span> forty-two million dollars. Analysts had called the previous accelerator chip <span class="vocab" role="button" tabindex="0" data-term="underwhelming" data-definition="令人失望的；平淡无奇的" data-tooltip="美音 /ˌʌndərˈwelmɪŋ/　令人失望的；平淡无奇的" data-pronunciation="ˌʌndərˈwelmɪŋ" data-pronunciation-label="美音" aria-label="underwhelming，美音 ˌʌndərˈwelmɪŋ：令人失望的；平淡无奇的">underwhelming</span>, noting that it struggled to <span class="vocab" role="button" tabindex="0" data-term="make a debut" data-definition="首次亮相" data-tooltip="首次亮相" aria-label="make a debut：首次亮相">make a debut</span> against a rival platform that already looked <span class="vocab" role="button" tabindex="0" data-term="in its own league" data-definition="独树一帜；自成一档" data-tooltip="独树一帜；自成一档" aria-label="in its own league：独树一帜；自成一档">in its own league</span>. Clara closed her notebook and walked toward the conference room.</p>
+<p class="translation" lang="zh-CN">大雨敲打着晶圆厂附楼的玻璃屋顶，克拉拉在季度财报简报会前核对着最后一版演示文稿。过去两个月里，公司的市值缩水了三分之一。营收同比下降百分之十八，董事会不得不公布四千二百万美元的净亏损。分析师此前称上一代加速芯片表现平平，指出它在首次亮相时难以匹敌一个已经显得独树一帜的竞争平台。克拉拉合上笔记本，朝会议室走去。</p>
+<p data-paragraph="1" class="english" lang="en">Supply constraints had been only part of the trouble. Every major <span class="vocab" role="button" tabindex="0" data-term="semiconductor" data-definition="半导体" data-tooltip="美音 /ˈsemikəndʌktər/　半导体" data-pronunciation="ˈsemikəndʌktər" data-pronunciation-label="美音" aria-label="semiconductor，美音 ˈsemikəndʌktər：半导体">semiconductor</span> buyer was competing for the same <span class="vocab" role="button" tabindex="0" data-term="critical chipmaking materials" data-definition="关键芯片制造材料" data-tooltip="关键芯片制造材料" aria-label="critical chipmaking materials：关键芯片制造材料">critical chipmaking materials</span>, which were refined by <span class="vocab" role="button" tabindex="0" data-term="a small handful of" data-definition="一小撮；寥寥几家" data-tooltip="一小撮；寥寥几家" aria-label="a small handful of：一小撮；寥寥几家">a small handful of</span> overseas plants. Whenever a shipment missed customs, board assembly could <span class="vocab" role="button" tabindex="0" data-term="take twice as long" data-definition="花费两倍的时间" data-tooltip="花费两倍的时间" aria-label="take twice as long：花费两倍的时间">take twice as long</span>. Investors warned that another delayed quarter would cause the startup to <span class="vocab" role="button" tabindex="0" data-term="fall behind" data-definition="落后；掉队" data-tooltip="美式逐词读音 /fɔːl bɪˈhaɪnd/　落后；掉队" data-pronunciation="fɔːl bɪˈhaɪnd" data-pronunciation-label="美式逐词读音" aria-label="fall behind，美式逐词读音 fɔːl bɪˈhaɪnd：落后；掉队">fall behind</span> permanently, or even force it to <span class="vocab" role="button" tabindex="0" data-term="drop out of the race" data-definition="退出竞争" data-tooltip="退出竞争" aria-label="drop out of the race：退出竞争">drop out of the race</span> for data-center contracts before winter ended.</p>
+<p class="translation" lang="zh-CN">供应限制只是麻烦的一部分。各大半导体买家都在争夺同样的关键芯片制造材料，而这些材料仅由海外寥寥几家工厂精炼。只要有一批货错过清关，主板组装就可能花费两倍的时间。投资者警告说，只要再延误一个季度，这家初创公司就会彻底落后，甚至可能在冬天结束前被迫退出数据中心合同的竞争。</p>
+<p data-paragraph="2" class="english" lang="en">Inside the lab, however, Clara&#039;s team had rebuilt the software stack from the ground up. Their new <span class="vocab" role="button" tabindex="0" data-term="rendering engine" data-definition="渲染引擎" data-tooltip="美式逐词读音 /ˈrendərɪŋ ˈendʒɪn/　渲染引擎" data-pronunciation="ˈrendərɪŋ ˈendʒɪn" data-pronunciation-label="美式逐词读音" aria-label="rendering engine，美式逐词读音 ˈrendərɪŋ ˈendʒɪn：渲染引擎">rendering engine</span> cut frame latency in half, while a cleaner <span class="vocab" role="button" tabindex="0" data-term="RLHF" data-definition="基于人类反馈的强化学习" data-tooltip="基于人类反馈的强化学习" aria-label="RLHF：基于人类反馈的强化学习">RLHF</span> tuning pipeline prevented the assistant models from generating <span class="vocab" role="button" tabindex="0" data-term="verbose" data-definition="冗长的；啰嗦的" data-tooltip="美音 /vɜːrˈboʊs/　冗长的；啰嗦的" data-pronunciation="vɜːrˈboʊs" data-pronunciation-label="美音" aria-label="verbose，美音 vɜːrˈboʊs：冗长的；啰嗦的">verbose</span> answers during live studio tests. Engineers chose to <span class="vocab" role="button" tabindex="0" data-term="strip out" data-definition="剔除；删去冗余部分" data-tooltip="美式逐词读音 /strɪp aʊt/　剔除；删去冗余部分" data-pronunciation="strɪp aʊt" data-pronunciation-label="美式逐词读音" aria-label="strip out，美式逐词读音 strɪp aʊt：剔除；删去冗余部分">strip out</span> legacy diagnostics that slowed down memory reads. Every design decision involved a careful <span class="vocab" role="button" tabindex="0" data-term="trade-off" data-definition="权衡；取舍" data-tooltip="美音 /ˈtreɪd ɔːf/　权衡；取舍" data-pronunciation="ˈtreɪd ɔːf" data-pronunciation-label="美音" aria-label="trade-off，美音 ˈtreɪd ɔːf：权衡；取舍">trade-off</span> between peak throughput and thermal stability, yet early benchmarks showed the revised chip could finally <span class="vocab" role="button" tabindex="0" data-term="outperform" data-definition="胜过；表现优于" data-tooltip="美音 /ˌaʊtpərˈfɔːrm/　胜过；表现优于" data-pronunciation="ˌaʊtpərˈfɔːrm" data-pronunciation-label="美音" aria-label="outperform，美音 ˌaʊtpərˈfɔːrm：胜过；表现优于">outperform</span> its nearest competitor on sustained workloads.</p>
+<p class="translation" lang="zh-CN">不过在实验室里，克拉拉的团队已经从底层重建了软件栈。新的渲染引擎把帧延迟砍掉了一半，而更干净的基于人类反馈的强化学习调优流水线，也让助手模型在现场演播室测试中不再生成冗长啰嗦的回答。工程师决定剔除拖慢内存读取的旧版诊断模块。每一项设计决定都要在峰值吞吐量与热稳定性之间仔细权衡，但早期基准测试显示，改进后的芯片终于能在持续负载下胜过最接近的竞争对手。</p>
+<p data-paragraph="3" class="english" lang="en">During the call, Clara skipped grand promises and walked shareholders through live telemetry. Demand for efficient inference was rising <span class="vocab" role="button" tabindex="0" data-term="exponentially" data-definition="成倍地；以指数方式" data-tooltip="成倍地；以指数方式" aria-label="exponentially：成倍地；以指数方式">exponentially</span>, and staying <span class="vocab" role="button" tabindex="0" data-term="ahead of the curve" data-definition="领先一步；走在行业前面" data-tooltip="领先一步；走在行业前面" aria-label="ahead of the curve：领先一步；走在行业前面">ahead of the curve</span> meant shipping dependable tools rather than chasing headlines. She explained that the firm&#039;s true <span class="vocab" role="button" tabindex="0" data-term="moat" data-definition="护城河；竞争壁垒" data-tooltip="美音 /moʊt/　护城河；竞争壁垒" data-pronunciation="moʊt" data-pronunciation-label="美音" aria-label="moat，美音 moʊt：护城河；竞争壁垒">moat</span> was not a flashy consumer <span class="vocab" role="button" tabindex="0" data-term="gadget" data-definition="小器具；电子小玩意" data-tooltip="美音 /ˈgædʒɪt/　小器具；电子小玩意" data-pronunciation="ˈgædʒɪt" data-pronunciation-label="美音" aria-label="gadget，美音 ˈgædʒɪt：小器具；电子小玩意">gadget</span>, but the compiler ecosystem studio teams already relied on. If enterprise customers adopted the next revision, recurring licensing fees could turn the software layer into a steady <span class="vocab" role="button" tabindex="0" data-term="goldmine" data-definition="金矿；宝贵财源" data-tooltip="金矿；宝贵财源" aria-label="goldmine：金矿；宝贵财源">goldmine</span>.</p>
+<p class="translation" lang="zh-CN">电话会议上，克拉拉省去了空洞的承诺，直接带股东查看实时遥测数据。高效推理的需求正以指数方式攀升，要始终领先一步，靠的是交付可靠的工具，而不是追逐头条热度。她解释说，公司真正的护城河不是花哨的消费级小玩意，而是制作团队早已依赖的编译器生态。只要企业客户采用下一代修订版，持续性的授权费就能把软件层变成稳定的财源。</p>
+<p data-paragraph="4" class="english" lang="en">After the microphones clicked off, the chief executive asked whether they would still need to <span class="vocab" role="button" tabindex="0" data-term="lay off" data-definition="裁员；解雇" data-tooltip="裁员；解雇" aria-label="lay off：裁员；解雇">lay off</span> part of the verification group. Clara shook her head and placed three signed pilot letters on the table. Two broadcast partners had agreed to <span class="vocab" role="button" tabindex="0" data-term="opt in" data-definition="选择加入" data-tooltip="选择加入" aria-label="opt in：选择加入">opt in</span> to the early hardware trial, and a third said it would switch <span class="vocab" role="button" tabindex="0" data-term="in a heartbeat" data-definition="毫不犹豫地；立刻" data-tooltip="毫不犹豫地；立刻" aria-label="in a heartbeat：毫不犹豫地；立刻">in a heartbeat</span> once final thermal logs arrived. Rain still streaked the courtyard windows, but the lights on the test bench stayed steady through the night.</p>
+<p class="translation" lang="zh-CN">麦克风关闭后，首席执行官问她，是否仍需要裁掉一部分验证团队成员。克拉拉摇摇头，把三份签好字的试点意向书放在桌上。两家广电合作伙伴已经同意选择加入早期硬件试用，第三家则表示，只要最终热测试日志一到，他们就会毫不犹豫地切换过来。雨水仍在院子的窗玻璃上滑落，但测试台上的灯光整夜稳定地亮着。</p>
+</div><div class="mode-panel recall-story" data-panel="recall" hidden></div><section class="usage-band"><svg class="ub-wave top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" overflow="visible"><path class="soft" d="M-40 150H1480V58C1240 20 1010 2 760 22C520 42 260 76 -40 46Z"/><path class="edge" d="M-40 150H1480V78C1240 40 1010 20 760 42C520 62 260 94 -40 64Z"/></svg><div class="usage-band-inner"><h3 data-study-block="0">搭配与用法</h3>
+<ul class="collocations">
+<li data-study-block="1"><strong>stay ahead of the curve</strong>（领先一步，走在趋势前面）：常用于科技、产品或市场竞争语境，强调比同行更早做出准备。</li>
+<li data-study-block="2"><strong>a trade-off between A and B</strong>（在 A 与 B 之间的权衡取舍）：作名词时常带连字符 <em>trade-off</em>，与动词短语 <em>trade off</em> 词性不同。</li>
+<li data-study-block="3"><strong>strip out legacy code / diagnostics</strong>（剔除旧代码／冗余模块）：<em>strip out</em> 指把多余或老旧的部分彻底移除，在工程与数据分析中非常地道。</li>
+<li data-study-block="4"><strong>switch in a heartbeat</strong>（毫不犹豫地切换）：<em>in a heartbeat</em> 属于口语与新闻都常用的生动表达，表示“瞬间、立刻”。</li>
+</ul></div><svg class="ub-wave bot" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" overflow="visible"><path class="soft" d="M-40 -30H1480V60C1220 114 960 120 700 92C470 66 220 48 -40 80Z"/><path class="edge" d="M-40 -30H1480V40C1220 96 960 104 700 74C470 48 220 30 -40 62Z"/></svg></section>
+</section>
+<section class="part-section" id="part-2"><div class="section-rule" aria-hidden="true"></div><h2 lang="en" aria-label="Part 2: The Motion Before Noon">Part 2: The Motion Before Noon</h2><div class="mode-panel weave-story" data-panel="weave"><p data-paragraph="0" lang="zh-CN">在晶圆厂往南十二英里处，议会外的雨已经化作一阵冷雾。狭小的简报室里，<span class="vocab" role="button" tabindex="0" data-term="chief of staff" data-definition="幕僚长" data-tooltip="幕僚长" aria-label="chief of staff：幕僚长">chief of staff</span>把三份政策备忘录摊在桌上。工业部希望<span class="vocab" role="button" tabindex="0" data-term="subsidize" data-definition="补贴；资助" data-tooltip="美音 /ˈsʌbsɪdaɪz/　补贴；资助" data-pronunciation="ˈsʌbsɪdaɪz" data-pronunciation-label="美音" aria-label="subsidize，美音 ˈsʌbsɪdaɪz：补贴；资助">subsidize</span>本土芯片厂和长期<span class="vocab" role="button" tabindex="0" data-term="nuclear fusion" data-definition="核聚变" data-tooltip="核聚变" aria-label="nuclear fusion：核聚变">nuclear fusion</span>实验室，<span class="vocab" role="button" tabindex="0" data-term="in a bid to" data-definition="为了；试图" data-tooltip="为了；试图" aria-label="in a bid to：为了；试图">in a bid to</span>减少对海外能源与晶圆的依赖。但财政部警告，大举借债可能会在秋季预算通过委员会审议之前，就让本国货币<span class="vocab" role="button" tabindex="0" data-term="depreciate" data-definition="贬值" data-tooltip="美音 /dɪˈpriːʃieɪt/　贬值" data-pronunciation="dɪˈpriːʃieɪt" data-pronunciation-label="美音" aria-label="depreciate，美音 dɪˈpriːʃieɪt：贬值">depreciate</span>。</p>
+<p data-paragraph="1" lang="zh-CN">墙上的显示器里，一名财经主播高声念出通讯社头条：“<span class="vocab" role="button" tabindex="0" data-term="President Trump says the Federal Reserve &quot;hates&quot; cutting interest rates." data-definition="特朗普总统称美联储“讨厌”降息" data-tooltip="特朗普总统称美联储“讨厌”降息" aria-label="President Trump says the Federal Reserve &quot;hates&quot; cutting interest rates.：特朗普总统称美联储“讨厌”降息">President Trump says the Federal Reserve &quot;hates&quot; cutting interest rates.</span>”债券交易员立刻作出反应，这也提醒了部长们全球借贷成本变化得有多快。执政联盟内部，立场<span class="vocab" role="button" tabindex="0" data-term="conservative" data-definition="保守的；谨慎的" data-tooltip="美音 /kənˈsɜːrvətɪv/　保守的；谨慎的" data-pronunciation="kənˈsɜːrvətɪv" data-pronunciation-label="美音" aria-label="conservative，美音 kənˈsɜːrvətɪv：保守的；谨慎的">conservative</span>的经济学家呼吁收紧支出上限，而国防<span class="vocab" role="button" tabindex="0" data-term="bloc" data-definition="阵营；集团" data-tooltip="美音 /blɑːk/　阵营；集团" data-pronunciation="blɑːk" data-pronunciation-label="美音" aria-label="bloc，美音 blɑːk：阵营；集团">bloc</span>里的资深<span class="vocab" role="button" tabindex="0" data-term="conservatives" data-definition="保守派" data-tooltip="保守派" aria-label="conservatives：保守派">conservatives</span>则坚持安全法案优先。两年前凭<span class="vocab" role="button" tabindex="0" data-term="landslide majority" data-definition="压倒性多数" data-tooltip="压倒性多数" aria-label="landslide majority：压倒性多数">landslide majority</span>赢得执政权后，内阁原以为盟友会保持团结，不至于公开产生摩擦。</p>
+<p data-paragraph="2" lang="zh-CN">这份幻想随着一份泄露草案重提<span class="vocab" role="button" tabindex="0" data-term="mandatory military conscription" data-definition="强制兵役" data-tooltip="强制兵役" aria-label="mandatory military conscription：强制兵役">mandatory military conscription</span>方案而破灭。发言人试图缓和措辞，将其改称为包含民防选项的<span class="vocab" role="button" tabindex="0" data-term="mandatory military service" data-definition="义务兵役" data-tooltip="义务兵役" aria-label="mandatory military service：义务兵役">mandatory military service</span>，但恢复<span class="vocab" role="button" tabindex="0" data-term="conscription" data-definition="征兵制度" data-tooltip="美音 /kənˈskrɪpʃ(ə)n/　征兵制度" data-pronunciation="kənˈskrɪpʃ(ə)n" data-pronunciation-label="美音" aria-label="conscription，美音 kənˈskrɪpʃ(ə)n：征兵制度">conscription</span>的前景仍在黎明前让广场挤满了人群。栏杆外的每一位<span class="vocab" role="button" tabindex="0" data-term="demonstrator" data-definition="示威者" data-tooltip="美音 /ˈdemənstreɪtər/　示威者" data-pronunciation="ˈdemənstreɪtər" data-pronunciation-label="美音" aria-label="demonstrator，美音 ˈdemənstreɪtər：示威者">demonstrator</span>都举着标语牌，同时抨击征兵方案和不断上涨的水电账单。反对派报纸发表了一篇措辞<span class="vocab" role="button" tabindex="0" data-term="savage" data-definition="猛烈的；严厉苛刻的" data-tooltip="美音 /ˈsævɪdʒ/　猛烈的；严厉苛刻的" data-pronunciation="ˈsævɪdʒ" data-pronunciation-label="美音" aria-label="savage，美音 ˈsævɪdʒ：猛烈的；严厉苛刻的">savage</span>的社论，指责部长们只顾资助面子工程却无视家庭开支，公众的<span class="vocab" role="button" tabindex="0" data-term="outrage" data-definition="愤慨；公愤" data-tooltip="美音 /ˈaʊtreɪdʒ/　愤慨；公愤" data-pronunciation="ˈaʊtreɪdʒ" data-pronunciation-label="美音" aria-label="outrage，美音 ˈaʊtreɪdʒ：愤慨；公愤">outrage</span>随之进一步升温。</p>
+<p data-paragraph="3" lang="zh-CN">上午过半，警方已将十二名抗议者带往市立<span class="vocab" role="button" tabindex="0" data-term="detention center" data-definition="拘留中心" data-tooltip="拘留中心" aria-label="detention center：拘留中心">detention center</span>，民权律师随即指出这些拘捕行动<span class="vocab" role="button" tabindex="0" data-term="in violation of" data-definition="违反……" data-tooltip="违反……" aria-label="in violation of：违反……">in violation of</span>城市集会规定。嗅到软肋后，一个竞争派系准备<span class="vocab" role="button" tabindex="0" data-term="wield" data-definition="运用权力；施加影响" data-tooltip="美音 /wiːld/　运用权力；施加影响" data-pronunciation="wiːld" data-pronunciation-label="美音" aria-label="wield，美音 wiːld：运用权力；施加影响">wield</span>议会票数，在正午前<span class="vocab" role="button" tabindex="0" data-term="oust" data-definition="罢免；赶下台" data-tooltip="美音 /aʊst/　罢免；赶下台" data-pronunciation="aʊst" data-pronunciation-label="美音" aria-label="oust，美音 aʊst：罢免；赶下台">oust</span>工业部长。资深幕僚私下议论，整个领导层几个月前就批准了这份预算战略，如今却把他推出来当现成的<span class="vocab" role="button" tabindex="0" data-term="scapegoat" data-definition="替罪羊" data-tooltip="美音 /ˈskeɪpgoʊt/　替罪羊" data-pronunciation="ˈskeɪpgoʊt" data-pronunciation-label="美音" aria-label="scapegoat，美音 ˈskeɪpgoʊt：替罪羊">scapegoat</span>。</p>
+<p data-paragraph="4" lang="zh-CN">走上讲台后，工业部长拒绝陷入情绪化的表演。他提醒议员们想起十九世纪那场<span class="vocab" role="button" tabindex="0" data-term="infamous" data-definition="臭名昭著的" data-tooltip="美音 /ˈɪnfəməs/　臭名昭著的" data-pronunciation="ˈɪnfəməs" data-pronunciation-label="美音" aria-label="infamous，美音 ˈɪnfəməs：臭名昭著的">infamous</span>的危机——当时极端分子曾因紧急关税密谋<span class="vocab" role="button" tabindex="0" data-term="assassinate" data-definition="暗杀；行刺" data-tooltip="美音 /əˈsæsɪneɪt/　暗杀；行刺" data-pronunciation="əˈsæsɪneɪt" data-pronunciation-label="美音" aria-label="assassinate，美音 əˈsæsɪneɪt：暗杀；行刺">assassinate</span>一名财政官员——随后又引用了《<span class="vocab" role="button" tabindex="0" data-term="Declaration of Independence" data-definition="独立宣言" data-tooltip="美式逐词读音 /ˌdekləˌreɪʃn əv ɪndɪˈpendəns/　独立宣言" data-pronunciation="ˌdekləˌreɪʃn əv ɪndɪˈpendəns" data-pronunciation-label="美式逐词读音" aria-label="Declaration of Independence，美式逐词读音 ˌdekləˌreɪʃn əv ɪndɪˈpendəns：独立宣言">Declaration of Independence</span>》中关于公众同意的句子。“起草那份泄露草案的只是<span class="vocab" role="button" tabindex="0" data-term="a small handful of people" data-definition="一小部分人" data-tooltip="一小部分人" aria-label="a small handful of people：一小部分人">a small handful of people</span>，”他平静地说，“任何以为靠制造恐慌就能稳住电网或工厂的人，都<span class="vocab" role="button" tabindex="0" data-term="utterly wrong" data-definition="大错特错的" data-tooltip="大错特错的" aria-label="utterly wrong：大错特错的">utterly wrong</span>。”点名表决结束时，罢免动议以九票之差未获通过，委员会最终同意就补贴法案召开公开听证会。</p></div><div class="mode-panel original-story" data-panel="english" hidden>
+<p data-paragraph="0" class="english" lang="en">Twelve miles south of the foundry, the rain had turned into a cold mist outside parliament. Inside a narrow briefing room, the <span class="vocab" role="button" tabindex="0" data-term="chief of staff" data-definition="幕僚长" data-tooltip="幕僚长" aria-label="chief of staff：幕僚长">chief of staff</span> spread three policy memos across the table. The ministry wanted to <span class="vocab" role="button" tabindex="0" data-term="subsidize" data-definition="补贴；资助" data-tooltip="美音 /ˈsʌbsɪdaɪz/　补贴；资助" data-pronunciation="ˈsʌbsɪdaɪz" data-pronunciation-label="美音" aria-label="subsidize，美音 ˈsʌbsɪdaɪz：补贴；资助">subsidize</span> domestic chip plants and long-term <span class="vocab" role="button" tabindex="0" data-term="nuclear fusion" data-definition="核聚变" data-tooltip="核聚变" aria-label="nuclear fusion：核聚变">nuclear fusion</span> labs <span class="vocab" role="button" tabindex="0" data-term="in a bid to" data-definition="为了；试图" data-tooltip="为了；试图" aria-label="in a bid to：为了；试图">in a bid to</span> reduce reliance on foreign energy and wafers. Yet the treasury warned that heavy borrowing could make the national currency <span class="vocab" role="button" tabindex="0" data-term="depreciate" data-definition="贬值" data-tooltip="美音 /dɪˈpriːʃieɪt/　贬值" data-pronunciation="dɪˈpriːʃieɪt" data-pronunciation-label="美音" aria-label="depreciate，美音 dɪˈpriːʃieɪt：贬值">depreciate</span> before the autumn budget cleared committee.</p>
+<p class="translation" lang="zh-CN">在晶圆厂往南十二英里处，议会外的雨已经化作一阵冷雾。狭小的简报室里，幕僚长把三份政策备忘录摊在桌上。工业部希望补贴本土芯片厂和长期核聚变实验室，以期减少对海外能源与晶圆的依赖。但财政部警告，大举借债可能会在秋季预算通过委员会审议之前，就让本国货币贬值。</p>
+<p data-paragraph="1" class="english" lang="en">On the wall monitor, a financial anchor read a wire headline aloud: “<span class="vocab" role="button" tabindex="0" data-term="President Trump says the Federal Reserve &quot;hates&quot; cutting interest rates." data-definition="特朗普总统称美联储“讨厌”降息" data-tooltip="特朗普总统称美联储“讨厌”降息" aria-label="President Trump says the Federal Reserve &quot;hates&quot; cutting interest rates.：特朗普总统称美联储“讨厌”降息">President Trump says the Federal Reserve &quot;hates&quot; cutting interest rates.</span>” Bond traders reacted immediately, reminding ministers how quickly global borrowing costs could shift. Within the ruling coalition, <span class="vocab" role="button" tabindex="0" data-term="conservative" data-definition="保守的；谨慎的" data-tooltip="美音 /kənˈsɜːrvətɪv/　保守的；谨慎的" data-pronunciation="kənˈsɜːrvətɪv" data-pronunciation-label="美音" aria-label="conservative，美音 kənˈsɜːrvətɪv：保守的；谨慎的">conservative</span> economists urged tighter spending limits, while senior <span class="vocab" role="button" tabindex="0" data-term="conservatives" data-definition="保守派" data-tooltip="保守派" aria-label="conservatives：保守派">conservatives</span> in the defense <span class="vocab" role="button" tabindex="0" data-term="bloc" data-definition="阵营；集团" data-tooltip="美音 /blɑːk/　阵营；集团" data-pronunciation="blɑːk" data-pronunciation-label="美音" aria-label="bloc，美音 blɑːk：阵营；集团">bloc</span> insisted that security bills came first. Having won office with a <span class="vocab" role="button" tabindex="0" data-term="landslide majority" data-definition="压倒性多数" data-tooltip="压倒性多数" aria-label="landslide majority：压倒性多数">landslide majority</span> two years earlier, the cabinet had assumed its allies would hold together without public friction.</p>
+<p class="translation" lang="zh-CN">墙上的显示器里，一名财经主播高声念出通讯社头条：“特朗普总统称美联储‘讨厌’降息。”债券交易员立刻作出反应，这也提醒了部长们全球借贷成本变化得有多快。执政联盟内部，立场谨慎的经济学家呼吁收紧支出上限，而国防阵营里的资深保守派则坚持安全法案优先。两年前凭压倒性多数赢得执政权后，内阁原以为盟友会保持团结，不至于公开产生摩擦。</p>
+<p data-paragraph="2" class="english" lang="en">That illusion ended when a leaked draft revived proposals for <span class="vocab" role="button" tabindex="0" data-term="mandatory military conscription" data-definition="强制兵役" data-tooltip="强制兵役" aria-label="mandatory military conscription：强制兵役">mandatory military conscription</span>. Spokespeople tried to soften the label by calling it <span class="vocab" role="button" tabindex="0" data-term="mandatory military service" data-definition="义务兵役" data-tooltip="义务兵役" aria-label="mandatory military service：义务兵役">mandatory military service</span> with civil-defense options, yet the prospect of renewed <span class="vocab" role="button" tabindex="0" data-term="conscription" data-definition="征兵制度" data-tooltip="美音 /kənˈskrɪpʃ(ə)n/　征兵制度" data-pronunciation="kənˈskrɪpʃ(ə)n" data-pronunciation-label="美音" aria-label="conscription，美音 kənˈskrɪpʃ(ə)n：征兵制度">conscription</span> filled the square before dawn. Every <span class="vocab" role="button" tabindex="0" data-term="demonstrator" data-definition="示威者" data-tooltip="美音 /ˈdemənstreɪtər/　示威者" data-pronunciation="ˈdemənstreɪtər" data-pronunciation-label="美音" aria-label="demonstrator，美音 ˈdemənstreɪtər：示威者">demonstrator</span> outside the railings carried placards criticizing both the draft and rising utility bills. Public <span class="vocab" role="button" tabindex="0" data-term="outrage" data-definition="愤慨；公愤" data-tooltip="美音 /ˈaʊtreɪdʒ/　愤慨；公愤" data-pronunciation="ˈaʊtreɪdʒ" data-pronunciation-label="美音" aria-label="outrage，美音 ˈaʊtreɪdʒ：愤慨；公愤">outrage</span> sharpened after opposition papers published a <span class="vocab" role="button" tabindex="0" data-term="savage" data-definition="猛烈的；严厉苛刻的" data-tooltip="美音 /ˈsævɪdʒ/　猛烈的；严厉苛刻的" data-pronunciation="ˈsævɪdʒ" data-pronunciation-label="美音" aria-label="savage，美音 ˈsævɪdʒ：猛烈的；严厉苛刻的">savage</span> editorial accusing ministers of funding prestige projects while ignoring household costs.</p>
+<p class="translation" lang="zh-CN">这份幻想随着一份泄露草案重提强制兵役方案而破灭。发言人试图缓和措辞，将其改称为包含民防选项的义务兵役，但恢复征兵制度的前景仍在黎明前让广场挤满了人群。栏杆外的每一位示威者都举着标语牌，同时抨击征兵方案和不断上涨的水电账单。反对派报纸发表了一篇措辞猛烈的社论，指责部长们只顾资助面子工程却无视家庭开支，公众的愤慨随之进一步升温。</p>
+<p data-paragraph="3" class="english" lang="en">By midmorning, police had transported twelve protesters to a municipal <span class="vocab" role="button" tabindex="0" data-term="detention center" data-definition="拘留中心" data-tooltip="拘留中心" aria-label="detention center：拘留中心">detention center</span>, prompting civil-rights lawyers to argue that the arrests were <span class="vocab" role="button" tabindex="0" data-term="in violation of" data-definition="违反……" data-tooltip="违反……" aria-label="in violation of：违反……">in violation of</span> city assembly rules. Sensing weakness, a rival faction moved to <span class="vocab" role="button" tabindex="0" data-term="wield" data-definition="运用权力；施加影响" data-tooltip="美音 /wiːld/　运用权力；施加影响" data-pronunciation="wiːld" data-pronunciation-label="美音" aria-label="wield，美音 wiːld：运用权力；施加影响">wield</span> its parliamentary votes and <span class="vocab" role="button" tabindex="0" data-term="oust" data-definition="罢免；赶下台" data-tooltip="美音 /aʊst/　罢免；赶下台" data-pronunciation="aʊst" data-pronunciation-label="美音" aria-label="oust，美音 aʊst：罢免；赶下台">oust</span> the industry minister before noon. Senior aides whispered that he was being turned into a convenient <span class="vocab" role="button" tabindex="0" data-term="scapegoat" data-definition="替罪羊" data-tooltip="美音 /ˈskeɪpgoʊt/　替罪羊" data-pronunciation="ˈskeɪpgoʊt" data-pronunciation-label="美音" aria-label="scapegoat，美音 ˈskeɪpgoʊt：替罪羊">scapegoat</span> for a budget strategy the entire leadership had approved months ago.</p>
+<p class="translation" lang="zh-CN">上午过半，警方已将十二名抗议者带往市立拘留中心，民权律师随即指出这些拘捕行动违反了城市集会规定。嗅到软肋后，一个竞争派系准备动用议会票数，在正午前罢免工业部长。资深幕僚私下议论，整个领导层几个月前就批准了这份预算战略，如今却把他推出来当现成的替罪羊。</p>
+<p data-paragraph="4" class="english" lang="en">At the podium, the minister refused to retreat into drama. He reminded lawmakers of an <span class="vocab" role="button" tabindex="0" data-term="infamous" data-definition="臭名昭著的" data-tooltip="美音 /ˈɪnfəməs/　臭名昭著的" data-pronunciation="ˈɪnfəməs" data-pronunciation-label="美音" aria-label="infamous，美音 ˈɪnfəməs：臭名昭著的">infamous</span> nineteenth-century crisis when extremists had plotted to <span class="vocab" role="button" tabindex="0" data-term="assassinate" data-definition="暗杀；行刺" data-tooltip="美音 /əˈsæsɪneɪt/　暗杀；行刺" data-pronunciation="əˈsæsɪneɪt" data-pronunciation-label="美音" aria-label="assassinate，美音 əˈsæsɪneɪt：暗杀；行刺">assassinate</span> a finance official over emergency tariffs, and he quoted a line on public consent from the <span class="vocab" role="button" tabindex="0" data-term="Declaration of Independence" data-definition="独立宣言" data-tooltip="美式逐词读音 /ˌdekləˌreɪʃn əv ɪndɪˈpendəns/　独立宣言" data-pronunciation="ˌdekləˌreɪʃn əv ɪndɪˈpendəns" data-pronunciation-label="美式逐词读音" aria-label="Declaration of Independence，美式逐词读音 ˌdekləˌreɪʃn əv ɪndɪˈpendəns：独立宣言">Declaration of Independence</span>. “Only <span class="vocab" role="button" tabindex="0" data-term="a small handful of people" data-definition="一小部分人" data-tooltip="一小部分人" aria-label="a small handful of people：一小部分人">a small handful of people</span> drafted that leak,” he said evenly, “and anyone who thinks fear will balance our grid or our factories is <span class="vocab" role="button" tabindex="0" data-term="utterly wrong" data-definition="大错特错的" data-tooltip="大错特错的" aria-label="utterly wrong：大错特错的">utterly wrong</span>.” When the roll call closed, the motion fell short by nine votes, and the committee finally agreed to open the subsidy bill to public hearings.</p>
+<p class="translation" lang="zh-CN">走上讲台后，工业部长拒绝陷入情绪化的表演。他提醒议员们想起十九世纪那场臭名昭著的危机——当时极端分子曾因紧急关税密谋暗杀一名财政官员——随后又引用了《独立宣言》中关于公众同意的句子。“起草那份泄露草案的只是一小部分人，”他平静地说，“任何以为靠制造恐慌就能稳住电网或工厂的人，都大错特错了。”点名表决结束时，罢免动议以九票之差未获通过，委员会最终同意就补贴法案召开公开听证会。</p>
+</div><div class="mode-panel recall-story" data-panel="recall" hidden></div><section class="usage-band"><svg class="ub-wave top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" overflow="visible"><path class="soft" d="M-40 150H1480V58C1240 20 1010 2 760 22C520 42 260 76 -40 46Z"/><path class="edge" d="M-40 150H1480V78C1240 40 1010 20 760 42C520 62 260 94 -40 64Z"/></svg><div class="usage-band-inner"><h3 data-study-block="0">搭配与用法</h3>
+<ul class="collocations">
+<li data-study-block="1"><strong>in a bid to do something</strong>（为了／试图做某事）：新闻和政经报道中的高频表达，比普通 <em>in order to</em> 更强调主动争取某个结果。</li>
+<li data-study-block="2"><strong>in violation of regulations / rules</strong>（违反规定／法规）：常作表语或状语，如 <em>act in violation of the law</em>。</li>
+<li data-study-block="3"><strong>wield power / influence / votes</strong>（运用权力／施加影响／动用票数）：<em>wield</em> 原指挥舞武器，引申为熟练或强势地行使权力。</li>
+<li data-study-block="4"><strong>win with a landslide majority</strong>（以压倒性多数获胜）：选举或投票语境中的固定搭配，<em>landslide</em> 还可搭配 <em>victory</em>。</li>
+</ul></div><svg class="ub-wave bot" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" overflow="visible"><path class="soft" d="M-40 -30H1480V60C1220 114 960 120 700 92C470 66 220 48 -40 80Z"/><path class="edge" d="M-40 -30H1480V40C1220 96 960 104 700 74C470 48 220 30 -40 62Z"/></svg></section>
+</section></div>
+        <nav class="next-scene full-band" aria-label="下一幕">
+          <div class="next-scene-inner">
+            <a class="next-scene-title" href="../25/index.html">
+              <span class="next-scene-act">下一幕 · 第二十五幕</span>
+              <strong>Lights Back On at the Old Observatory</strong>
+              <em lang="zh-CN">老天文台重新亮灯</em>
+            </a>
+            <div class="next-scene-actions">
+              <button class="btn btn-secondary next-scene-back library-open" type="button" aria-label="打开阅读库" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2C10.3 5.8 7.6 5.2 4 5.4v12.8c3.6-.2 6.3.4 8 1.8 1.7-1.4 4.4-2 8-1.8V5.4c-3.6-.2-6.3.4-8 1.8zM12 7.2V20"/></svg>返回阅读库</button>
+              <a class="btn btn-primary btn-lg next-scene-btn" href="../25/index.html">读下一幕<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+          </div>
+          <svg class="wave bot scene-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" overflow="visible"><defs><linearGradient id="scene-g" x1="0" x2="1"><stop offset="0" style="stop-color:var(--scene-bg)"/><stop offset="1" style="stop-color:var(--scene-bg)"/></linearGradient></defs><path class="soft" d="M-40 -30H1480V60C1220 114 960 120 700 92C470 66 220 48 -40 80Z" style="fill:url(#scene-g)"/><path class="edge" d="M-40 -30H1480V40C1220 96 960 104 700 74C470 48 220 30 -40 62Z" style="fill:var(--scene-bg)"/></svg>
+        </nav>
+        <nav class="article-outline" aria-label="本篇大纲">
+          <p>本篇大纲</p>
+          <a href="#part-1" data-part-target="part-1"><span>01</span>The Earnings Call</a>
+          <a href="#part-2" data-part-target="part-2"><span>02</span>The Motion Before Noon</a>
+        </nav>
+      </article>
+      <aside class="desktop-toc" aria-label="文章大纲"><p>本篇大纲</p><a href="#part-1" data-part-target="part-1" title="The Earnings Call"><span>01</span><span class="toc-label">The Earnings Call</span></a>
+<a href="#part-2" data-part-target="part-2" title="The Motion Before Noon"><span>02</span><span class="toc-label">The Motion Before Noon</span></a></aside>
+      <dialog id="reading-chat" class="assistant-panel" aria-labelledby="assistant-title" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <header class="assistant-head"><div><span class="assistant-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5l1.6 4.3 4.3 1.6-4.3 1.6L11 16.3l-1.6-4.3-4.3-1.6 4.3-1.6z"/><path d="M17.5 14.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><h2 id="assistant-title" tabindex="-1">AI 助手</h2></div><div class="assistant-head-actions"><button class="chat-new" type="button" aria-label="开始新对话" title="新对话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="chat-close ov-close" type="button" aria-label="收起 AI 助手" title="收起"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header>
+  <div class="chat-scroll"><div class="chat-empty"><div class="chat-suggestions"></div></div><div class="chat-messages" role="log" aria-label="与 AI 助手的对话" aria-live="polite" aria-relevant="additions text"></div></div>
+  <footer class="chat-footer">
+    <div class="assistant-gate" hidden><span class="gate-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5l1.6 4.3 4.3 1.6-4.3 1.6L11 16.3l-1.6-4.3-4.3-1.6 4.3-1.6z"/><path d="M17.5 14.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><p class="assistant-gate-text">登录后使用 AI 助手</p><p class="gate-desc">可以就正在读的这一幕提问、概括或出题自测。</p><button class="btn btn-primary btn-lg assistant-login" type="button">登录</button></div>
+    <div class="chat-reference" hidden><button class="context-return" type="button" aria-label="回到选中原文"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7V4h3M13 4h3v3M16 13v3h-3M7 16H4v-3M7 8h6M7 11h4"/></svg><span class="context-quote"></span></button><button class="context-clear" type="button" aria-label="清除引用">× 清除</button></div>
+    <p class="assistant-status" role="status" aria-live="polite"></p>
+    <form class="chat-form"><label class="visually-hidden" for="assistant-question">向 AI 助手提问</label><textarea id="assistant-question" placeholder="问点什么…" rows="2" maxlength="1000"></textarea><button class="chat-send" type="submit" aria-label="发送问题"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg></button></form>
+    <div class="chat-actions" aria-label="快捷提问"><button type="button" data-chat-action="summary"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5zM12 3.5v3h3M8 10h4M8 13h3"/></svg><span>概括本文</span></button><button type="button" data-chat-action="quiz"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="13" rx="2"/><path d="M7 4V2.5h6V4M7 10l2 2 4-4M7 14h5"/></svg><span>3 题自测</span></button><button type="button" data-chat-action="simpler" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h8M4 15h4M14 11l3 3-3 3M17 14h-6"/></svg><span>讲简单些</span></button></div>
+  </footer>
+</dialog>
+    </main>
+  <footer class="site-footer page-foot"><a class="site-name" href="../../index.html" aria-label="Context English，返回首页"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#fff" stroke="#111" stroke-width=".8"/><path d="M17.5 9.2a7.8 7.8 0 1 0 0 13.6" fill="none" stroke="#111" stroke-width="2.7" stroke-linecap="round"/><path d="M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round"/></svg><span>Context English</span></a></footer>
+  </div>
+  <button class="assistant-open" type="button" aria-expanded="false" aria-controls="reading-chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18l-3 3V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7Z"/><path d="M8 8h8M8 12h5"/></svg><span>AI 助手</span></button>
+  <dialog class="library-dialog ov-drawer from-left" aria-label="阅读库">
+    <div class="library-shell">
+      <header class="library-head">
+        <h2 class="library-heading" tabindex="-1" autofocus>阅读库</h2>
+        <button class="ov-close" type="button" aria-label="关闭阅读库"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="library-panels">
+        <nav class="library-panel library-articles" aria-label="文章列表">
+          <a class="continue-reading" hidden></a>
+          <a class="library-item" href="../../articles/01/index.html">
+    <span class="library-number">第一幕</span>
+    <span class="library-title"><strong>The Corporate Crisis</strong><em>职场与金融</em></span>
+  </a>
+<a class="library-item" href="../../articles/02/index.html">
+    <span class="library-number">第二幕</span>
+    <span class="library-title"><strong>The Tech Startup</strong><em>技术与工程</em></span>
+  </a>
+<a class="library-item" href="../../articles/03/index.html">
+    <span class="library-number">第三幕</span>
+    <span class="library-title"><strong>The Political Campaign</strong><em>社会与政治</em></span>
+  </a>
+<a class="library-item" href="../../articles/04/index.html">
+    <span class="library-number">第四幕</span>
+    <span class="library-title"><strong>The Long Journey</strong><em>日常与出行</em></span>
+  </a>
+<a class="library-item" href="../../articles/05/index.html">
+    <span class="library-number">第五幕</span>
+    <span class="library-title"><strong>The Academic Struggle</strong><em>学术与心理</em></span>
+  </a>
+<a class="library-item" href="../../articles/06/index.html">
+    <span class="library-number">第六幕</span>
+    <span class="library-title"><strong>The Medical Mystery</strong><em>医疗与自然</em></span>
+  </a>
+<a class="library-item" href="../../articles/07/index.html">
+    <span class="library-number">第七幕</span>
+    <span class="library-title"><strong>The Product Lab</strong><em>产品实验室</em></span>
+  </a>
+<a class="library-item" href="../../articles/08/index.html">
+    <span class="library-number">第八幕</span>
+    <span class="library-title"><strong>Campus and Community</strong><em>社区与校园</em></span>
+  </a>
+<a class="library-item" href="../../articles/09/index.html">
+    <span class="library-number">第九幕</span>
+    <span class="library-title"><strong>Technology, Ethics and Media</strong><em>技术伦理与创意产业</em></span>
+  </a>
+<a class="library-item" href="../../articles/10/index.html">
+    <span class="library-number">第十幕</span>
+    <span class="library-title"><strong>Law and Public Life</strong><em>法律危机与公共生活</em></span>
+  </a>
+<a class="library-item" href="../../articles/11/index.html">
+    <span class="library-number">第十一幕</span>
+    <span class="library-title"><strong>The Dirty Data Cleanup</strong><em>脏数据清理行动</em></span>
+  </a>
+<a class="library-item" href="../../articles/12/index.html">
+    <span class="library-number">第十二幕</span>
+    <span class="library-title"><strong>Countdown to Model Launch</strong><em>模型上线倒计时</em></span>
+  </a>
+<a class="library-item" href="../../articles/13/index.html">
+    <span class="library-number">第十三幕</span>
+    <span class="library-title"><strong>The Midnight System Repair</strong><em>午夜系统抢修</em></span>
+  </a>
+<a class="library-item" href="../../articles/14/index.html">
+    <span class="library-number">第十四幕</span>
+    <span class="library-title"><strong>The Final Decision Before Launch</strong><em>发布前的最后决定</em></span>
+  </a>
+<a class="library-item" href="../../articles/15/index.html">
+    <span class="library-number">第十五幕</span>
+    <span class="library-title"><strong>How the Story Reached Its Readers</strong><em>报道如何抵达读者</em></span>
+  </a>
+<a class="library-item" href="../../articles/16/index.html">
+    <span class="library-number">第十六幕</span>
+    <span class="library-title"><strong>The Payment Portal Breach</strong><em>支付门户入侵案</em></span>
+  </a>
+<a class="library-item" href="../../articles/17/index.html">
+    <span class="library-number">第十七幕</span>
+    <span class="library-title"><strong>A Journey Through the City</strong><em>穿城之旅</em></span>
+  </a>
+<a class="library-item" href="../../articles/18/index.html">
+    <span class="library-number">第十八幕</span>
+    <span class="library-title"><strong>From Forest to Clinic</strong><em>从森林到诊室</em></span>
+  </a>
+<a class="library-item" href="../../articles/19/index.html">
+    <span class="library-number">第十九幕</span>
+    <span class="library-title"><strong>The Benefits Delay Inquiry</strong><em>福利延误调查</em></span>
+  </a>
+<a class="library-item" href="../../articles/20/index.html">
+    <span class="library-number">第二十幕</span>
+    <span class="library-title"><strong>The Transfer After the State Dinner</strong><em>国宴后的那笔转账</em></span>
+  </a>
+<a class="library-item" href="../../articles/21/index.html">
+    <span class="library-number">第二十一幕</span>
+    <span class="library-title"><strong>Five Minutes Before the Robot Goes On</strong><em>机器人上台前五分钟</em></span>
+  </a>
+<a class="library-item" href="../../articles/22/index.html">
+    <span class="library-number">第二十二幕</span>
+    <span class="library-title"><strong>The Night the City Went Dark</strong><em>那晚，整座城都熄了灯</em></span>
+  </a>
+<a class="library-item" href="../../articles/23/index.html">
+    <span class="library-number">第二十三幕</span>
+    <span class="library-title"><strong>The Hall Was Still Open on Friday</strong><em>周五，礼堂门还开着</em></span>
+  </a>
+<a class="library-item is-current" href="../../articles/24/index.html" aria-current="page">
+    <span class="library-number">第二十四幕</span>
+    <span class="library-title"><strong>Rain Over the Foundry</strong><em>芯片厂的那个雨夜</em></span>
+  </a>
+<a class="library-item" href="../../articles/25/index.html">
+    <span class="library-number">第二十五幕</span>
+    <span class="library-title"><strong>Lights Back On at the Old Observatory</strong><em>老天文台重新亮灯</em></span>
+  </a>
+          <a class="library-item library-sentences" href="../../sentences/index.html">
+            <span class="library-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></span>
+            <span class="library-title"><strong>Mystery Sentences</strong><em>神秘句子</em></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </dialog>
+  <div class="reader-tools"><button class="mobile-toc-open" type="button" aria-label="打开本篇大纲，当前第 1 部分，共 2 部分" aria-haspopup="dialog">
+    <span class="mobile-toc-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="mobile-toc-progress" aria-hidden="true"><strong>01</strong><span>/ 02</span></span>
+  </button><button class="mobile-mode-open" type="button" aria-label="阅读模式，当前三明治阅读" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v12a4 4 0 0 0-4-2H4zM13 8a3 3 0 0 1 3-3h4v13h-3a4 4 0 0 0-4 2"/></svg><span class="mobile-mode-label">三明治</span><span class="tool-chevron" aria-hidden="true">⌃</span></button><button class="assistant-open dock-ai" type="button" aria-expanded="false" aria-controls="reading-chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18l-3 3V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7Z"/><path d="M8 8h8M8 12h5"/></svg><span>AI 助手</span></button></div>
+  <dialog class="settings-dialog" aria-label="阅读设置">
+    <div class="settings-sheet">
+      <div class="ov-handle" aria-hidden="true"></div>
+      <header class="mobile-toc-head">
+        <h2 tabindex="-1" autofocus>阅读设置</h2>
+      </header>
+      <div class="settings-rows">
+        
+        <div class="setting-row"><span class="setting-label">阅读字号</span><div class="font-size-control" role="group" aria-label="阅读字号"><button type="button" data-reading-size="small" aria-label="缩小阅读字号" aria-pressed="false">A−</button><button type="button" data-reading-size="normal" aria-label="默认阅读字号" aria-pressed="true">A</button><button type="button" data-reading-size="large" aria-label="放大阅读字号" aria-pressed="false">A+</button></div></div>
+        <div class="setting-row"><span class="setting-label" id="auto-speak-label">自动发音</span><button id="auto-speak" class="option-switch" type="button" role="switch" aria-labelledby="auto-speak-label" aria-checked="true"><span class="switch-track" aria-hidden="true"></span></button></div>
+        <div class="setting-row"><span class="setting-label">深浅色</span><button class="theme-toggle" type="button" aria-label="切换深浅色"><span class="theme-knob"></span></button></div>
+      </div>
+      <p class="sync-status" role="status">登录后同步阅读设置</p>
+    </div>
+  </dialog>
+  <dialog class="mobile-mode-dialog ov-sheet" aria-label="阅读模式"><div class="ov-handle" aria-hidden="true"></div><div class="mobile-mode-sheet"></div></dialog>
+  <dialog class="mobile-toc-dialog ov-sheet" aria-label="本篇大纲">
+    <div class="mobile-toc-sheet">
+      <div class="ov-handle" aria-hidden="true"></div>
+      <header class="mobile-toc-head">
+        <div><h2 tabindex="-1" autofocus>本篇大纲</h2></div>
+        <button class="ov-close" type="button" aria-label="关闭本篇大纲"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <nav class="mobile-toc-list" aria-label="本篇大纲"><a href="#part-1" data-part-target="part-1"><span>01</span>The Earnings Call</a>
+<a href="#part-2" data-part-target="part-2"><span>02</span>The Motion Before Noon</a></nav>
+    </div>
+  </dialog>
+  <dialog id="word-popover" class="word-popover ov-popover" aria-label="词义">
+    <button class="popover-close" type="button" aria-label="关闭释义">×</button>
+    <div class="popover-heading">
+    <strong class="popover-term"></strong>
+    <span class="popover-pronunciation" hidden></span>
+    <div class="popover-actions">
+      <button class="popover-speak" type="button" aria-label="播放发音" title="播放发音" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>发音</span></button>
+      <button class="popover-fav" type="button" aria-label="收藏" aria-pressed="false"><svg class="popover-fav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="popover-fav-text">收藏</span></button>
+    </div>
+    </div>
+    <span class="popover-definition"></span>
+    <span class="popover-audio-error" role="status" hidden>音频播放失败，请重试</span>
+    <button class="popover-pronunciation-toggle" type="button" aria-expanded="false" hidden>展开逐词读音</button>
+  </dialog><script src="../../reading-modes.js" defer></script>
+  
+<dialog class="account-dialog ov-dialog" aria-labelledby="account-title">
+  <button class="service-close ov-close" type="button" aria-label="关闭账号面板"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="account-content">
+    <div class="auth-view">
+      <h2 id="account-title" tabindex="-1">登录</h2>
+      <div class="account-nav"><a class="account-nav-item account-fav-link" href="../../favorites/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>生词本</span></a></div>
+      <form id="auth-form" novalidate>
+        <div class="auth-field-wrap"><label for="auth-email">邮箱</label><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></div>
+        <div class="auth-password-row"><label for="auth-password">密码</label><input id="auth-password" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="输入密码" required></div>
+        <label class="auth-remember" for="auth-remember"><input id="auth-remember" type="checkbox" checked><span>保留 30 天的登录状态</span></label>
+        <button class="service-primary auth-submit btn btn-primary btn-lg" type="submit">登录 <span aria-hidden="true">→</span></button>
+        <p class="auth-status" role="status" aria-live="polite"></p>
+
+      </form>
+      <p class="account-switch"><span>首次使用？</span> <button class="service-text auth-switch btn btn-text" type="button">注册</button></p>
+      <p class="registration-note">每天最多开放 5 个注册名额。</p>
+    </div>
+    <div class="signed-in-view" hidden>
+      <h2 id="signed-account-title" tabindex="-1">账号</h2><p class="account-email"></p>
+      <div class="account-nav"><a class="account-nav-item account-fav-link" href="../../favorites/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>生词本</span></a></div>
+      <div class="account-detail"><span>阅读进度与设置</span><span class="sync-status" role="status">已同步</span></div>
+      <p class="account-permission">AI 助手已启用</p>
+      <button class="service-text account-logout btn btn-secondary btn-sm" type="button">退出登录</button>
+    </div>
+  </div>
+</dialog>
+<button class="selection-explain" type="button" hidden>问 AI</button>
+  <script src="../../app.js" defer></script>
+  <script src="../../runtime-config.js" defer></script>
+  <script src="../../services.js" defer></script>
+</body>
+</html>

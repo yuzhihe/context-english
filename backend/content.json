@@ -5574,6 +5574,542 @@
       }
     ]
   },
+  "24": {
+    "title": "Rain Over the Foundry",
+    "chineseTitle": "芯片厂的那个雨夜",
+    "parts": [
+      {
+        "id": "part-1",
+        "title": "Part 1: The Earnings Call",
+        "studyBlocks": [
+          "搭配与用法",
+          "stay ahead of the curve（领先一步，走在趋势前面）：常用于科技、产品或市场竞争语境，强调比同行更早做出准备。",
+          "a trade-off between A and B（在 A 与 B 之间的权衡取舍）：作名词时常带连字符 trade-off，与动词短语 trade off 词性不同。",
+          "strip out legacy code / diagnostics（剔除旧代码／冗余模块）：strip out 指把多余或老旧的部分彻底移除，在工程与数据分析中非常地道。",
+          "switch in a heartbeat（毫不犹豫地切换）：in a heartbeat 属于口语与新闻都常用的生动表达，表示“瞬间、立刻”。"
+        ],
+        "paragraphs": [
+          "Rain hammered the glass roof of the foundry annex as Clara reviewed the final slide deck before the quarterly briefing. Over the past two months, the company's market capitalization had shrunk by a third. Revenue was down eighteen percent YOY, leaving the board to report a net loss of forty-two million dollars. Analysts had called the previous accelerator chip underwhelming, noting that it struggled to make a debut against a rival platform that already looked in its own league. Clara closed her notebook and walked toward the conference room.",
+          "Supply constraints had been only part of the trouble. Every major semiconductor buyer was competing for the same critical chipmaking materials, which were refined by a small handful of overseas plants. Whenever a shipment missed customs, board assembly could take twice as long. Investors warned that another delayed quarter would cause the startup to fall behind permanently, or even force it to drop out of the race for data-center contracts before winter ended.",
+          "Inside the lab, however, Clara's team had rebuilt the software stack from the ground up. Their new rendering engine cut frame latency in half, while a cleaner RLHF tuning pipeline prevented the assistant models from generating verbose answers during live studio tests. Engineers chose to strip out legacy diagnostics that slowed down memory reads. Every design decision involved a careful trade-off between peak throughput and thermal stability, yet early benchmarks showed the revised chip could finally outperform its nearest competitor on sustained workloads.",
+          "During the call, Clara skipped grand promises and walked shareholders through live telemetry. Demand for efficient inference was rising exponentially, and staying ahead of the curve meant shipping dependable tools rather than chasing headlines. She explained that the firm's true moat was not a flashy consumer gadget, but the compiler ecosystem studio teams already relied on. If enterprise customers adopted the next revision, recurring licensing fees could turn the software layer into a steady goldmine.",
+          "After the microphones clicked off, the chief executive asked whether they would still need to lay off part of the verification group. Clara shook her head and placed three signed pilot letters on the table. Two broadcast partners had agreed to opt in to the early hardware trial, and a third said it would switch in a heartbeat once final thermal logs arrived. Rain still streaked the courtyard windows, but the lights on the test bench stayed steady through the night."
+        ],
+        "weaveParagraphs": [
+          "大雨敲打着晶圆厂附楼的玻璃屋顶，克拉拉在季度财报简报会前核对着最后一版演示文稿。过去两个月里，公司的market capitalization缩水了三分之一。营收YOY下降百分之十八，董事会不得不公布a net loss of四千二百万美元。分析师此前称上一代加速芯片表现underwhelming，指出它在make a debut时难以匹敌一个已经显得in its own league的竞争平台。克拉拉合上笔记本，朝会议室走去。",
+          "供应限制只是麻烦的一部分。各大semiconductor买家都在争夺同样的critical chipmaking materials，而这些材料仅由海外a small handful of工厂精炼。只要有一批货错过清关，主板组装就可能take twice as long。投资者警告说，只要再延误一个季度，这家初创公司就会彻底fall behind，甚至可能在冬天结束前被迫drop out of the race，无缘数据中心合同。",
+          "不过在实验室里，克拉拉的团队已经从底层重建了软件栈。新的rendering engine把帧延迟砍掉了一半，而更干净的RLHF调优流水线，也让助手模型在现场演播室测试中不再生成verbose的回答。工程师决定strip out拖慢内存读取的旧版诊断模块。每一项设计决定都要在峰值吞吐量与热稳定性之间仔细trade-off，但早期基准测试显示，改进后的芯片终于能在持续负载下outperform最接近的竞争对手。",
+          "电话会议上，克拉拉省去了空洞的承诺，直接带股东查看实时遥测数据。高效推理的需求正exponentially攀升，要始终ahead of the curve，靠的是交付可靠的工具，而不是追逐头条热度。她解释说，公司真正的moat不是花哨的消费级gadget，而是制作团队早已依赖的编译器生态。只要企业客户采用下一代修订版，持续性的授权费就能把软件层变成稳定的goldmine。",
+          "麦克风关闭后，首席执行官问她，是否仍需要lay off一部分验证团队成员。克拉拉摇摇头，把三份签好字的试点意向书放在桌上。两家广电合作伙伴已经同意opt in早期硬件试用，第三家则表示，只要最终热测试日志一到，他们就会in a heartbeat切换过来。雨水仍在院子的窗玻璃上滑落，但测试台上的灯光整夜稳定地亮着。"
+        ],
+        "terms": [
+          {
+            "term": "market capitalization",
+            "definition": "市值"
+          },
+          {
+            "term": "YOY",
+            "definition": "同比；按年比较"
+          },
+          {
+            "term": "a net loss of",
+            "definition": "净亏损……"
+          },
+          {
+            "term": "underwhelming",
+            "definition": "令人失望的；平淡无奇的"
+          },
+          {
+            "term": "make a debut",
+            "definition": "首次亮相"
+          },
+          {
+            "term": "in its own league",
+            "definition": "独树一帜；自成一档"
+          },
+          {
+            "term": "semiconductor",
+            "definition": "半导体"
+          },
+          {
+            "term": "critical chipmaking materials",
+            "definition": "关键芯片制造材料"
+          },
+          {
+            "term": "a small handful of",
+            "definition": "一小撮；寥寥几家"
+          },
+          {
+            "term": "take twice as long",
+            "definition": "花费两倍的时间"
+          },
+          {
+            "term": "fall behind",
+            "definition": "落后；掉队"
+          },
+          {
+            "term": "drop out of the race",
+            "definition": "退出竞争"
+          },
+          {
+            "term": "rendering engine",
+            "definition": "渲染引擎"
+          },
+          {
+            "term": "RLHF",
+            "definition": "基于人类反馈的强化学习"
+          },
+          {
+            "term": "verbose",
+            "definition": "冗长的；啰嗦的"
+          },
+          {
+            "term": "strip out",
+            "definition": "剔除；删去冗余部分"
+          },
+          {
+            "term": "trade-off",
+            "definition": "权衡；取舍"
+          },
+          {
+            "term": "outperform",
+            "definition": "胜过；表现优于"
+          },
+          {
+            "term": "exponentially",
+            "definition": "成倍地；以指数方式"
+          },
+          {
+            "term": "ahead of the curve",
+            "definition": "领先一步；走在行业前面"
+          },
+          {
+            "term": "moat",
+            "definition": "护城河；竞争壁垒"
+          },
+          {
+            "term": "gadget",
+            "definition": "小器具；电子小玩意"
+          },
+          {
+            "term": "goldmine",
+            "definition": "金矿；宝贵财源"
+          },
+          {
+            "term": "lay off",
+            "definition": "裁员；解雇"
+          },
+          {
+            "term": "opt in",
+            "definition": "选择加入"
+          },
+          {
+            "term": "in a heartbeat",
+            "definition": "毫不犹豫地；立刻"
+          }
+        ]
+      },
+      {
+        "id": "part-2",
+        "title": "Part 2: The Motion Before Noon",
+        "studyBlocks": [
+          "搭配与用法",
+          "in a bid to do something（为了／试图做某事）：新闻和政经报道中的高频表达，比普通 in order to 更强调主动争取某个结果。",
+          "in violation of regulations / rules（违反规定／法规）：常作表语或状语，如 act in violation of the law。",
+          "wield power / influence / votes（运用权力／施加影响／动用票数）：wield 原指挥舞武器，引申为熟练或强势地行使权力。",
+          "win with a landslide majority（以压倒性多数获胜）：选举或投票语境中的固定搭配，landslide 还可搭配 victory。"
+        ],
+        "paragraphs": [
+          "Twelve miles south of the foundry, the rain had turned into a cold mist outside parliament. Inside a narrow briefing room, the chief of staff spread three policy memos across the table. The ministry wanted to subsidize domestic chip plants and long-term nuclear fusion labs in a bid to reduce reliance on foreign energy and wafers. Yet the treasury warned that heavy borrowing could make the national currency depreciate before the autumn budget cleared committee.",
+          "On the wall monitor, a financial anchor read a wire headline aloud: “President Trump says the Federal Reserve \"hates\" cutting interest rates.” Bond traders reacted immediately, reminding ministers how quickly global borrowing costs could shift. Within the ruling coalition, conservative economists urged tighter spending limits, while senior conservatives in the defense bloc insisted that security bills came first. Having won office with a landslide majority two years earlier, the cabinet had assumed its allies would hold together without public friction.",
+          "That illusion ended when a leaked draft revived proposals for mandatory military conscription. Spokespeople tried to soften the label by calling it mandatory military service with civil-defense options, yet the prospect of renewed conscription filled the square before dawn. Every demonstrator outside the railings carried placards criticizing both the draft and rising utility bills. Public outrage sharpened after opposition papers published a savage editorial accusing ministers of funding prestige projects while ignoring household costs.",
+          "By midmorning, police had transported twelve protesters to a municipal detention center, prompting civil-rights lawyers to argue that the arrests were in violation of city assembly rules. Sensing weakness, a rival faction moved to wield its parliamentary votes and oust the industry minister before noon. Senior aides whispered that he was being turned into a convenient scapegoat for a budget strategy the entire leadership had approved months ago.",
+          "At the podium, the minister refused to retreat into drama. He reminded lawmakers of an infamous nineteenth-century crisis when extremists had plotted to assassinate a finance official over emergency tariffs, and he quoted a line on public consent from the Declaration of Independence. “Only a small handful of people drafted that leak,” he said evenly, “and anyone who thinks fear will balance our grid or our factories is utterly wrong.” When the roll call closed, the motion fell short by nine votes, and the committee finally agreed to open the subsidy bill to public hearings."
+        ],
+        "weaveParagraphs": [
+          "在晶圆厂往南十二英里处，议会外的雨已经化作一阵冷雾。狭小的简报室里，chief of staff把三份政策备忘录摊在桌上。工业部希望subsidize本土芯片厂和长期nuclear fusion实验室，in a bid to减少对海外能源与晶圆的依赖。但财政部警告，大举借债可能会在秋季预算通过委员会审议之前，就让本国货币depreciate。",
+          "墙上的显示器里，一名财经主播高声念出通讯社头条：“President Trump says the Federal Reserve \"hates\" cutting interest rates.”债券交易员立刻作出反应，这也提醒了部长们全球借贷成本变化得有多快。执政联盟内部，立场conservative的经济学家呼吁收紧支出上限，而国防bloc里的资深conservatives则坚持安全法案优先。两年前凭landslide majority赢得执政权后，内阁原以为盟友会保持团结，不至于公开产生摩擦。",
+          "这份幻想随着一份泄露草案重提mandatory military conscription方案而破灭。发言人试图缓和措辞，将其改称为包含民防选项的mandatory military service，但恢复conscription的前景仍在黎明前让广场挤满了人群。栏杆外的每一位demonstrator都举着标语牌，同时抨击征兵方案和不断上涨的水电账单。反对派报纸发表了一篇措辞savage的社论，指责部长们只顾资助面子工程却无视家庭开支，公众的outrage随之进一步升温。",
+          "上午过半，警方已将十二名抗议者带往市立detention center，民权律师随即指出这些拘捕行动in violation of城市集会规定。嗅到软肋后，一个竞争派系准备wield议会票数，在正午前oust工业部长。资深幕僚私下议论，整个领导层几个月前就批准了这份预算战略，如今却把他推出来当现成的scapegoat。",
+          "走上讲台后，工业部长拒绝陷入情绪化的表演。他提醒议员们想起十九世纪那场infamous的危机——当时极端分子曾因紧急关税密谋assassinate一名财政官员——随后又引用了《Declaration of Independence》中关于公众同意的句子。“起草那份泄露草案的只是a small handful of people，”他平静地说，“任何以为靠制造恐慌就能稳住电网或工厂的人，都utterly wrong。”点名表决结束时，罢免动议以九票之差未获通过，委员会最终同意就补贴法案召开公开听证会。"
+        ],
+        "terms": [
+          {
+            "term": "chief of staff",
+            "definition": "幕僚长"
+          },
+          {
+            "term": "subsidize",
+            "definition": "补贴；资助"
+          },
+          {
+            "term": "nuclear fusion",
+            "definition": "核聚变"
+          },
+          {
+            "term": "in a bid to",
+            "definition": "为了；试图"
+          },
+          {
+            "term": "depreciate",
+            "definition": "贬值"
+          },
+          {
+            "term": "President Trump says the Federal Reserve \"hates\" cutting interest rates.",
+            "definition": "特朗普总统称美联储“讨厌”降息"
+          },
+          {
+            "term": "conservative",
+            "definition": "保守的；谨慎的"
+          },
+          {
+            "term": "conservatives",
+            "definition": "保守派"
+          },
+          {
+            "term": "bloc",
+            "definition": "阵营；集团"
+          },
+          {
+            "term": "landslide majority",
+            "definition": "压倒性多数"
+          },
+          {
+            "term": "mandatory military conscription",
+            "definition": "强制兵役"
+          },
+          {
+            "term": "mandatory military service",
+            "definition": "义务兵役"
+          },
+          {
+            "term": "conscription",
+            "definition": "征兵制度"
+          },
+          {
+            "term": "demonstrator",
+            "definition": "示威者"
+          },
+          {
+            "term": "outrage",
+            "definition": "愤慨；公愤"
+          },
+          {
+            "term": "savage",
+            "definition": "猛烈的；严厉苛刻的"
+          },
+          {
+            "term": "detention center",
+            "definition": "拘留中心"
+          },
+          {
+            "term": "in violation of",
+            "definition": "违反……"
+          },
+          {
+            "term": "wield",
+            "definition": "运用权力；施加影响"
+          },
+          {
+            "term": "oust",
+            "definition": "罢免；赶下台"
+          },
+          {
+            "term": "scapegoat",
+            "definition": "替罪羊"
+          },
+          {
+            "term": "infamous",
+            "definition": "臭名昭著的"
+          },
+          {
+            "term": "assassinate",
+            "definition": "暗杀；行刺"
+          },
+          {
+            "term": "Declaration of Independence",
+            "definition": "独立宣言"
+          },
+          {
+            "term": "a small handful of people",
+            "definition": "一小部分人"
+          },
+          {
+            "term": "utterly wrong",
+            "definition": "大错特错的"
+          }
+        ]
+      }
+    ]
+  },
+  "25": {
+    "title": "Lights Back On at the Old Observatory",
+    "chineseTitle": "老天文台重新亮灯",
+    "parts": [
+      {
+        "id": "part-1",
+        "title": "Part 1: Notes from the East Wing",
+        "studyBlocks": [
+          "搭配与用法",
+          "in place of something（代替／取代某物）：常用于具体物品或方案替换，比 instead of 更偏向“放在原本位置上取代”。",
+          "a diverse range of + 复数名词（多种多样的……）：学术与说明文中的高频框架，可用于观点、学科、物种或产品。",
+          "scoff at an idea / institution（对某个想法／机构嗤之以鼻）：scoff 作不及物动词时固定搭配 at，带有明显的轻蔑感。",
+          "let alone + 名词／动词原形（更不用说；更别提）：通常跟在否定句之后，引出更不可能发生或更难做到的情况。"
+        ],
+        "paragraphs": [
+          "For nearly a decade, the stone observatory above the river had stood dark and forsaken, its copper dome streaked with moss. Last spring, the university secured grants to renovate the masonry and complete a modern interior fitout with climate-controlled display cases. Rather than reserving the hilltop for astronomy alone, the dean opened it as a hub for interdisciplinary research, inviting scholars from a diverse range of departments to share equipment and exhibition space.",
+          "Nora worked in the map room with two ecologists studying how urban sprawl had reshaped the hillside's flora and fauna. Across the drafting table lay a bright cartogram that resized each district by canopy loss rather than land area. Beside it sat a geometrical model based on a network theorem predicting how bird corridors split when highways widen. Comparing thirty years of field notes revealed a sharp divergence between municipal zoning maps and what residents actually saw in the woods.",
+          "Down the hall, aerospace historians were unpacking a vintage attitude-control thruster alongside charcoal wing studies of a native raptor that nested near the quarry. Curators mounted the lightweight brackets in place of heavy iron stands so the floor beams stayed safe. The university could genuinely boast of its archives, which spanned a century of weather ledgers and star charts, and trustees had voted to name the east wing after the comet photographed there in 1910.",
+          "Before the opening night, Nora completed a thorough edit of the bilingual wall captions and checked every archival footnote against the original logbooks. As a linguist proficient in historical dialects, she noticed that nineteenth-century observers tended to inflect certain regional verbs differently when writing in the past tense. She left a tentative glossary card beside the glass case so visiting teachers could test whether high-school students found the older phrasing clear during morning field trips.",
+          "Only one essay in the printed catalog sparked debate. A visiting critic had written a provocative column linking urban isolation to nineteenth-century nihilism, arguing that modern citizens scoff at slow civic institutions, let alone fund them. Nora did not cut his argument; she simply added a short curator's note explaining how shared spaces slowly cultivate curiosity and trust. When the electricians tested the dome lamps at dusk, light spilled across the ridge for the first time in years."
+        ],
+        "weaveParagraphs": [
+          "近十年来，河畔山顶上的那座石砌天文台一直漆黑forsaken，铜制穹顶爬满了苔藓。去年春天，大学申请到专项经费，得以renovate石墙结构，并完成配备恒温展柜的现代室内fitout。院长没有把山顶只留给天文学，而是将它开放为interdisciplinary research中心，邀请来自a diverse range of院系的学者共享设备与展览空间。",
+          "诺拉在地图室里与两位生态学家合作，研究urban sprawl如何重塑山坡上的flora and fauna。绘图桌上摊着一张醒目的cartogram，各街区按林冠流失量而非土地面积重新缩放。一旁放着一个geometrical模型，依据某条网络theorem，预测公路拓宽时鸟类迁徙廊道会如何断裂。把三十年来的田野笔记拿来对照后，他们发现市政规划图与居民在林中实际见到的景象之间存在明显divergence。",
+          "走廊尽头，航天史学者正在拆箱一件老式姿态控制thruster，旁边陈列着栖息在采石场附近的本土raptor碳笔翅翼素描。策展人用轻质支架in place of沉重的铁座，以保证楼板承重安全。这所大学确实有底气boast of its archives——其中收藏着跨越百年的气象账簿与星图——而校董会也已投票决定，name the east wing after the comet，纪念一九一〇年在此拍下的那次观测。",
+          "开幕之夜前，诺拉对双语展墙说明做了thorough审校，并对照原始观测日志核验了每一条档案脚注。作为一名proficient历史方言的语言学者，她注意到十九世纪的观测者在写past tense记录时，往往会对某些地方动词作不同的inflect。她在玻璃展柜旁留下一张tentative词汇卡，方便来访教师在上午的研学活动中测试高中生是否能看懂那些较早期的措辞。",
+          "印刷图录里只有一篇文章引发了争议。一位客座评论家写了篇颇具provocative色彩的专栏，将都市疏离感与十九世纪的nihilism联系起来，认为现代市民对节奏缓慢的公共机构scoff at，let alone为之出资。诺拉没有删掉他的观点，只是附上一段简短的策展人按语，说明共享空间如何慢慢cultivate好奇心与信任。黄昏时电工测试穹顶灯具，灯光多年来第一次洒满了整道山脊。"
+        ],
+        "terms": [
+          {
+            "term": "forsaken",
+            "definition": "被遗弃的；荒凉的"
+          },
+          {
+            "term": "renovate",
+            "definition": "翻新；修复"
+          },
+          {
+            "term": "fitout",
+            "definition": "室内装修与设施配置"
+          },
+          {
+            "term": "interdisciplinary research",
+            "definition": "跨学科研究"
+          },
+          {
+            "term": "a diverse range of",
+            "definition": "多种多样的"
+          },
+          {
+            "term": "urban sprawl",
+            "definition": "城市无序扩张"
+          },
+          {
+            "term": "flora and fauna",
+            "definition": "动植物群落"
+          },
+          {
+            "term": "cartogram",
+            "definition": "统计地图"
+          },
+          {
+            "term": "geometrical",
+            "definition": "几何的；几何图形的"
+          },
+          {
+            "term": "theorem",
+            "definition": "定理"
+          },
+          {
+            "term": "divergence",
+            "definition": "分歧；差异"
+          },
+          {
+            "term": "thruster",
+            "definition": "推进器"
+          },
+          {
+            "term": "raptor",
+            "definition": "猛禽"
+          },
+          {
+            "term": "in place of",
+            "definition": "代替；取代"
+          },
+          {
+            "term": "boast of its archives",
+            "definition": "夸耀其馆藏档案"
+          },
+          {
+            "term": "name the east wing after the comet",
+            "definition": "以那颗彗星命名东侧展厅"
+          },
+          {
+            "term": "thorough",
+            "definition": "彻底的；缜密的"
+          },
+          {
+            "term": "proficient",
+            "definition": "熟练的；精通的"
+          },
+          {
+            "term": "inflect",
+            "definition": "使词形发生屈折变化"
+          },
+          {
+            "term": "past tense",
+            "definition": "过去时"
+          },
+          {
+            "term": "tentative",
+            "definition": "暂定的；试探性的"
+          },
+          {
+            "term": "provocative",
+            "definition": "引发争议的；挑衅性的"
+          },
+          {
+            "term": "nihilism",
+            "definition": "虚无主义"
+          },
+          {
+            "term": "scoff at",
+            "definition": "嘲笑；嗤之以鼻"
+          },
+          {
+            "term": "let alone",
+            "definition": "更不用说；更别提"
+          },
+          {
+            "term": "cultivate",
+            "definition": "培养；培育"
+          }
+        ]
+      },
+      {
+        "id": "part-2",
+        "title": "Part 2: After the Opening Duet",
+        "studyBlocks": [
+          "搭配与用法",
+          "refrain from doing something（克制／避免做某事）：比 stop 更正式，常用于克制情绪、言论或冲动。",
+          "have a favor to ask (someone)（有个忙想请某人帮）：礼貌自然的口语开场白，后面常接具体请求。",
+          "Fair enough.（有道理；说得对）：对话中表示认可对方的理由或边界，哪怕自己原本立场不同。",
+          "..., period.（……，到此为止／没得商量）：美式口语中置于句末加强语气，强调决定不可更改。"
+        ],
+        "paragraphs": [
+          "By six o'clock, guests were climbing the stone stairs for the small invitational reception. A sudden sunburst broke through the western clouds, lighting the wet cedar rail just as two conservatory students prepared for their public debut. They opened the evening with a violin-and-cello duet beneath the dome, where the acoustics carried every quiet harmonic cleanly. “That was fabulous,” whispered Nora's advisor from the back row, already scribbling notes for the autumn concert calendar.",
+          "The invitation had skipped any strict dress code, though a few donors still arrived in tuxedos and looked mildly puzzled by the wooden benches. Near the doorway, an impatient collector complained that the catering coffee tasted crummy and the hallway felt unbearably drafty. Nora watched him slouch against the plaster pillar and had to refrain from reminding him that the heating vents had been turned down to protect the parchment maps.",
+          "Inside the photo gallery, the conversation turned sharper. A local advertiser had offered to sponsor extra lights if the observatory hosted commercial staged photography shoots on weekends. The visiting critic dismissed the proposal as the commercial prostitution of documentary craft. Nora stepped in calmly. “No paid commercial sets inside the archive room, period.” The advertiser shrugged and replied, “Fair enough. If you ever want to try it out on the outdoor terrace instead, call my studio.”",
+          "Around eight, Nora slipped into the pantry to refill a tray of lemon cookies and found her college friend Sam waiting beside the kettle. “I have a favor to ask,” he said quietly, opening a velvet box that held an antique engagement ring. “I wanted to propose on the ridge tonight, but It's complicated—her sister just texted that she's leaving early.” Nora laughed softly. “You're kind of overthinking it, Sam. Walk her out to the telescope deck now, and keep this brass star pin as a souvenir for after she says yes.”",
+          "Back in the rotunda, Nora's eccentric neighbor—whom the neighborhood kids affectionately called the balcony weirdo—was kneeling beside a bright-eyed four-year-old munchkin to explain Jupiter's moons. The boy pointed at a brass barometer and asked if the shadow on the dome looked creepy or terrifying. His mother smiled as he stepped closer to touch the painted meridian line. Watching the room stay full well past nine, Nora felt a quiet triumph settle over the hilltop: the lights were on, and the doors belonged to everyone again."
+        ],
+        "weaveParagraphs": [
+          "六点钟，受邀来宾沿着石阶陆续登上山顶，参加这场小规模的invitational招待会。西方云层间突然透出一束sunburst，照亮湿润的雪松木栏杆，正巧两位音乐学院学生准备迎来他们的公开debut。两人在穹顶下以一曲小提琴与大提琴duet拉开序幕，良好的声学效果把每一个轻柔泛音都清晰送出。“太fabulous了，”诺拉的导师在后排低声赞叹，已经在为秋季音乐会日程记笔记。",
+          "邀请函没有设定严格的dress code，但仍有几位捐赠人穿着晚礼服到场，对着木长椅略显困惑。门口附近，一位缺乏耐心的收藏家抱怨茶歇咖啡味道crummy，走廊里也冷风灌得让人unbearably难受。诺拉看着他没精打采地slouch在石膏柱旁，不得不refrain着才没提醒他，暖风口调低是为了保护羊皮纸古地图。",
+          "摄影展厅里的讨论则更加尖锐。一位本地广告商提出，如果天文台周末允许他们进场做商业staged photography拍摄，他愿意赞助额外灯具。客座评论家一口回绝，称这是对纪实工艺的商业性prostitution。诺拉平静地介入：“档案室里不接付费商业布景，period。”广告商耸了耸肩回道：“Fair enough。要是以后你们愿意在室外露台try it out，再打给我工作室。”",
+          "八点左右，诺拉溜进pantry添一盘柠檬曲奇，发现大学好友山姆正站在水壶旁等她。“我have a favor to ask，”他轻声说着，打开一个丝绒盒，里面放着一枚古董engagement ring，“我本来打算今晚在山脊上求婚，但It's complicated——她妹妹刚发短信说要提前走。”诺拉轻轻笑了起来：“你kind of想太多了，山姆。现在就带她去望远镜露台吧，顺便把这枚黄铜星形徽章留着，等她答应以后当souvenir。”",
+          "回到圆形大厅时，诺拉那位古怪的邻居——街坊孩子们总亲切地叫他阳台weirdo——正蹲在一名眼神明亮的四岁munchkin身旁，讲解木星的卫星。男孩指着一只黄铜气压计，问穹顶上的影子看着是有点creepy还是terrifying。他走近去摸地上画的子午线时，母亲忍不住笑了。看着大厅九点过后依然满是人影，诺拉感到一阵安静的triumph落在山顶上：灯重新亮了起来，而这扇门也再次属于每一个人。"
+        ],
+        "terms": [
+          {
+            "term": "invitational",
+            "definition": "凭邀请参加的"
+          },
+          {
+            "term": "sunburst",
+            "definition": "云隙透出的阳光"
+          },
+          {
+            "term": "debut",
+            "definition": "首次登台"
+          },
+          {
+            "term": "duet",
+            "definition": "二重奏"
+          },
+          {
+            "term": "fabulous",
+            "definition": "极好的；绝妙的"
+          },
+          {
+            "term": "dress code",
+            "definition": "着装规范"
+          },
+          {
+            "term": "crummy",
+            "definition": "糟糕的；低劣的"
+          },
+          {
+            "term": "unbearably",
+            "definition": "不堪忍受地"
+          },
+          {
+            "term": "slouch",
+            "definition": "没精打采地站着；垂肩驼背"
+          },
+          {
+            "term": "refrain",
+            "definition": "克制；避免"
+          },
+          {
+            "term": "staged photography",
+            "definition": "摆拍"
+          },
+          {
+            "term": "prostitution",
+            "definition": "出卖原则；滥用才能"
+          },
+          {
+            "term": "period",
+            "definition": "到此为止；没得商量"
+          },
+          {
+            "term": "Fair enough",
+            "definition": "有道理；说得对"
+          },
+          {
+            "term": "try it out",
+            "definition": "试一试；体验一下"
+          },
+          {
+            "term": "pantry",
+            "definition": "食品储藏室；茶水间"
+          },
+          {
+            "term": "have a favor to ask",
+            "definition": "有个忙想请你帮"
+          },
+          {
+            "term": "engagement ring",
+            "definition": "订婚戒指"
+          },
+          {
+            "term": "It's complicated",
+            "definition": "这事儿挺复杂的"
+          },
+          {
+            "term": "kind of",
+            "definition": "有点儿；在某种程度上"
+          },
+          {
+            "term": "souvenir",
+            "definition": "纪念品"
+          },
+          {
+            "term": "weirdo",
+            "definition": "怪人"
+          },
+          {
+            "term": "munchkin",
+            "definition": "可爱的小家伙"
+          },
+          {
+            "term": "creepy",
+            "definition": "怪异的；令人毛骨悚然的"
+          },
+          {
+            "term": "terrifying",
+            "definition": "吓人的；令人害怕的"
+          },
+          {
+            "term": "triumph",
+            "definition": "重大成功；胜利"
+          }
+        ]
+      }
+    ]
+  },
   "01": {
     "title": "The Corporate Crisis",
     "chineseTitle": "职场与金融",

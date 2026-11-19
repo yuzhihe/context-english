@@ -1,5 +1,5 @@
 # Context English (ce) — standing rules for coding agents (read every run)
-Static site: index.html, sentences/index.html, articles/NN/index.html (x23), app.js, services.js, reading-modes.js, styles.css, services.css. Backend: Lambda behind window.CONTEXT_CONFIG.apiBase (runtime-config.js).
+Static site: index.html, sentences/index.html, articles/NN/index.html (x25), app.js, services.js, reading-modes.js, styles.css, services.css. Backend: Lambda behind window.CONTEXT_CONFIG.apiBase (runtime-config.js).
 Production: anything merged to `master` auto-deploys to https://ce.zyulux.com (AWS Amplify). The owner (懂事长) is currently the only user and checks production himself.
 Publishing: amplify.yml copies an explicit list of files/folders into the site — add any new top-level page folder there or it won't ship.
 
@@ -11,7 +11,7 @@ Publishing: amplify.yml copies an explicit list of files/folders into the site �
 - Git: work on the branch you're given; local commits are fine. Do not push, merge to master, or deploy — Orion does that. No AWS changes.
 - Backend/API, runtime-config.js and backend URLs: only change if the task covers it; keep ids/JS hooks other code depends on (adding classes is fine).
 - Don't run commands that wait for keyboard input (interactive prompts, pagers; use `git --no-pager`). Long-running servers go in the background.
-- Tip: the same markup edit across all 23 article pages is easiest with a small script; check every file changed.
+- Tip: the same markup edit across all 25 article pages is easiest with a small script; check every file changed.
 - End with a short report: what changed (files), how you verified it, anything you were unsure about or deviated from.
 
 ## Design rules (owner's, non-negotiable)
