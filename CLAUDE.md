@@ -33,3 +33,15 @@ Publishing: amplify.yml copies an explicit list of files/folders into the site �
 
 ## Backend
 - The backend (Lambda `context-english-api`) lives in `backend/`; merging to master deploys (via `.github/workflows/deploy-backend.yml`) it automatically (see `backend/README.md`). Agents may edit it when a task needs; env vars/secrets are never in git.
+
+## Adding new acts (content updates)
+When adding new articles (`NN`), update all of the following in the same PR so navigation, AI Assistant, and counts stay in sync:
+- `articles/NN/index.html`: follow the latest article shell (`<span class="vocab" role="button" tabindex="0">`, `usage-band` waves, `article-outline`, `desktop-toc`, `mobile-toc-list`, `next-scene`); weave and English panels must have identical vocab terms and counts per Part.
+- Previous latest article (`articles/(NN-1)/index.html`): change its `next-scene` band from "已经读到最新一幕" to link to `../NN/index.html`.
+- Library drawer (`<dialog class="library-dialog">`): append the new act(s) across `index.html`, all `articles/*/index.html`, `sentences/index.html`, and `favorites/index.html` (mark `is-current` only on the active page).
+- `index.html`: update the hero to the newest act (eyebrow, title, Chinese title, CTA, editorial SVG), update `archive-heading` count (`NN 篇 · 按幕排列`), move `<span class="article-new"> · 最新</span>` to the newest row, and update the endzone sentence count if new sentences were added.
+- `sentences/index.html`: append new native examples with sequential `sentence-N` IDs and `data-act="NN"`, and update `#sentence-count`.
+- `app.js` & `services.js`: add the new act number(s) to `ARTICLE_TITLES` (used by favorites / continue-reading).
+- `backend/content.json`: add the new act entries (2-space indented, matching `paragraphs`, `weaveParagraphs`, `studyBlocks`, and `terms`) so AI Assistant quoting and 3-question quizzes work; merging to `master` auto-deploys Lambda.
+- `audio/`: optional Piper `en_US-ljspeech-medium` MP3s keyed by `sha256(term.trim().toLowerCase()).slice(0, 16).mp3`; missing audio degrades gracefully without UI errors.
+- Update the article count (`xNN`) at the top of this file.
