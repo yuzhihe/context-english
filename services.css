@@ -88,7 +88,7 @@
 .chat-new:hover, .chat-close:hover, .context-clear:hover { background: color-mix(in srgb, var(--surface-2) 82%, var(--ink-1)); }
 .chat-new:active, .chat-close:active, .context-clear:active { transform: scale(.94); }
 .chat-new svg, .chat-close svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-.chat-scroll { flex: 1; min-height: 0; padding: 16px 20px 24px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; }
+.chat-scroll { flex: 1; min-height: 0; padding: 16px 20px 24px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; }
 .chat-empty { min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding-bottom: 36px; }
 .chat-suggestions { display: flex; flex-direction: column; gap: 8px; }
 /* Suggestions read as compact pill buttons: bubble glyph + line, no border, no fill shift. */
@@ -316,3 +316,17 @@ dialog.header-popover.header-popover.closing { animation: header-popover-in 140m
 .header-popover .auth-view > h2 { min-height: 32px; margin: 0 0 18px; padding-right: 36px; }
 .header-popover .auth-view .account-nav { display: inline-flex; margin: 0; }
 @media (prefers-reduced-motion: reduce) { dialog.header-popover.header-popover, dialog.header-popover.header-popover.closing { animation: none !important; } }
+
+/* Hide scrollbars inside account/header popovers and AI assistant containers. */
+.account-dialog,
+dialog.header-popover.header-popover,
+.chat-scroll,
+.chat-form textarea {
+  scrollbar-width: none;
+}
+.account-dialog::-webkit-scrollbar,
+dialog.header-popover.header-popover::-webkit-scrollbar,
+.chat-scroll::-webkit-scrollbar,
+.chat-form textarea::-webkit-scrollbar {
+  display: none;
+}

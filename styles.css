@@ -1,5 +1,6 @@
 /* Design tokens. :root is the dark theme; html[data-theme="light"] is the light theme. */
 :root {
+  color-scheme: dark;
   --bg: #141518;
   --surface-0: #1E2024;
   --capsule-surface: var(--surface-0);
@@ -113,6 +114,7 @@
 }
 
 html[data-theme="light"] {
+  color-scheme: light;
   --bg: #FFFFFF;
   --surface-0: #FFFFFF;
   --surface-1: #F5F5F5;
@@ -883,10 +885,10 @@ html[data-input="pointer"] :is(.ov-title, .ov-heading, .library-heading, .mobile
 @media (min-width: 1024px) {
   .article-frame { width: min(100% - 64px, 1440px); }
   .article-layout { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(0, 700px) minmax(140px, 1fr); column-gap: clamp(24px, 2.5vw, 84px); }
-  .desktop-modes { display: block; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: 104px; width: min(100%, 176px); max-height: calc(100dvh - 128px); overflow-y: auto; scrollbar-width: thin; }
+  .desktop-modes { display: block; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: 104px; width: min(100%, 176px); max-height: calc(100dvh - 128px); overflow-y: auto; scrollbar-width: none; }
   .article { grid-column: 2; grid-row: 1; width: 100%; margin: 5vh 0 12vh; }
   .article-frame .article { margin: 36px 0 12vh; }
-  .desktop-toc { display: block; grid-column: 3; grid-row: 1; justify-self: end; align-self: start; position: sticky; top: 104px; width: min(100%, 176px); max-height: calc(100dvh - 128px); overflow-y: auto; scrollbar-width: thin; }
+  .desktop-toc { display: block; grid-column: 3; grid-row: 1; justify-self: end; align-self: start; position: sticky; top: 104px; width: min(100%, 176px); max-height: calc(100dvh - 128px); overflow-y: auto; scrollbar-width: none; }
   .desktop-toc p { margin: 0 0 10px; padding: 0 12px; }
   .desktop-toc a { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 10px; align-items: baseline; padding: 10px 12px; margin: 2px 0; border: 0; border-radius: var(--r-12); color: var(--ink-2); text-decoration: none; font: 400 var(--fs-13)/1.6 var(--font-ui); overflow-wrap: anywhere; transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
   .desktop-toc a:hover { color: var(--ink-1); background: var(--surface-1); }
@@ -1659,6 +1661,26 @@ html:not([data-theme="light"]) .usage-band { background: #1D1E21; }
 @media (max-width: 359px) { .site-frame > .capsule-header .site-name { font-size: 13px; gap: 4px; } }
 @media (prefers-reduced-motion: reduce) {
   .site-frame > .capsule-header, .header-pill, .capsule-header .header-end, .capsule-header .site-name, .header-reading-context { transition: none !important; }
+}
+
+/* Hide scrollbars inside menus, rails, dialogs and popovers; keep the page viewport scrollbar. */
+.library-panels,
+.settings-sheet,
+.mobile-toc-sheet,
+.mobile-mode-sheet,
+.word-popover,
+.desktop-modes,
+.desktop-toc {
+  scrollbar-width: none;
+}
+.library-panels::-webkit-scrollbar,
+.settings-sheet::-webkit-scrollbar,
+.mobile-toc-sheet::-webkit-scrollbar,
+.mobile-mode-sheet::-webkit-scrollbar,
+.word-popover::-webkit-scrollbar,
+.desktop-modes::-webkit-scrollbar,
+.desktop-toc::-webkit-scrollbar {
+  display: none;
 }
 
 
