@@ -45,7 +45,6 @@
 .account-email { margin: 8px 0 24px; color: var(--ink-2); font: var(--fs-15)/1.6 var(--font-ui); overflow-wrap: anywhere; }
 .account-detail { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; padding: 16px 0; font: var(--fs-12)/1.6 var(--font-ui); }
 .sync-status { color: var(--ink-3); font: var(--fs-12)/1.7 var(--font-ui); }
-.settings-sheet > .sync-status { margin: 16px 0 0; }
 .account-permission { margin: 16px 0 24px; font: var(--fs-12)/1.7 var(--font-ui); color: var(--ink-2); }
 .account-logout { display: inline-flex; }
 .continue-reading { display: block; margin: 0 0 20px; padding: 14px 16px; border-radius: var(--r-12); background: var(--surface-1); text-decoration: none; font: var(--fs-13)/1.9 var(--font-ui); }
@@ -295,7 +294,6 @@ dialog.header-popover.header-popover.closing { animation: header-popover-in 140m
 .header-popover .setting-row { min-height: 58px; padding: 0; gap: 12px; font: 500 14px/1.5 var(--font-ui); }
 .header-popover .setting-label { font: inherit; }
 .header-popover .settings-rows { padding: 0; }
-.header-popover .settings-sheet > .sync-status { margin: 10px 0 0; font-size: 11px; }
 .header-popover .theme-toggle[hidden] { display: none; }
 .theme-segments, .header-popover .font-size-control { display: flex; padding: 3px; gap: 2px; border-radius: var(--r-pill); background: var(--surface-1); }
 .theme-segments button, .header-popover .font-size-control button { height: 34px; min-height: 34px; min-width: 36px; padding: 0 9px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: 500 13px var(--font-ui); cursor: pointer; }
