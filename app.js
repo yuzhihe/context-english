@@ -49,6 +49,7 @@ if (settingsDialog) {
     segments.className = 'theme-segments';
     segments.setAttribute('role', 'group'); segments.setAttribute('aria-label', '深浅色');
     segments.innerHTML = '<button type="button" data-theme-choice="light">浅色</button><button type="button" data-theme-choice="dark">深色</button>';
+    if (capsuleArticle) toggle.closest('.setting-row').classList.add('article-theme-row');
     toggle.hidden = true;
     toggle.after(segments);
   }
