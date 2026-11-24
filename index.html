@@ -6,12 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Context English 情境英语阅读与神秘句子。">
   <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var t=localStorage.getItem("context-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}document.documentElement.classList.add("theme-init");})();</script>
   <meta name="referrer" content="no-referrer">
   <title>Context English</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23ffffff'/%3E%3Cpath d='M17.5 9.2a7.8 7.8 0 1 0 0 13.6' fill='none' stroke='%23111111' stroke-width='2.7' stroke-linecap='round'/%3E%3Cpath d='M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6' fill='none' stroke='%23111111' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="services.css">
 </head>
@@ -28,27 +29,82 @@
     <section class="not-found" aria-labelledby="not-found-title"><p class="nf-code" aria-hidden="true">4<em>0</em>4</p><h1 id="not-found-title">找不到这一页</h1><p>链接可能写错了，或者这一幕已经换了位置。</p><div class="not-found-actions"><a class="btn btn-primary btn-lg" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg>回到首页</a><button class="btn btn-secondary btn-lg library-open" type="button" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2C10.3 5.8 7.6 5.2 4 5.4v12.8c3.6-.2 6.3.4 8 1.8 1.7-1.4 4.4-2 8-1.8V5.4c-3.6-.2-6.3.4-8 1.8zM12 7.2V20"/></svg>打开阅读库</button></div></section>
     <section class="hero-band full-band" aria-labelledby="featured-title">
       <div class="hero-inner">
-      <div class="featured-copy"><p class="eyebrow">第二十五幕 · 科学文化</p>
+      <div class="featured-copy">
         <h1 id="featured-title"><a href="articles/25/index.html">Lights Back On at the Old Observatory</a></h1>
         <p class="featured-chinese">老天文台重新亮灯</p>
-      </div><figure class="featured-art"><svg class="editorial-art" viewBox="0 0 420 270" role="img" aria-label="山顶亮灯的石砌老天文台，穹顶打开、石阶延向山脊，夜空中有星光与云隙光束">
-  <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M22 232 Q104 205 186 218 Q272 230 398 208 M36 244 Q158 232 282 242 Q338 246 386 238"/>
-    <path d="M138 214 V134 H278 V214 M128 134 H288 M148 134 A60 60 0 0 1 268 134"/>
-    <path d="M204 74 V134 M222 76 V134 M218 82 L254 52 M224 91 L260 61 M252 50 L262 63"/>
-    <path d="M162 214 V166 Q162 154 176 154 Q190 154 190 166 V214 M228 158 H258 V186 H228 Z M243 158 V186 M228 172 H258"/>
-    <rect x="164" y="156" width="24" height="58" fill="currentColor" opacity=".12" stroke="none"/>
-    <path d="M174 214 L152 244 M192 214 L176 244 M165 224 H185 M159 234 H180"/>
-    <path d="M64 220 V174 M64 178 L52 194 M64 188 L76 202 M94 216 V164 M94 170 L81 188 M94 182 L107 198 M332 215 V168 M332 174 L319 190 M332 186 L346 200"/>
-    <path d="M52 72 L78 88 M44 92 L72 98 M64 56 L86 76 M318 46 V60 M311 53 H325 M356 76 V86 M351 81 H361 M294 84 V92 M290 88 H298" stroke-width="1.1"/>
-    <circle cx="94" cy="48" r="10"/>
+        <p class="featured-meta">第二十五幕 · 科学文化</p>
+      </div><figure class="featured-art"><svg class="editorial-art" viewBox="0 0 460 320" role="img" aria-label="山顶亮灯的石砌老天文台，铜制穹顶打开、望远镜指向星轨，石阶与轮廓线延向山脊">
+  <defs>
+    <radialGradient id="obs-dome-glow" cx="56%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="var(--vocab)" stop-opacity=".28"/>
+      <stop offset="55%" stop-color="var(--vocab)" stop-opacity=".08"/>
+      <stop offset="100%" stop-color="var(--vocab)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="obs-beam" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--vocab)" stop-opacity=".34"/>
+      <stop offset="70%" stop-color="var(--accent)" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="obs-door-light" x1=".5" y1="0" x2=".5" y2="1">
+      <stop offset="0%" stop-color="var(--vocab)" stop-opacity=".46"/>
+      <stop offset="100%" stop-color="var(--vocab)" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="obs-hill-wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="currentColor" stop-opacity=".09"/>
+      <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Atmospheric halo & celestial arc -->
+  <circle cx="242" cy="128" r="118" fill="url(#obs-dome-glow)"/>
+  <path d="M236 108 L354 20 L398 56 L262 126 Z" fill="url(#obs-beam)"/>
+  <g fill="none" stroke="var(--accent)" stroke-linecap="round">
+    <path d="M46 156 A194 194 0 0 1 420 124" stroke-width=".9" stroke-dasharray="2 6" opacity=".48"/>
+    <path d="M84 134 A158 158 0 0 1 392 98" stroke-width=".8" opacity=".28"/>
+    <path d="M86 58 L132 42 L170 64 M326 42 L364 56 L396 38" stroke-width=".85" opacity=".42"/>
+  </g>
+  <!-- Stars & crescent -->
+  <g fill="var(--accent)" opacity=".75">
+    <circle cx="86" cy="58" r="2.1"/><circle cx="132" cy="42" r="1.5"/><circle cx="170" cy="64" r="1.6"/>
+    <circle cx="326" cy="42" r="2.2"/><circle cx="364" cy="56" r="1.5"/><circle cx="396" cy="38" r="1.8"/>
+    <circle cx="298" cy="24" r="1.2"/><circle cx="412" cy="84" r="1.4"/><circle cx="58" cy="96" r="1.3"/>
+  </g>
+  <path d="M104 74 A13 13 0 1 0 116 92 A10.5 10.5 0 1 1 104 74 Z" fill="var(--vocab)" opacity=".55"/>
+  <!-- Topographic ridge & subtle wash -->
+  <path d="M16 254 Q118 220 228 232 Q334 244 446 218 L446 296 L16 296 Z" fill="url(#obs-hill-wash)"/>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 254 Q118 220 228 232 Q334 244 444 218" stroke-width="1.35" opacity=".78"/>
+    <path d="M28 269 Q136 244 246 255 Q348 264 434 244" stroke-width="1" opacity=".45"/>
+    <path d="M52 284 Q168 266 286 276 Q362 282 418 268" stroke-width=".85" opacity=".28"/>
+    <!-- Observatory stone plinth & drum -->
+    <path d="M138 236 V224 H322 V236" stroke-width="1.4" opacity=".82"/>
+    <rect x="148" y="146" width="164" height="78" fill="var(--tone-b)" stroke="currentColor" stroke-width="1.45"/>
+    <!-- Stone masonry courses & architectural cornice -->
+    <path d="M138 146 H322 M142 152 H318 M148 168 H186 M228 168 H312 M148 190 H186 M228 190 H312 M148 210 H186 M228 210 H312" stroke-width=".85" opacity=".38"/>
+    <path d="M166 152 V168 M160 168 V190 M172 190 V210 M248 152 V168 M288 152 V168 M268 168 V190 M298 190 V210" stroke-width=".75" opacity=".28"/>
+    <!-- Copper dome, meridian slit & ribbed engraving -->
+    <path d="M158 146 A72 72 0 0 1 302 146" fill="var(--tone-a)" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M180 146 C182 106 202 82 222 76 M202 146 C204 108 214 84 226 75 M262 146 C262 110 252 86 240 76 M282 146 C280 108 264 84 246 77" stroke-width=".85" opacity=".36"/>
+    <!-- Open dome shutter & refractor telescope -->
+    <path d="M224 75 V146 M246 77 V146" stroke-width="1.25" opacity=".85"/>
+    <path d="M225 76 H245 V145 H225 Z" fill="url(#obs-door-light)" stroke="none"/>
+    <path d="M232 106 L282 62 M241 116 L291 72 M280 60 L293 74 M287 64 L298 55" stroke-width="1.5" stroke="currentColor"/>
+    <!-- Arched glowing doorway & stone steps -->
+    <path d="M192 224 V178 A17 17 0 0 1 226 178 V224 Z" fill="url(#obs-door-light)" stroke="currentColor" stroke-width="1.35"/>
+    <path d="M192 178 H226 M209 161 V224" stroke-width=".85" opacity=".5"/>
+    <path d="M186 236 L158 272 M230 236 L208 272 M179 246 H222 M171 256 H216 M163 266 H210" stroke-width="1.15" opacity=".72"/>
+    <!-- Illuminated east-wing window -->
+    <rect x="252" y="170" width="38" height="30" rx="2" fill="url(#obs-door-light)" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M271 170 V200 M252 185 H290" stroke-width=".9" opacity=".65"/>
+    <!-- Hillside cypresses & architectural compass scale -->
+    <path d="M84 240 V192 M84 196 L74 214 M84 206 L94 222 M84 218 L72 232 M110 235 V182 M110 187 L98 208 M110 198 L122 216 M110 212 L96 226" stroke-width="1.15" opacity=".68"/>
+    <path d="M352 234 V188 M352 193 L341 210 M352 204 L364 220 M378 230 V198 M378 203 L369 216 M378 212 L387 224" stroke-width="1.15" opacity=".62"/>
   </g>
 </svg></figure>
       <a class="reading-link btn btn-primary btn-lg hero-cta" href="articles/25/index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2C10.3 5.8 7.6 5.2 4 5.4v12.8c3.6-.2 6.3.4 8 1.8 1.7-1.4 4.4-2 8-1.8V5.4c-3.6-.2-6.3.4-8 1.8zM12 7.2V20"/></svg>阅读文章<span class="arr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
       <svg class="hero-wave wave bot" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" overflow="visible"><defs><linearGradient id="hero-g" x1="0" x2="1"><stop offset="0" style="stop-color:var(--tone-b)"/><stop offset="1" style="stop-color:var(--tone-a)"/></linearGradient></defs><path class="soft" d="M-40 -30H1480V58C1300 104 1060 118 830 96C590 74 360 40 120 62C50 69 0 78 -40 84Z" style="fill:url(#hero-g)"/><path class="edge" d="M-40 -30H1480V34C1290 84 1080 104 850 82C600 58 360 18 120 46C60 53 10 64 -40 72Z" style="fill:var(--tone-b)"/></svg>
     </section>
-    <section class="archive" aria-labelledby="archive-title"><div class="archive-heading"><h2 id="archive-title">全部文章</h2><span class="article-meta">25 篇 · 按幕排列</span></div>
+    <section class="archive" aria-labelledby="archive-title"><div class="archive-heading"><div class="archive-heading-main"><h2 id="archive-title">全部文章</h2><span class="article-meta">25 篇 · 按幕排列</span></div><div class="archive-order" role="group" aria-label="排序方式"><button type="button" data-order="asc" aria-pressed="true">正序</button><button type="button" data-order="desc" aria-pressed="false">最新</button></div></div>
 <div class="article-index">
 <a class="article-row" href="articles/01/index.html">
   <span class="article-number">第一幕</span>
@@ -163,110 +219,6 @@
       <div class="library-panels">
         <nav class="library-panel library-articles" aria-label="文章列表">
           <a class="continue-reading" hidden></a>
-          <a class="library-item" href="articles/01/index.html">
-    <span class="library-number">第一幕</span>
-    <span class="library-title"><strong>The Corporate Crisis</strong><em>职场与金融</em></span>
-  </a>
-<a class="library-item" href="articles/02/index.html">
-    <span class="library-number">第二幕</span>
-    <span class="library-title"><strong>The Tech Startup</strong><em>技术与工程</em></span>
-  </a>
-<a class="library-item" href="articles/03/index.html">
-    <span class="library-number">第三幕</span>
-    <span class="library-title"><strong>The Political Campaign</strong><em>社会与政治</em></span>
-  </a>
-<a class="library-item" href="articles/04/index.html">
-    <span class="library-number">第四幕</span>
-    <span class="library-title"><strong>The Long Journey</strong><em>日常与出行</em></span>
-  </a>
-<a class="library-item" href="articles/05/index.html">
-    <span class="library-number">第五幕</span>
-    <span class="library-title"><strong>The Academic Struggle</strong><em>学术与心理</em></span>
-  </a>
-<a class="library-item" href="articles/06/index.html">
-    <span class="library-number">第六幕</span>
-    <span class="library-title"><strong>The Medical Mystery</strong><em>医疗与自然</em></span>
-  </a>
-<a class="library-item" href="articles/07/index.html">
-    <span class="library-number">第七幕</span>
-    <span class="library-title"><strong>The Product Lab</strong><em>产品实验室</em></span>
-  </a>
-<a class="library-item" href="articles/08/index.html">
-    <span class="library-number">第八幕</span>
-    <span class="library-title"><strong>Campus and Community</strong><em>社区与校园</em></span>
-  </a>
-<a class="library-item" href="articles/09/index.html">
-    <span class="library-number">第九幕</span>
-    <span class="library-title"><strong>Technology, Ethics and Media</strong><em>技术伦理与创意产业</em></span>
-  </a>
-<a class="library-item" href="articles/10/index.html">
-    <span class="library-number">第十幕</span>
-    <span class="library-title"><strong>Law and Public Life</strong><em>法律危机与公共生活</em></span>
-  </a>
-<a class="library-item" href="articles/11/index.html">
-    <span class="library-number">第十一幕</span>
-    <span class="library-title"><strong>The Dirty Data Cleanup</strong><em>脏数据清理行动</em></span>
-  </a>
-<a class="library-item" href="articles/12/index.html">
-    <span class="library-number">第十二幕</span>
-    <span class="library-title"><strong>Countdown to Model Launch</strong><em>模型上线倒计时</em></span>
-  </a>
-<a class="library-item" href="articles/13/index.html">
-    <span class="library-number">第十三幕</span>
-    <span class="library-title"><strong>The Midnight System Repair</strong><em>午夜系统抢修</em></span>
-  </a>
-<a class="library-item" href="articles/14/index.html">
-    <span class="library-number">第十四幕</span>
-    <span class="library-title"><strong>The Final Decision Before Launch</strong><em>发布前的最后决定</em></span>
-  </a>
-<a class="library-item" href="articles/15/index.html">
-    <span class="library-number">第十五幕</span>
-    <span class="library-title"><strong>How the Story Reached Its Readers</strong><em>报道如何抵达读者</em></span>
-  </a>
-<a class="library-item" href="articles/16/index.html">
-    <span class="library-number">第十六幕</span>
-    <span class="library-title"><strong>The Payment Portal Breach</strong><em>支付门户入侵案</em></span>
-  </a>
-<a class="library-item" href="articles/17/index.html">
-    <span class="library-number">第十七幕</span>
-    <span class="library-title"><strong>A Journey Through the City</strong><em>穿城之旅</em></span>
-  </a>
-<a class="library-item" href="articles/18/index.html">
-    <span class="library-number">第十八幕</span>
-    <span class="library-title"><strong>From Forest to Clinic</strong><em>从森林到诊室</em></span>
-  </a>
-<a class="library-item" href="articles/19/index.html">
-    <span class="library-number">第十九幕</span>
-    <span class="library-title"><strong>The Benefits Delay Inquiry</strong><em>福利延误调查</em></span>
-  </a>
-<a class="library-item" href="articles/20/index.html">
-    <span class="library-number">第二十幕</span>
-    <span class="library-title"><strong>The Transfer After the State Dinner</strong><em>国宴后的那笔转账</em></span>
-  </a>
-<a class="library-item" href="articles/21/index.html">
-    <span class="library-number">第二十一幕</span>
-    <span class="library-title"><strong>Five Minutes Before the Robot Goes On</strong><em>机器人上台前五分钟</em></span>
-  </a>
-<a class="library-item" href="articles/22/index.html">
-    <span class="library-number">第二十二幕</span>
-    <span class="library-title"><strong>The Night the City Went Dark</strong><em>那晚，整座城都熄了灯</em></span>
-  </a>
-<a class="library-item" href="articles/23/index.html">
-    <span class="library-number">第二十三幕</span>
-    <span class="library-title"><strong>The Hall Was Still Open on Friday</strong><em>周五，礼堂门还开着</em></span>
-  </a>
-<a class="library-item" href="articles/24/index.html">
-    <span class="library-number">第二十四幕</span>
-    <span class="library-title"><strong>Rain Over the Foundry</strong><em>芯片厂的那个雨夜</em></span>
-  </a>
-<a class="library-item" href="articles/25/index.html">
-    <span class="library-number">第二十五幕</span>
-    <span class="library-title"><strong>Lights Back On at the Old Observatory</strong><em>老天文台重新亮灯</em></span>
-  </a>
-          <a class="library-item library-sentences" href="sentences/index.html">
-            <span class="library-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></span>
-            <span class="library-title"><strong>Mystery Sentences</strong><em>神秘句子</em></span>
-          </a>
         </nav>
       </div>
     </div>

@@ -688,6 +688,7 @@
   }
   function persist() { save(user ? `context-reading:${user.email}` : 'context-guest-reading', state); }
   function updateContinue() {
+    updateArchiveProgress();
     const el = $('.continue-reading'); if (!el) return;
     const id = state.lastArticle, progress = state.progress?.[id]; el.replaceChildren();
     if (!id || !progress) { el.hidden = true; return; }
@@ -700,6 +701,34 @@
     el.href = target.href; el.hidden = false;
     const small = document.createElement('small'); small.textContent = '继续阅读';
     el.append(small, `第 ${Number(id)} 篇 · Part ${progress.part.replace('part-', '')} →`);
+  }
+  function updateArchiveProgress() {
+    const rows = $$('.home-frame .article-row');
+    if (!rows.length) return;
+    const lastId = state.lastArticle ? String(state.lastArticle).padStart(2, '0') : '';
+    rows.forEach(row => {
+      const m = (row.getAttribute('href') || '').match(/articles\/(\d{2})\//);
+      if (!m) return;
+      const num = m[1];
+      const prog = state.progress?.[num] || state.progress?.[String(Number(num))];
+      const isLast = Boolean(lastId && num === lastId && prog);
+      row.classList.toggle('is-visited', Boolean(prog));
+      row.classList.toggle('is-last-read', isLast);
+      const sub = row.querySelector('.article-sub');
+      if (!sub) return;
+      let tag = sub.querySelector('.article-progress-tag');
+      if (!prog) {
+        tag?.remove();
+        return;
+      }
+      if (!tag) {
+        tag = document.createElement('span');
+        tag.className = 'article-progress-tag';
+        sub.append(tag);
+      }
+      const partNum = prog.part ? String(prog.part).replace('part-', '') : '1';
+      tag.textContent = isLast ? `上次读到 Part ${partNum}` : `读过 · Part ${partNum}`;
+    });
   }
   function currentParagraph() {
     const line = $('.site-header').getBoundingClientRect().bottom + 28;

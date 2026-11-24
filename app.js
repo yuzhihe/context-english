@@ -116,6 +116,35 @@ if (storedTheme === "light" || storedTheme === "dark") {
 } else {
   root.dataset.theme = "light";
 }
+if (root.classList.contains("theme-init")) {
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-init")));
+}
+
+// Homepage archive order control (preserves natural horizontal reading order).
+const archiveOrder = document.querySelector(".archive-order");
+const archiveIndex = document.querySelector(".article-index");
+if (archiveOrder && archiveIndex) {
+  const originalRows = [...archiveIndex.querySelectorAll(".article-row")];
+  const orderButtons = [...archiveOrder.querySelectorAll("button[data-order]")];
+  const metaEl = document.querySelector(".archive-heading .article-meta");
+  const applyOrder = (mode) => {
+    const desc = mode === "desc";
+    const ordered = desc ? [...originalRows].reverse() : originalRows;
+    const frag = document.createDocumentFragment();
+    ordered.forEach((row) => frag.appendChild(row));
+    archiveIndex.appendChild(frag);
+    orderButtons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.order === mode)));
+    if (metaEl) metaEl.textContent = `${originalRows.length} 篇 · ${desc ? "最新优先" : "按幕排列"}`;
+    try { sessionStorage.setItem("context-archive-order", mode); } catch {}
+  };
+  let savedOrder = "asc";
+  try {
+    const s = sessionStorage.getItem("context-archive-order");
+    if (s === "asc" || s === "desc") savedOrder = s;
+  } catch {}
+  if (savedOrder === "desc") applyOrder("desc");
+  orderButtons.forEach((btn) => btn.addEventListener("click", () => applyOrder(btn.dataset.order)));
+}
 
 // The header button's label and tooltip name the theme the click switches to.
 const syncThemeLabel = () => {
@@ -458,6 +487,86 @@ function bindHeaderPopover(dialog, selector, bindButtons = true) {
 }
 window.bindHeaderPopover = bindHeaderPopover;
 
+function syncModalScrollLock() {
+  const hasModal = Boolean(document.querySelector("dialog[open]:modal"));
+  if (hasModal) {
+    if (!root.classList.contains("ce-modal-lock")) {
+      const before = document.body.getBoundingClientRect().width;
+      root.classList.add("ce-modal-lock");
+      const delta = Math.max(0, Math.round(document.body.getBoundingClientRect().width - before));
+      root.style.setProperty("--sbw", `${delta}px`);
+    }
+  } else if (root.classList.contains("ce-modal-lock")) {
+    root.classList.remove("ce-modal-lock");
+    root.style.removeProperty("--sbw");
+  }
+}
+
+// Single source of truth for the library drawer across all pages.
+const LIBRARY_CATALOG = [
+  ["01", "第一幕", "The Corporate Crisis", "职场与金融"],
+  ["02", "第二幕", "The Tech Startup", "技术与工程"],
+  ["03", "第三幕", "The Political Campaign", "社会与政治"],
+  ["04", "第四幕", "The Long Journey", "日常与出行"],
+  ["05", "第五幕", "The Academic Struggle", "学术与心理"],
+  ["06", "第六幕", "The Medical Mystery", "医疗与自然"],
+  ["07", "第七幕", "The Product Lab", "产品实验室"],
+  ["08", "第八幕", "Campus and Community", "社区与校园"],
+  ["09", "第九幕", "Technology, Ethics and Media", "技术伦理与创意产业"],
+  ["10", "第十幕", "Law and Public Life", "法律危机与公共生活"],
+  ["11", "第十一幕", "The Dirty Data Cleanup", "脏数据清理行动"],
+  ["12", "第十二幕", "Countdown to Model Launch", "模型上线倒计时"],
+  ["13", "第十三幕", "The Midnight System Repair", "午夜系统抢修"],
+  ["14", "第十四幕", "The Final Decision Before Launch", "发布前的最后决定"],
+  ["15", "第十五幕", "How the Story Reached Its Readers", "报道如何抵达读者"],
+  ["16", "第十六幕", "The Payment Portal Breach", "支付门户入侵案"],
+  ["17", "第十七幕", "A Journey Through the City", "穿城之旅"],
+  ["18", "第十八幕", "From Forest to Clinic", "从森林到诊室"],
+  ["19", "第十九幕", "The Benefits Delay Inquiry", "福利延误调查"],
+  ["20", "第二十幕", "The Transfer After the State Dinner", "国宴后的那笔转账"],
+  ["21", "第二十一幕", "Five Minutes Before the Robot Goes On", "机器人上台前五分钟"],
+  ["22", "第二十二幕", "The Night the City Went Dark", "那晚，整座城都熄了灯"],
+  ["23", "第二十三幕", "The Hall Was Still Open on Friday", "周五，礼堂门还开着"],
+  ["24", "第二十四幕", "Rain Over the Foundry", "芯片厂的那个雨夜"],
+  ["25", "第二十五幕", "Lights Back On at the Old Observatory", "老天文台重新亮灯"]
+];
+
+if (libraryDialog) {
+  const nav = libraryDialog.querySelector(".library-articles");
+  if (nav && !nav.querySelector(".library-item")) {
+    const appSrc = document.querySelector('script[src$="app.js"]')?.getAttribute("src") || "app.js";
+    const prefix = appSrc.slice(0, appSrc.length - "app.js".length);
+    const currentAct = capsuleArticle?.dataset.article ? String(capsuleArticle.dataset.article).padStart(2, "0") : "";
+    const isSentences = Boolean(document.querySelector(".sentences-page"));
+    const frag = document.createDocumentFragment();
+    LIBRARY_CATALOG.forEach(([num, label, en, zh]) => {
+      const a = document.createElement("a");
+      a.className = "library-item" + (currentAct === num ? " is-current" : "");
+      a.href = `${prefix}articles/${num}/index.html`;
+      if (currentAct === num) a.setAttribute("aria-current", "page");
+      const n = document.createElement("span");
+      n.className = "library-number";
+      n.textContent = label;
+      const t = document.createElement("span");
+      t.className = "library-title";
+      const s = document.createElement("strong");
+      s.textContent = en;
+      const e = document.createElement("em");
+      e.textContent = zh;
+      t.append(s, e);
+      a.append(n, t);
+      frag.append(a);
+    });
+    const sent = document.createElement("a");
+    sent.className = "library-item library-sentences" + (isSentences ? " is-current" : "");
+    sent.href = `${prefix}sentences/index.html`;
+    if (isSentences) sent.setAttribute("aria-current", "page");
+    sent.innerHTML = '<span class="library-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></span><span class="library-title"><strong>Mystery Sentences</strong><em>神秘句子</em></span>';
+    frag.append(sent);
+    nav.append(frag);
+  }
+}
+
 function bindReaderDialog(dialog, selector, closeOnLinks = false) {
   if (!dialog) return;
   let opener;
@@ -469,7 +578,7 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
       window.clearTimeout(dialog._closeTimer);
       dialog.classList.remove("closing");
       opener = button;
-      if (!dialog.open) { closeWord(); dialog.showModal(); }
+      if (!dialog.open) { closeWord(); dialog.showModal(); syncModalScrollLock(); }
       buttons.forEach(b => b.setAttribute("aria-expanded", String(b === button)));
       if (dialog.open && getComputedStyle(dialog).animationName === "none") void dialog.offsetWidth;
       dialog.querySelector("[autofocus], .mode-heading")?.focus({ preventScroll: true });
@@ -495,6 +604,7 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
   dialog.addEventListener("close", () => {
     window.clearTimeout(dialog._closeTimer);
     dialog.classList.remove("closing");
+    syncModalScrollLock();
     buttons.forEach(button => button.setAttribute("aria-expanded", "false"));
     if (opener?.isConnected && opener.getClientRects().length) opener.focus({ preventScroll: true });
   });

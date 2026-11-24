@@ -329,3 +329,16 @@ dialog.header-popover.header-popover::-webkit-scrollbar,
 .chat-form textarea::-webkit-scrollbar {
   display: none;
 }
+
+/* P1-3: Calm dark-mode floating AI assistant trigger so it never glares over reading prose. */
+html:not([data-theme="light"]) .assistant-open:not(.dock-ai) {
+  background: var(--surface-2);
+  color: var(--ink-1);
+  box-shadow: var(--shadow-float), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+html:not([data-theme="light"]) .assistant-open:not(.dock-ai) svg {
+  color: var(--accent);
+}
+html:not([data-theme="light"]) .assistant-open:not(.dock-ai):hover {
+  background: color-mix(in srgb, var(--surface-2) 86%, var(--ink-1) 14%);
+}
