@@ -46,7 +46,7 @@ const ok=(condition,label)=>{assert.ok(condition,label);passed++;console.log('PA
   ok((await p.title()).endsWith(' · Context English'),label+' #15 article title');
   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+' no horizontal overflow');
   ok(await p.evaluate(theme=>getComputedStyle(document.documentElement).getPropertyValue('--ink-3').trim()===(theme==='light'?'#676C75':'#8A8F98'),theme),label+' #12 tertiary color');
-  ok(await p.evaluate(theme=>document.querySelector('.theme-btn').getAttribute('aria-label')===(theme==='dark'?'切换到浅色模式':'切换到深色模式'),theme),label+' #06 restored theme label');
+  ok(await p.evaluate(theme=>document.querySelector('.theme-btn').getAttribute('aria-label')===(theme==='dark'?'主题：深色':'主题：浅色'),theme),label+' #06 restored theme label');
   if(width===390){
    for(const [trigger,dialog] of [['.mobile-toc-open','.mobile-toc-dialog'],['.mobile-mode-open','.mobile-mode-dialog']]){
     await open(p,trigger);await drag(p,dialog+' .ov-handle',50);await pause(250);
@@ -66,7 +66,7 @@ const ok=(condition,label)=>{assert.ok(condition,label);passed++;console.log('PA
    ok(await p.locator('.desktop-modes .ov-close').evaluate(d=>!d.getClientRects().length),label+' mode sheet close hidden on desktop');
   }
   await open(p,'.settings-open');
-  ok(await p.locator('.theme-toggle').evaluate(d=>{const r=d.getBoundingClientRect(),s=getComputedStyle(d,'::after');return r.width>=44&&r.height-parseFloat(s.top)-parseFloat(s.bottom)>=44}),label+' #23 theme transparent hit target');
+  ok(await p.locator('.theme-segments [data-theme-choice]').count()===3,label+' #23 three-way theme segments');
   ok(await p.locator('.font-size-control [data-reading-size]').first().evaluate(d=>d.offsetWidth===34&&d.offsetHeight===30),label+' #23 font buttons retain approved exception');
   await p.keyboard.press('Escape');await pause(230);
   await p.locator('[data-mode="english"]').evaluate(d=>d.click());

@@ -8,9 +8,11 @@
 - **Backend & hooks**: only change `backend/` or `runtime-config.js` when the task covers it; preserve DOM IDs and JS hooks that other pages or scripts rely on.
 
 ## Core Behaviours (Must Not Regress)
-- **Word popover**: while a card is open, any tap outside it (another vocab word included) only closes it; the next tap opens the other word. Tapping 发音 / 收藏 inside the card does not close it.
+- **Word popover**:
+  - Desktop (`(hover: hover) and (pointer: fine)`): hovering a `.vocab` word (`300ms`) opens an unpinned card; clicking a word opens the card immediately if closed (unpinned) and plays pronunciation unconditionally (re-clicking replays audio instead of closing); moving the pointer off the word and card closes the card (`200ms`) without stopping in-progress audio; dragging across a word selects text and closes any hover card.
+  - Mobile / touch & keyboard: tapping or pressing Enter/Space pins the card; while a pinned card is open, any tap outside it (another vocab word included) only closes it and the next tap opens the other word. Tapping 发音 / 收藏 inside the card never closes it.
 - **Inline wrapping**: long vocab phrases wrap inline like body text.
-- **Features**: keep theme toggle (light and dark), swipe-to-close drawers/sheets, reversed overlay close animations, settings (including `自动发音`), login/account sync, AI panel, reading modes, table of contents, favorites (`生词本`), sentences search, reading progress, font size, and the 404 fallback inside `index.html`.
+- **Features**: keep 3-mode theme switcher (`跟随系统` default / `浅色` / `深色`, live `prefers-color-scheme` sync, header popover + settings segments), swipe-to-close drawers/sheets, reversed overlay close animations, settings (mobile-only `自动发音` hidden on desktop fine-pointer devices), login/account sync, AI panel, reading modes, table of contents, favorites (`生词本`), sentences search, reading progress, font size, and the 404 fallback inside `index.html`.
 - **Conventions & layout**: Act numbers use Chinese numerals (`第五幕`); two-digit `01` is only for Part numbers and the dock counter. Breakpoint: desktop `>=1024px`, mobile `<=1023px`. Zero horizontal overflow at mobile (`360`/`390`) and desktop (`1440`) widths in both themes.
 
 ## Content Updates

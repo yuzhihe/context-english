@@ -122,12 +122,16 @@ const geometry = page => page.evaluate(() => {
         const rect = dialog.getBoundingClientRect();
         return dialog.open && Math.abs(rect.top - pill.bottom - 10) < 1 && Math.abs(rect.right - tools.right) < 1;
       }), label + ' settings stay below visible capsule and aligned with right controls');
-      const themeChoice = page.locator(`[data-theme-choice="${theme === 'light' ? 'dark' : 'light'}"]`);
-      check(await themeChoice.isVisible() === (width < 1024), label + ' menu theme control follows breakpoint');
+      const themeChoice = page.locator(`.settings-dialog [data-theme-choice="${theme === 'light' ? 'dark' : 'light'}"]`);
+      check(await themeChoice.isVisible(), label + ' menu theme control visible');
+      check(await page.locator('.auto-speak-row').isVisible() === (width < 1024), label + ' auto-speak setting hidden on desktop');
       if (width < 1024) await themeChoice.click();
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !document.querySelector('.settings-dialog').open);
-      if (width >= 1024) await page.locator('.theme-btn').click();
+      if (width >= 1024) {
+        await page.locator('.theme-btn').click();
+        await page.locator(`.theme-popover [data-theme-choice="${theme === 'light' ? 'dark' : 'light'}"]`).click();
+      }
       await page.waitForFunction(previous => document.documentElement.dataset.theme !== previous, theme);
       await page.locator('.site-header .library-open').click(); await page.waitForTimeout(360);
       check(await page.locator('.library-dialog').evaluate(dialog => dialog.open), label + ' reading library opens');

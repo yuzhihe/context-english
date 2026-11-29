@@ -71,7 +71,7 @@ export function createService({store,config,catalog,fetchImpl=fetch}) {
     }
     if(input.preferences) {
       const p=input.preferences;
-      if(!['light','dark'].includes(p.theme)||!['small','normal','large'].includes(p.size)||!Number.isFinite(p.updatedAt))fail(400,'阅读设置格式无效。');
+      if(!['light','dark','system'].includes(p.theme)||!['small','normal','large'].includes(p.size)||!Number.isFinite(p.updatedAt))fail(400,'阅读设置格式无效。');
       value.preferences={theme:p.theme,size:p.size,updatedAt:Math.min(now,Math.max(0,p.updatedAt))};
     }
     if(input.lastArticle&&value.progress[input.lastArticle])value.lastArticle=input.lastArticle;

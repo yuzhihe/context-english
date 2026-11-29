@@ -45,10 +45,15 @@ if (siteHeader && document.querySelector('.home-frame, .article-frame')) {
 if (settingsDialog) {
   const toggle = settingsDialog.querySelector('.theme-toggle');
   if (toggle) {
+    const label = toggle.closest('.setting-row')?.querySelector('.setting-label');
+    if (label) label.textContent = '主题';
     const segments = document.createElement('div');
     segments.className = 'theme-segments';
-    segments.setAttribute('role', 'group'); segments.setAttribute('aria-label', '深浅色');
-    segments.innerHTML = '<button type="button" data-theme-choice="light">浅色</button><button type="button" data-theme-choice="dark">深色</button>';
+    segments.setAttribute('role', 'group'); segments.setAttribute('aria-label', '主题');
+    segments.innerHTML =
+      '<button type="button" data-theme-choice="light" aria-label="浅色主题" title="浅色"><svg class="theme-seg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg></button>' +
+      '<button type="button" data-theme-choice="dark" aria-label="深色主题" title="深色"><svg class="theme-seg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button>' +
+      '<button type="button" data-theme-choice="system" aria-label="跟随系统" title="跟随系统">系统</button>';
     if (capsuleArticle) toggle.closest('.setting-row').classList.add('article-theme-row');
     toggle.hidden = true;
     toggle.after(segments);
@@ -105,17 +110,19 @@ if (sentenceFilter) {
   }
 }
 
+const systemThemeQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
+const normalizeThemeMode = (value) => (value === "light" || value === "dark" || value === "system") ? value : "system";
+const resolveTheme = (mode) => (mode === "light" || mode === "dark") ? mode : (systemThemeQuery?.matches ? "dark" : "light");
+
 let storedTheme = null;
 try {
   storedTheme = localStorage.getItem("context-theme");
 } catch {
   // Some browsers restrict storage for pages opened directly from disk.
 }
-if (storedTheme === "light" || storedTheme === "dark") {
-  root.dataset.theme = storedTheme;
-} else {
-  root.dataset.theme = "light";
-}
+let themeMode = normalizeThemeMode(storedTheme);
+root.dataset.themeMode = themeMode;
+root.dataset.theme = resolveTheme(themeMode);
 if (root.classList.contains("theme-init")) {
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-init")));
 }
@@ -146,36 +153,81 @@ if (archiveOrder && archiveIndex) {
   orderButtons.forEach((btn) => btn.addEventListener("click", () => applyOrder(btn.dataset.order)));
 }
 
-// The header button's label and tooltip name the theme the click switches to.
+// Ensure the header theme button has all 3 icons (system, sun, moon) and its anchored 3-way menu.
+let themeDialog = null;
+if (themeButton && !themeButton.querySelector(".theme-icon-system")) {
+  const sysIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  sysIcon.setAttribute("class", "theme-icon theme-icon-system");
+  sysIcon.setAttribute("viewBox", "0 0 24 24");
+  sysIcon.setAttribute("aria-hidden", "true");
+  sysIcon.innerHTML = '<rect x="3" y="4" width="18" height="13" rx="2.2"/><path d="M8.5 20h7M12 17v3"/>';
+  themeButton.prepend(sysIcon);
+}
+if (themeButton) {
+  themeDialog = document.createElement("dialog");
+  themeDialog.className = "theme-popover settings-dialog";
+  themeDialog.setAttribute("aria-label", "主题");
+  themeDialog.innerHTML = `<div class="theme-menu" role="group" aria-label="主题">
+    <button type="button" class="theme-menu-item" data-theme-choice="light"><svg class="theme-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg><span>浅色</span><svg class="theme-menu-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+    <button type="button" class="theme-menu-item" data-theme-choice="dark"><svg class="theme-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z"/></svg><span>深色</span><svg class="theme-menu-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+    <button type="button" class="theme-menu-item" data-theme-choice="system"><svg class="theme-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.2"/><path d="M8.5 20h7M12 17v3"/></svg><span>系统</span><svg class="theme-menu-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+  </div>`;
+  document.body.append(themeDialog);
+  themeDialog.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    const items = [...themeDialog.querySelectorAll(".theme-menu-item")];
+    const index = items.indexOf(document.activeElement);
+    if (index < 0) return;
+    event.preventDefault();
+    const next = items[(index + (event.key === "ArrowDown" ? 1 : items.length - 1)) % items.length];
+    next?.focus();
+  });
+}
+
+// The header button's label and tooltip describe the current theme mode (system / light / dark).
 const syncThemeLabel = () => {
-  const label = root.dataset.theme === "dark" ? "切换到浅色模式" : "切换到深色模式";
+  const effective = root.dataset.theme === "dark" ? "dark" : "light";
+  const label = themeMode === "system"
+    ? `主题：系统（当前${effective === "dark" ? "深色" : "浅色"}）`
+    : themeMode === "dark" ? "主题：深色" : "主题：浅色";
   themeButton?.setAttribute("aria-label", label);
   if (themeButton) themeButton.dataset.tooltip = label;
-  themeButton?.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-  themeButtons.forEach(button => { button.setAttribute("role", "switch"); button.setAttribute("aria-checked", String(root.dataset.theme === "dark")); });
-  document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === root.dataset.theme)));
+  themeButton?.setAttribute("aria-pressed", String(effective === "dark"));
+  themeButtons.forEach(button => { button.setAttribute("role", "switch"); button.setAttribute("aria-checked", String(effective === "dark")); });
+  document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === themeMode)));
 };
 syncThemeLabel();
 
-const applyTheme = (next) => {
-  root.dataset.theme = next;
-  try {
-    localStorage.setItem("context-theme", next);
-  } catch {
-    // The theme still changes for this tab when local storage is unavailable.
+const applyTheme = (next, { persist = true } = {}) => {
+  const mode = normalizeThemeMode(next);
+  themeMode = mode;
+  root.dataset.themeMode = mode;
+  root.dataset.theme = resolveTheme(mode);
+  if (persist) {
+    try {
+      localStorage.setItem("context-theme", mode);
+    } catch {
+      // The theme still changes for this tab when local storage is unavailable.
+    }
   }
   syncThemeLabel();
 };
 
 window.applyReaderTheme = applyTheme;
 
-const toggleTheme = (event) => {
-  const button = event.currentTarget;
-  const next = root.dataset.theme === "dark" ? "light" : "dark";
+const switchThemeMode = (nextMode, event, onBeforeApply) => {
+  const mode = normalizeThemeMode(nextMode);
+  const nextVisual = resolveTheme(mode);
+  const visualChanged = nextVisual !== root.dataset.theme;
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  if (!document.startViewTransition || reduce) { applyTheme(next); return; }
+  if (!visualChanged || !document.startViewTransition || reduce) {
+    onBeforeApply?.();
+    applyTheme(mode);
+    return;
+  }
+  const button = event?.currentTarget || themeButton || document.body;
   const rect = button.getBoundingClientRect();
-  const fromPointer = event.detail > 0 && (event.clientX || event.clientY); // keyboard clicks have detail 0
+  const fromPointer = event && event.detail > 0 && (event.clientX || event.clientY); // keyboard clicks have detail 0
   const x = fromPointer ? event.clientX : rect.left + rect.width / 2;
   const y = fromPointer ? event.clientY : rect.top + rect.height / 2;
   // The transition snapshot can be taller than innerHeight on mobile (browser toolbars), so size the
@@ -185,8 +237,17 @@ const toggleTheme = (event) => {
   const far = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) + 24;
   root.classList.add("theme-switching");
   let vt;
-  try { vt = document.startViewTransition(() => applyTheme(next)); }
-  catch { root.classList.remove("theme-switching"); applyTheme(next); return; }
+  try {
+    vt = document.startViewTransition(() => {
+      onBeforeApply?.(true);
+      applyTheme(mode);
+    });
+  } catch {
+    root.classList.remove("theme-switching");
+    onBeforeApply?.();
+    applyTheme(mode);
+    return;
+  }
   vt.ready.then(() => {
     root.animate(
       { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
@@ -195,11 +256,25 @@ const toggleTheme = (event) => {
   }).catch(() => {});
   vt.finished.finally(() => root.classList.remove("theme-switching"));
 };
+
+const toggleTheme = (event) => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  switchThemeMode(next, event);
+};
 themeButtons.forEach((button) => button.addEventListener("click", toggleTheme));
-themeButton?.addEventListener("click", toggleTheme);
 document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEventListener('click', event => {
-  if (button.dataset.themeChoice !== root.dataset.theme) toggleTheme(event);
+  const choice = button.dataset.themeChoice;
+  const closeMenu = (instant = false) => {
+    if (!themeDialog?.open) return;
+    if (instant) { themeDialog._skipFocusRestore = false; themeDialog.close(); }
+    else closeOverlay(themeDialog);
+  };
+  if (choice === themeMode) { closeMenu(); return; }
+  switchThemeMode(choice, event, closeMenu);
 }));
+systemThemeQuery?.addEventListener("change", () => {
+  if (themeMode === "system") applyTheme("system", { persist: false });
+});
 
 modeButton?.addEventListener("click", () => {
   const englishOnly = document.body.classList.toggle("english-only");
@@ -416,10 +491,10 @@ function closeOverlay(dialog) {
 }
 window.closeOverlay = closeOverlay;
 
-// One anchored popover controller for settings and account, on every page.
-// Non-modal dialogs keep the two header controls available for direct switching.
+// One anchored popover controller for theme, settings and account, on every page.
+// Non-modal dialogs keep header controls available for direct switching.
 let activeHeaderPopover = null;
-function bindHeaderPopover(dialog, selector, bindButtons = true) {
+function bindHeaderPopover(dialog, selector, bindButtons = true, { alignToOpener = false, focusOnOpen = null } = {}) {
   if (!dialog) return;
   dialog.classList.add('header-popover');
   dialog.setAttribute('aria-modal', 'false');
@@ -429,11 +504,15 @@ function bindHeaderPopover(dialog, selector, bindButtons = true) {
   let opener = null;
   const place = () => {
     if (!dialog.open) return;
-    const rect = headerTools?.getBoundingClientRect();
+    const rect = (alignToOpener && opener ? opener.getBoundingClientRect() : headerTools?.getBoundingClientRect());
     const edge = 12;
     const bottom = Math.max(edge, headerSurface?.getBoundingClientRect().bottom || opener?.getBoundingClientRect().bottom || edge);
     const viewportWidth = document.body.clientWidth;
-    dialog.style.right = `${Math.max(edge, viewportWidth - (rect?.right || viewportWidth - edge))}px`;
+    const dialogWidth = dialog.getBoundingClientRect().width || 240;
+    const right = alignToOpener
+      ? Math.max(edge, Math.min(viewportWidth - (rect?.right || viewportWidth - edge), viewportWidth - dialogWidth - edge))
+      : Math.max(edge, viewportWidth - (rect?.right || viewportWidth - edge));
+    dialog.style.right = `${right}px`;
     dialog.style.left = 'auto';
     dialog.style.top = `${bottom + 10}px`;
     dialog.style.maxHeight = `${Math.max(80, (window.visualViewport?.height || innerHeight) - bottom - 22)}px`;
@@ -454,7 +533,8 @@ function bindHeaderPopover(dialog, selector, bindButtons = true) {
     activeHeaderPopover = dialog;
     buttons.forEach(b => b.setAttribute('aria-expanded', String(b === opener)));
     place();
-    dialog.querySelector('.signed-in-view:not([hidden]) h2, .auth-view:not([hidden]) h2, [autofocus], h2')?.focus({ preventScroll: true });
+    const target = focusOnOpen?.() || dialog.querySelector('.signed-in-view:not([hidden]) h2, .auth-view:not([hidden]) h2, [autofocus], h2');
+    target?.focus({ preventScroll: true });
   };
   buttons.forEach(button => {
     button.setAttribute('aria-expanded', 'false');
@@ -641,6 +721,10 @@ if (settingsDialog) {
     heading.append(close);
   }
 }
+bindHeaderPopover(themeDialog, '.theme-btn', true, {
+  alignToOpener: true,
+  focusOnOpen: () => themeDialog.querySelector('.theme-menu-item[aria-pressed="true"]') || themeDialog.querySelector('.theme-menu-item')
+});
 bindHeaderPopover(settingsDialog, '.settings-open');
 bindReaderDialog(mobileTocDialog, ".mobile-toc-open", true);
 bindReaderDialog(document.querySelector(".mobile-mode-dialog"), ".mobile-mode-open");
@@ -734,9 +818,10 @@ window.addEventListener("favorites-changed", () => {
   }
 });
 
-// Settings: 自动发音 (default on). Off = clicking a word only opens the card; its speak button still plays.
+// Settings: 自动发音 (mobile/touch only, default on). Desktop mouse hover opens the card silently and clicking a word speaks directly.
 const AUTO_SPEAK_KEY = "context-auto-speak";
 const autoSpeakSwitch = document.getElementById("auto-speak");
+autoSpeakSwitch?.closest(".setting-row")?.classList.add("auto-speak-row");
 let autoSpeak = true;
 try { autoSpeak = localStorage.getItem(AUTO_SPEAK_KEY) !== "off"; } catch { /* storage blocked: default on */ }
 const autoSpeakEnabled = () => autoSpeak;
@@ -748,15 +833,19 @@ autoSpeakSwitch?.addEventListener("click", () => {
 });
 
 let wordHoverTimer = 0, wordPinned = false, wordCloseTimer = 0, wordLeaveTimer = 0;
-let wordOpenScrollY = 0, cancelWordExit = null;
+let wordOpenScrollY = 0, cancelWordExit = null, lastVocabPointerType = "";
 const HOVER_DELAY = 300;
 const LEAVE_DELAY = 200;
 
-function closeWord(restoreFocus = false, immediate = false) {
+document.addEventListener("pointerdown", (event) => {
+  lastVocabPointerType = event.target.closest?.(".vocab") ? (event.pointerType || "") : "";
+}, true);
+
+function closeWord(restoreFocus = false, immediate = false, { stopAudio = true } = {}) {
   if (!wordPopover?.open || wordPopover.classList.contains("closing")) return;
   window.clearTimeout(wordHoverTimer);
   window.clearTimeout(wordLeaveTimer);
-  spokenAudio.pause();
+  if (stopAudio) spokenAudio.pause();
   const word = activeWord;
   const finish = () => {
     window.clearTimeout(wordCloseTimer);
@@ -835,7 +924,7 @@ function openWord(word, { pin = false, focus = false } = {}) {
   const wasClosing = wordPopover.classList.contains("closing");
   wordPopover.classList.remove("closing");
   activeWord = word;
-  // A clicked card stays pinned; an already-pinned card keeps its pin across hover moves.
+  // Touch and keyboard cards stay pinned; desktop mouse cards never pin.
   wordPinned = pin || wordPinned;
   wordOpenScrollY = window.scrollY;
   word.classList.add("is-word-active");
@@ -849,15 +938,26 @@ function openWord(word, { pin = false, focus = false } = {}) {
   positionWordPopover();
 }
 
-// Desktop hover cards close once the pointer has left both the word and the card for 200ms.
-// Re-entering cancels the pending close. Click-pinned cards ignore pointer movement.
+// Desktop hover cards close once the pointer has left both the word and the card for 200ms,
+// without cutting off pronunciation audio already playing.
 function scheduleWordLeaveClose() {
   if (wordPinned) return;
   window.clearTimeout(wordLeaveTimer);
   window.clearTimeout(wordHoverTimer);
   wordLeaveTimer = window.setTimeout(() => {
-    if (!wordPinned && !wordPopover?.matches(":hover")) closeWord();
+    if (!wordPinned && !wordPopover?.matches(":hover")) closeWord(false, false, { stopAudio: false });
   }, LEAVE_DELAY);
+}
+
+function clickWordMouse(word) {
+  if (!wordPopover) return;
+  window.clearTimeout(wordHoverTimer);
+  window.clearTimeout(wordLeaveTimer);
+  if (activeWord !== word || !wordPopover.open || wordPopover.classList.contains("closing")) {
+    wordPinned = false;
+    openWord(word);
+  }
+  if (word.dataset.audio) playWord(word);
 }
 
 document.querySelectorAll(".vocab").forEach((word) => {
@@ -865,8 +965,8 @@ document.querySelectorAll(".vocab").forEach((word) => {
     if (event.pointerType === "touch" || event.pointerType === "pen" || !mouseLookup.matches) return;
     window.clearTimeout(wordHoverTimer);
     window.clearTimeout(wordLeaveTimer);
-    if (activeWord === word && wordPopover?.open) return;
-    // A click-pinned card stays put: hovering another word never swaps it.
+    if (activeWord === word && wordPopover?.open && !wordPopover.classList.contains("closing")) return;
+    // A keyboard-pinned card stays put until dismissed.
     if (wordPinned && wordPopover?.open && !wordPopover.classList.contains("closing")) return;
     wordHoverTimer = window.setTimeout(() => openWord(word), HOVER_DELAY);
   });
@@ -876,7 +976,13 @@ document.querySelectorAll(".vocab").forEach((word) => {
     if (activeWord !== word || !wordPopover?.open) return;
     scheduleWordLeaveClose();
   });
-  word.addEventListener("click", () => activateWord(word));
+  word.addEventListener("click", (event) => {
+    const pointerType = event.pointerType || lastVocabPointerType;
+    lastVocabPointerType = "";
+    const isTouchOrPen = pointerType === "touch" || pointerType === "pen";
+    if (!isTouchOrPen && mouseLookup.matches && !wordPinned) clickWordMouse(word);
+    else activateWord(word);
+  });
   // Vocabulary terms are inline spans (role=button) so long phrases wrap like body text; keep keyboard activation.
   word.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;
@@ -907,18 +1013,19 @@ wordPopover?.addEventListener("pointerleave", (event) => {
 document.querySelector(".popover-close")?.addEventListener("click", () => closeWord(true));
 // Other scripts (reading-modes.js) close the card through this instead of the hidden button.
 window.closeWordPopover = closeWord;
-// Owner rule: while a card is open, a tap/click anywhere outside it (another word included) only closes it.
-// The click is swallowed so nothing else reacts; the next tap on a word opens that word.
-// Exceptions: the active word itself (its own handler toggles it closed), a card already playing its
-// close animation, and a desktop hover card that was never clicked (clicking another word opens that one).
+// Mobile/keyboard rule: while a pinned card is open, any tap outside it (another word included) only closes it
+// and swallows the tap so the next tap opens the other word. Unpinned desktop hover cards close without swallowing.
 document.addEventListener("click", (event) => {
   if (!wordPopover?.open || wordPopover.classList.contains("closing") || wordPopover.contains(event.target)) return;
   const word = event.target.closest?.(".vocab");
   if (word && word === activeWord) return;
   if (word && !wordPinned) return;
+  const wasPinned = wordPinned;
   closeWord();
-  event.preventDefault();
-  event.stopImmediatePropagation();
+  if (wasPinned) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
 }, true);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && wordPopover?.open) { event.preventDefault(); closeWord(true); }

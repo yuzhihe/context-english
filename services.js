@@ -664,7 +664,7 @@
   function setSyncStatus(text) { $$('.sync-status').forEach(el => { el.textContent = text; el.classList.toggle('is-synced', text === '已同步'); }); }
   function applyPreferences(preferences) {
     if (!preferences) return;
-    if (["light", "dark"].includes(preferences.theme)) window.applyReaderTheme(preferences.theme);
+    if (["light", "dark", "system"].includes(preferences.theme)) window.applyReaderTheme(preferences.theme, { persist: false });
     html.dataset.readingSize = preferences.size;
     $$('[data-reading-size]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.readingSize === preferences.size)));
     try { localStorage.setItem('context-theme', preferences.theme); localStorage.setItem('context-reading-size', preferences.size); } catch {}
@@ -752,8 +752,15 @@
     try { setSyncStatus('正在同步'); const result = await api('state', state, { keepalive }); if (version === syncedVersion && user?.email === owner && token === syncToken) { const merged = result.state; for (const [id, position] of Object.entries(state.progress)) if (!merged.progress[id] || position.updatedAt > merged.progress[id].updatedAt) merged.progress[id] = position; if (state.preferences && (!merged.preferences || state.preferences.updatedAt > merged.preferences.updatedAt)) merged.preferences = state.preferences; merged.lastArticle = Object.entries(merged.progress).sort((a,b) => b[1].updatedAt - a[1].updatedAt)[0]?.[0] || null; state = merged; persist(); updateContinue(); setSyncStatus(syncTimer ? '等待同步' : '已同步'); } }
     catch { setSyncStatus('等待同步，联网后重试'); }
   }
-  // Only font size and theme are synchronized; existing modes stay local.
-  new MutationObserver(() => { state.preferences = { theme: html.dataset.theme, size: html.dataset.readingSize || 'normal', updatedAt: Date.now() }; persist(); scheduleSync(); }).observe(html, { attributes: true, attributeFilter: ['data-theme', 'data-reading-size'] });
+  // Only font size and theme preference are synchronized; existing modes stay local.
+  new MutationObserver(() => {
+    const nextTheme = html.dataset.themeMode || html.dataset.theme || 'system';
+    const nextSize = html.dataset.readingSize || 'normal';
+    if (state.preferences?.theme === nextTheme && state.preferences?.size === nextSize) return;
+    state.preferences = { theme: nextTheme, size: nextSize, updatedAt: Date.now() };
+    persist();
+    scheduleSync();
+  }).observe(html, { attributes: true, attributeFilter: ['data-theme-mode', 'data-reading-size'] });
   window.addEventListener('scroll', () => { if (!scrollTimer) scrollTimer = setTimeout(() => { scrollTimer = null; recordPosition(); }, 600); }, { passive: true });
   window.addEventListener('online', () => { if (user) { sync(); syncFavorites(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { recordPosition(); clearTimeout(syncTimer); sync(true); syncFavorites(true); } });
@@ -1111,6 +1118,7 @@
     if (!wordDrag || !event.buttons || Math.hypot(event.clientX-wordDrag.x,event.clientY-wordDrag.y)<6) return;
     const focus = caretAt(event.clientX,event.clientY);
     if (!focus || !(articleBody || wordDrag.paragraph)?.contains(focus.node)) return;
+    window.closeWordPopover?.(false, true);
     event.preventDefault(); window.getSelection()?.setBaseAndExtent(wordDrag.anchor.node,wordDrag.anchor.offset,focus.node,focus.offset);
   });
   document.addEventListener('pointerup', () => wordDrag = null);
