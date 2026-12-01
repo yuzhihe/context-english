@@ -567,14 +567,17 @@ function bindHeaderPopover(dialog, selector, bindButtons = true, { alignToOpener
 }
 window.bindHeaderPopover = bindHeaderPopover;
 
-function syncModalScrollLock() {
-  const hasModal = Boolean(document.querySelector("dialog[open]:modal"));
+function syncModalScrollLock(opening = false) {
+  const hasModal = opening || Boolean(document.querySelector("dialog[open]:modal"));
   if (hasModal) {
     if (!root.classList.contains("ce-modal-lock")) {
-      const before = document.body.getBoundingClientRect().width;
+      const hasScrollbar = window.innerWidth > document.documentElement.clientWidth;
+      const before = hasScrollbar ? document.body.getBoundingClientRect().width : 0;
       root.classList.add("ce-modal-lock");
-      const delta = Math.max(0, Math.round(document.body.getBoundingClientRect().width - before));
-      root.style.setProperty("--sbw", `${delta}px`);
+      if (hasScrollbar) {
+        const delta = Math.max(0, Math.round(document.body.getBoundingClientRect().width - before));
+        if (delta) root.style.setProperty("--sbw", `${delta}px`);
+      }
     }
   } else if (root.classList.contains("ce-modal-lock")) {
     root.classList.remove("ce-modal-lock");
@@ -624,7 +627,7 @@ if (libraryDialog) {
     vocabulary.className = "library-item library-vocabulary" + (isVocabulary ? " is-current" : "");
     vocabulary.href = `${prefix}vocabulary/index.html`;
     if (isVocabulary) vocabulary.setAttribute("aria-current", "page");
-    vocabulary.innerHTML = '<span class="library-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h14"/></svg></span><span class="library-title"><strong>词汇表</strong><em>按文章浏览</em></span>';
+    vocabulary.innerHTML = '<span class="library-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7.5h6M9 11.5h4"/></svg></span><span class="library-title"><strong>词汇表</strong><em>按文章浏览</em></span>';
     frag.append(vocabulary);
     LIBRARY_CATALOG.forEach(([num, label, en, zh]) => {
       const a = document.createElement("a");
@@ -663,11 +666,17 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
     button.setAttribute("aria-expanded", "false");
     button.addEventListener("click", () => {
       window.clearTimeout(dialog._closeTimer);
+      const wasClosing = dialog.classList.contains("closing");
       dialog.classList.remove("closing");
       opener = button;
-      if (!dialog.open) { closeWord(); dialog.showModal(); syncModalScrollLock(); }
+      if (!dialog.open) {
+        closeWord();
+        syncModalScrollLock(true);
+        dialog.showModal();
+      } else if (wasClosing) {
+        void dialog.offsetWidth;
+      }
       buttons.forEach(b => b.setAttribute("aria-expanded", String(b === button)));
-      if (dialog.open && getComputedStyle(dialog).animationName === "none") void dialog.offsetWidth;
       dialog.querySelector("[autofocus], .mode-heading")?.focus({ preventScroll: true });
     });
   });
@@ -714,15 +723,22 @@ if (capsuleArticle) {
   const sense = params.get("sense");
   const section = term && document.getElementById(location.hash.slice(1));
   if (section?.classList.contains("part-section")) {
-    const findWords = () => [...section.querySelectorAll('h2 [data-term], [data-panel]:not([hidden]) [data-term]')]
+    const paragraphParam = params.get("paragraph");
+    const para = paragraphParam !== null ? section.querySelector(`[data-panel]:not([hidden]) [data-paragraph="${CSS.escape(paragraphParam)}"]`) : null;
+    const scope = para || section;
+    const occParam = params.has("occ") ? Number(params.get("occ")) : -1;
+    const findWords = () => [...scope.querySelectorAll(para ? "[data-term]" : 'h2 [data-term], [data-panel]:not([hidden]) [data-term]')]
       .filter(word => word.getClientRects().length && word.dataset.term.toLowerCase() === term.toLowerCase());
     requestAnimationFrame(() => {
       const words = findWords();
-      const target = words.find(word => word.dataset.definition?.trim() === sense) || words[0];
+      const target = (Number.isInteger(occParam) && occParam >= 0 && words[occParam])
+        || words.find(word => word.dataset.definition?.trim() === sense)
+        || words[0];
       if (!target) return;
       target.focus({ preventScroll: true });
-      const offset = Math.max(96, siteHeader.getBoundingClientRect().bottom + 20);
-      window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - offset, behavior: "instant" });
+      target.scrollIntoView({ block: "center", behavior: "instant" });
+      target.classList.add("is-jump-highlight");
+      setTimeout(() => target.classList.remove("is-jump-highlight"), 1200);
     });
   }
 }

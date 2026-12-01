@@ -52,7 +52,7 @@
   --surface: var(--surface-1);
 
   /* Typography: 2 families (Inter/system UI sans + Newsreader/Noto Serif SC prose) */
-  --font-ui: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-ui: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "HarmonyOS Sans SC", "Noto Sans SC", system-ui, sans-serif;
   --font-serif-en: "Newsreader", Georgia, serif;
   --font-serif-cn: "Noto Serif SC", "Source Han Serif SC", serif;
   --display: var(--font-serif-en);
@@ -109,7 +109,7 @@
   --dur-2: 240ms;
   --dur-3: 320ms;
   --dur-4: 380ms;
-  --dur-pop: 200ms;
+  --dur-pop: 160ms;
   --dur-arrive: 600ms;
   --dur-pulse: 1.2s;
   --dur-drift: 42s;
@@ -164,6 +164,7 @@ html[data-reading-size="large"] { --reading-adjustment: 2px; }
 html { scroll-behavior: smooth; background: var(--bg); overflow-x: clip; scrollbar-gutter: stable; }
 html.ce-modal-lock { overflow: hidden; }
 html.ce-modal-lock body { padding-right: var(--sbw, 0px); }
+html.ce-modal-lock .home-texture::before { animation-play-state: paused; }
 body {
   margin: 0;
   overflow-x: clip;
@@ -418,10 +419,10 @@ dialog.ov-dialog, dialog.ov-sheet, dialog.ov-drawer, .ov-popover {
 }
 dialog.ov-dialog::backdrop, dialog.ov-sheet::backdrop, dialog.ov-drawer::backdrop {
   background: var(--scrim); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  animation: veil-in var(--dur-3) var(--ease-sheet) both;
+  animation: veil-in 240ms var(--ease-sheet) both;
 }
 dialog.ov-dialog.closing::backdrop, dialog.ov-sheet.closing::backdrop, dialog.ov-drawer.closing::backdrop {
-  animation: veil-out var(--dur-3) var(--ease-sheet) reverse both;
+  animation: veil-out 190ms var(--ease-out) reverse both;
 }
 .ov-close {
   position: relative; z-index: 2; display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
@@ -435,24 +436,32 @@ dialog.ov-dialog.closing::backdrop, dialog.ov-sheet.closing::backdrop, dialog.ov
 dialog.ov-dialog {
   inset: 0; width: min(440px, 100vw - 32px); max-width: none; max-height: calc(100dvh - 32px);
   margin: auto; padding: var(--sp-6); border-radius: var(--r-dialog);
-  animation: dlg-in var(--dur-3) var(--ease-sheet) both;
+  animation: dlg-in 240ms var(--ease-sheet) both;
 }
-dialog.ov-dialog.closing { animation: dlg-out var(--dur-3) var(--ease-sheet) reverse both; }
+dialog.ov-dialog.closing { animation: dlg-out 180ms cubic-bezier(.55, 0, .8, 1) reverse both; }
 
 dialog.ov-sheet {
   inset: auto 0 0; width: auto; max-width: none; max-height: min(86dvh, 640px);
   margin: 0; padding: var(--sp-3) var(--sp-5) calc(var(--sp-6) + env(safe-area-inset-bottom));
   border-top-left-radius: var(--r-sheet); border-top-right-radius: var(--r-sheet);
-  animation: sheet-in var(--dur-4) var(--ease-sheet) both;
+  animation: sheet-in 280ms var(--ease-sheet) both;
 }
-dialog.ov-sheet.closing { animation: sheet-out var(--dur-4) var(--ease-sheet) reverse both; }
+dialog.ov-sheet.closing { animation: sheet-out 220ms cubic-bezier(.55, 0, .8, 1) reverse both; }
+dialog.ov-sheet::backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; animation-duration: 260ms; }
+dialog.ov-sheet.closing::backdrop { animation-duration: 220ms; }
 .ov-handle { width: 36px; height: 4px; margin: 0 auto var(--sp-3); border-radius: var(--r-pill); background: var(--ink-a20); }
 
 dialog.ov-drawer {
   inset: 12px; max-width: none; max-height: none; margin: 0; border-radius: var(--r-sheet);
-  animation: drawer-in var(--dur-3) var(--ease-out) both;
+  animation: drawer-in 250ms var(--ease-out) both;
 }
-dialog.ov-drawer.closing { animation: drawer-out var(--dur-3) var(--ease-out) reverse both; }
+dialog.ov-drawer[open] { will-change: transform; }
+dialog.ov-drawer::backdrop {
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  animation: veil-in 240ms var(--ease-out) both;
+}
+dialog.ov-drawer.closing { animation: drawer-out 200ms cubic-bezier(.55, 0, .8, 1) reverse both; }
+dialog.ov-drawer.closing::backdrop { animation: veil-out 190ms var(--ease-out) reverse both; }
 dialog.ov-drawer.from-left { right: auto; width: min(348px, calc(100% - 64px)); }
 dialog.ov-drawer.from-right { left: auto; width: min(380px, calc(100% - 48px)); animation-name: drawer-right-in; }
 dialog.ov-drawer.from-right.closing { animation-name: drawer-right-out; }
@@ -462,16 +471,16 @@ dialog.ov-drawer.from-right.closing { animation-name: drawer-right-out; }
   transform-origin: 50% 100%; animation: pop-in var(--dur-pop) var(--ease-sheet) both;
 }
 .ov-popover.opens-below { transform-origin: 50% 0; }
-.ov-popover.closing { animation: pop-out var(--dur-pop) var(--ease-sheet) reverse both; }
+.ov-popover.closing { animation: pop-out 130ms var(--ease-sheet) reverse both; }
 
 @keyframes dlg-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
 @keyframes dlg-out { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
-@keyframes sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes sheet-out { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes drawer-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
-@keyframes drawer-out { from { transform: translateX(-100%); } to { transform: translateX(0); } }
-@keyframes drawer-right-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
-@keyframes drawer-right-out { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes sheet-in { from { transform: translate3d(0, 100%, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes sheet-out { from { transform: translate3d(0, 100%, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes drawer-in { from { transform: translate3d(-100%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes drawer-out { from { transform: translate3d(-100%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes drawer-right-in { from { transform: translate3d(100%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes drawer-right-out { from { transform: translate3d(100%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
 @keyframes pop-in { from { opacity: 0; transform: translateY(var(--pop-offset, 4px)) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes pop-out { from { opacity: 0; transform: translateY(var(--pop-offset, 4px)) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes veil-in { from { opacity: 0; } to { opacity: 1; } }
@@ -480,8 +489,8 @@ dialog.ov-drawer.from-right.closing { animation-name: drawer-right-out; }
 @keyframes ai-desk-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
 
 @media (min-width: 1024px) {
-  .assistant-panel:not(.closing) { animation: ai-desk-in var(--dur-2) var(--ease-out) both; }
-  .assistant-panel.closing { animation: ai-desk-in var(--dur-2) var(--ease-out) reverse both; }
+  .assistant-panel:not(.closing) { animation: ai-desk-in 200ms var(--ease-out) both; }
+  .assistant-panel.closing { animation: ai-desk-in 160ms var(--ease-out) reverse both; }
 }
 
 /* Settings anchored popover */
@@ -501,7 +510,7 @@ dialog.ov-drawer.from-right.closing { animation-name: drawer-right-out; }
 .setting-label { color: var(--ink-2); font-family: var(--font-ui); font-size: var(--fs-13); }
 
 /* Library drawer */
-dialog.ov-drawer.library-dialog { max-height: calc(100dvh - 24px); padding: 0; }
+dialog.ov-drawer.library-dialog { max-height: calc(100dvh - 24px); padding: 0; contain: layout style paint; }
 .library-dialog[open] { display: flex; flex-direction: column; }
 .library-shell { display: flex; flex: 1; min-height: 0; flex-direction: column; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .library-head { display: flex; flex-shrink: 0; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 14px 8px 22px; }
@@ -511,6 +520,8 @@ dialog.ov-drawer.library-dialog { max-height: calc(100dvh - 24px); padding: 0; }
 .library-item { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 14px 12px; border-radius: var(--r-12); text-decoration: none; transition: background-color var(--dur-1) var(--ease-out); -webkit-touch-callout: none; }
 .library-item.is-current { background: var(--accent-a12); }
 .library-item.is-current .library-title strong { font-weight: 600; }
+.library-item.is-current .library-number,
+.library-item.is-current .library-collection-icon { color: var(--accent); }
 @media (hover: hover) and (pointer: fine) {
   .library-item:hover { background: var(--surface-1); }
   .library-item.is-current:hover { background: var(--accent-a15); }
@@ -519,12 +530,12 @@ dialog.ov-drawer.library-dialog { max-height: calc(100dvh - 24px); padding: 0; }
 .library-title { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
 .library-title strong { font-family: var(--font-ui); font-size: var(--fs-15); font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
 .library-title em { color: var(--ink-2); font-family: var(--font-ui); font-size: var(--fs-13); font-style: normal; line-height: var(--lh-13); overflow-wrap: anywhere; }
-.library-sentences { margin-top: 20px; padding-block: 16px; }
-.library-sentences .library-title strong { font-weight: 650; }
-.library-vocabulary { margin-bottom: 8px; }
-.library-vocabulary .library-title strong { font-weight: 650; }
-.library-collection-icon { display: grid; place-items: start center; padding-top: 2px; color: var(--ink-2); }
-.library-collection-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.library-vocabulary, .library-sentences { grid-template-columns: 22px minmax(0, 1fr); align-items: start; gap: 12px; padding: 13px 12px; }
+.library-vocabulary { margin-bottom: 12px; }
+.library-sentences { margin-top: 12px; }
+.library-vocabulary .library-title strong, .library-sentences .library-title strong { font-weight: 600; }
+.library-collection-icon { display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; color: var(--ink-2); transition: color var(--dur-1) var(--ease-out); }
+.library-collection-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Drag-to-dismiss drawers & sheets */
 @media (max-width: 1199px) { .library-dialog { touch-action: pan-y pinch-zoom; } }

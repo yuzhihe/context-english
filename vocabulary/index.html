@@ -32,7 +32,10 @@
     <div class="vocabulary-controls">
       <div class="vocabulary-article-picker">
         <label class="sr-only" for="vocabulary-article">选择文章</label>
-        <select id="vocabulary-article"></select>
+        <div class="vocabulary-select-wrap">
+          <select id="vocabulary-article"></select>
+          <svg class="vocabulary-select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
         <div class="vocabulary-step vocabulary-step-compact">
           <button type="button" id="vocabulary-prev" aria-label="上一幕" title="上一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
           <button type="button" id="vocabulary-next" aria-label="下一幕" title="下一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
@@ -40,20 +43,22 @@
       </div>
       <div class="vocabulary-filter" role="search">
         <label class="sr-only" for="vocabulary-search">搜索本篇词汇</label>
+        <svg class="vocabulary-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
         <input type="search" id="vocabulary-search" placeholder="搜索英文或释义" autocomplete="off">
+        <button type="button" class="vocabulary-search-clear" id="vocabulary-search-clear" aria-label="清空搜索" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="vocabulary-meta">
         <p id="vocabulary-status" role="status"></p>
         <div class="vocabulary-meta-actions">
-          <button id="vocabulary-saved-only" type="button" aria-pressed="false">只看已收藏</button>
+          <button id="vocabulary-saved-only" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z"/></svg><span>只看已收藏</span></button>
           <a id="vocabulary-read" hidden>读原文<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a>
         </div>
       </div>
     </div>
     <div id="vocabulary-results"></div>
     <nav class="vocabulary-step vocabulary-end" aria-label="切换文章" hidden>
-      <button type="button" id="vocabulary-prev-end">上一幕</button>
-      <button type="button" id="vocabulary-next-end">下一幕</button>
+      <button type="button" id="vocabulary-prev-end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg><span>上一幕</span></button>
+      <button type="button" id="vocabulary-next-end"><span>下一幕</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
     </nav>
     <p id="vocabulary-audio-status" class="vocabulary-audio-status" role="status" hidden></p>
   </main>
