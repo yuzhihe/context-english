@@ -119,7 +119,7 @@
     return sentence.length > 0 ? sentence.slice(0, 1200) : fullText.trim().slice(0, 1200);
   }
 
-  function toggleFromWord(wordEl) {
+  function toggleFromWord(wordEl, { sourceSentence } = {}) {
     if (!wordEl) return false;
     const term = (wordEl.dataset.term || '').trim();
     if (!term) return false;
@@ -140,8 +140,9 @@
       return false;
     }
 
+    const sourceDocument = wordEl.ownerDocument;
     const isHero = Boolean(wordEl.closest('.article-hero'));
-    const articleEl = document.querySelector('.article[data-article]');
+    const articleEl = wordEl.closest('.article[data-article]');
     const articleId = articleEl?.dataset.article || '';
     const section = wordEl.closest('.part-section');
     const partId = isHero ? 'title' : (section?.id || 'part-1');
@@ -156,12 +157,12 @@
       : (panel?.dataset.panel || 'weave');
     const paragraphEl = wordEl.closest('p[data-paragraph], [data-study-block]');
     const paragraphIdx = isHero ? 0 : Number(paragraphEl?.dataset.paragraph ?? paragraphEl?.dataset.studyBlock ?? 0);
-    const scope = isHero ? (wordEl.closest('.article-hero') || document) : (paragraphEl || panel || section || document);
+    const scope = isHero ? (wordEl.closest('.article-hero') || sourceDocument) : (paragraphEl || panel || section || sourceDocument);
     const sameWords = [...scope.querySelectorAll('.vocab')].filter(el => (el.dataset.term || '').trim().toLowerCase() === key);
     const occurrence = Math.max(0, sameWords.indexOf(wordEl));
 
-    let sentence = '';
-    if (!isHero) {
+    let sentence = sourceSentence ?? '';
+    if (sourceSentence == null && !isHero) {
       if (panel?.dataset.panel === 'english') {
         const cand = extractSentence(paragraphEl, wordEl, term);
         if (cand && !/[\u4e00-\u9fa5]/.test(cand)) sentence = cand;
@@ -231,9 +232,9 @@
       }
     }
 
-    const titleH1 = document.querySelector('.article-hero h1');
+    const titleH1 = articleEl?.querySelector('.article-hero h1');
     const h1Title = titleH1?.getAttribute('aria-label') || titleH1?.textContent?.trim();
-    const docTitle = document.title ? document.title.split(' · ')[0].trim() : '';
+    const docTitle = sourceDocument.title ? sourceDocument.title.split(' · ')[0].trim() : '';
     const normArticleId = String(articleId || '').trim();
     const padArticleId = normArticleId.padStart(2, '0');
     const knownTitle = ARTICLE_TITLES[normArticleId] || ARTICLE_TITLES[padArticleId];
@@ -392,6 +393,8 @@
 
   async function syncFavorites(keepalive = false) {
     if (!user || !token) return;
+    const syncingUser = user.email;
+    const syncingToken = token;
     const pendingKeys = Object.keys(pendingFavorites);
     if (pendingKeys.length === 0) return;
 
@@ -404,25 +407,27 @@
       batch[k] = pendingFavorites[k];
     }
     if (Object.keys(batch).length === 0) return;
+    const discardSentEntries = () => {
+      for (const [key, value] of Object.entries(batch)) {
+        if (pendingFavorites[key] === value) delete pendingFavorites[key];
+      }
+      save(pendingFavKey(), pendingFavorites);
+    };
+    const sameSession = () => user?.email === syncingUser && token === syncingToken;
 
     try {
       const result = await api('favorites', { favorites: batch }, { keepalive });
+      if (!sameSession()) return;
       if (result?.favorites) {
         acceptCloudFavorites(result.favorites);
-        for (const k of Object.keys(batch)) {
-          delete pendingFavorites[k];
-        }
-        save(pendingFavKey(), pendingFavorites);
+        discardSentEntries();
         if (Object.keys(pendingFavorites).length > 0) {
           scheduleSyncFavorites();
         }
       }
     } catch (error) {
       // A rejected (malformed) batch would otherwise block every later sync.
-      if (error?.status === 400) {
-        for (const k of Object.keys(batch)) delete pendingFavorites[k];
-        save(pendingFavKey(), pendingFavorites);
-      }
+      if (error?.status === 400 && sameSession()) discardSentEntries();
     }
   }
 
@@ -444,6 +449,16 @@
     sync: syncFavorites
   };
   notifyFavorites();
+  function reloadFavorites() {
+    favorites = read(favoritesKey(), {});
+    notifyFavorites();
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === favoritesKey()) reloadFavorites();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) reloadFavorites();
+  });
 
   const favRelativeHref = location.pathname.includes('/articles/') ? '../../favorites/index.html' :
     (location.pathname.includes('/sentences/') || location.pathname.includes('/favorites/')) ? '../favorites/index.html' :

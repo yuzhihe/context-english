@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按文章浏览 Context English 标注词汇，查看音标及释义并播放发音。">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){var m="system",t="light";try{var s=localStorage.getItem("context-theme");if(s==="dark"||s==="light"||s==="system")m=s;}catch(e){}if(m==="system"){try{t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){}}else{t=m;}document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=t;document.documentElement.classList.add("theme-init");})();</script>
+  <meta name="referrer" content="no-referrer">
+  <title>词汇表 · Context English</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23ffffff'/%3E%3Cpath d='M17.5 9.2a7.8 7.8 0 1 0 0 13.6' fill='none' stroke='%23111111' stroke-width='2.7' stroke-linecap='round'/%3E%3Cpath d='M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6' fill='none' stroke='%23111111' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../services.css">
+  <link rel="stylesheet" href="vocabulary.css">
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <div class="site-frame article-frame">
+  <header class="site-header">
+  <button class="icon-button library-open btn-icon" type="button" aria-label="打开阅读库" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="site-name" href="../index.html" aria-label="Context English，返回首页"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#fff" stroke="#111" stroke-width=".8"/><path d="M17.5 9.2a7.8 7.8 0 1 0 0 13.6" fill="none" stroke="#111" stroke-width="2.7" stroke-linecap="round"/><path d="M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round"/></svg><span>Context English</span></a>
+  <div class="header-end"><button class="theme-btn btn-icon" type="button" aria-label="深浅色模式" data-tooltip="深浅色模式" aria-haspopup="dialog"><svg class="theme-icon theme-icon-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.2"/><path d="M8.5 20h7M12 17v3"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg></button><button class="settings-open header-settings btn-icon" type="button" aria-label="阅读设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg></button><button class="account-open btn-icon" type="button" aria-label="注册或登录" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span class="account-label">登录</span></button></div>
+</header>
+  <main class="vocabulary-page">
+    <header class="vocabulary-heading">
+      <h1>词汇表</h1>
+      <a class="vocabulary-sibling" href="../favorites/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z"/></svg>生词本</a>
+    </header>
+    <div class="vocabulary-controls">
+      <div class="vocabulary-article-picker">
+        <label class="sr-only" for="vocabulary-article">选择文章</label>
+        <select id="vocabulary-article"></select>
+        <div class="vocabulary-step vocabulary-step-compact">
+          <button type="button" id="vocabulary-prev" aria-label="上一幕" title="上一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+          <button type="button" id="vocabulary-next" aria-label="下一幕" title="下一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="vocabulary-filter" role="search">
+        <label class="sr-only" for="vocabulary-search">搜索本篇词汇</label>
+        <input type="search" id="vocabulary-search" placeholder="搜索英文或释义" autocomplete="off">
+      </div>
+      <div class="vocabulary-meta">
+        <p id="vocabulary-status" role="status"></p>
+        <div class="vocabulary-meta-actions">
+          <button id="vocabulary-saved-only" type="button" aria-pressed="false">只看已收藏</button>
+          <a id="vocabulary-read" hidden>读原文<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div id="vocabulary-results"></div>
+    <nav class="vocabulary-step vocabulary-end" aria-label="切换文章" hidden>
+      <button type="button" id="vocabulary-prev-end">上一幕</button>
+      <button type="button" id="vocabulary-next-end">下一幕</button>
+    </nav>
+    <p id="vocabulary-audio-status" class="vocabulary-audio-status" role="status" hidden></p>
+  </main>
+  <footer class="site-footer page-foot"><a class="site-name" href="../index.html" aria-label="Context English，返回首页"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#fff" stroke="#111" stroke-width=".8"/><path d="M17.5 9.2a7.8 7.8 0 1 0 0 13.6" fill="none" stroke="#111" stroke-width="2.7" stroke-linecap="round"/><path d="M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round"/></svg><span>Context English</span></a></footer>
+</div>
+
+<dialog class="library-dialog ov-drawer from-left" aria-label="阅读库">
+    <div class="library-shell">
+      <header class="library-head">
+        <h2 class="library-heading" tabindex="-1" autofocus>阅读库</h2>
+        <button class="ov-close" type="button" aria-label="关闭阅读库"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="library-panels">
+        <nav class="library-panel library-articles" aria-label="文章列表">
+          <a class="continue-reading" hidden></a>
+        </nav>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="settings-dialog" aria-label="阅读设置">
+    <div class="settings-sheet">
+      <div class="ov-handle" aria-hidden="true"></div>
+      <header class="mobile-toc-head">
+        <h2 tabindex="-1" autofocus>阅读设置</h2>
+      </header>
+      <div class="settings-rows">
+
+        <div class="setting-row"><span class="setting-label">阅读字号</span><div class="font-size-control" role="group" aria-label="阅读字号"><button type="button" data-reading-size="small" aria-label="缩小阅读字号" aria-pressed="false">A−</button><button type="button" data-reading-size="normal" aria-label="默认阅读字号" aria-pressed="true">A</button><button type="button" data-reading-size="large" aria-label="放大阅读字号" aria-pressed="false">A+</button></div></div>
+        <div class="setting-row"><span class="setting-label">主题</span><button class="theme-toggle" type="button" aria-label="切换深浅色"><span class="theme-knob"></span></button></div>
+      </div>
+    </div>
+  </dialog>
+
+<dialog class="account-dialog ov-dialog" aria-labelledby="account-title">
+  <button class="service-close ov-close" type="button" aria-label="关闭账号面板"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="account-content">
+    <div class="auth-view">
+      <h2 id="account-title" tabindex="-1">登录</h2>
+      <div class="account-nav"><a class="account-nav-item account-fav-link" href="../favorites/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>生词本</span></a></div>
+      <form id="auth-form" novalidate>
+        <div class="auth-field-wrap"><label for="auth-email">邮箱</label><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></div>
+        <div class="auth-password-row"><label for="auth-password">密码</label><input id="auth-password" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="输入密码" required></div>
+        <label class="auth-remember" for="auth-remember"><input id="auth-remember" type="checkbox" checked><span>保留 30 天的登录状态</span></label>
+        <button class="service-primary auth-submit btn btn-primary btn-lg" type="submit">登录 <span aria-hidden="true">→</span></button>
+        <p class="auth-status" role="status" aria-live="polite"></p>
+
+      </form>
+      <p class="account-switch"><span>首次使用？</span> <button class="service-text auth-switch btn btn-text" type="button">注册</button></p>
+      <p class="registration-note">每天最多开放 5 个注册名额。</p>
+    </div>
+    <div class="signed-in-view" hidden>
+      <h2 id="signed-account-title" tabindex="-1">账号</h2><p class="account-email"></p>
+      <div class="account-nav"><a class="account-nav-item account-fav-link" href="../favorites/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>生词本</span></a></div>
+      <div class="account-detail"><span>阅读进度与设置</span><span class="sync-status" role="status">已同步</span></div>
+      <p class="account-permission">AI 助手已启用</p>
+      <button class="service-text account-logout btn btn-secondary btn-sm" type="button">退出登录</button>
+    </div>
+  </div>
+</dialog>
+<button class="selection-explain" type="button" hidden>问 AI</button>
+  <script src="../app.js" defer></script>
+  <script src="../runtime-config.js" defer></script>
+  <script src="../services.js" defer></script>
+  <script src="vocabulary.js" defer></script>
+</body>
+</html>

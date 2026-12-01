@@ -4,10 +4,10 @@ frontend:
     build:
       commands:
         # Publish exactly the files the manual zip deploy shipped (same list as ce-audit deploy scripts):
-        # app.js index.html reading-modes.js runtime-config.js services.css services.js styles.css articles/ audio/ sentences/
+        # app.js index.html reading-modes.js runtime-config.js services.css services.js styles.css articles/ audio/ sentences/ favorites/ vocabulary/
         # Dev-only files (CLAUDE.md, checks/, tests-dev/, amplify.yml, .gitignore) are not published.
         - rm -rf dist && mkdir dist
-        - cp -a app.js index.html reading-modes.js runtime-config.js services.css services.js styles.css articles audio sentences favorites dist/
+        - cp -a app.js index.html reading-modes.js runtime-config.js services.css services.js styles.css articles audio sentences favorites vocabulary dist/
         # Give each reader script a distinct URL while keeping the legacy URL for older pages.
         - |
           reader_version=$(sha256sum dist/reading-modes.js | cut -c1-16)

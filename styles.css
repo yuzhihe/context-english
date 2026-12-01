@@ -521,6 +521,8 @@ dialog.ov-drawer.library-dialog { max-height: calc(100dvh - 24px); padding: 0; }
 .library-title em { color: var(--ink-2); font-family: var(--font-ui); font-size: var(--fs-13); font-style: normal; line-height: var(--lh-13); overflow-wrap: anywhere; }
 .library-sentences { margin-top: 20px; padding-block: 16px; }
 .library-sentences .library-title strong { font-weight: 650; }
+.library-vocabulary { margin-bottom: 8px; }
+.library-vocabulary .library-title strong { font-weight: 650; }
 .library-collection-icon { display: grid; place-items: start center; padding-top: 2px; color: var(--ink-2); }
 .library-collection-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -695,6 +697,20 @@ html[data-not-found] .colophon .site-name { font-size: 18px; color: var(--ink-1)
 .article-act { margin: 0 0 20px; color: var(--ink-2); font: 600 var(--fs-13)/1.5 var(--font-ui); letter-spacing: .08em; }
 .article-hero h1 { margin: 0; font: 700 clamp(36px, 4.5vw, 62px)/1.1 var(--font-serif-en); letter-spacing: -.015em; }
 .article-cn-title { margin: 1.2rem 0 0; font-family: var(--font-serif-cn); color: var(--ink-2); font-size: var(--fs-20); }
+
+.article-vocabulary-link {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; padding: 0 15px;
+  border-radius: var(--r-pill); background: var(--surface-1); color: var(--ink-1);
+  font: 550 var(--fs-14)/1.4 var(--font-ui); text-decoration: none;
+}
+.article-vocabulary-link:hover { background: var(--surface-2); }
+.article-vocabulary-end { display: flex; justify-content: center; }
+.article-vocabulary-end .article-vocabulary-link { margin-top: 0; }
+.vocabulary-sibling {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2);
+  font: 550 var(--fs-14)/1.4 var(--font-ui); text-decoration: underline; text-underline-offset: .25em;
+}
+.vocabulary-sibling:hover { color: var(--ink-1); }
 
 .part-section { position: relative; z-index: 0; scroll-margin-top: 92px; }
 .section-rule { padding-top: 24px; margin-bottom: 24px; }

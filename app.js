@@ -618,7 +618,14 @@ if (libraryDialog) {
     const prefix = appSrc.slice(0, appSrc.length - "app.js".length);
     const currentAct = capsuleArticle?.dataset.article ? String(capsuleArticle.dataset.article).padStart(2, "0") : "";
     const isSentences = Boolean(document.querySelector(".sentences-page"));
+    const isVocabulary = Boolean(document.querySelector(".vocabulary-page"));
     const frag = document.createDocumentFragment();
+    const vocabulary = document.createElement("a");
+    vocabulary.className = "library-item library-vocabulary" + (isVocabulary ? " is-current" : "");
+    vocabulary.href = `${prefix}vocabulary/index.html`;
+    if (isVocabulary) vocabulary.setAttribute("aria-current", "page");
+    vocabulary.innerHTML = '<span class="library-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h14"/></svg></span><span class="library-title"><strong>词汇表</strong><em>按文章浏览</em></span>';
+    frag.append(vocabulary);
     LIBRARY_CATALOG.forEach(([num, label, en, zh]) => {
       const a = document.createElement("a");
       a.className = "library-item" + (currentAct === num ? " is-current" : "");
@@ -690,6 +697,35 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
   });
 }
 bindReaderDialog(libraryDialog, ".library-open");
+
+if (capsuleArticle) {
+  const link = document.createElement("a");
+  link.className = "article-vocabulary-link";
+  link.href = `../../vocabulary/index.html?a=${encodeURIComponent(capsuleArticle.dataset.article)}`;
+  link.textContent = "本篇词汇";
+  capsuleArticle.querySelector(".article-hero")?.append(link);
+  const end = document.createElement("div");
+  end.className = "article-vocabulary-end";
+  end.append(link.cloneNode(true));
+  capsuleArticle.querySelector(".article-content")?.after(end);
+
+  const params = new URLSearchParams(location.search);
+  const term = params.get("word");
+  const sense = params.get("sense");
+  const section = term && document.getElementById(location.hash.slice(1));
+  if (section?.classList.contains("part-section")) {
+    const findWords = () => [...section.querySelectorAll('h2 [data-term], [data-panel]:not([hidden]) [data-term]')]
+      .filter(word => word.getClientRects().length && word.dataset.term.toLowerCase() === term.toLowerCase());
+    requestAnimationFrame(() => {
+      const words = findWords();
+      const target = words.find(word => word.dataset.definition?.trim() === sense) || words[0];
+      if (!target) return;
+      target.focus({ preventScroll: true });
+      const offset = Math.max(96, siteHeader.getBoundingClientRect().bottom + 20);
+      window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - offset, behavior: "instant" });
+    });
+  }
+}
 // Holding a library title is neither text selection nor an intentional navigation.
 if (libraryDialog) {
   let heldLink = null, suppressLink = null, suppressUntil = 0;
