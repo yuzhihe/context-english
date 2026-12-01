@@ -726,7 +726,8 @@ if (capsuleArticle) {
     const paragraphParam = params.get("paragraph");
     const para = paragraphParam !== null ? section.querySelector(`[data-panel]:not([hidden]) [data-paragraph="${CSS.escape(paragraphParam)}"]`) : null;
     const scope = para || section;
-    const occParam = params.has("occ") ? Number(params.get("occ")) : -1;
+    // occ is counted within the source paragraph, so it only applies when that paragraph is found.
+    const occParam = para && params.has("occ") ? Number(params.get("occ")) : -1;
     const findWords = () => [...scope.querySelectorAll(para ? "[data-term]" : 'h2 [data-term], [data-panel]:not([hidden]) [data-term]')]
       .filter(word => word.getClientRects().length && word.dataset.term.toLowerCase() === term.toLowerCase());
     requestAnimationFrame(() => {
