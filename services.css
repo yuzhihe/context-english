@@ -295,6 +295,7 @@ dialog.header-popover.header-popover.closing { animation: header-popover-in 120m
 .header-popover .setting-label { font: inherit; }
 .header-popover .settings-rows { padding: 0; }
 .header-popover .theme-toggle[hidden] { display: none; }
+@media (min-width: 1024px) { .settings-dialog .article-theme-row { display: none; } }
 @media (hover: hover) and (pointer: fine) { .settings-dialog .auto-speak-row { display: none; } }
 .theme-segments, .header-popover .font-size-control { display: flex; padding: 3px; gap: 2px; border-radius: var(--r-pill); background: var(--surface-1); }
 .theme-segments button, .header-popover .font-size-control button { display: inline-flex; align-items: center; justify-content: center; height: 34px; min-height: 34px; min-width: 38px; padding: 0 10px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: 500 13px var(--font-ui); white-space: nowrap; cursor: pointer; }

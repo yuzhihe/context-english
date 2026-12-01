@@ -559,8 +559,9 @@
   signedView.querySelector('h2').textContent = '我的账户';
   function showDialog(dialog, trigger) {
     if (dialog === account) opener = trigger || document.activeElement; else assistantOpener = trigger || document.activeElement;
-    if (dialog === account) openAccountPopover(trigger);
-    else if (!dialog.open) dialog.showModal();
+    if (dialog === account) {
+      if (!openAccountPopover(trigger)) return;
+    } else if (!dialog.open) dialog.showModal();
     dialog.dispatchEvent(new Event('overlay-open'));
     const heading = dialog.querySelector('.signed-in-view:not([hidden]) h2, .auth-view:not([hidden]) h2') || dialog.querySelector('h2');
     heading?.focus({ preventScroll: true });

@@ -471,21 +471,39 @@ function overlayDuration(dialog) {
   const ms = raw.endsWith("ms") ? parseFloat(raw) : parseFloat(raw) * 1000;
   return Number.isFinite(ms) ? ms : 0;
 }
+function cancelOverlayClose(dialog) {
+  if (!dialog) return;
+  dialog._cancelClose?.();
+  dialog._cancelClose = null;
+  window.clearTimeout(dialog._closeTimer);
+  dialog.classList.remove("closing");
+}
 function closeOverlay(dialog) {
   if (!dialog?.open || dialog.classList.contains("closing")) return;
+  cancelOverlayClose(dialog);
   dialog.classList.add("closing");
   let done = false;
+  const cleanup = () => {
+    dialog.removeEventListener("animationend", onEnd);
+    window.clearTimeout(dialog._closeTimer);
+    if (dialog._cancelClose === cancel) dialog._cancelClose = null;
+  };
+  const cancel = () => {
+    done = true;
+    cleanup();
+    dialog.classList.remove("closing");
+  };
   const finish = () => {
     if (done) return;
     done = true;
-    dialog.removeEventListener("animationend", onEnd);
-    window.clearTimeout(dialog._closeTimer);
+    cleanup();
     dialog.classList.remove("closing");
     if (dialog.open) dialog.close();
   };
   const onEnd = (event) => {
-    if (event.target === dialog && event.animationName !== "veil-in" && event.animationName !== "veil-out") finish();
+    if (event.target === dialog && dialog.classList.contains("closing") && event.animationName !== "veil-in" && event.animationName !== "veil-out") finish();
   };
+  dialog._cancelClose = cancel;
   dialog.addEventListener("animationend", onEnd);
   dialog._closeTimer = window.setTimeout(finish, overlayDuration(dialog) + 80);
 }
@@ -519,22 +537,25 @@ function bindHeaderPopover(dialog, selector, bindButtons = true, { alignToOpener
   };
   const close = () => closeOverlay(dialog);
   const open = button => {
-    if (dialog.open && !dialog.classList.contains('closing')) { close(); return; }
+    if (dialog.open && !dialog.classList.contains('closing')) { close(); return false; }
     if (activeHeaderPopover && activeHeaderPopover !== dialog) {
+      cancelOverlayClose(activeHeaderPopover);
       activeHeaderPopover._skipFocusRestore = true;
-      activeHeaderPopover.close();
+      if (activeHeaderPopover.open) activeHeaderPopover.close();
     }
     opener = button || document.activeElement;
-    clearTimeout(dialog._closeTimer);
-    dialog.classList.remove('closing');
+    const wasClosing = dialog.classList.contains('closing');
+    cancelOverlayClose(dialog);
     dialog._skipFocusRestore = false;
     closeWord();
     if (!dialog.open) dialog.show();
+    else if (wasClosing) void dialog.offsetWidth;
     activeHeaderPopover = dialog;
     buttons.forEach(b => b.setAttribute('aria-expanded', String(b === opener)));
     place();
     const target = focusOnOpen?.() || dialog.querySelector('.signed-in-view:not([hidden]) h2, .auth-view:not([hidden]) h2, [autofocus], h2');
     target?.focus({ preventScroll: true });
+    return true;
   };
   buttons.forEach(button => {
     button.setAttribute('aria-expanded', 'false');
@@ -551,8 +572,7 @@ function bindHeaderPopover(dialog, selector, bindButtons = true, { alignToOpener
   }, true);
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
   dialog.addEventListener('close', () => {
-    clearTimeout(dialog._closeTimer);
-    dialog.classList.remove('closing');
+    cancelOverlayClose(dialog);
     buttons.forEach(b => b.setAttribute('aria-expanded', 'false'));
     if (activeHeaderPopover === dialog) activeHeaderPopover = null;
     if (!dialog._skipFocusRestore && opener?.isConnected && opener.getClientRects().length) opener.focus({ preventScroll: true });
@@ -665,9 +685,8 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
   buttons.forEach(button => {
     button.setAttribute("aria-expanded", "false");
     button.addEventListener("click", () => {
-      window.clearTimeout(dialog._closeTimer);
       const wasClosing = dialog.classList.contains("closing");
-      dialog.classList.remove("closing");
+      cancelOverlayClose(dialog);
       opener = button;
       if (!dialog.open) {
         closeWord();
@@ -698,8 +717,7 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
     }
   });
   dialog.addEventListener("close", () => {
-    window.clearTimeout(dialog._closeTimer);
-    dialog.classList.remove("closing");
+    cancelOverlayClose(dialog);
     syncModalScrollLock();
     buttons.forEach(button => button.setAttribute("aria-expanded", "false"));
     if (opener?.isConnected && opener.getClientRects().length) opener.focus({ preventScroll: true });
