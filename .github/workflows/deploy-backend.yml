@@ -31,6 +31,9 @@ jobs:
       - name: Syntax check
         working-directory: backend
         run: for f in *.mjs; do node --check "$f"; done
+      - name: Unified account regressions
+        working-directory: backend
+        run: node --test test/*.test.mjs
       - name: Build zip
         working-directory: backend
         run: zip -qr -X ../function.zip lambda.mjs config.mjs service.mjs store.mjs content.json package.json package-lock.json node_modules

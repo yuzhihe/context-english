@@ -16,3 +16,17 @@ GitHub signs in to AWS with OIDC as role `gh-deploy-context-english-api` (can on
 ## Roll back
 - Quickest: `git revert` the change and merge — the workflow redeploys the old code.
 - Or point Lambda back to a previous version's code: find it with `aws lambda list-versions-by-function --function-name context-english-api`, download it (`aws lambda get-function --function-name context-english-api --qualifier <N>` → `Code.Location`) and `aws lambda update-function-code --zip-file fileb://<that zip>`.
+
+## Zyulux login rollout
+
+CanJournal's `canjournal-backend` stack owns the shared Cognito user pool and both web app clients. Deploy both repositories' code before enabling unified sign-in. The Amplify build injects the public client ID from `ZYULUX_AUTH_CLIENT_ID`. A build with that variable unset shows the existing account form.
+
+Before cutover, verify the owner's existing, confirmed Cognito account and take DynamoDB backups of the English and CanJournal tables. Record the owner account's Cognito `sub`. The English backend binds that exact subject to the existing `state:<ADMIN_EMAIL>` and `favorites:<ADMIN_EMAIL>` keys. Existing browser caches use the same storage ID. Future accounts get their own keys based on their Cognito subject. The association requires no rewrite of the English learning records.
+
+Set these Lambda environment variables together while retaining the existing entries.
+
+- `ZYULUX_AUTH_POOL_ID` from the CanJournal stack's `UserPoolId` output.
+- `ZYULUX_AUTH_CLIENT_ID` from `ContextEnglishClientId`.
+- `ZYULUX_LEGACY_OWNER_SUB` to the verified owner subject.
+
+Set the Amplify production branch's `ZYULUX_AUTH_CLIENT_ID` to the same public app client ID and rebuild. Confirm sign-in on both production domains in one browser and verify the owner's existing notebook and progress in both sites. To revert the switch, remove the three Lambda variables together, remove the Amplify variable and rebuild. The original English keys are also used by the fallback login.

@@ -8,6 +8,8 @@
   const base = String(window.CONTEXT_CONFIG?.apiBase || '').replace(/\/$/, '');
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+  const unifiedAuth = window.ZyuluxAuth;
+  const callback = unifiedAuth?.callback();
   const remembered = read('context-remembered-session', null);
   let token = '', rememberSession = false, sessionExpiresAt = 0;
   if (remembered?.token && remembered.expiresAt > Date.now()) {
@@ -18,8 +20,8 @@
   let restoringSession = !!token, sessionUnavailable = false;
   let user = null, registering = false, busy = false, syncTimer, scrollTimer, syncedVersion = 0;
   let state = read('context-guest-reading', { progress: {}, preferences: null, lastArticle: null });
-  const favoritesKey = () => user ? `context-favorites:${user.email}` : 'context-guest-favorites';
-  const pendingFavKey = () => user ? `context-pending-fav:${user.email}` : 'context-pending-fav:guest';
+  const favoritesKey = () => user ? `context-favorites:${user.id}` : 'context-guest-favorites';
+  const pendingFavKey = () => user ? `context-pending-fav:${user.id}` : 'context-pending-fav:guest';
   let favorites = read(favoritesKey(), {});
   let pendingFavorites = read(pendingFavKey(), {});
   let favSyncTimer = null;
@@ -393,7 +395,7 @@
 
   async function syncFavorites(keepalive = false) {
     if (!user || !token) return;
-    const syncingUser = user.email;
+    const syncingUser = user.id;
     const syncingToken = token;
     const pendingKeys = Object.keys(pendingFavorites);
     if (pendingKeys.length === 0) return;
@@ -413,7 +415,7 @@
       }
       save(pendingFavKey(), pendingFavorites);
     };
-    const sameSession = () => user?.email === syncingUser && token === syncingToken;
+    const sameSession = () => user?.id === syncingUser && token === syncingToken;
 
     try {
       const result = await api('favorites', { favorites: batch }, { keepalive });
@@ -474,7 +476,7 @@
     readingStarted = true;
   };
   ['wheel','touchmove','pointerdown','keydown'].forEach(type => document.addEventListener(type, markReading, { passive: true }));
-  const anchorsKey = () => `context-reading-anchors:${user?.email || 'guest'}`;
+  const anchorsKey = () => `context-reading-anchors:${user?.id || 'guest'}`;
   function precisePosition(position) {
     const local = read(anchorsKey(), {})[article?.dataset.article];
     return local && local.updatedAt === position.updatedAt ? local : position;
@@ -533,7 +535,7 @@
     } finally { clearTimeout(timer); externalSignal?.removeEventListener('abort', onAbort); }
   }
   function setSession(nextToken, nextUser, remember = rememberSession, expiresAt = sessionExpiresAt) {
-    token = nextToken; user = nextUser;
+    token = nextToken; user = nextUser ? {id:nextUser.email, ...nextUser} : null;
     if (!token || user) { restoringSession = false; sessionUnavailable = false; }
     rememberSession = !!token && remember; sessionExpiresAt = token ? expiresAt : 0;
     try {
@@ -586,8 +588,7 @@
     $('#auth-password').autocomplete = registering ? 'new-password' : 'current-password';
     $('#auth-password').placeholder = registering ? '至少 12 位，可使用长句子' : '输入密码';
     $('#auth-password').minLength = registering ? 12 : 1;
-    $('.registration-note').hidden = !registering;
-    $('.registration-note').textContent = '每天最多开放 5 个注册名额。';
+
     $('#auth-email').readOnly = false;
   }
   configureAuth();
@@ -667,7 +668,10 @@
     const previousToken = token;
     // Revoke remotely in the background; leaving this device never waits on the network.
     endLocalSession(); window.closeOverlay(account);
-    if (previousToken) api('logout', {}, { authToken: previousToken }).catch(() => {});
+    if (previousToken) {
+      api('logout', {}, { authToken: previousToken, keepalive:true }).catch(() => {});
+      unifiedAuth?.signOut();
+    }
   });
   function updateAccount() {
     $('.auth-view').hidden = !!user; $('.signed-in-view').hidden = !user; account.setAttribute('aria-labelledby', user ? 'signed-account-title' : 'account-title');
@@ -686,7 +690,7 @@
     try { localStorage.setItem('context-theme', preferences.theme); localStorage.setItem('context-reading-size', preferences.size); } catch {}
   }
   async function acceptCloudState(cloud, initialSession = false) {
-    const local = read(`context-reading:${user.email}`, { progress: {}, preferences: null, lastArticle: null });
+    const local = read(`context-reading:${user.id}`, { progress: {}, preferences: null, lastArticle: null });
     const merged = { progress: { ...(cloud?.progress || {}) }, preferences: cloud?.preferences || local.preferences, lastArticle: cloud?.lastArticle || local.lastArticle };
     if (local.preferences && (!merged.preferences || local.preferences.updatedAt > merged.preferences.updatedAt)) merged.preferences = local.preferences;
     if (!cloud?.preferences && !Object.keys(cloud?.progress || {}).length && !Object.keys(local.progress || {}).length) { const guest = read('context-guest-reading', null); if (guest) { merged.progress = { ...guest.progress }; merged.preferences ||= guest.preferences; merged.lastArticle ||= guest.lastArticle; } }
@@ -702,7 +706,7 @@
       }
     }
   }
-  function persist() { save(user ? `context-reading:${user.email}` : 'context-guest-reading', state); }
+  function persist() { save(user ? `context-reading:${user.id}` : 'context-guest-reading', state); }
   function updateContinue() {
     updateArchiveProgress();
     const el = $('.continue-reading'); if (!el) return;
@@ -764,8 +768,8 @@
   }
   function scheduleSync() { if (!user) return; setSyncStatus('等待同步'); clearTimeout(syncTimer); syncTimer = setTimeout(() => { syncTimer = null; sync(); }, 1200); }
   async function sync(keepalive = false) {
-    if (!user || !token) return; const owner = user.email, syncToken = token, version = ++syncedVersion;
-    try { setSyncStatus('正在同步'); const result = await api('state', state, { keepalive }); if (version === syncedVersion && user?.email === owner && token === syncToken) { const merged = result.state; for (const [id, position] of Object.entries(state.progress)) if (!merged.progress[id] || position.updatedAt > merged.progress[id].updatedAt) merged.progress[id] = position; if (state.preferences && (!merged.preferences || state.preferences.updatedAt > merged.preferences.updatedAt)) merged.preferences = state.preferences; merged.lastArticle = Object.entries(merged.progress).sort((a,b) => b[1].updatedAt - a[1].updatedAt)[0]?.[0] || null; state = merged; persist(); updateContinue(); setSyncStatus(syncTimer ? '等待同步' : '已同步'); } }
+    if (!user || !token) return; const owner = user.id, syncToken = token, version = ++syncedVersion;
+    try { setSyncStatus('正在同步'); const result = await api('state', state, { keepalive }); if (version === syncedVersion && user?.id === owner && token === syncToken) { const merged = result.state; for (const [id, position] of Object.entries(state.progress)) if (!merged.progress[id] || position.updatedAt > merged.progress[id].updatedAt) merged.progress[id] = position; if (state.preferences && (!merged.preferences || state.preferences.updatedAt > merged.preferences.updatedAt)) merged.preferences = state.preferences; merged.lastArticle = Object.entries(merged.progress).sort((a,b) => b[1].updatedAt - a[1].updatedAt)[0]?.[0] || null; state = merged; persist(); updateContinue(); setSyncStatus(syncTimer ? '等待同步' : '已同步'); } }
     catch { setSyncStatus('等待同步，联网后重试'); }
   }
   // Only font size and theme preference are synchronized; existing modes stay local.
@@ -957,16 +961,16 @@
   }
   function persistChat() {
     if (!user || !article) return;
-    const entries = cachedChats().filter(entry => entry.owner !== user.email || entry.article !== article.dataset.article);
+    const entries = cachedChats().filter(entry => entry.owner !== user.id || entry.article !== article.dataset.article);
     chatExpiresAt = conversation.length ? Date.now() + chatLifetime : 0;
-    if (conversation.length) entries.unshift({owner:user.email, article:article.dataset.article, updatedAt:Date.now(), messages:conversation.slice(-30), lastContext});
+    if (conversation.length) entries.unshift({owner:user.id, article:article.dataset.article, updatedAt:Date.now(), messages:conversation.slice(-30), lastContext});
     save(chatStorage, entries.sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,10));
   }
   function restoreChat() {
-    if (!assistant || !user || restoredOwner === user.email) return;
-    restoredOwner = user.email;
+    if (!assistant || !user || restoredOwner === user.id) return;
+    restoredOwner = user.id;
     const entries = cachedChats(); save(chatStorage, entries.slice(0,10));
-    const cached = entries.find(entry => entry.owner === user.email && entry.article === article.dataset.article);
+    const cached = entries.find(entry => entry.owner === user.id && entry.article === article.dataset.article);
     chatExpiresAt = cached ? cached.updatedAt + chatLifetime : 0;
     conversation = (cached?.messages || []).filter(entry => ['user','assistant'].includes(entry.role) && typeof entry.content === 'string' && entry.content.length <= 12000 && (!entry.quiz || Array.isArray(entry.quiz) && entry.quiz.length === 3 && entry.quiz.every(q => q && typeof q.question === 'string' && typeof q.explanation === 'string' && Array.isArray(q.options) && q.options.length === 4 && q.options.every(o => typeof o === 'string') && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4))).slice(-30);
     lastContext = cached?.lastContext || null;
@@ -1235,8 +1239,44 @@
   }
   window.addEventListener('pageshow', () => { if (user && assistant) { restoredOwner = null; restoreChat(); } });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && user && assistant && !aiBusy) { restoredOwner = null; restoreChat(); } });
-  restoreSession();
-  if (legacyInvite) showDialog(account, $('.account-open'));
+  if (unifiedAuth) {
+    const controls = document.createElement('div');
+    controls.className = 'zyulux-login';
+    controls.innerHTML = '<p class="zyulux-login-brand"><strong>zyulux.com</strong><span>统一登录</span></p>' +
+      '<button type="button" class="service-primary auth-submit" data-zyulux-login>继续登录 <span aria-hidden="true">→</span></button>' +
+      '<button type="button" class="service-text" data-zyulux-signup>创建账号</button><p class="auth-status" role="status"></p>';
+    controls.firstElementChild.after($('.auth-remember'));
+    $('#auth-form').hidden = true;
+    $('.account-switch').hidden = true;
+    $('.auth-view').append(controls);
+    for (const button of controls.querySelectorAll('button')) {
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try { await unifiedAuth.start(button.hasAttribute('data-zyulux-signup'), $('#auth-remember').checked); }
+        catch {
+          controls.querySelector('.auth-status').textContent = '暂时无法打开统一登录，请重试。';
+          button.disabled = false;
+        }
+      });
+    }
+  }
+  async function finishLogin() {
+    try {
+      const credentials = await callback.finish();
+      const result = await api('zyulux-session', {idToken:credentials.id_token, remember:callback.remember}, {authToken:''});
+      setSession(result.token, result.user, callback.remember, result.expiresAt);
+      location.replace(callback.returnTo.href);
+    } catch {
+      await restoreSession();
+      showDialog(account, $('.account-open'));
+      $('.zyulux-login .auth-status').textContent = '登录未完成，请再试一次。';
+    }
+  }
+  if (callback) finishLogin();
+  else {
+    restoreSession();
+    if (legacyInvite) showDialog(account, $('.account-open'));
+  }
 })();
 
 
