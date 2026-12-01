@@ -567,14 +567,17 @@ function bindHeaderPopover(dialog, selector, bindButtons = true, { alignToOpener
 }
 window.bindHeaderPopover = bindHeaderPopover;
 
-function syncModalScrollLock() {
-  const hasModal = Boolean(document.querySelector("dialog[open]:modal"));
+function syncModalScrollLock(opening = false) {
+  const hasModal = opening || Boolean(document.querySelector("dialog[open]:modal"));
   if (hasModal) {
     if (!root.classList.contains("ce-modal-lock")) {
-      const before = document.body.getBoundingClientRect().width;
+      const hasScrollbar = window.innerWidth > document.documentElement.clientWidth;
+      const before = hasScrollbar ? document.body.getBoundingClientRect().width : 0;
       root.classList.add("ce-modal-lock");
-      const delta = Math.max(0, Math.round(document.body.getBoundingClientRect().width - before));
-      root.style.setProperty("--sbw", `${delta}px`);
+      if (hasScrollbar) {
+        const delta = Math.max(0, Math.round(document.body.getBoundingClientRect().width - before));
+        if (delta) root.style.setProperty("--sbw", `${delta}px`);
+      }
     }
   } else if (root.classList.contains("ce-modal-lock")) {
     root.classList.remove("ce-modal-lock");
@@ -624,7 +627,7 @@ if (libraryDialog) {
     vocabulary.className = "library-item library-vocabulary" + (isVocabulary ? " is-current" : "");
     vocabulary.href = `${prefix}vocabulary/index.html`;
     if (isVocabulary) vocabulary.setAttribute("aria-current", "page");
-    vocabulary.innerHTML = '<span class="library-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h14"/></svg></span><span class="library-title"><strong>词汇表</strong><em>按文章浏览</em></span>';
+    vocabulary.innerHTML = '<span class="library-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7.5h6M9 11.5h4"/></svg></span><span class="library-title"><strong>词汇表</strong><em>按文章浏览</em></span>';
     frag.append(vocabulary);
     LIBRARY_CATALOG.forEach(([num, label, en, zh]) => {
       const a = document.createElement("a");
@@ -663,11 +666,17 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
     button.setAttribute("aria-expanded", "false");
     button.addEventListener("click", () => {
       window.clearTimeout(dialog._closeTimer);
+      const wasClosing = dialog.classList.contains("closing");
       dialog.classList.remove("closing");
       opener = button;
-      if (!dialog.open) { closeWord(); dialog.showModal(); syncModalScrollLock(); }
+      if (!dialog.open) {
+        closeWord();
+        syncModalScrollLock(true);
+        dialog.showModal();
+      } else if (wasClosing) {
+        void dialog.offsetWidth;
+      }
       buttons.forEach(b => b.setAttribute("aria-expanded", String(b === button)));
-      if (dialog.open && getComputedStyle(dialog).animationName === "none") void dialog.offsetWidth;
       dialog.querySelector("[autofocus], .mode-heading")?.focus({ preventScroll: true });
     });
   });
@@ -698,6 +707,99 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
 }
 bindReaderDialog(libraryDialog, ".library-open");
 
+let activeJumpTarget = null;
+let activeJumpAt = 0;
+let activeJumpCleanup = null;
+
+function highlightJumpTarget(target) {
+  if (!target) return;
+  const now = Date.now();
+  if (activeJumpTarget === target && now - activeJumpAt < 1500) return;
+  activeJumpCleanup?.();
+
+  const container = target.closest("p") || target.closest("h2") || target.closest("h1");
+  const marks = [];
+  const sentenceVocabs = [];
+
+  if (container) {
+    const fullText = container.textContent || "";
+    const range = document.createRange();
+    range.setStart(container, 0);
+    range.setEndBefore(target);
+    const offset = range.toString().length;
+
+    let sentStart = 0;
+    let sentEnd = fullText.length;
+    if (container.tagName === "P" && typeof Intl.Segmenter === "function") {
+      const locale = container.lang?.toLowerCase().startsWith("zh") ? "zh" : "en";
+      const seg = new Intl.Segmenter(locale, { granularity: "sentence" }).segment(fullText).containing(offset);
+      if (seg) {
+        sentStart = seg.index;
+        sentEnd = seg.index + seg.segment.length;
+      }
+    }
+    while (sentStart < sentEnd && /\s/.test(fullText[sentStart])) sentStart++;
+    while (sentEnd > sentStart && /\s/.test(fullText[sentEnd - 1])) sentEnd--;
+
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let pos = 0;
+    let cur;
+    while ((cur = walker.nextNode())) {
+      const len = cur.data.length;
+      if (len && pos + len > sentStart && pos < sentEnd) {
+        textNodes.push({ node: cur, start: pos, end: pos + len });
+      }
+      pos += len;
+    }
+
+    for (const { node, start } of textNodes) {
+      const vocab = node.parentElement?.closest(".vocab");
+      if (vocab) {
+        if (vocab !== target && !sentenceVocabs.includes(vocab)) {
+          vocab.classList.add("is-jump-sentence");
+          sentenceVocabs.push(vocab);
+        }
+        continue;
+      }
+      const localStart = Math.max(0, sentStart - start);
+      const localEnd = Math.min(node.data.length, sentEnd - start);
+      if (localEnd <= localStart) continue;
+      if (localEnd < node.data.length) node.splitText(localEnd);
+      const textSlice = localStart > 0 ? node.splitText(localStart) : node;
+      const mark = document.createElement("span");
+      mark.className = "jump-sentence-mark";
+      textSlice.parentNode?.insertBefore(mark, textSlice);
+      mark.append(textSlice);
+      marks.push(mark);
+    }
+  }
+
+  target.classList.add("is-jump-highlight");
+  activeJumpTarget = target;
+  activeJumpAt = now;
+
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    window.clearTimeout(timer);
+    target.classList.remove("is-jump-highlight");
+    sentenceVocabs.forEach(v => v.classList.remove("is-jump-sentence"));
+    marks.forEach(m => {
+      if (m.isConnected) m.replaceWith(...m.childNodes);
+    });
+    container?.normalize();
+    if (activeJumpCleanup === cleanup) {
+      activeJumpCleanup = null;
+      activeJumpTarget = null;
+    }
+  };
+  const timer = window.setTimeout(cleanup, 2450);
+  activeJumpCleanup = cleanup;
+}
+window.highlightJumpTarget = highlightJumpTarget;
+
 if (capsuleArticle) {
   const link = document.createElement("a");
   link.className = "article-vocabulary-link";
@@ -714,15 +816,22 @@ if (capsuleArticle) {
   const sense = params.get("sense");
   const section = term && document.getElementById(location.hash.slice(1));
   if (section?.classList.contains("part-section")) {
-    const findWords = () => [...section.querySelectorAll('h2 [data-term], [data-panel]:not([hidden]) [data-term]')]
+    const paragraphParam = params.get("paragraph");
+    const para = paragraphParam !== null ? section.querySelector(`[data-panel]:not([hidden]) [data-paragraph="${CSS.escape(paragraphParam)}"]`) : null;
+    const scope = para || section;
+    // occ is counted within the source paragraph, so it only applies when that paragraph is found.
+    const occParam = para && params.has("occ") ? Number(params.get("occ")) : -1;
+    const findWords = () => [...scope.querySelectorAll(para ? "[data-term]" : 'h2 [data-term], [data-panel]:not([hidden]) [data-term]')]
       .filter(word => word.getClientRects().length && word.dataset.term.toLowerCase() === term.toLowerCase());
     requestAnimationFrame(() => {
       const words = findWords();
-      const target = words.find(word => word.dataset.definition?.trim() === sense) || words[0];
+      const target = (Number.isInteger(occParam) && occParam >= 0 && words[occParam])
+        || words.find(word => word.dataset.definition?.trim() === sense)
+        || words[0];
       if (!target) return;
       target.focus({ preventScroll: true });
-      const offset = Math.max(96, siteHeader.getBoundingClientRect().bottom + 20);
-      window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - offset, behavior: "instant" });
+      target.scrollIntoView({ block: "center", behavior: "instant" });
+      highlightJumpTarget(target);
     });
   }
 }

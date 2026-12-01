@@ -795,8 +795,11 @@
       }
       if (targetWord) {
         targetWord.scrollIntoView({ block: 'center', behavior: 'instant' });
-        targetWord.classList.add('is-jump-highlight');
-        setTimeout(() => targetWord.classList.remove('is-jump-highlight'), 1200);
+        if (window.highlightJumpTarget) window.highlightJumpTarget(targetWord);
+        else {
+          targetWord.classList.add('is-jump-highlight');
+          setTimeout(() => targetWord.classList.remove('is-jump-highlight'), 2400);
+        }
         return;
       }
       if (hero) {
@@ -816,8 +819,11 @@
       const targetWord = vocabs[occIdx] || vocabs[0];
       if (targetWord) {
         targetWord.scrollIntoView({ block: 'center', behavior: 'instant' });
-        targetWord.classList.add('is-jump-highlight');
-        setTimeout(() => targetWord.classList.remove('is-jump-highlight'), 1200);
+        if (window.highlightJumpTarget) window.highlightJumpTarget(targetWord);
+        else {
+          targetWord.classList.add('is-jump-highlight');
+          setTimeout(() => targetWord.classList.remove('is-jump-highlight'), 2400);
+        }
         return;
       }
     }

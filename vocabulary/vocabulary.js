@@ -3,12 +3,15 @@
   if (!results) return;
 
   const picker = document.querySelector("#vocabulary-article");
+  const pickerValue = document.querySelector("#vocabulary-article-value");
+  const pickerMenu = document.querySelector("#vocabulary-article-menu");
   const previous = document.querySelector("#vocabulary-prev");
   const next = document.querySelector("#vocabulary-next");
   const endNavigation = document.querySelector(".vocabulary-end");
   const previousEnd = document.querySelector("#vocabulary-prev-end");
   const nextEnd = document.querySelector("#vocabulary-next-end");
   const search = document.querySelector("#vocabulary-search");
+  const searchClear = document.querySelector("#vocabulary-search-clear");
   const savedOnly = document.querySelector("#vocabulary-saved-only");
   const status = document.querySelector("#vocabulary-status");
   const read = document.querySelector("#vocabulary-read");
@@ -19,6 +22,7 @@
   let selected;
   let groups;
   let request;
+  let audioTimer = 0;
 
   const base = new URL("../", location.href);
   const articleUrl = number => new URL("articles/" + number + "/index.html", base);
@@ -30,7 +34,121 @@
     return element;
   };
 
-  for (const [number, { act, title }] of catalog) picker.add(new Option(act + " · " + title, number));
+  const checkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const options = new Map();
+  for (const [number, { act, title }] of catalog) {
+    const option = node("div", "vocabulary-select-option");
+    option.id = "vocabulary-article-option-" + number;
+    option.setAttribute("role", "option");
+    option.setAttribute("aria-selected", "false");
+    option.dataset.value = number;
+    const actLabel = node("span", "vocabulary-select-act", act);
+    const titleLabel = node("span", "vocabulary-select-title", title);
+    titleLabel.lang = "en";
+    const check = node("span", "vocabulary-select-check");
+    check.innerHTML = checkIcon;
+    option.append(actLabel, titleLabel, check);
+    options.set(number, option);
+    pickerMenu.append(option);
+  }
+
+  // Custom listbox: native <select> popups can't be styled and some webviews keep the native arrow.
+  let activeOption = null;
+  let menuCloseTimer = 0;
+  const menuOpen = () => picker.getAttribute("aria-expanded") === "true";
+
+  function setActiveOption(option, { scroll = true } = {}) {
+    activeOption?.classList.remove("is-active");
+    activeOption = option || null;
+    if (!activeOption) {
+      pickerMenu.removeAttribute("aria-activedescendant");
+      return;
+    }
+    activeOption.classList.add("is-active");
+    pickerMenu.setAttribute("aria-activedescendant", activeOption.id);
+    if (scroll) activeOption.scrollIntoView({ block: "nearest" });
+  }
+
+  function openMenu() {
+    if (menuOpen()) return;
+    window.clearTimeout(menuCloseTimer);
+    pickerMenu.classList.remove("closing");
+    pickerMenu.hidden = false;
+    const space = innerHeight - picker.getBoundingClientRect().bottom - 16;
+    pickerMenu.style.maxHeight = Math.max(200, Math.min(420, space)) + "px";
+    picker.setAttribute("aria-expanded", "true");
+    const current = options.get(selected);
+    setActiveOption(current, { scroll: false });
+    if (current) pickerMenu.scrollTop = current.offsetTop - (pickerMenu.clientHeight - current.offsetHeight) / 2;
+    pickerMenu.focus({ preventScroll: true });
+  }
+
+  function closeMenu({ restoreFocus = true } = {}) {
+    if (!menuOpen()) return;
+    picker.setAttribute("aria-expanded", "false");
+    setActiveOption(null);
+    pickerMenu.classList.add("closing");
+    const finish = () => {
+      if (picker.getAttribute("aria-expanded") === "true") return;
+      pickerMenu.hidden = true;
+      pickerMenu.classList.remove("closing");
+    };
+    menuCloseTimer = window.setTimeout(finish, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 140);
+    if (restoreFocus) picker.focus({ preventScroll: true });
+  }
+
+  function choose(option) {
+    closeMenu();
+    if (option && option.dataset.value !== selected) selectArticle(option.dataset.value, true);
+  }
+
+  function moveActive(offset) {
+    const list = [...options.values()];
+    const index = list.indexOf(activeOption);
+    const nextIndex = index < 0 ? 0 : Math.max(0, Math.min(list.length - 1, index + offset));
+    setActiveOption(list[nextIndex]);
+  }
+
+  picker.addEventListener("click", () => (menuOpen() ? closeMenu() : openMenu()));
+  picker.addEventListener("keydown", event => {
+    if (["ArrowDown", "ArrowUp", "Enter", " "].includes(event.key)) {
+      event.preventDefault();
+      openMenu();
+    }
+  });
+  pickerMenu.addEventListener("keydown", event => {
+    const list = [...options.values()];
+    switch (event.key) {
+      case "ArrowDown": moveActive(1); break;
+      case "ArrowUp": moveActive(-1); break;
+      case "PageDown": moveActive(5); break;
+      case "PageUp": moveActive(-5); break;
+      case "Home": setActiveOption(list[0]); break;
+      case "End": setActiveOption(list.at(-1)); break;
+      case "Enter":
+      case " ": choose(activeOption); break;
+      case "Escape": closeMenu(); break;
+      case "Tab": closeMenu({ restoreFocus: false }); return;
+      default: return;
+    }
+    event.preventDefault();
+  });
+  pickerMenu.addEventListener("click", event => {
+    const option = event.target.closest('[role="option"]');
+    if (option) choose(option);
+  });
+  pickerMenu.addEventListener("pointermove", event => {
+    const option = event.target.closest('[role="option"]');
+    if (option && option !== activeOption) setActiveOption(option, { scroll: false });
+  });
+  const inPicker = target => picker.contains(target) || pickerMenu.contains(target);
+  document.addEventListener("pointerdown", event => {
+    if (menuOpen() && !inPicker(event.target)) closeMenu({ restoreFocus: false });
+  });
+  // Outside pointers are handled above; this only catches keyboard/programmatic focus moving elsewhere.
+  pickerMenu.addEventListener("focusout", event => {
+    if (menuOpen() && event.relatedTarget && !inPicker(event.relatedTarget)) closeMenu({ restoreFocus: false });
+  });
 
   const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("en", { granularity: "sentence" }) : null;
 
@@ -52,6 +170,28 @@
       word: word.textContent,
       after: text.slice(start + word.textContent.length).trimEnd()
     };
+  }
+
+  function jumpHref(source, term, definition) {
+    const url = articleUrl(selected);
+    const section = source.closest(".part-section");
+    const partId = section?.id;
+    if (!partId) return url.href;
+    const paragraph = source.closest("p[data-paragraph]");
+    if (paragraph) {
+      const termKey = normalized(term);
+      const sameWords = [...paragraph.querySelectorAll(".vocab")].filter(
+        el => normalized(el.dataset.term || el.textContent || "") === termKey
+      );
+      const occ = Math.max(0, sameWords.indexOf(source));
+      url.searchParams.set("part", partId);
+      url.searchParams.set("paragraph", paragraph.dataset.paragraph);
+      url.searchParams.set("occ", String(occ));
+    }
+    url.searchParams.set("word", term);
+    url.searchParams.set("sense", definition);
+    url.hash = partId;
+    return url.href;
   }
 
   function collect(html) {
@@ -94,9 +234,38 @@
   const speakerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4.3 4.3 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/></svg>';
   const bookmarkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z"/></svg>';
   const detailIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg>';
+  const jumpIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>';
   let playingButton;
   let playbackVersion = 0;
   let entryId = 0;
+  let activeDetail = null;
+  let activeToggle = null;
+
+  function setExpanded(toggleEl, detailEl, open) {
+    detailEl.classList.toggle("is-open", open);
+    detailEl.setAttribute("aria-hidden", String(!open));
+    toggleEl.setAttribute("aria-expanded", String(open));
+  }
+
+  function hideAudioError() {
+    window.clearTimeout(audioTimer);
+    audioStatus.classList.remove("is-shown");
+    audioStatus.hidden = true;
+    audioStatus.textContent = "";
+  }
+
+  function showAudioError(message) {
+    window.clearTimeout(audioTimer);
+    audioStatus.textContent = message;
+    audioStatus.hidden = false;
+    requestAnimationFrame(() => audioStatus.classList.add("is-shown"));
+    audioTimer = window.setTimeout(() => {
+      audioStatus.classList.remove("is-shown");
+      window.setTimeout(() => {
+        if (!audioStatus.classList.contains("is-shown")) audioStatus.hidden = true;
+      }, 200);
+    }, 3600);
+  }
 
   function stopAudio() {
     playbackVersion++;
@@ -110,8 +279,7 @@
   function play(button, filename, term) {
     const wasPlaying = button === playingButton;
     stopAudio();
-    audioStatus.hidden = true;
-    audioStatus.textContent = "";
+    hideAudioError();
     if (wasPlaying) return;
 
     const version = playbackVersion;
@@ -121,15 +289,19 @@
     player.play().catch(() => {
       if (version !== playbackVersion) return;
       stopAudio();
-      audioStatus.hidden = false;
-      audioStatus.textContent = term + " 的发音暂时无法播放，点发音按钮重试。";
+      showAudioError(term + " 的发音暂时无法播放，点发音按钮重试。");
     });
   }
 
-  function paintFavorite(button) {
+  function paintFavorite(button, animate = false) {
     const saved = window.favorites.isFavorited(button.dataset.favoriteTerm);
     button.setAttribute("aria-pressed", String(saved));
     button.title = saved ? "已收藏，点击取消" : "加入生词本";
+    if (animate && saved) {
+      button.classList.remove("is-popping");
+      void button.offsetWidth;
+      button.classList.add("is-popping");
+    }
   }
 
   function createEntry(entry) {
@@ -158,22 +330,44 @@
         toggle.type = "button";
         toggle.setAttribute("aria-expanded", "false");
         toggle.setAttribute("aria-label", `${entry.term}，${definition}，查看${context.label}`);
-        const detail = node("blockquote", "vocabulary-context");
+
+        const detail = node("div", "vocabulary-context");
         detail.id = "vocabulary-context-" + ++entryId;
-        detail.hidden = true;
+        detail.setAttribute("aria-hidden", "true");
         toggle.setAttribute("aria-controls", detail.id);
+
         const phonetics = term.querySelector(".vocabulary-phonetics");
         if (phonetics) {
           phonetics.id = detail.id + "-phonetics";
           toggle.setAttribute("aria-describedby", phonetics.id);
         }
-        const sentence = node("p");
+
+        const inner = node("div", "vocabulary-context-inner");
+        const card = node("blockquote", "vocabulary-context-card");
+        const sentence = node("p", "vocabulary-context-quote");
         if (source.closest('[data-panel="english"]')) sentence.lang = "en";
         sentence.append(context.before, node("mark", "", context.word), context.after);
-        detail.append(node("p", "vocabulary-context-label", context.label), sentence);
+
+        const foot = node("div", "vocabulary-context-foot");
+        const contextLabel = node("span", "vocabulary-context-label", context.label);
+        const jump = node("a", "vocabulary-context-jump");
+        jump.href = jumpHref(source, entry.term, definition);
+        jump.setAttribute("aria-label", `在原文中定位 ${entry.term}`);
+        jump.innerHTML = `<span>定位到原文</span>${jumpIcon}`;
+        foot.append(contextLabel, jump);
+
+        card.append(sentence, foot);
+        inner.append(card);
+        detail.append(inner);
+
         toggle.addEventListener("click", () => {
-          detail.hidden = !detail.hidden;
-          toggle.setAttribute("aria-expanded", String(!detail.hidden));
+          const willOpen = !detail.classList.contains("is-open");
+          if (willOpen && activeDetail && activeDetail !== detail) {
+            setExpanded(activeToggle, activeDetail, false);
+          }
+          setExpanded(toggle, detail, willOpen);
+          activeDetail = willOpen ? detail : null;
+          activeToggle = willOpen ? toggle : null;
         });
         item.append(line, detail);
       } else {
@@ -199,6 +393,7 @@
       bookmark.addEventListener("click", () => {
         const sourceSentence = context ? context.before + context.word + context.after : "";
         window.favorites.toggleFromWord(source, { sourceSentence });
+        paintFavorite(bookmark, true);
       });
       actions.append(bookmark);
       line.append(toggle, actions);
@@ -208,10 +403,19 @@
     return row;
   }
 
-  function render() {
+  function animateListArrival() {
+    results.classList.remove("is-entering");
+    void results.offsetWidth;
+    results.classList.add("is-entering");
+  }
+
+  function render({ animate = false } = {}) {
     if (!groups) return;
     stopAudio();
+    activeDetail = null;
+    activeToggle = null;
     const query = normalized(search.value);
+    if (searchClear) searchClear.hidden = !search.value;
     const onlySaved = savedOnly.getAttribute("aria-pressed") === "true";
     const all = new Set();
     const matched = new Set();
@@ -238,6 +442,7 @@
       onlySaved && !query ? "这篇还没有收藏的词。" : "找不到匹配的词汇。";
     if (!matched.size) fragment.append(node("p", "vocabulary-notice", empty));
     results.replaceChildren(fragment);
+    if (animate) animateListArrival();
     status.textContent = query || onlySaved ? matched.size + " / " + all.size + " 个词" : "共 " + all.size + " 个词";
     endNavigation.hidden = !matched.size || Boolean(query) || onlySaved;
   }
@@ -246,8 +451,9 @@
     const changed = number !== selected;
     if (changed) {
       search.value = "";
+      if (searchClear) searchClear.hidden = true;
       stopAudio();
-      audioStatus.hidden = true;
+      hideAudioError();
       if (updateUrl) {
         const url = new URL(location.href);
         url.searchParams.set("a", number);
@@ -255,7 +461,9 @@
       }
     }
     selected = number;
-    picker.value = number;
+    const { act, title } = catalog.get(number);
+    pickerValue.textContent = act + " · " + title;
+    for (const [value, option] of options) option.setAttribute("aria-selected", String(value === number));
     previous.disabled = previousEnd.disabled = number === order[0];
     next.disabled = nextEnd.disabled = number === order.at(-1);
     read.href = articleUrl(number).href;
@@ -267,7 +475,7 @@
     groups = cache.get(number);
     if (groups) {
       results.removeAttribute("aria-busy");
-      render();
+      render({ animate: changed });
       return;
     }
     status.textContent = "正在加载词汇…";
@@ -281,7 +489,7 @@
       if (controller.signal.aborted) return;
       cache.set(number, loaded);
       groups = loaded;
-      render();
+      render({ animate: true });
     } catch {
       if (controller.signal.aborted) return;
       status.textContent = "词汇加载失败。";
@@ -309,15 +517,19 @@
     }
   }
 
-  picker.addEventListener("change", () => selectArticle(picker.value, true));
   previous.addEventListener("click", () => step(-1));
   next.addEventListener("click", () => step(1));
   previousEnd.addEventListener("click", () => step(-1, true));
   nextEnd.addEventListener("click", () => step(1, true));
-  search.addEventListener("input", render);
+  search.addEventListener("input", () => render());
+  searchClear?.addEventListener("click", () => {
+    search.value = "";
+    render();
+    search.focus({ preventScroll: true });
+  });
   savedOnly.addEventListener("click", () => {
     savedOnly.setAttribute("aria-pressed", String(savedOnly.getAttribute("aria-pressed") !== "true"));
-    render();
+    render({ animate: true });
   });
   addEventListener("favorites-changed", () => {
     if (savedOnly.getAttribute("aria-pressed") === "true") {
@@ -325,7 +537,7 @@
       render();
       if (restoreFocus) savedOnly.focus({ preventScroll: true });
     } else {
-      results.querySelectorAll("button[data-favorite-term]").forEach(paintFavorite);
+      results.querySelectorAll("button[data-favorite-term]").forEach(btn => paintFavorite(btn));
     }
   });
   addEventListener("popstate", () => selectArticle(currentArticle()));
