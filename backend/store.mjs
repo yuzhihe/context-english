@@ -15,17 +15,6 @@ export class LocalStore {
     if (count >= limit) return false;
     await this.put(key,{count:count+1},expires); return true;
   }
-  async register(userKey, user, dayKey, limit, expires) {
-    this.db.exec('BEGIN IMMEDIATE');
-    try {
-      if (this.db.prepare('SELECT key FROM records WHERE key=?').get(userKey)) { this.db.exec('ROLLBACK'); return 'EXISTS'; }
-      const row=this.db.prepare('SELECT value FROM records WHERE key=?').get(dayKey), count=row?JSON.parse(row.value).count:0;
-      if(count>=limit) { this.db.exec('ROLLBACK'); return 'FULL'; }
-      this.db.prepare('INSERT INTO records VALUES (?,?,NULL)').run(userKey,JSON.stringify(user));
-      this.db.prepare('INSERT OR REPLACE INTO records VALUES (?,?,?)').run(dayKey,JSON.stringify({count:count+1}),expires);
-      this.db.exec('COMMIT');return 'CREATED';
-    } catch(error) { this.db.exec('ROLLBACK');throw error; }
-  }
   async reserve(entries) {
     this.db.exec('BEGIN IMMEDIATE');
     try {
@@ -55,27 +44,6 @@ export class CloudStore {
   async count(key,limit,expires) {
     try { await this.client.send(new this.sdk.UpdateItemCommand({TableName:this.table,Key:{pk:{S:key}},UpdateExpression:'SET expires = :e ADD #n :one',ConditionExpression:'attribute_not_exists(#n) OR #n < :limit',ExpressionAttributeNames:{'#n':'count'},ExpressionAttributeValues:{':e':{N:String(Math.ceil(expires/1000))},':one':{N:'1'},':limit':{N:String(limit)}}}));return true; }
     catch(error) { if(error.name==='ConditionalCheckFailedException')return false;throw error; }
-  }
-  async register(userKey, user, dayKey, limit, expires) {
-    for(let attempt=0;attempt<5;attempt++) {
-      try {
-        await this.client.send(new this.sdk.TransactWriteItemsCommand({TransactItems:[
-          {Put:{TableName:this.table,Item:{pk:{S:userKey},value:{S:JSON.stringify(user)}},ConditionExpression:'attribute_not_exists(pk)'}},
-          {Update:{TableName:this.table,Key:{pk:{S:dayKey}},UpdateExpression:'SET expires = :e ADD #n :one',ConditionExpression:'attribute_not_exists(#n) OR #n < :limit',ExpressionAttributeNames:{'#n':'count'},ExpressionAttributeValues:{':e':{N:String(Math.ceil(expires/1000))},':one':{N:'1'},':limit':{N:String(limit)}}}}
-        ]}));
-        return 'CREATED';
-      } catch(error) {
-        if(error.name!=='TransactionCanceledException')throw error;
-        const reasons=error.CancellationReasons||[];
-        if(reasons[0]?.Code==='ConditionalCheckFailed')return 'EXISTS';
-        if(reasons[1]?.Code==='ConditionalCheckFailed')return 'FULL';
-        if(reasons.some(r=>!['None','TransactionConflict'].includes(r.Code)))throw error;
-        if(await this.get(userKey))return 'EXISTS';
-        if((await this.get(dayKey))?.count>=limit)return 'FULL';
-        if(attempt===4)throw error;
-        await new Promise(resolve=>setTimeout(resolve,20*(attempt+1)));
-      }
-    }
   }
   async reserve(entries) {
     if(entries.some(e=>e.tokens>e.tokensLimit||e.cost>e.costLimit))return false;

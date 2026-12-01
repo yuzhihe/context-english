@@ -37,7 +37,6 @@
 .auth-status:empty { min-height: 0; margin: 0; }
 .account-switch { display: flex; align-items: center; gap: 4px; margin: 22px 0 2px; font: 400 var(--fs-13)/1.6 var(--font-ui); }
 .account-switch > span { color: var(--ink-2); }
-.registration-note { margin: 16px 0 0; color: var(--ink-3); font: var(--fs-12)/1.7 var(--font-ui); }
 .account-nav { margin: 16px 0 16px; }
 .account-nav-item { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 10px; color: var(--ink-1); background: var(--surface-1); text-decoration: none; font: 560 var(--fs-13)/1 var(--font-ui); transition: background-color var(--dur-1) var(--ease-out); }
 .account-nav-item:hover { background: var(--surface-2); }
@@ -200,10 +199,10 @@
   .account-dialog > .ov-close { top: 16px; right: 18px; }
   dialog.ov-dialog.account-dialog::backdrop { animation-duration: 260ms; }
 }
-#auth-form .auth-remember { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 14px 0 0; font: var(--fs-13)/1.5 var(--font-ui); color: var(--ink-2); cursor: pointer; }
-#auth-form .auth-remember input { flex: none; appearance: none; width: 18px; height: 18px; margin: 0; padding: 0; border: 0; border-radius: var(--r-check); background: var(--surface-2); cursor: pointer; transition: background-color var(--dur-1) var(--ease-out); }
-#auth-form .auth-remember input:checked { background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.4l3 3 6-6.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px 18px no-repeat; }
-#auth-form .auth-remember input:focus-visible { outline: none; box-shadow: var(--ring); }
+.auth-remember { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 14px 0 0; font: var(--fs-13)/1.5 var(--font-ui); color: var(--ink-2); cursor: pointer; }
+.auth-remember input { flex: none; appearance: none; width: 18px; height: 18px; margin: 0; padding: 0; border: 0; border-radius: var(--r-check); background: var(--surface-2); cursor: pointer; transition: background-color var(--dur-1) var(--ease-out); }
+.auth-remember input:checked { background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.4l3 3 6-6.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px 18px no-repeat; }
+.auth-remember input:focus-visible { outline: none; box-shadow: var(--ring); }
 [data-study-block] { scroll-margin-top: 96px; }
 [data-study-block].is-ai-context { background: var(--accent-a12); border-radius: var(--r-field); }
 
@@ -357,3 +356,10 @@ html:not([data-theme="light"]) .assistant-open:not(.dock-ai) svg {
 html:not([data-theme="light"]) .assistant-open:not(.dock-ai):hover {
   background: color-mix(in srgb, var(--surface-2) 86%, var(--ink-1) 14%);
 }
+
+.zyulux-login {display:grid;justify-items:start;gap:10px;margin-top:16px}
+.zyulux-login-brand {display:flex;align-items:baseline;gap:8px;margin:0 0 4px;color:var(--ink-2);font:400 var(--fs-12)/1.5 var(--font-ui)}
+.zyulux-login-brand strong {color:var(--ink-1);font-weight:650}
+.zyulux-login .auth-remember {min-height:36px;margin:0}
+.zyulux-login .service-primary {justify-content:space-between}
+.zyulux-login .auth-status {margin:0}

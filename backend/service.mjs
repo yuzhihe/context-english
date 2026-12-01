@@ -5,7 +5,6 @@ export const hash = value => createHash('sha256').update(value).digest('hex');
 class HttpError extends Error { constructor(status,message) { super(message);this.status=status; } }
 const fail = (status,message) => { throw new HttpError(status,message); };
 const emptyState = () => ({progress:{},preferences:null,lastArticle:null});
-export const registrationDay = (now=Date.now()) => new Date(now+8*3600000).toISOString().slice(0,10);
 const normalizeEmail = value => typeof value==='string' ? value.trim().toLowerCase() : '';
 function secureEqual(a,b) { const left=Buffer.from(a),right=Buffer.from(b);return left.length===right.length&&timingSafeEqual(left,right); }
 const optionPrefix=/^\s*(?:\(([A-D])\)|（([A-D])）|([A-D])[.、:：)）．]|([A-D])\s+(?=\S))\s*/;
@@ -38,9 +37,13 @@ export function parseAI(content,action) {
     return {question:q.question.trim(),options:order.map(i=>options[i]),answer:order.indexOf(answer),explanation};
   })};
 }
-export function createService({store,config,catalog,fetchImpl=fetch}) {
+export function createService({store,config,catalog,verifyIdentity,fetchImpl=fetch}) {
   let secret;
-  const publicUser = email => ({email,admin:email===config.admin,ai:true});
+  const publicUser = ({email,storageId}) => ({
+    email, id:storageId, admin:verifyIdentity ? storageId===config.admin : email===config.admin, ai:true
+  });
+  const accountStorageId = session =>
+    session.sub ? (session.sub===config.ownerSub ? config.admin : 'cognito:'+session.sub) : session.email;
   async function key() {
     if(config.apiKey)return config.apiKey;
     if(secret)return secret;
@@ -57,9 +60,23 @@ export function createService({store,config,catalog,fetchImpl=fetch}) {
     if(!token)return null;
     const session=await store.get(`session:${hash(token)}`);
     if(!session||typeof session.email!=='string'||session.expiresAt && session.expiresAt<=Date.now())return null;
-    return {...session,tokenHash:hash(token)};
+    if (verifyIdentity && !session.sub && session.email !== config.admin) return null;
+    return {...session, storageId:accountStorageId(session), tokenHash:hash(token)};
   }
-  async function newSession(email,remember) { const token=randomBytes(32).toString('base64url'),expiresAt=Date.now()+(remember?config.rememberedSessionDays:config.sessionDays)*86400000;await store.put(`session:${hash(token)}`,{email,expiresAt},expiresAt);return {token,expiresAt}; }
+  async function newSession(identity, remember) {
+    const token = randomBytes(32).toString('base64url');
+    const expiresAt = Date.now() + (remember ? config.rememberedSessionDays : config.sessionDays) * 86400000;
+    await store.put(`session:${hash(token)}`, {...identity, expiresAt}, expiresAt);
+    return {token, expiresAt};
+  }
+  async function accountView(session) {
+    if (!session) return {user:null, state:null, favorites:null};
+    const [state, favorites] = await Promise.all([
+      store.get(`state:${session.storageId}`),
+      favoritesOf(session.storageId)
+    ]);
+    return {user:publicUser(session), state:state || emptyState(), favorites};
+  }
   function partFor(id,partId) { const article=catalog[id],part=article?.parts.find(p=>p.id===partId);if(!part)fail(400,'找不到对应的文章章节。');return {article,part}; }
   function validateState(input) {
     if(!input||typeof input!=='object'||Array.isArray(input)||!input.progress||typeof input.progress!=='object'||Array.isArray(input.progress))fail(400,'阅读记录格式无效。');
@@ -193,12 +210,28 @@ export function createService({store,config,catalog,fetchImpl=fetch}) {
       if(origin&&!config.origins.includes(origin))fail(403,'不允许从这个网站访问。');
       if(method==='OPTIONS')return {status:204,headers:{...common,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'Content-Type, Authorization','access-control-max-age':'600'},body:''};
       const session=await authenticate(headers);
-      if(method==='GET'&&path==='/api/session')return result(200,{user:session?publicUser(session.email):null,state:session?await store.get(`state:${session.email}`)||emptyState():null,favorites:session?await favoritesOf(session.email):null});
+      if(method==='GET'&&path==='/api/session')return result(200,await accountView(session));
       if(method!=='POST')fail(404,'找不到这个服务。');
       if(!origin)fail(403,'缺少网站来源。');
       let input;try{input=typeof body==='string'?JSON.parse(body):body;}catch{fail(400,'请求格式无效。');}
       if(!input||typeof input!=='object'||Array.isArray(input))fail(400,'请求格式无效。');
+      if (path === '/api/zyulux-session') {
+        if (!verifyIdentity) fail(503,'统一登录暂时不可用，请稍后再试。');
+        await rate(ip);
+        if (typeof input.idToken !== 'string' || input.idToken.length > 8192) fail(401,'登录已过期，请重新登录。');
+        let claims;
+        try { claims = await verifyIdentity(input.idToken); }
+        catch { fail(401,'登录已过期，请重新登录。'); }
+        const email = normalizeEmail(claims.email);
+        if (!email || claims.email_verified !== true || !/^[0-9a-f-]{36}$/.test(claims.sub)) {
+          fail(401,'请先验证你的 Zyulux 账号邮箱。');
+        }
+        const identity = {email, sub:claims.sub};
+        const storageId = accountStorageId(identity);
+        return result(200,{...await newSession(identity,input.remember===true), ...await accountView({...identity,storageId})});
+      }
       if(path==='/api/register'||path==='/api/login') {
+        if (verifyIdentity) fail(410,'请使用 Zyulux 统一登录。');
         const email=normalizeEmail(input.email);await rate(ip,email);
         const password=typeof input.password==='string'?input.password:'';
         if(path==='/api/register') {
@@ -206,24 +239,23 @@ export function createService({store,config,catalog,fetchImpl=fetch}) {
           if(password.length<12||password.length>128)fail(400,'密码需为 12–128 位。');
           if(await store.get(`user:${email}`))fail(409,'这个邮箱已注册，请直接登录。');
           const salt=randomBytes(16).toString('hex'),passwordHash=(await scrypt(password,salt,64)).toString('hex');
-          const now=Date.now(),day=registrationDay(now);
-          const registered=await store.register(`user:${email}`,{email,salt,passwordHash,createdAt:now},`registrations:${day}`,5,now+3*86400000);
-          if(registered==='EXISTS')fail(409,'这个邮箱已注册，请直接登录。');
-          if(registered==='FULL')fail(429,'今天的 5 个注册名额已用完，请明天再来。');
+          try { await store.put(`user:${email}`, {email,salt,passwordHash,createdAt:Date.now()}, null, true); }
+          catch (error) { if (error.code==='EXISTS') fail(409,'这个邮箱已注册，请直接登录。'); throw error; }
         } else {
           const user=await store.get(`user:${email}`);
           // Apply the same hash workload to unknown accounts to reduce timing disclosure.
           const digest=(await scrypt(password.slice(0,128),user?.salt||'unregistered-account-salt',64)).toString('hex');
           if(!user||password.length>128||!secureEqual(digest,user.passwordHash))fail(401,'邮箱或密码不正确。');
         }
-        const session=await newSession(email,input.remember===true);return result(200,{...session,user:publicUser(email),state:await store.get(`state:${email}`)||emptyState(),favorites:await favoritesOf(email)});
+        const identity = {email, storageId:email};
+        return result(200,{...await newSession({email},input.remember===true), ...await accountView(identity)});
       }
       if(!session)fail(401,'请先登录，再使用这个功能。');
       if(path==='/api/logout') { await store.remove(`session:${session.tokenHash}`);return result(200,{ok:true}); }
       if(path==='/api/state') {
-        if(!await store.count(`sync:${hash(session.email)}:${Math.floor(Date.now()/60000)}`,60,Date.now()+120000))fail(429,'同步过于频繁，请稍后再试。');
+        if(!await store.count(`sync:${hash(session.storageId)}:${Math.floor(Date.now()/60000)}`,60,Date.now()+120000))fail(429,'同步过于频繁，请稍后再试。');
         const incoming=validateState(input);
-        const updated=await store.mutate(`state:${session.email}`, previous => { const old=previous||emptyState();
+        const updated=await store.mutate(`state:${session.storageId}`, previous => { const old=previous||emptyState();
         for(const [id,progress] of Object.entries(incoming.progress))if(!old.progress[id]||progress.updatedAt>=old.progress[id].updatedAt)old.progress[id]=progress;
         if(incoming.preferences&&(!old.preferences||incoming.preferences.updatedAt>=old.preferences.updatedAt))old.preferences=incoming.preferences;
         if(incoming.lastArticle) { const latest=Object.entries(old.progress).sort((a,b)=>b[1].updatedAt-a[1].updatedAt)[0];old.lastArticle=latest?.[0]||null; }
@@ -232,12 +264,12 @@ export function createService({store,config,catalog,fetchImpl=fetch}) {
         return result(200,{state:updated});
       }
       if(path==='/api/favorites') {
-        if(!await store.count(`fav:${hash(session.email)}:${Math.floor(Date.now()/60000)}`,60,Date.now()+120000))fail(429,'同步过于频繁，请稍后再试。');
+        if(!await store.count(`fav:${hash(session.storageId)}:${Math.floor(Date.now()/60000)}`,60,Date.now()+120000))fail(429,'同步过于频繁，请稍后再试。');
         const incoming=validateFavorites(input.favorites);
-        const updated=await store.mutate(`favorites:${session.email}`,previous=>mergeFavorites(previous,incoming));
+        const updated=await store.mutate(`favorites:${session.storageId}`,previous=>mergeFavorites(previous,incoming));
         return result(200,{favorites:updated});
       }
-      if(path==='/api/ai')return result(200,await ai(session.email,input));
+      if(path==='/api/ai')return result(200,await ai(session.storageId,input));
       fail(404,'找不到这个服务。');
     }catch(error) { if(!error.status)console.error('Context service error:',error.name);return result(error.status||500,{error:error.status?error.message:'服务暂时不可用，请稍后再试。'}); }
   };
