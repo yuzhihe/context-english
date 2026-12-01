@@ -587,31 +587,31 @@ function syncModalScrollLock(opening = false) {
 
 // Single source of truth for the library drawer across all pages.
 const LIBRARY_CATALOG = [
-  ["01", "第一幕", "The Corporate Crisis", "职场与金融"],
-  ["02", "第二幕", "The Tech Startup", "技术与工程"],
-  ["03", "第三幕", "The Political Campaign", "社会与政治"],
-  ["04", "第四幕", "The Long Journey", "日常与出行"],
-  ["05", "第五幕", "The Academic Struggle", "学术与心理"],
-  ["06", "第六幕", "The Medical Mystery", "医疗与自然"],
-  ["07", "第七幕", "The Product Lab", "产品实验室"],
-  ["08", "第八幕", "Campus and Community", "社区与校园"],
-  ["09", "第九幕", "Technology, Ethics and Media", "技术伦理与创意产业"],
-  ["10", "第十幕", "Law and Public Life", "法律危机与公共生活"],
-  ["11", "第十一幕", "The Dirty Data Cleanup", "脏数据清理行动"],
-  ["12", "第十二幕", "Countdown to Model Launch", "模型上线倒计时"],
-  ["13", "第十三幕", "The Midnight System Repair", "午夜系统抢修"],
-  ["14", "第十四幕", "The Final Decision Before Launch", "发布前的最后决定"],
-  ["15", "第十五幕", "How the Story Reached Its Readers", "报道如何抵达读者"],
-  ["16", "第十六幕", "The Payment Portal Breach", "支付门户入侵案"],
-  ["17", "第十七幕", "A Journey Through the City", "穿城之旅"],
-  ["18", "第十八幕", "From Forest to Clinic", "从森林到诊室"],
-  ["19", "第十九幕", "The Benefits Delay Inquiry", "福利延误调查"],
-  ["20", "第二十幕", "The Transfer After the State Dinner", "国宴后的那笔转账"],
-  ["21", "第二十一幕", "Five Minutes Before the Robot Goes On", "机器人上台前五分钟"],
-  ["22", "第二十二幕", "The Night the City Went Dark", "那晚，整座城都熄了灯"],
-  ["23", "第二十三幕", "The Hall Was Still Open on Friday", "周五，礼堂门还开着"],
-  ["24", "第二十四幕", "Rain Over the Foundry", "芯片厂的那个雨夜"],
-  ["25", "第二十五幕", "Lights Back On at the Old Observatory", "老天文台重新亮灯"]
+  ["01", "第1幕", "The Corporate Crisis", "职场与金融"],
+  ["02", "第2幕", "The Tech Startup", "技术与工程"],
+  ["03", "第3幕", "The Political Campaign", "社会与政治"],
+  ["04", "第4幕", "The Long Journey", "日常与出行"],
+  ["05", "第5幕", "The Academic Struggle", "学术与心理"],
+  ["06", "第6幕", "The Medical Mystery", "医疗与自然"],
+  ["07", "第7幕", "The Product Lab", "产品实验室"],
+  ["08", "第8幕", "Campus and Community", "社区与校园"],
+  ["09", "第9幕", "Technology, Ethics and Media", "技术伦理与创意产业"],
+  ["10", "第10幕", "Law and Public Life", "法律危机与公共生活"],
+  ["11", "第11幕", "The Dirty Data Cleanup", "脏数据清理行动"],
+  ["12", "第12幕", "Countdown to Model Launch", "模型上线倒计时"],
+  ["13", "第13幕", "The Midnight System Repair", "午夜系统抢修"],
+  ["14", "第14幕", "The Final Decision Before Launch", "发布前的最后决定"],
+  ["15", "第15幕", "How the Story Reached Its Readers", "报道如何抵达读者"],
+  ["16", "第16幕", "The Payment Portal Breach", "支付门户入侵案"],
+  ["17", "第17幕", "A Journey Through the City", "穿城之旅"],
+  ["18", "第18幕", "From Forest to Clinic", "从森林到诊室"],
+  ["19", "第19幕", "The Benefits Delay Inquiry", "福利延误调查"],
+  ["20", "第20幕", "The Transfer After the State Dinner", "国宴后的那笔转账"],
+  ["21", "第21幕", "Five Minutes Before the Robot Goes On", "机器人上台前五分钟"],
+  ["22", "第22幕", "The Night the City Went Dark", "那晚，整座城都熄了灯"],
+  ["23", "第23幕", "The Hall Was Still Open on Friday", "周五，礼堂门还开着"],
+  ["24", "第24幕", "Rain Over the Foundry", "芯片厂的那个雨夜"],
+  ["25", "第25幕", "Lights Back On at the Old Observatory", "老天文台重新亮灯"]
 ];
 
 if (libraryDialog) {
@@ -979,8 +979,8 @@ autoSpeakSwitch?.addEventListener("click", () => {
 
 let wordHoverTimer = 0, wordPinned = false, wordCloseTimer = 0, wordLeaveTimer = 0;
 let wordOpenScrollY = 0, cancelWordExit = null, lastVocabPointerType = "";
-const HOVER_DELAY = 300;
-const LEAVE_DELAY = 200;
+const HOVER_DELAY = 140;
+const LEAVE_DELAY = 110;
 
 document.addEventListener("pointerdown", (event) => {
   lastVocabPointerType = event.target.closest?.(".vocab") ? (event.pointerType || "") : "";
@@ -992,13 +992,13 @@ function closeWord(restoreFocus = false, immediate = false, { stopAudio = true }
   window.clearTimeout(wordLeaveTimer);
   if (stopAudio) spokenAudio.pause();
   const word = activeWord;
+  word?.classList.remove("is-word-active");
   const finish = () => {
     window.clearTimeout(wordCloseTimer);
     wordPopover.removeEventListener("animationend", onEnd);
     cancelWordExit = null;
     wordPopover.classList.remove("closing");
     if (wordPopover.open) wordPopover.close();
-    word?.classList.remove("is-word-active");
     word?.setAttribute("aria-expanded", "false");
     if (restoreFocus && word?.isConnected) word.focus({ preventScroll: true });
     if (activeWord === word) activeWord = null;
