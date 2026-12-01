@@ -707,6 +707,99 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
 }
 bindReaderDialog(libraryDialog, ".library-open");
 
+let activeJumpTarget = null;
+let activeJumpAt = 0;
+let activeJumpCleanup = null;
+
+function highlightJumpTarget(target) {
+  if (!target) return;
+  const now = Date.now();
+  if (activeJumpTarget === target && now - activeJumpAt < 1500) return;
+  activeJumpCleanup?.();
+
+  const container = target.closest("p") || target.closest("h2") || target.closest("h1");
+  const marks = [];
+  const sentenceVocabs = [];
+
+  if (container) {
+    const fullText = container.textContent || "";
+    const range = document.createRange();
+    range.setStart(container, 0);
+    range.setEndBefore(target);
+    const offset = range.toString().length;
+
+    let sentStart = 0;
+    let sentEnd = fullText.length;
+    if (container.tagName === "P" && typeof Intl.Segmenter === "function") {
+      const locale = container.lang?.toLowerCase().startsWith("zh") ? "zh" : "en";
+      const seg = new Intl.Segmenter(locale, { granularity: "sentence" }).segment(fullText).containing(offset);
+      if (seg) {
+        sentStart = seg.index;
+        sentEnd = seg.index + seg.segment.length;
+      }
+    }
+    while (sentStart < sentEnd && /\s/.test(fullText[sentStart])) sentStart++;
+    while (sentEnd > sentStart && /\s/.test(fullText[sentEnd - 1])) sentEnd--;
+
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let pos = 0;
+    let cur;
+    while ((cur = walker.nextNode())) {
+      const len = cur.data.length;
+      if (len && pos + len > sentStart && pos < sentEnd) {
+        textNodes.push({ node: cur, start: pos, end: pos + len });
+      }
+      pos += len;
+    }
+
+    for (const { node, start } of textNodes) {
+      const vocab = node.parentElement?.closest(".vocab");
+      if (vocab) {
+        if (vocab !== target && !sentenceVocabs.includes(vocab)) {
+          vocab.classList.add("is-jump-sentence");
+          sentenceVocabs.push(vocab);
+        }
+        continue;
+      }
+      const localStart = Math.max(0, sentStart - start);
+      const localEnd = Math.min(node.data.length, sentEnd - start);
+      if (localEnd <= localStart) continue;
+      if (localEnd < node.data.length) node.splitText(localEnd);
+      const textSlice = localStart > 0 ? node.splitText(localStart) : node;
+      const mark = document.createElement("span");
+      mark.className = "jump-sentence-mark";
+      textSlice.parentNode?.insertBefore(mark, textSlice);
+      mark.append(textSlice);
+      marks.push(mark);
+    }
+  }
+
+  target.classList.add("is-jump-highlight");
+  activeJumpTarget = target;
+  activeJumpAt = now;
+
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    window.clearTimeout(timer);
+    target.classList.remove("is-jump-highlight");
+    sentenceVocabs.forEach(v => v.classList.remove("is-jump-sentence"));
+    marks.forEach(m => {
+      if (m.isConnected) m.replaceWith(...m.childNodes);
+    });
+    container?.normalize();
+    if (activeJumpCleanup === cleanup) {
+      activeJumpCleanup = null;
+      activeJumpTarget = null;
+    }
+  };
+  const timer = window.setTimeout(cleanup, 2450);
+  activeJumpCleanup = cleanup;
+}
+window.highlightJumpTarget = highlightJumpTarget;
+
 if (capsuleArticle) {
   const link = document.createElement("a");
   link.className = "article-vocabulary-link";
@@ -738,8 +831,7 @@ if (capsuleArticle) {
       if (!target) return;
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: "center", behavior: "instant" });
-      target.classList.add("is-jump-highlight");
-      setTimeout(() => target.classList.remove("is-jump-highlight"), 1200);
+      highlightJumpTarget(target);
     });
   }
 }

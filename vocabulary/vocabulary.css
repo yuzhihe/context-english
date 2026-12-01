@@ -47,10 +47,10 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.vocabulary-article-picker { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.vocabulary-article-picker { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .vocabulary-select-wrap { position: relative; min-width: 0; }
 .vocabulary-step { display: flex; gap: 6px; }
-.vocabulary-controls :is(select, input), .vocabulary-step button {
+.vocabulary-controls :is(.vocabulary-select-trigger, input), .vocabulary-step button {
   min-width: 0;
   min-height: 44px;
   border: 0;
@@ -60,29 +60,75 @@
   font: 500 var(--fs-14)/1.4 var(--font-ui);
   transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out), transform 100ms var(--ease-out);
 }
-.vocabulary-select-wrap select {
-  display: block;
+.vocabulary-select-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   width: 100%;
   height: 44px;
-  /* Explicit vertical padding keeps the label centred even where a browser ignores appearance: none. */
-  padding: 12px 36px 12px 14px;
-  appearance: none;
-  -webkit-appearance: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
+  padding: 0 12px 0 14px;
+  text-align: left;
   cursor: pointer;
 }
+.vocabulary-select-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .vocabulary-select-chevron {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
+  flex: none;
   width: 16px;
   height: 16px;
   color: var(--ink-2);
-  pointer-events: none;
+  transition: transform var(--dur-2) var(--ease-out);
 }
+.vocabulary-select-trigger[aria-expanded="true"] .vocabulary-select-chevron { transform: rotate(180deg); }
+.vocabulary-select-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 420px;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 18px;
+  background: var(--surface-0);
+  box-shadow: var(--shadow-overlay);
+  transform-origin: 50% 0;
+  animation: vocabulary-menu-in var(--dur-pop) var(--ease-out) both;
+  scrollbar-width: none;
+}
+.vocabulary-select-menu::-webkit-scrollbar { display: none; }
+.vocabulary-select-menu.closing { animation: vocabulary-menu-in 130ms var(--ease-out) reverse both; pointer-events: none; }
+.vocabulary-select-menu:focus { outline: none; }
+@keyframes vocabulary-menu-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+.vocabulary-select-option {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: var(--r-12);
+  color: var(--ink-1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+.vocabulary-select-act { color: var(--ink-3); font: 500 var(--fs-13)/1.4 var(--font-ui); white-space: nowrap; }
+.vocabulary-select-title { min-width: 0; overflow: hidden; font: 500 var(--fs-14)/1.4 var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+.vocabulary-select-check { display: grid; place-items: center; color: var(--accent); opacity: 0; }
+.vocabulary-select-check svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vocabulary-select-option.is-active { background: var(--surface-1); }
+.vocabulary-select-option[aria-selected="true"] { background: var(--accent-a12); }
+.vocabulary-select-option[aria-selected="true"].is-active { background: var(--accent-a15); }
+.vocabulary-select-option[aria-selected="true"] .vocabulary-select-act { color: var(--accent); }
+.vocabulary-select-option[aria-selected="true"] .vocabulary-select-title { font-weight: 600; }
+.vocabulary-select-option[aria-selected="true"] .vocabulary-select-check { opacity: 1; }
 .vocabulary-filter { position: relative; min-width: 0; }
 .vocabulary-search-icon {
   position: absolute;
@@ -102,8 +148,9 @@
 }
 .vocabulary-filter input::-webkit-search-cancel-button { appearance: none; }
 .vocabulary-filter input::placeholder { color: var(--ink-3); opacity: 1; }
-.vocabulary-controls :is(select, input):hover { background: var(--surface-2); }
-.vocabulary-controls :is(select, input):focus {
+.vocabulary-controls :is(.vocabulary-select-trigger, input):hover { background: var(--surface-2); }
+.vocabulary-controls :is(.vocabulary-select-trigger, input):focus,
+.vocabulary-select-trigger[aria-expanded="true"] {
   outline: none;
   background: var(--surface-0);
   box-shadow: var(--shadow-float), var(--ring);
@@ -429,7 +476,9 @@ button.vocabulary-summary:is(:hover, [aria-expanded="true"]) .vocabulary-disclos
 
 @media (prefers-reduced-motion: reduce) {
   .vocabulary-heading .vocabulary-sibling,
-  .vocabulary-controls :is(select, input),
+  .vocabulary-controls :is(.vocabulary-select-trigger, input),
+  .vocabulary-select-chevron,
+  .vocabulary-select-option,
   .vocabulary-step button,
   .vocabulary-search-clear,
   .vocabulary-meta-actions :is(button, a),
@@ -445,6 +494,8 @@ button.vocabulary-summary:is(:hover, [aria-expanded="true"]) .vocabulary-disclos
   .vocabulary-audio-status {
     transition: none !important;
   }
+  .vocabulary-select-menu,
+  .vocabulary-select-menu.closing,
   #vocabulary-results.is-entering,
   .vocabulary-bookmark.is-popping svg {
     animation: none !important;

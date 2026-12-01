@@ -31,11 +31,11 @@
     </header>
     <div class="vocabulary-controls">
       <div class="vocabulary-article-picker">
-        <label class="sr-only" for="vocabulary-article">选择文章</label>
+        <span class="sr-only" id="vocabulary-article-label">选择文章</span>
         <div class="vocabulary-select-wrap">
-          <select id="vocabulary-article"></select>
-          <svg class="vocabulary-select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <button type="button" id="vocabulary-article" class="vocabulary-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="vocabulary-article-menu" aria-labelledby="vocabulary-article-label vocabulary-article-value"><span class="vocabulary-select-value" id="vocabulary-article-value"></span><svg class="vocabulary-select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
+        <div class="vocabulary-select-menu" id="vocabulary-article-menu" role="listbox" aria-labelledby="vocabulary-article-label" tabindex="-1" hidden></div>
         <div class="vocabulary-step vocabulary-step-compact">
           <button type="button" id="vocabulary-prev" aria-label="上一幕" title="上一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
           <button type="button" id="vocabulary-next" aria-label="下一幕" title="下一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>

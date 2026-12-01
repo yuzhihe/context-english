@@ -759,8 +759,20 @@ html[data-theme="light"] .vocab {
 .vocab.is-word-active { border-radius: var(--r-pill); background-color: var(--accent-a12); }
 .vocab.is-audio-error { color: var(--danger); }
 @media (hover: hover) { .vocab:hover { background-color: var(--accent-a12); border-radius: var(--r-pill); } }
-.vocab.is-jump-highlight { border-radius: var(--r-pill); animation: jump-highlight-fade 1200ms var(--ease-out) forwards; }
-@keyframes jump-highlight-fade { 0%, 60% { background-color: var(--accent-a30); } 100% { background-color: transparent; } }
+.jump-sentence-mark {
+  padding-block: 2px;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: jump-sentence-fade 2400ms var(--ease-out) forwards;
+}
+.vocab.is-jump-sentence {
+  border-radius: 4px;
+  animation: jump-sentence-fade 2400ms var(--ease-out) forwards;
+}
+.vocab.is-jump-highlight { border-radius: var(--r-pill); animation: jump-highlight-fade 2400ms var(--ease-out) forwards; }
+@keyframes jump-sentence-fade { 0% { background-color: transparent; } 10%, 42% { background-color: var(--accent-a15); } 100% { background-color: transparent; } }
+@keyframes jump-highlight-fade { 0% { background-color: transparent; } 10%, 42% { background-color: var(--accent-a30); } 100% { background-color: transparent; } }
 
 /* Collocations / usage box (neutral surface + WCAG AA accent heading) */
 .usage-band { position: relative; margin: 52px 0 68px; padding: 26px 28px 28px; border-radius: 22px; background: var(--surface-1); }
@@ -1056,7 +1068,8 @@ html[data-input="pointer"] .mode-controls button:focus-visible { box-shadow: non
     animation-name: veil-in !important; animation-duration: 120ms !important; transition-duration: 120ms !important;
   }
   .assistant-panel.closing, dialog.ov-dialog.closing, .settings-dialog.closing { animation-direction: reverse !important; }
-  .vocab.is-jump-highlight { animation: jump-highlight-fade 1200ms linear forwards; }
+  .jump-sentence-mark, .vocab.is-jump-sentence { animation: jump-sentence-fade 2400ms linear forwards; }
+  .vocab.is-jump-highlight { animation: jump-highlight-fade 2400ms linear forwards; }
 }
 
 .library-panels, .settings-sheet, .mobile-toc-sheet, .mobile-mode-sheet, .word-popover, .desktop-modes, .desktop-toc { scrollbar-width: none; }

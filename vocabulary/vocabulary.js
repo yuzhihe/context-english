@@ -3,6 +3,8 @@
   if (!results) return;
 
   const picker = document.querySelector("#vocabulary-article");
+  const pickerValue = document.querySelector("#vocabulary-article-value");
+  const pickerMenu = document.querySelector("#vocabulary-article-menu");
   const previous = document.querySelector("#vocabulary-prev");
   const next = document.querySelector("#vocabulary-next");
   const endNavigation = document.querySelector(".vocabulary-end");
@@ -32,7 +34,121 @@
     return element;
   };
 
-  for (const [number, { act, title }] of catalog) picker.add(new Option(act + " · " + title, number));
+  const checkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const options = new Map();
+  for (const [number, { act, title }] of catalog) {
+    const option = node("div", "vocabulary-select-option");
+    option.id = "vocabulary-article-option-" + number;
+    option.setAttribute("role", "option");
+    option.setAttribute("aria-selected", "false");
+    option.dataset.value = number;
+    const actLabel = node("span", "vocabulary-select-act", act);
+    const titleLabel = node("span", "vocabulary-select-title", title);
+    titleLabel.lang = "en";
+    const check = node("span", "vocabulary-select-check");
+    check.innerHTML = checkIcon;
+    option.append(actLabel, titleLabel, check);
+    options.set(number, option);
+    pickerMenu.append(option);
+  }
+
+  // Custom listbox: native <select> popups can't be styled and some webviews keep the native arrow.
+  let activeOption = null;
+  let menuCloseTimer = 0;
+  const menuOpen = () => picker.getAttribute("aria-expanded") === "true";
+
+  function setActiveOption(option, { scroll = true } = {}) {
+    activeOption?.classList.remove("is-active");
+    activeOption = option || null;
+    if (!activeOption) {
+      pickerMenu.removeAttribute("aria-activedescendant");
+      return;
+    }
+    activeOption.classList.add("is-active");
+    pickerMenu.setAttribute("aria-activedescendant", activeOption.id);
+    if (scroll) activeOption.scrollIntoView({ block: "nearest" });
+  }
+
+  function openMenu() {
+    if (menuOpen()) return;
+    window.clearTimeout(menuCloseTimer);
+    pickerMenu.classList.remove("closing");
+    pickerMenu.hidden = false;
+    const space = innerHeight - picker.getBoundingClientRect().bottom - 16;
+    pickerMenu.style.maxHeight = Math.max(200, Math.min(420, space)) + "px";
+    picker.setAttribute("aria-expanded", "true");
+    const current = options.get(selected);
+    setActiveOption(current, { scroll: false });
+    if (current) pickerMenu.scrollTop = current.offsetTop - (pickerMenu.clientHeight - current.offsetHeight) / 2;
+    pickerMenu.focus({ preventScroll: true });
+  }
+
+  function closeMenu({ restoreFocus = true } = {}) {
+    if (!menuOpen()) return;
+    picker.setAttribute("aria-expanded", "false");
+    setActiveOption(null);
+    pickerMenu.classList.add("closing");
+    const finish = () => {
+      if (picker.getAttribute("aria-expanded") === "true") return;
+      pickerMenu.hidden = true;
+      pickerMenu.classList.remove("closing");
+    };
+    menuCloseTimer = window.setTimeout(finish, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 140);
+    if (restoreFocus) picker.focus({ preventScroll: true });
+  }
+
+  function choose(option) {
+    closeMenu();
+    if (option && option.dataset.value !== selected) selectArticle(option.dataset.value, true);
+  }
+
+  function moveActive(offset) {
+    const list = [...options.values()];
+    const index = list.indexOf(activeOption);
+    const nextIndex = index < 0 ? 0 : Math.max(0, Math.min(list.length - 1, index + offset));
+    setActiveOption(list[nextIndex]);
+  }
+
+  picker.addEventListener("click", () => (menuOpen() ? closeMenu() : openMenu()));
+  picker.addEventListener("keydown", event => {
+    if (["ArrowDown", "ArrowUp", "Enter", " "].includes(event.key)) {
+      event.preventDefault();
+      openMenu();
+    }
+  });
+  pickerMenu.addEventListener("keydown", event => {
+    const list = [...options.values()];
+    switch (event.key) {
+      case "ArrowDown": moveActive(1); break;
+      case "ArrowUp": moveActive(-1); break;
+      case "PageDown": moveActive(5); break;
+      case "PageUp": moveActive(-5); break;
+      case "Home": setActiveOption(list[0]); break;
+      case "End": setActiveOption(list.at(-1)); break;
+      case "Enter":
+      case " ": choose(activeOption); break;
+      case "Escape": closeMenu(); break;
+      case "Tab": closeMenu({ restoreFocus: false }); return;
+      default: return;
+    }
+    event.preventDefault();
+  });
+  pickerMenu.addEventListener("click", event => {
+    const option = event.target.closest('[role="option"]');
+    if (option) choose(option);
+  });
+  pickerMenu.addEventListener("pointermove", event => {
+    const option = event.target.closest('[role="option"]');
+    if (option && option !== activeOption) setActiveOption(option, { scroll: false });
+  });
+  const inPicker = target => picker.contains(target) || pickerMenu.contains(target);
+  document.addEventListener("pointerdown", event => {
+    if (menuOpen() && !inPicker(event.target)) closeMenu({ restoreFocus: false });
+  });
+  // Outside pointers are handled above; this only catches keyboard/programmatic focus moving elsewhere.
+  pickerMenu.addEventListener("focusout", event => {
+    if (menuOpen() && event.relatedTarget && !inPicker(event.relatedTarget)) closeMenu({ restoreFocus: false });
+  });
 
   const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("en", { granularity: "sentence" }) : null;
 
@@ -345,7 +461,9 @@
       }
     }
     selected = number;
-    picker.value = number;
+    const { act, title } = catalog.get(number);
+    pickerValue.textContent = act + " · " + title;
+    for (const [value, option] of options) option.setAttribute("aria-selected", String(value === number));
     previous.disabled = previousEnd.disabled = number === order[0];
     next.disabled = nextEnd.disabled = number === order.at(-1);
     read.href = articleUrl(number).href;
@@ -399,7 +517,6 @@
     }
   }
 
-  picker.addEventListener("change", () => selectArticle(picker.value, true));
   previous.addEventListener("click", () => step(-1));
   next.addEventListener("click", () => step(1));
   previousEnd.addEventListener("click", () => step(-1, true));
