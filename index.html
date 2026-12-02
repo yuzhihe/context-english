@@ -15,6 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="services.css">
+  <link rel="stylesheet" href="home-selector.css">
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -208,7 +209,27 @@
 </a>
 </div></section>
   </main>
-  <footer class="site-footer endzone"><svg class="wave top endzone-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" overflow="visible"><defs><linearGradient id="endzone-g" x1="0" x2="1"><stop offset="0" style="stop-color:var(--tone-b)"/><stop offset="1" style="stop-color:var(--tone-a)"/></linearGradient></defs><path class="soft" d="M-40 150V58C170 14 430 -6 700 18C960 42 1210 76 1480 26V150Z" style="fill:url(#endzone-g)"/><path class="edge" d="M-40 150V70C150 26 420 4 700 30C960 54 1190 92 1480 40V150Z" style="fill:var(--tone-b)"/></svg><div class="endzone-in"><a class="saved-entry" href="sentences/index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg><span class="lbl">神秘句子</span><span class="cnt">100 句</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5"/></svg></a><div class="colophon"><a class="site-name" href="index.html" aria-label="Context English，返回首页"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#fff" stroke="#111" stroke-width=".8"/><path d="M17.5 9.2a7.8 7.8 0 1 0 0 13.6" fill="none" stroke="#111" stroke-width="2.7" stroke-linecap="round"/><path d="M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round"/></svg><span>Context English</span></a><small>© 2026 Context English</small></div></div></footer>
+  <footer class="site-footer endzone">
+    <div class="colophon">
+      <a class="site-name" href="index.html" aria-label="Context English，返回首页"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#fff" stroke="#111" stroke-width=".8"/><path d="M17.5 9.2a7.8 7.8 0 1 0 0 13.6" fill="none" stroke="#111" stroke-width="2.7" stroke-linecap="round"/><path d="M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round"/></svg><span>Context English</span></a>
+      <p>情境英语阅读</p>
+    </div>
+    <nav class="endzone-nav" aria-label="页脚导航">
+      <div role="group" aria-label="站内">
+        <strong>站内</strong>
+        <a href="#archive-title">全部文章</a>
+        <a href="vocabulary/index.html">词汇表</a>
+        <a href="favorites/index.html">生词本</a>
+        <a href="sentences/index.html">神秘句子</a>
+      </div>
+      <div role="group" aria-label="Zyulux">
+        <strong>Zyulux</strong>
+        <a href="https://zyulux.com/" target="_blank" rel="noopener">zyulux.com</a>
+        <a href="https://cj.zyulux.com/" target="_blank" rel="noopener">粵誌 CanJournal</a>
+      </div>
+    </nav>
+    <small>© 2026 Context English · Part of Zyulux</small>
+  </footer>
 </div>
 <dialog class="library-dialog ov-drawer from-left" aria-label="阅读库">
     <div class="library-shell">
@@ -254,5 +275,6 @@
   <script src="runtime-config.js" defer></script>
   <script defer src="zyulux-auth.js"></script>
   <script src="services.js" defer></script>
+  <script src="home-selector.js" defer></script>
 </body>
 </html>

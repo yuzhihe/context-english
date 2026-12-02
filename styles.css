@@ -101,7 +101,7 @@
 
   --header-h: 72px;
   --wave-edge-blur: 0px;
-  --endwave-h: clamp(56px, 7vw, 104px);
+
   --reading-adjustment: 0px;
 
   /* Motion tokens */
@@ -353,7 +353,7 @@ html[data-input="pointer"] :is(.ov-title, .ov-heading, .library-heading, .mobile
   transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out), transform 120ms var(--ease-out);
 }
 .btn-icon:hover, .icon-button:hover { background: var(--surface-1); }
-.btn-icon:active, .library-open:active, .settings-open:active, .reader-tools button:active, .ov-close:active, .chat-close:active, .chat-new:active, .saved-entry:active { transform: scale(.97); }
+.btn-icon:active, .library-open:active, .settings-open:active, .reader-tools button:active, .ov-close:active, .chat-close:active, .chat-new:active { transform: scale(.97); }
 
 /* Header theme button & hover tooltip */
 .theme-btn { position: relative; color: var(--ink-1); }
@@ -661,29 +661,23 @@ dialog.ov-drawer.library-dialog { max-height: calc(100dvh - 24px); padding: 0; c
 
 /* Homepage closing endzone & colophon */
 .endzone {
-  position: relative; width: 100vw; margin-inline: calc(50% - 50vw);
-  margin-top: calc(16px + var(--endwave-h)); padding: 24px 0 56px;
-  background: var(--tone-b); color: var(--ink-2); font-family: var(--font-ui); flex-shrink: 0;
+  margin-top: clamp(48px, 7vw, 96px); padding: 48px 0 calc(36px + env(safe-area-inset-bottom));
+  border-top: 1px solid color-mix(in srgb, var(--ink-2) 22%, transparent);
+  text-align: center; color: var(--ink-2); font: 400 14px/1.6 var(--font-ui);
 }
-.endzone .wave { position: absolute; z-index: 0; left: 0; width: 100%; height: var(--endwave-h); display: block; pointer-events: none; }
-.endzone .wave.top { bottom: calc(100% - 1px); }
-.endzone .wave .soft { filter: blur(7px); opacity: .75; }
-.endzone-in { position: relative; z-index: 1; width: min(100% - 48px, 1120px); margin: 0 auto; }
-.saved-entry {
-  display: flex; align-items: center; gap: 12px; max-width: 420px; height: 64px; padding: 0 16px 0 20px;
-  border-radius: var(--r-entry); background: var(--surface-0); color: var(--ink-1); text-decoration: none;
-  box-shadow: var(--shadow-rest); transition: transform 120ms var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+.colophon .site-name { display: inline-flex; justify-self: center; gap: 8px; font-size: 21px; color: var(--ink-1); }
+.colophon p { margin: 5px 0 0; font: 400 14px/1.6 var(--font-serif-cn); letter-spacing: .08em; }
+.endzone-nav { display: grid; gap: 8px; margin: 26px auto; }
+.endzone-nav div { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: 2px 17px; }
+.endzone-nav strong { font-weight: 600; color: var(--ink-1); }
+.endzone-nav a { padding-block: 4px; color: inherit; text-decoration: none; }
+.endzone-nav a:hover { color: var(--ink-1); text-decoration: underline; }
+.endzone small { font-size: 12px; }
+@media (max-width: 600px) {
+  .endzone-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 340px; }
+  .endzone-nav div { flex-direction: column; align-items: center; justify-content: flex-start; }
+  .endzone-nav strong { margin-bottom: 5px; }
 }
-html:not([data-theme="light"]) .saved-entry { background: var(--surface-2); }
-.saved-entry:hover { box-shadow: var(--shadow-float); }
-.saved-entry svg.i { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.saved-entry svg.i:first-child { width: 22px; height: 22px; color: var(--accent); }
-.saved-entry svg.i:last-child { width: 18px; height: 18px; color: var(--ink-3); }
-.saved-entry .lbl { font: 650 var(--fs-15)/1.3 var(--font-ui); }
-.saved-entry .cnt { margin-left: auto; font: 400 var(--fs-14)/1.3 var(--font-ui); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.colophon { display: flex; align-items: center; gap: 16px; margin-top: 48px; color: var(--ink-2); }
-.colophon .site-name { font-size: 18px; gap: 7px; color: var(--ink-2); justify-self: auto; }
-.colophon small { font: 400 var(--fs-13)/1.5 var(--font-ui); color: var(--ink-3); }
 
 /* 404 inside home shell */
 .not-found { display: none; }
@@ -696,10 +690,8 @@ html[data-not-found] .not-found { display: block; width: min(100%, 560px); margi
 .not-found h1 { margin: 0; font: 650 var(--fs-32)/var(--lh-32) var(--font-ui); letter-spacing: -.01em; }
 .not-found p:not(.nf-code) { margin: 12px 0 28px; color: var(--ink-2); font: 400 var(--fs-15)/1.7 var(--font-ui); }
 .not-found-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-html[data-not-found] .endzone { background: transparent; margin-top: 0; padding: 32px 20px calc(40px + env(safe-area-inset-bottom)); }
-html[data-not-found] .endzone .wave, html[data-not-found] .saved-entry, html[data-not-found] .colophon small { display: none; }
-html[data-not-found] .colophon { flex-direction: column; align-items: center; margin-top: 0; }
-html[data-not-found] .colophon .site-name { font-size: 18px; color: var(--ink-1); }
+html[data-not-found] .endzone { margin-top: 0; padding: 28px 0; border: 0; }
+html[data-not-found] .endzone :is(.endzone-nav, small, p) { display: none; }
 
 /* ---------- 7. Article Reader: 3-Column Rails, Modes, Vocab, Usage Band, Next Scene & Dock ---------- */
 .article-layout { position: relative; width: 100%; margin: 0 auto; }
@@ -1017,10 +1009,6 @@ html[data-input="pointer"] .mode-controls button:focus-visible { box-shadow: non
   .home-frame .article-number { grid-column: 1 / -1; padding-bottom: 4px; }
   .home-frame .article-title strong { font-size: 22px; }
   .home-frame .article-row::after { grid-column: 2; grid-row: 2; }
-  .endzone { margin-top: calc(16px + var(--endwave-h)); padding: 16px 0 40px; }
-  .endzone-in { width: auto; padding: 0 24px; }
-  .saved-entry { max-width: none; }
-  .colophon { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 36px; }
   .page-foot { padding: 40px 20px calc(32px + env(safe-area-inset-bottom)); }
   .page-foot .site-name { font-size: 18px; gap: 7px; }
   .favorites-page { margin: 24px auto 36px; }
@@ -1061,7 +1049,7 @@ html[data-input="pointer"] .mode-controls button:focus-visible { box-shadow: non
   .home-texture::before, .home-frame .featured-copy, .home-frame .featured-art, .popover-fav svg.anim-pop { animation: none; }
   .site-frame > .site-header.capsule-header::before, .site-frame > .capsule-header, .header-pill, .capsule-header .header-end, .capsule-header .site-name, .header-reading-context,
   .article-row, .fav-item-wrapper, .fav-row, .fav-expand-arrow, .fav-expand-accordion, .fav-toast-container { transition: none !important; }
-  .btn-icon:active, .library-open:active, .settings-open:active, .reader-tools button:active, .ov-close:active, .chat-close:active, .chat-new:active, .saved-entry:active, .popover-fav { transform: none !important; }
+  .btn-icon:active, .library-open:active, .settings-open:active, .reader-tools button:active, .ov-close:active, .chat-close:active, .chat-new:active, .popover-fav { transform: none !important; }
   .assistant-panel, .assistant-panel.closing, dialog.ov-dialog, dialog.ov-dialog.closing, .settings-dialog, .settings-dialog.closing, .reader-tools {
     animation-name: veil-in !important; animation-duration: 120ms !important; transition-duration: 120ms !important;
   }

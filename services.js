@@ -749,6 +749,7 @@
       const partNum = prog.part ? String(prog.part).replace('part-', '') : '1';
       tag.textContent = isLast ? `上次读到 Part ${partNum}` : `读过 · Part ${partNum}`;
     });
+    window.dispatchEvent(new CustomEvent('ce:archive-progress'));
   }
   function currentParagraph() {
     const line = $('.site-header').getBoundingClientRect().bottom + 28;
