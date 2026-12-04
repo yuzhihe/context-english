@@ -18,10 +18,11 @@
   const audioStatus = document.querySelector("#vocabulary-audio-status");
   const catalog = new Map(LIBRARY_CATALOG.map(([number, act, title]) => [number, { act, title }]));
   const order = [...catalog.keys()];
+  const allLabel = "全部词汇";
   const cache = new Map();
   let selected;
-  let groups;
-  let request;
+  let articles;
+  let request = 0;
   let audioTimer = 0;
 
   const base = new URL("../", location.href);
@@ -36,18 +37,22 @@
 
   const checkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   const options = new Map();
-  for (const [number, { act, title }] of catalog) {
+  for (const [number, { act, title }] of [["all", { act: allLabel }], ...catalog]) {
     const option = node("div", "vocabulary-select-option");
     option.id = "vocabulary-article-option-" + number;
     option.setAttribute("role", "option");
     option.setAttribute("aria-selected", "false");
     option.dataset.value = number;
     const actLabel = node("span", "vocabulary-select-act", act);
-    const titleLabel = node("span", "vocabulary-select-title", title);
-    titleLabel.lang = "en";
     const check = node("span", "vocabulary-select-check");
     check.innerHTML = checkIcon;
-    option.append(actLabel, titleLabel, check);
+    option.append(actLabel);
+    if (title) {
+      const titleLabel = node("span", "vocabulary-select-title", title);
+      titleLabel.lang = "en";
+      option.append(titleLabel);
+    }
+    option.append(check);
     options.set(number, option);
     pickerMenu.append(option);
   }
@@ -172,8 +177,8 @@
     };
   }
 
-  function jumpHref(source, term, definition) {
-    const url = articleUrl(selected);
+  function jumpHref(number, source, term, definition) {
+    const url = articleUrl(number);
     const section = source.closest(".part-section");
     const partId = section?.id;
     if (!partId) return url.href;
@@ -230,6 +235,28 @@
     }).filter(group => group.entries.length);
   }
 
+  function loadArticle(number) {
+    if (!cache.has(number)) {
+      const loading = fetch(articleUrl(number)).then(async response => {
+        if (!response.ok) throw new Error("Article unavailable");
+        const groups = collect(await response.text());
+        for (const group of groups) {
+          for (const entry of group.entries) {
+            entry.searchText = normalized([entry.term, ...entry.senses.flatMap(
+              ({ definition, pronunciation }) => [definition, pronunciation || ""]
+            )].join(" "));
+          }
+        }
+        return { number, groups };
+      }).catch(error => {
+        cache.delete(number);
+        throw error;
+      });
+      cache.set(number, loading);
+    }
+    return cache.get(number);
+  }
+
   const player = new Audio();
   const speakerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4.3 4.3 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/></svg>';
   const bookmarkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z"/></svg>';
@@ -243,6 +270,7 @@
 
   function setExpanded(toggleEl, detailEl, open) {
     detailEl.classList.toggle("is-open", open);
+    detailEl.inert = !open;
     detailEl.setAttribute("aria-hidden", String(!open));
     toggleEl.setAttribute("aria-expanded", String(open));
   }
@@ -304,26 +332,61 @@
     }
   }
 
-  function createEntry(entry) {
+  function fillContext(detail, context, source, number, term, definition) {
+    const inner = node("div", "vocabulary-context-inner");
+    const card = node("blockquote", "vocabulary-context-card");
+    const sentence = node("p", "vocabulary-context-quote");
+    if (source.closest('[data-panel="english"]')) sentence.lang = "en";
+    sentence.append(context.before, node("mark", "", context.word), context.after);
+
+    const foot = node("div", "vocabulary-context-foot");
+    const contextLabel = node("span", "vocabulary-context-label", context.label);
+    const jump = node("a", "vocabulary-context-jump");
+    jump.href = jumpHref(number, source, term, definition);
+    jump.setAttribute("aria-label", `在原文中定位 ${term}`);
+    jump.innerHTML = `<span>定位到原文</span>${jumpIcon}`;
+    foot.append(contextLabel, jump);
+
+    card.append(sentence, foot);
+    inner.append(card);
+    detail.append(inner);
+  }
+
+  function createEntry(entry, number) {
     const row = node("li", "vocabulary-entry");
     const senses = node("ul", "vocabulary-senses");
-    for (const { definition, pronunciation, label, audio, source } of entry.senses) {
+    for (const sense of entry.senses) {
+      const { definition, pronunciation, label, audio, source } = sense;
       const item = node("li", "vocabulary-sense");
-      const context = sourceContext(source);
+      const context = sense.context ??= sourceContext(source);
       const line = node("div", "vocabulary-line");
-      const toggle = node(context ? "button" : "div", "vocabulary-summary");
       const word = node("strong", "vocabulary-word", entry.term);
       word.lang = "en";
       const term = node("span", "vocabulary-term");
       term.append(word);
+      const pronunciationGroup = node("span", "vocabulary-pronunciation");
+      let phonetics;
       if (pronunciation) {
-        const phonetics = node("span", "vocabulary-phonetics", "/" + pronunciation.replace(/^\/|\/$/g, "") + "/");
+        phonetics = node("span", "vocabulary-phonetics", "/" + pronunciation.replace(/^\/|\/$/g, "") + "/");
         phonetics.lang = "en-fonipa";
         if (label) phonetics.title = label;
-        term.append(phonetics);
+        pronunciationGroup.append(phonetics);
       }
-      toggle.append(term, node("span", "vocabulary-definition", definition));
+      if (/^[\w.-]+\.mp3$/i.test(audio || "")) {
+        const listen = node("button", "vocabulary-listen");
+        listen.type = "button";
+        listen.setAttribute("aria-label", "播放 " + entry.term + " 的发音");
+        listen.setAttribute("aria-pressed", "false");
+        listen.title = "播放发音";
+        listen.innerHTML = speakerIcon;
+        listen.addEventListener("click", () => play(listen, audio, entry.term));
+        (phonetics ? pronunciationGroup : term).append(listen);
+      }
+      if (pronunciationGroup.childElementCount) term.append(pronunciationGroup);
+      const gloss = node("span", "vocabulary-definition", definition);
+      item.append(line);
       if (context) {
+        const toggle = node("button", "vocabulary-summary");
         const chevron = node("span", "vocabulary-disclosure");
         chevron.innerHTML = detailIcon;
         toggle.append(chevron);
@@ -333,35 +396,21 @@
 
         const detail = node("div", "vocabulary-context");
         detail.id = "vocabulary-context-" + ++entryId;
+        detail.inert = true;
         detail.setAttribute("aria-hidden", "true");
         toggle.setAttribute("aria-controls", detail.id);
 
-        const phonetics = term.querySelector(".vocabulary-phonetics");
+        word.setAttribute("aria-hidden", "true");
+        gloss.setAttribute("aria-hidden", "true");
         if (phonetics) {
           phonetics.id = detail.id + "-phonetics";
+          phonetics.setAttribute("aria-hidden", "true");
           toggle.setAttribute("aria-describedby", phonetics.id);
         }
 
-        const inner = node("div", "vocabulary-context-inner");
-        const card = node("blockquote", "vocabulary-context-card");
-        const sentence = node("p", "vocabulary-context-quote");
-        if (source.closest('[data-panel="english"]')) sentence.lang = "en";
-        sentence.append(context.before, node("mark", "", context.word), context.after);
-
-        const foot = node("div", "vocabulary-context-foot");
-        const contextLabel = node("span", "vocabulary-context-label", context.label);
-        const jump = node("a", "vocabulary-context-jump");
-        jump.href = jumpHref(source, entry.term, definition);
-        jump.setAttribute("aria-label", `在原文中定位 ${entry.term}`);
-        jump.innerHTML = `<span>定位到原文</span>${jumpIcon}`;
-        foot.append(contextLabel, jump);
-
-        card.append(sentence, foot);
-        inner.append(card);
-        detail.append(inner);
-
         toggle.addEventListener("click", () => {
           const willOpen = !detail.classList.contains("is-open");
+          if (willOpen && !detail.firstChild) fillContext(detail, context, source, number, entry.term, definition);
           if (willOpen && activeDetail && activeDetail !== detail) {
             setExpanded(activeToggle, activeDetail, false);
           }
@@ -369,20 +418,13 @@
           activeDetail = willOpen ? detail : null;
           activeToggle = willOpen ? toggle : null;
         });
-        item.append(line, detail);
-      } else {
-        item.append(line);
-      }
-      const actions = node("div", "vocabulary-word-actions");
-      if (/^[\w.-]+\.mp3$/i.test(audio || "")) {
-        const listen = node("button", "vocabulary-listen");
-        listen.type = "button";
-        listen.setAttribute("aria-label", "播放 " + entry.term + " 的发音");
-        listen.setAttribute("aria-pressed", "false");
-        listen.title = "播放发音";
-        listen.innerHTML = speakerIcon;
-        listen.addEventListener("click", () => play(listen, audio, entry.term));
-        actions.append(listen);
+        line.addEventListener("click", event => {
+          if (event.target.closest("button")) return;
+          toggle.focus({ preventScroll: true });
+          toggle.click();
+        });
+        line.append(toggle);
+        item.append(detail);
       }
       const bookmark = node("button", "vocabulary-bookmark");
       bookmark.type = "button";
@@ -395,8 +437,7 @@
         window.favorites.toggleFromWord(source, { sourceSentence });
         paintFavorite(bookmark, true);
       });
-      actions.append(bookmark);
-      line.append(toggle, actions);
+      line.append(term, gloss, bookmark);
       senses.append(item);
     }
     row.append(senses);
@@ -410,41 +451,63 @@
   }
 
   function render({ animate = false } = {}) {
-    if (!groups) return;
+    if (searchClear) searchClear.hidden = !search.value;
+    if (!articles) return;
     stopAudio();
     activeDetail = null;
     activeToggle = null;
     const query = normalized(search.value);
-    if (searchClear) searchClear.hidden = !search.value;
     const onlySaved = savedOnly.getAttribute("aria-pressed") === "true";
+    const allArticles = selected === "all";
     const all = new Set();
     const matched = new Set();
     const fragment = document.createDocumentFragment();
-    for (const group of groups) {
-      const section = node("section", "vocabulary-group");
-      const heading = node("h2", "", group.title);
-      heading.lang = "en";
-      const items = node("ul");
-      for (const entry of group.entries) {
-        all.add(entry.termKey);
-        if (onlySaved && !window.favorites.isFavorited(entry.term)) continue;
-        const searchable = [entry.term, ...entry.senses.flatMap(({ definition, pronunciation }) => [definition, pronunciation || ""])].join(" ");
-        if (!normalized(searchable).includes(query)) continue;
-        matched.add(entry.termKey);
-        items.append(createEntry(entry));
-      }
-      if (items.children.length) {
+    for (const { number, groups } of articles) {
+      const sections = document.createDocumentFragment();
+      for (const group of groups) {
+        const items = node("ul");
+        for (const entry of group.entries) {
+          all.add(entry.termKey);
+          if (!entry.searchText.includes(query)) continue;
+          if (onlySaved && !window.favorites.isFavorited(entry.term)) continue;
+          matched.add(entry.termKey);
+          items.append(createEntry(entry, number));
+        }
+        if (!items.childElementCount) continue;
+        const section = node("section", "vocabulary-group");
+        const heading = node(allArticles ? "h3" : "h2", "", group.title);
+        heading.lang = "en";
         section.append(heading, items);
-        fragment.append(section);
+        sections.append(section);
+      }
+      if (!sections.childElementCount) continue;
+      if (allArticles) {
+        const { act, title } = catalog.get(number);
+        const article = node("section", "vocabulary-article");
+        const header = node("header", "vocabulary-article-heading");
+        const heading = node("h2", "", act + " · ");
+        const titleLabel = node("span", "", title);
+        titleLabel.lang = "en";
+        heading.append(titleLabel);
+        const link = node("a", "vocabulary-article-read");
+        link.href = articleUrl(number).href;
+        link.setAttribute("aria-label", "读原文，" + act);
+        link.innerHTML = `读原文${jumpIcon}`;
+        header.append(heading, link);
+        article.append(header, sections);
+        fragment.append(article);
+      } else {
+        fragment.append(sections);
       }
     }
-    const empty = !all.size ? "这篇还没有标注词汇。" :
-      onlySaved && !query ? "这篇还没有收藏的词。" : "找不到匹配的词汇。";
+    const scope = allArticles ? "" : "这篇";
+    const empty = !all.size ? scope + "还没有标注词汇。" :
+      onlySaved && !query ? scope + "还没有收藏的词。" : "找不到匹配的词汇。";
     if (!matched.size) fragment.append(node("p", "vocabulary-notice", empty));
     results.replaceChildren(fragment);
     if (animate) animateListArrival();
     status.textContent = query || onlySaved ? matched.size + " / " + all.size + " 个词" : "共 " + all.size + " 个词";
-    endNavigation.hidden = !matched.size || Boolean(query) || onlySaved;
+    endNavigation.hidden = allArticles || !matched.size || Boolean(query) || onlySaved;
   }
 
   async function selectArticle(number, updateUrl = false) {
@@ -456,58 +519,56 @@
       hideAudioError();
       if (updateUrl) {
         const url = new URL(location.href);
-        url.searchParams.set("a", number);
+        const parameter = number === "all" || url.searchParams.has("article") ? "article" : "a";
+        url.searchParams.delete(parameter === "article" ? "a" : "article");
+        url.searchParams.set(parameter, number);
         history.pushState(null, "", url);
       }
     }
     selected = number;
-    const { act, title } = catalog.get(number);
-    pickerValue.textContent = act + " · " + title;
+    const allArticles = number === "all";
+    const article = catalog.get(number);
+    pickerValue.textContent = article ? article.act + " · " + article.title : allLabel;
     for (const [value, option] of options) option.setAttribute("aria-selected", String(value === number));
-    previous.disabled = previousEnd.disabled = number === order[0];
-    next.disabled = nextEnd.disabled = number === order.at(-1);
-    read.href = articleUrl(number).href;
-    read.hidden = false;
+    previous.closest(".vocabulary-step").hidden = allArticles;
+    previous.disabled = previousEnd.disabled = allArticles || number === order[0];
+    next.disabled = nextEnd.disabled = allArticles || number === order.at(-1);
+    read.hidden = allArticles;
+    if (allArticles) read.removeAttribute("href");
+    else read.href = articleUrl(number).href;
 
-    request?.abort();
-    const controller = new AbortController();
-    request = controller;
-    groups = cache.get(number);
-    if (groups) {
-      results.removeAttribute("aria-busy");
-      render({ animate: changed });
-      return;
-    }
+    // Pending article loads are shared across views. Only the latest selection paints.
+    const version = ++request;
+    articles = null;
     status.textContent = "正在加载词汇…";
     endNavigation.hidden = true;
     results.replaceChildren();
     results.setAttribute("aria-busy", "true");
     try {
-      const response = await fetch(articleUrl(number), { signal: controller.signal });
-      if (!response.ok) throw new Error("Article unavailable");
-      const loaded = collect(await response.text());
-      if (controller.signal.aborted) return;
-      cache.set(number, loaded);
-      groups = loaded;
+      const loaded = await Promise.all((allArticles ? order : [number]).map(loadArticle));
+      if (version !== request) return;
+      articles = loaded;
       render({ animate: true });
     } catch {
-      if (controller.signal.aborted) return;
+      if (version !== request) return;
       status.textContent = "词汇加载失败。";
       const retry = node("button", "btn btn-secondary", "重试");
       retry.type = "button";
       retry.addEventListener("click", () => selectArticle(number));
       results.replaceChildren(retry);
     } finally {
-      if (request === controller) results.removeAttribute("aria-busy");
+      if (version === request) results.removeAttribute("aria-busy");
     }
   }
 
   function currentArticle() {
-    const number = new URLSearchParams(location.search).get("a");
-    return catalog.has(number) ? number : order[0];
+    const params = new URLSearchParams(location.search);
+    const number = params.get("article") ?? params.get("a");
+    return number === "all" || catalog.has(number) ? number : order[0];
   }
 
   function step(offset, fromEnd = false) {
+    if (selected === "all") return;
     const number = order[order.indexOf(selected) + offset];
     if (!number) return;
     selectArticle(number, true);
