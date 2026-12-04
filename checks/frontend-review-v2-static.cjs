@@ -19,7 +19,7 @@ for(let i=1;i<=23;i++){
 check(headers.size===1&&clears.size===1,'identical shared markup across all 23 articles');
 check(read('runtime-config.js')===base('runtime-config.js'),'backend configuration unchanged');
 check(read('index.html')===base('index.html'),'homepage content and branding unchanged');
-check(read('sentences/index.html').includes('<title>神秘句子 · Context English</title>'),'sentence title');
+check(read('sentences/index.html').includes('<title>句子收藏 · Context English</title>'),'sentence title');
 for(const f of ['app.js','services.js','reading-modes.js']){new (require('node:vm').Script)(read(f),{filename:f});check(true,f+' syntax');}
 const usageRules=source=>[...source.matchAll(/[^{}]*\{[^{}]*\}/g)].map(m=>m[0]).filter(x=>/^[^{]*(?:\.usage-band|\.collocations)[^{]*\{/.test(x));
 check(JSON.stringify(usageRules(read('styles.css')))===JSON.stringify(usageRules(base('styles.css'))),'usage band CSS rules unchanged');
