@@ -16,6 +16,9 @@
   const status = document.querySelector("#vocabulary-status");
   const read = document.querySelector("#vocabulary-read");
   const audioStatus = document.querySelector("#vocabulary-audio-status");
+  const wordSizeButtons = document.querySelectorAll(".vocabulary-word-size button");
+  const wordSizeKey = "context-vocabulary-word-size";
+  const wordSizeOffsets = [-2, -1, 0, 2, 4];
   const catalog = new Map(LIBRARY_CATALOG.map(([number, act, title]) => [number, { act, title }]));
   const order = [...catalog.keys()];
   const allLabel = "全部词汇";
@@ -34,6 +37,31 @@
     if (text) element.textContent = text;
     return element;
   };
+
+  let wordSizeStep = wordSizeOffsets.indexOf(0);
+  try {
+    const savedStep = Number(localStorage.getItem(wordSizeKey)?.trim() || NaN);
+    if (Number.isInteger(savedStep) && savedStep >= 0 && savedStep < wordSizeOffsets.length) {
+      wordSizeStep = savedStep;
+    }
+  } catch {}
+
+  const page = results.closest(".vocabulary-page");
+  function applyWordSize() {
+    page.style.setProperty("--word-size-offset", wordSizeOffsets[wordSizeStep] + "px");
+    for (const button of wordSizeButtons) {
+      const nextStep = wordSizeStep + Number(button.dataset.wordSizeStep);
+      button.disabled = nextStep < 0 || nextStep >= wordSizeOffsets.length;
+    }
+  }
+  applyWordSize();
+  for (const button of wordSizeButtons) {
+    button.addEventListener("click", () => {
+      wordSizeStep += Number(button.dataset.wordSizeStep);
+      applyWordSize();
+      try { localStorage.setItem(wordSizeKey, String(wordSizeStep)); } catch {}
+    });
+  }
 
   const checkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   const options = new Map();
