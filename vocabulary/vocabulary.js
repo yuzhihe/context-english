@@ -362,20 +362,25 @@
 
   function fillContext(detail, context, source, number, term, definition) {
     const inner = node("div", "vocabulary-context-inner");
-    const card = node("blockquote", "vocabulary-context-card");
-    const sentence = node("p", "vocabulary-context-quote");
-    if (source.closest('[data-panel="english"]')) sentence.lang = "en";
-    sentence.append(context.before, node("mark", "", context.word), context.after);
+    const card = node("div", "vocabulary-context-card");
+    card.append(node("p", "vocabulary-definition", definition));
 
-    const foot = node("div", "vocabulary-context-foot");
-    const contextLabel = node("span", "vocabulary-context-label", context.label);
-    const jump = node("a", "vocabulary-context-jump");
-    jump.href = jumpHref(number, source, term, definition);
-    jump.setAttribute("aria-label", `在原文中定位 ${term}`);
-    jump.innerHTML = `<span>定位到原文</span>${jumpIcon}`;
-    foot.append(contextLabel, jump);
+    if (context) {
+      const sentence = node("p", "vocabulary-context-quote");
+      if (source.closest('[data-panel="english"]')) sentence.lang = "en";
+      sentence.append(context.before, node("mark", "", context.word), context.after);
 
-    card.append(sentence, foot);
+      const foot = node("div", "vocabulary-context-foot");
+      const contextLabel = node("span", "vocabulary-context-label", context.label);
+      const jump = node("a", "vocabulary-context-jump");
+      jump.href = jumpHref(number, source, term, definition);
+      jump.setAttribute("aria-label", `在原文中定位 ${term}`);
+      jump.innerHTML = `<span>定位到原文</span>${jumpIcon}`;
+      foot.append(contextLabel, jump);
+
+      card.append(sentence, foot);
+    }
+
     inner.append(card);
     detail.append(inner);
   }
@@ -411,49 +416,43 @@
         (phonetics ? pronunciationGroup : term).append(listen);
       }
       if (pronunciationGroup.childElementCount) term.append(pronunciationGroup);
-      const gloss = node("span", "vocabulary-definition", definition);
-      item.append(line);
-      if (context) {
-        const toggle = node("button", "vocabulary-summary");
-        const chevron = node("span", "vocabulary-disclosure");
-        chevron.innerHTML = detailIcon;
-        toggle.append(chevron);
-        toggle.type = "button";
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", `${entry.term}，${definition}，查看${context.label}`);
 
-        const detail = node("div", "vocabulary-context");
-        detail.id = "vocabulary-context-" + ++entryId;
-        detail.inert = true;
-        detail.setAttribute("aria-hidden", "true");
-        toggle.setAttribute("aria-controls", detail.id);
+      const toggle = node("button", "vocabulary-summary");
+      const chevron = node("span", "vocabulary-disclosure");
+      chevron.innerHTML = detailIcon;
+      toggle.append(chevron);
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", `${entry.term}，查看释义${context ? "与" + context.label : ""}`);
 
-        word.setAttribute("aria-hidden", "true");
-        gloss.setAttribute("aria-hidden", "true");
-        if (phonetics) {
-          phonetics.id = detail.id + "-phonetics";
-          phonetics.setAttribute("aria-hidden", "true");
-          toggle.setAttribute("aria-describedby", phonetics.id);
-        }
+      const detail = node("div", "vocabulary-context");
+      detail.id = "vocabulary-context-" + ++entryId;
+      detail.inert = true;
+      detail.setAttribute("aria-hidden", "true");
+      toggle.setAttribute("aria-controls", detail.id);
 
-        toggle.addEventListener("click", () => {
-          const willOpen = !detail.classList.contains("is-open");
-          if (willOpen && !detail.firstChild) fillContext(detail, context, source, number, entry.term, definition);
-          if (willOpen && activeDetail && activeDetail !== detail) {
-            setExpanded(activeToggle, activeDetail, false);
-          }
-          setExpanded(toggle, detail, willOpen);
-          activeDetail = willOpen ? detail : null;
-          activeToggle = willOpen ? toggle : null;
-        });
-        line.addEventListener("click", event => {
-          if (event.target.closest("button")) return;
-          toggle.focus({ preventScroll: true });
-          toggle.click();
-        });
-        line.append(toggle);
-        item.append(detail);
+      word.setAttribute("aria-hidden", "true");
+      if (phonetics) {
+        phonetics.id = detail.id + "-phonetics";
+        phonetics.setAttribute("aria-hidden", "true");
+        toggle.setAttribute("aria-describedby", phonetics.id);
       }
+
+      toggle.addEventListener("click", () => {
+        const willOpen = !detail.classList.contains("is-open");
+        if (willOpen && !detail.firstChild) fillContext(detail, context, source, number, entry.term, definition);
+        if (willOpen && activeDetail && activeDetail !== detail) {
+          setExpanded(activeToggle, activeDetail, false);
+        }
+        setExpanded(toggle, detail, willOpen);
+        activeDetail = willOpen ? detail : null;
+        activeToggle = willOpen ? toggle : null;
+      });
+      line.addEventListener("click", event => {
+        if (event.target.closest("button")) return;
+        toggle.click();
+      });
+
       const bookmark = node("button", "vocabulary-bookmark");
       bookmark.type = "button";
       bookmark.dataset.favoriteTerm = entry.term;
@@ -465,7 +464,8 @@
         window.favorites.toggleFromWord(source, { sourceSentence });
         paintFavorite(bookmark, true);
       });
-      line.append(term, gloss, bookmark);
+      line.append(term, toggle, bookmark);
+      item.append(line, detail);
       senses.append(item);
     }
     row.append(senses);
