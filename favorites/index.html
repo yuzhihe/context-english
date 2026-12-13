@@ -25,10 +25,16 @@
 </header>
   <main class="favorites-page">
     <header class="favorites-hero">
-      <div class="favorites-title-row">
+      <div class="favorites-heading">
         <h1>生词本</h1>
-        <a class="vocabulary-sibling" href="../vocabulary/index.html">词汇表</a>
+        <a class="favorites-sibling" href="../vocabulary/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>词汇表</a>
+      </div>
+      <div class="favorites-meta-row">
         <p class="favorites-count" id="favorites-count" role="status" aria-live="polite">共 0 个词</p>
+        <div class="fav-mode" id="favorites-mode" role="group" aria-label="练习方向">
+          <button type="button" data-fav-mode="en-zh" aria-pressed="true">英译中</button>
+          <button type="button" data-fav-mode="zh-en" aria-pressed="false">中译英</button>
+        </div>
       </div>
     </header>
     <div class="favorites-list" id="favorites-list"></div>

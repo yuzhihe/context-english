@@ -17,7 +17,9 @@
   const read = document.querySelector("#vocabulary-read");
   const audioStatus = document.querySelector("#vocabulary-audio-status");
   const wordSizeButtons = document.querySelectorAll(".vocabulary-word-size button");
+  const modeButtons = document.querySelectorAll(".vocabulary-mode button");
   const wordSizeKey = "context-vocabulary-word-size";
+  const modeKey = "context-vocab-mode";
   const wordSizeOffsets = [-2, -1, 0, 2, 4];
   const catalog = new Map(LIBRARY_CATALOG.map(([number, act, title]) => [number, { act, title }]));
   const order = [...catalog.keys()];
@@ -37,6 +39,29 @@
     if (text) element.textContent = text;
     return element;
   };
+
+  let vocabMode = "en-zh";
+  try {
+    const savedMode = localStorage.getItem(modeKey)?.trim();
+    if (savedMode === "en-zh" || savedMode === "zh-en") vocabMode = savedMode;
+  } catch {}
+
+  function applyMode() {
+    for (const button of modeButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.vocabMode === vocabMode));
+    }
+  }
+  applyMode();
+  for (const button of modeButtons) {
+    button.addEventListener("click", () => {
+      const nextMode = button.dataset.vocabMode;
+      if (!nextMode || nextMode === vocabMode) return;
+      vocabMode = nextMode;
+      applyMode();
+      try { localStorage.setItem(modeKey, vocabMode); } catch {}
+      render({ animate: true });
+    });
+  }
 
   let wordSizeStep = wordSizeOffsets.indexOf(0);
   try {
@@ -360,10 +385,45 @@
     }
   }
 
-  function fillContext(detail, context, source, number, term, definition) {
+  function buildPronunciation(term, pronunciation, label, audio) {
+    const group = node("span", "vocabulary-pronunciation");
+    let phonetics;
+    if (pronunciation) {
+      phonetics = node("span", "vocabulary-phonetics", "/" + pronunciation.replace(/^\/|\/$/g, "") + "/");
+      phonetics.lang = "en-fonipa";
+      if (label) phonetics.title = label;
+      group.append(phonetics);
+    }
+    let listen;
+    if (/^[\w.-]+\.mp3$/i.test(audio || "")) {
+      listen = node("button", "vocabulary-listen");
+      listen.type = "button";
+      listen.setAttribute("aria-label", "播放 " + term + " 的发音");
+      listen.setAttribute("aria-pressed", "false");
+      listen.title = "播放发音";
+      listen.innerHTML = speakerIcon;
+      listen.addEventListener("click", () => play(listen, audio, term));
+      if (phonetics) group.append(listen);
+    }
+    return { group, phonetics, listen };
+  }
+
+  function fillContext(detail, context, source, number, term, sense) {
+    const { definition, pronunciation, label, audio } = sense;
     const inner = node("div", "vocabulary-context-inner");
     const card = node("div", "vocabulary-context-card");
-    card.append(node("p", "vocabulary-definition", definition));
+    if (vocabMode === "zh-en") {
+      const answer = node("div", "vocabulary-answer");
+      const answerWord = node("strong", "vocabulary-answer-word", term);
+      answerWord.lang = "en";
+      answer.append(answerWord);
+      const { group, phonetics, listen } = buildPronunciation(term, pronunciation, label, audio);
+      if (listen && !phonetics) answer.append(listen);
+      if (group.childElementCount) answer.append(group);
+      card.append(answer);
+    } else {
+      card.append(node("p", "vocabulary-definition", definition));
+    }
 
     if (context) {
       const sentence = node("p", "vocabulary-context-quote");
@@ -388,34 +448,29 @@
   function createEntry(entry, number) {
     const row = node("li", "vocabulary-entry");
     const senses = node("ul", "vocabulary-senses");
+    const reverse = vocabMode === "zh-en";
     for (const sense of entry.senses) {
       const { definition, pronunciation, label, audio, source } = sense;
       const item = node("li", "vocabulary-sense");
       const context = sense.context ??= sourceContext(source);
       const line = node("div", "vocabulary-line");
-      const word = node("strong", "vocabulary-word", entry.term);
-      word.lang = "en";
       const term = node("span", "vocabulary-term");
-      term.append(word);
-      const pronunciationGroup = node("span", "vocabulary-pronunciation");
+      let word;
       let phonetics;
-      if (pronunciation) {
-        phonetics = node("span", "vocabulary-phonetics", "/" + pronunciation.replace(/^\/|\/$/g, "") + "/");
-        phonetics.lang = "en-fonipa";
-        if (label) phonetics.title = label;
-        pronunciationGroup.append(phonetics);
+
+      if (reverse) {
+        word = node("strong", "vocabulary-word vocabulary-word-zh", definition);
+        word.lang = "zh-CN";
+        term.append(word);
+      } else {
+        word = node("strong", "vocabulary-word", entry.term);
+        word.lang = "en";
+        term.append(word);
+        const pron = buildPronunciation(entry.term, pronunciation, label, audio);
+        phonetics = pron.phonetics;
+        if (pron.listen && !phonetics) term.append(pron.listen);
+        if (pron.group.childElementCount) term.append(pron.group);
       }
-      if (/^[\w.-]+\.mp3$/i.test(audio || "")) {
-        const listen = node("button", "vocabulary-listen");
-        listen.type = "button";
-        listen.setAttribute("aria-label", "播放 " + entry.term + " 的发音");
-        listen.setAttribute("aria-pressed", "false");
-        listen.title = "播放发音";
-        listen.innerHTML = speakerIcon;
-        listen.addEventListener("click", () => play(listen, audio, entry.term));
-        (phonetics ? pronunciationGroup : term).append(listen);
-      }
-      if (pronunciationGroup.childElementCount) term.append(pronunciationGroup);
 
       const toggle = node("button", "vocabulary-summary");
       const chevron = node("span", "vocabulary-disclosure");
@@ -423,7 +478,9 @@
       toggle.append(chevron);
       toggle.type = "button";
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", `${entry.term}，查看释义${context ? "与" + context.label : ""}`);
+      toggle.setAttribute("aria-label", reverse
+        ? `${definition}，查看英文${context ? "与" + context.label : ""}`
+        : `${entry.term}，查看释义${context ? "与" + context.label : ""}`);
 
       const detail = node("div", "vocabulary-context");
       detail.id = "vocabulary-context-" + ++entryId;
@@ -440,7 +497,7 @@
 
       toggle.addEventListener("click", () => {
         const willOpen = !detail.classList.contains("is-open");
-        if (willOpen && !detail.firstChild) fillContext(detail, context, source, number, entry.term, definition);
+        if (willOpen && !detail.firstChild) fillContext(detail, context, source, number, entry.term, sense);
         if (willOpen && activeDetail && activeDetail !== detail) {
           setExpanded(activeToggle, activeDetail, false);
         }
@@ -456,7 +513,7 @@
       const bookmark = node("button", "vocabulary-bookmark");
       bookmark.type = "button";
       bookmark.dataset.favoriteTerm = entry.term;
-      bookmark.setAttribute("aria-label", "收藏 " + entry.term);
+      bookmark.setAttribute("aria-label", reverse ? "收藏此词" : "收藏 " + entry.term);
       bookmark.innerHTML = bookmarkIcon;
       paintFavorite(bookmark);
       bookmark.addEventListener("click", () => {
@@ -520,7 +577,7 @@
         const link = node("a", "vocabulary-article-read");
         link.href = articleUrl(number).href;
         link.setAttribute("aria-label", "读原文，" + act);
-        link.innerHTML = `读原文${jumpIcon}`;
+        link.textContent = "读原文";
         header.append(heading, link);
         article.append(header, sections);
         fragment.append(article);

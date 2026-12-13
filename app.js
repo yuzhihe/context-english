@@ -1304,6 +1304,8 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
 
   const listEl = document.querySelector("#favorites-list");
   const countEl = document.querySelector("#favorites-count");
+  const modeGroupEl = document.querySelector("#favorites-mode");
+  const modeButtons = document.querySelectorAll("#favorites-mode button");
   const emptyEl = document.querySelector("#favorites-empty");
   const backSectionEl = document.querySelector("#fav-back-section");
   const toastEl = document.querySelector("#fav-toast");
@@ -1316,10 +1318,35 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
   const expandedSet = new Set();
   const removedStack = [];
   let toastTimeout = null;
+  const modeKey = "context-vocab-mode";
+  let favMode = "en-zh";
+  try {
+    const savedMode = localStorage.getItem(modeKey)?.trim();
+    if (savedMode === "en-zh" || savedMode === "zh-en") favMode = savedMode;
+  } catch {}
+
+  function applyFavMode() {
+    modeButtons.forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.favMode === favMode));
+    });
+  }
+  applyFavMode();
+  modeButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const nextMode = btn.dataset.favMode;
+      if (!nextMode || nextMode === favMode) return;
+      favMode = nextMode;
+      applyFavMode();
+      try { localStorage.setItem(modeKey, favMode); } catch {}
+      expandedSet.clear();
+      render();
+    });
+  });
 
   function updateEmptyState(isEmpty) {
     if (emptyEl) emptyEl.hidden = !isEmpty;
     if (backSectionEl) backSectionEl.hidden = isEmpty;
+    if (modeGroupEl) modeGroupEl.hidden = isEmpty;
   }
 
   const ARTICLE_TITLES = {
@@ -1763,6 +1790,7 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
     const isTitle = !entry.sentence?.trim() || entry.part === "title" || entry.mode === "title" || entry.paragraph < 0;
     const hasAudio = Boolean(entry.audio && entry.hasAudio !== false && entry.audio !== "");
     const hasPhonetic = Boolean(entry.pronunciation);
+    const reverse = favMode === "zh-en";
 
     const wrapper = document.createElement("div");
     wrapper.className = "fav-item-wrapper";
@@ -1774,7 +1802,7 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
     row.setAttribute("role", "button");
     row.setAttribute("tabindex", "0");
     row.setAttribute("aria-expanded", String(isExpanded));
-    row.setAttribute("aria-label", `${entry.term}，点击展开或收起`);
+    row.setAttribute("aria-label", `${reverse ? (entry.definition || entry.term) : entry.term}，点击展开或收起`);
 
     row.addEventListener("click", (e) => {
       if (e.target.closest("button") || e.target.closest("a")) return;
@@ -1832,14 +1860,17 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
     }
 
     const defP = document.createElement("p");
-    defP.className = "fav-definition";
-    defP.textContent = entry.definition;
+    defP.className = reverse ? "fav-prompt-zh" : "fav-definition";
+    defP.textContent = entry.definition || "";
     // No-op listener makes the definition line its own tap target, so mobile touch adjustment
     // never snaps a tap on it to the nearby speaker button; the click still bubbles to the row toggle.
     defP.addEventListener("click", () => {});
 
-    meta.appendChild(line1);
-    meta.appendChild(defP);
+    if (reverse) {
+      meta.appendChild(defP);
+    } else {
+      meta.appendChild(line1);
+    }
 
     const indicator = document.createElement("div");
     indicator.className = "fav-expand-indicator";
@@ -1860,6 +1891,14 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
 
     const expandContent = document.createElement("div");
     expandContent.className = "fav-expand-content";
+
+    if (reverse) {
+      line1.classList.add("fav-answer-line");
+      expandContent.appendChild(line1);
+    } else if (entry.definition) {
+      defP.classList.add("fav-definition-expanded");
+      expandContent.appendChild(defP);
+    }
 
     if (isTitle) {
       const titleNote = document.createElement("p");
