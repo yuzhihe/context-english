@@ -28,6 +28,7 @@
   let selected;
   let articles;
   let request = 0;
+  let drawVersion = 0;
   let audioTimer = 0;
 
   const base = new URL("../", location.href);
@@ -132,8 +133,12 @@
     window.clearTimeout(menuCloseTimer);
     pickerMenu.classList.remove("closing");
     pickerMenu.hidden = false;
-    const space = innerHeight - picker.getBoundingClientRect().bottom - 16;
-    pickerMenu.style.maxHeight = Math.max(200, Math.min(420, space)) + "px";
+    const rect = picker.getBoundingClientRect();
+    const below = innerHeight - rect.bottom - 16;
+    const above = rect.top - document.querySelector(".site-header").getBoundingClientRect().bottom - 16;
+    const upward = below < 220 && above > below;
+    pickerMenu.classList.toggle("opens-up", upward);
+    pickerMenu.style.maxHeight = Math.min(420, Math.max(90, upward ? above : below)) + "px";
     picker.setAttribute("aria-expanded", "true");
     const current = options.get(selected);
     setActiveOption(current, { scroll: false });
@@ -157,7 +162,10 @@
 
   function choose(option) {
     closeMenu();
-    if (option && option.dataset.value !== selected) selectArticle(option.dataset.value, true);
+    if (option && option.dataset.value !== selected) {
+      selectArticle(option.dataset.value, true);
+      showResults();
+    }
   }
 
   function moveActive(offset) {
@@ -223,7 +231,6 @@
     const text = segment ? segment.segment : fullText;
     const start = offset - (segment?.index || 0);
     return {
-      label: paragraph ? (segment ? "原句" : "原文段落") : "小节标题",
       before: text.slice(0, start).trimStart(),
       word: word.textContent,
       after: text.slice(start + word.textContent.length).trimEnd()
@@ -311,10 +318,9 @@
   }
 
   const player = new Audio();
-  const speakerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4.3 4.3 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/></svg>';
-  const bookmarkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z"/></svg>';
-  const detailIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg>';
-  const jumpIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>';
+  const speakerIcon = `<svg viewBox="0 0 24 24" aria-hidden="true">${studyIcons.sound}</svg>`;
+  const bookmarkIcon = `<svg viewBox="0 0 24 24" aria-hidden="true">${studyIcons.bookmark}</svg>`;
+  const detailIcon = `<svg viewBox="0 0 24 24" aria-hidden="true">${studyIcons.expand}</svg>`;
   let playingButton;
   let playbackVersion = 0;
   let entryId = 0;
@@ -431,12 +437,11 @@
       sentence.append(context.before, node("mark", "", context.word), context.after);
 
       const foot = node("div", "vocabulary-context-foot");
-      const contextLabel = node("span", "vocabulary-context-label", context.label);
       const jump = node("a", "vocabulary-context-jump");
       jump.href = jumpHref(number, source, term, definition);
       jump.setAttribute("aria-label", `在原文中定位 ${term}`);
-      jump.innerHTML = `<span>定位到原文</span>${jumpIcon}`;
-      foot.append(contextLabel, jump);
+      jump.textContent = "定位到原文";
+      foot.append(jump);
 
       card.append(sentence, foot);
     }
@@ -529,10 +534,9 @@
     return row;
   }
 
-  function animateListArrival() {
-    results.classList.remove("is-entering");
-    void results.offsetWidth;
-    results.classList.add("is-entering");
+  function showResults() {
+    const top = page.querySelector(".vocabulary-heading").getBoundingClientRect().bottom;
+    if (top < 72) window.scrollTo({ top:0, behavior:"instant" });
   }
 
   function render({ animate = false } = {}) {
@@ -544,24 +548,38 @@
     const query = normalized(search.value);
     const onlySaved = savedOnly.getAttribute("aria-pressed") === "true";
     const allArticles = selected === "all";
+    const version = ++drawVersion;
+    const pending = [];
     const all = new Set();
     const matched = new Set();
     const fragment = document.createDocumentFragment();
     for (const { number, groups } of articles) {
       const sections = document.createDocumentFragment();
       for (const group of groups) {
-        const items = node("ul");
+        const matches = [];
         for (const entry of group.entries) {
           all.add(entry.termKey);
           if (!entry.searchText.includes(query)) continue;
           if (onlySaved && !window.favorites.isFavorited(entry.term)) continue;
           matched.add(entry.termKey);
-          items.append(createEntry(entry, number));
+          matches.push(entry);
         }
-        if (!items.childElementCount) continue;
+        if (!matches.length) continue;
         const section = node("section", "vocabulary-group");
-        const heading = node(allArticles ? "h3" : "h2", "", group.title);
+        const parts = /^Part (\d+):\s*(.+)$/i.exec(group.title);
+        const heading = node(allArticles ? "h3" : "h2", "", parts ? parts[2] : group.title);
+        if (parts) {
+          const index = node("span", "vocabulary-part", parts[1].padStart(2,"0"));
+          heading.prepend(index);
+          heading.setAttribute("aria-label", group.title);
+        }
         heading.lang = "en";
+        const items = node("ul");
+        if (allArticles) {
+          section.style.setProperty("--estimated-height", `${matches.length * 62 + 64}px`);
+          items.style.minHeight = `${matches.length * 62}px`;
+        }
+        pending.push({items, matches, number});
         section.append(heading, items);
         sections.append(section);
       }
@@ -588,9 +606,47 @@
     const scope = allArticles ? "" : "这篇";
     const empty = !all.size ? scope + "还没有标注词汇。" :
       onlySaved && !query ? scope + "还没有收藏的词。" : "找不到匹配的词汇。";
-    if (!matched.size) fragment.append(node("p", "vocabulary-notice", empty));
+    if (!matched.size) {
+      fragment.append(node("p", "vocabulary-notice", empty));
+      if (query || onlySaved) {
+        const reset = node("button", "ink-action vocabulary-reset", "清除筛选");
+        reset.type = "button";
+        reset.onclick = () => {
+          search.value = "";
+          savedOnly.setAttribute("aria-pressed", "false");
+          render();
+          search.focus({preventScroll:true});
+        };
+        fragment.append(reset);
+      }
+    }
     results.replaceChildren(fragment);
-    if (animate) animateListArrival();
+    // Build the index in reading order. Yield between batches so that entering
+    // a new search or changing direction can cancel a long all-articles draw.
+    let groupIndex = 0, entryIndex = 0;
+    function drawBatch() {
+      if (version !== drawVersion) return;
+      const started = performance.now();
+      while (groupIndex < pending.length) {
+        const {items, matches, number} = pending[groupIndex];
+        items.append(createEntry(matches[entryIndex++], number));
+        if (entryIndex === matches.length) {
+          items.style.removeProperty("min-height");
+          groupIndex++;
+          entryIndex = 0;
+        }
+        if (allArticles && performance.now() - started > 10) {
+          requestAnimationFrame(drawBatch);
+          return;
+        }
+      }
+      results.removeAttribute("aria-busy");
+    }
+    results.setAttribute("aria-busy", "true");
+    drawBatch();
+    if (animate && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+      results.firstElementChild?.animate([{opacity:0, transform:"translateY(6px)"}, {opacity:1, transform:"none"}], {duration:220,easing:"ease-out"});
+    }
     status.textContent = query || onlySaved ? matched.size + " / " + all.size + " 个词" : "共 " + all.size + " 个词";
     endNavigation.hidden = allArticles || !matched.size || Boolean(query) || onlySaved;
   }
@@ -613,6 +669,8 @@
     selected = number;
     const allArticles = number === "all";
     const article = catalog.get(number);
+    document.querySelector(".vocabulary-heading").style.setProperty("--photograph",
+      `url("../assets/scenes/${article ? number : "20"}.webp")`);
     pickerValue.textContent = article ? article.act + " · " + article.title : allLabel;
     for (const [value, option] of options) option.setAttribute("aria-selected", String(value === number));
     previous.closest(".vocabulary-step").hidden = allArticles;
@@ -624,6 +682,7 @@
 
     // Pending article loads are shared across views. Only the latest selection paints.
     const version = ++request;
+    ++drawVersion;
     articles = null;
     status.textContent = "正在加载词汇…";
     endNavigation.hidden = true;
@@ -637,12 +696,11 @@
     } catch {
       if (version !== request) return;
       status.textContent = "词汇加载失败。";
-      const retry = node("button", "btn btn-secondary", "重试");
+      results.removeAttribute("aria-busy");
+      const retry = node("button", "ink-action vocabulary-reset", "重新加载");
       retry.type = "button";
       retry.addEventListener("click", () => selectArticle(number));
       results.replaceChildren(retry);
-    } finally {
-      if (version === request) results.removeAttribute("aria-busy");
     }
   }
 
@@ -657,6 +715,7 @@
     const number = order[order.indexOf(selected) + offset];
     if (!number) return;
     selectArticle(number, true);
+    showResults();
     if (fromEnd) {
       window.scrollTo({ top: 0, behavior: "instant" });
       picker.focus({ preventScroll: true });
@@ -667,7 +726,7 @@
   next.addEventListener("click", () => step(1));
   previousEnd.addEventListener("click", () => step(-1, true));
   nextEnd.addEventListener("click", () => step(1, true));
-  search.addEventListener("input", () => render());
+  search.addEventListener("input", () => { render(); showResults(); });
   searchClear?.addEventListener("click", () => {
     search.value = "";
     render();
@@ -676,6 +735,7 @@
   savedOnly.addEventListener("click", () => {
     savedOnly.setAttribute("aria-pressed", String(savedOnly.getAttribute("aria-pressed") !== "true"));
     render({ animate: true });
+    showResults();
   });
   addEventListener("favorites-changed", () => {
     if (savedOnly.getAttribute("aria-pressed") === "true") {

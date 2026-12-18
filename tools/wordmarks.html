@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context English · 字标对比</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:1fr auto;background:#1b1917;color:#faf7f2;font:14px system-ui,sans-serif}
+iframe{width:100%;height:100%;border:0;min-height:0}
+nav{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,52px);padding:10px 8px max(10px,env(safe-area-inset-bottom))}
+button{background:none;border:0;font:inherit;color:#bbb7b1;padding:10px 6px;cursor:pointer;min-height:44px}
+button:hover,button[aria-pressed=true]{color:white}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:7px;text-decoration-color:#dbaf80}
+i{font:italic 19px Georgia;margin-right:7px;color:#dbaf80}
+@media(max-width:560px){nav{gap:0;justify-content:space-around}button{font-size:12px;padding:4px}i{display:block;margin:0}}
+</style>
+<iframe title="首页预览" src="/"></iframe>
+<nav aria-label="字标对比">
+<button data-id="a" aria-pressed="false"><i>A</i>手写衬线</button>
+<button data-id="b" aria-pressed="true"><i>B</i>小写粗细</button>
+<button data-id="c" aria-pressed="false"><i>C</i>双行错位</button>
+<button data-id="d" aria-pressed="false"><i>D</i>罗马大写</button>
+<button id="jump">看页脚 ↓</button>
+</nav>
+<script>
+const preview=document.querySelector('iframe');
+const variants=document.querySelectorAll('[data-id]');
+let active='b';
+function choose(id){
+  active=id;
+  preview.contentDocument.documentElement.dataset.wordmark=id;
+  variants.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+}
+variants.forEach(b=>b.onclick=()=>choose(b.dataset.id));
+const jump=document.querySelector('#jump');
+preview.onload=()=>{
+  const styles=preview.contentDocument.createElement('link');
+  styles.rel='stylesheet';
+  styles.href='/tools/wordmarks.css';
+  preview.contentDocument.head.append(styles);
+  choose(active);
+  const child=preview.contentWindow;
+  function update(){jump.textContent=child.scrollY>100?'回顶部 ↑':'看页脚 ↓'}
+  child.addEventListener('scroll',update,{passive:true});
+  update();
+};
+jump.onclick=()=>{
+  const child=preview.contentWindow;
+  child.scrollTo({top:child.scrollY>100?0:preview.contentDocument.body.scrollHeight});
+};
+</script>
+</html>

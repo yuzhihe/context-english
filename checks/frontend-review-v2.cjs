@@ -45,8 +45,16 @@ const ok=(condition,label)=>{assert.ok(condition,label);passed++;console.log('PA
   await p.goto(origin+'/articles/01/index.html');await pause(100);
   ok((await p.title()).endsWith(' · Context English'),label+' #15 article title');
   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+' no horizontal overflow');
-  ok(await p.evaluate(theme=>getComputedStyle(document.documentElement).getPropertyValue('--ink-3').trim()===(theme==='light'?'#676C75':'#8A8F98'),theme),label+' #12 tertiary color');
-  ok(await p.evaluate(theme=>document.querySelector('.theme-btn').getAttribute('aria-label')===(theme==='dark'?'主题：深色':'主题：浅色'),theme),label+' #06 restored theme label');
+  ok(await p.evaluate(()=>{
+    const style=getComputedStyle(document.documentElement);
+    const luminance=key=>style.getPropertyValue(key).trim().match(/[a-f0-9]{2}/gi).reduce((sum,pair,i)=>{
+      const c=parseInt(pair,16)/255;
+      return sum+[.2126,.7152,.0722][i]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+    },0);
+    const a=luminance('--ink-3'),b=luminance('--bg');
+    return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5;
+  }),label+' #12 tertiary text contrast');
+  ok(await p.evaluate(theme=>document.querySelector('.theme-segments [aria-pressed=true]')?.dataset.themeChoice===theme,theme),label+' #06 restored theme selection');
   if(width===390){
    for(const [trigger,dialog] of [['.mobile-toc-open','.mobile-toc-dialog'],['.mobile-mode-open','.mobile-mode-dialog']]){
     await open(p,trigger);await drag(p,dialog+' .ov-handle',50);await pause(250);
@@ -62,12 +70,16 @@ const ok=(condition,label)=>{assert.ok(condition,label);passed++;console.log('PA
    await p.locator('.mobile-mode-dialog .ov-close').click();await pause(450);
    ok(await p.locator('.mobile-mode-open').evaluate(d=>d===document.activeElement),label+' #22 close button focus');
   }else{
-   ok(await p.locator('.desktop-toc .toc-label').first().evaluate(d=>getComputedStyle(d).fontFamily.includes('sans-serif')),label+' #13 outline UI font');
+   ok(await p.locator('.desktop-toc .toc-label').first().evaluate(d=>getComputedStyle(d).fontFamily===getComputedStyle(document.querySelector('.article-hero h1')).fontFamily &&
+      getComputedStyle(document.querySelector('.desktop-toc p')).fontFamily.includes('sans-serif')),label+' #13 chapter names use display type, navigation labels use UI type');
    ok(await p.locator('.desktop-modes .ov-close').evaluate(d=>!d.getClientRects().length),label+' mode sheet close hidden on desktop');
   }
   await open(p,'.settings-open');
   ok(await p.locator('.theme-segments [data-theme-choice]').count()===3,label+' #23 three-way theme segments');
-  ok(await p.locator('.font-size-control [data-reading-size]').first().evaluate(d=>d.offsetWidth===34&&d.offsetHeight===30),label+' #23 font buttons retain approved exception');
+  ok(await p.locator('.font-size-control [data-reading-size]').evaluateAll(buttons=>buttons.length===3&&buttons.every(d=>{
+    const box=d.getBoundingClientRect(), panel=d.closest('dialog').getBoundingClientRect();
+    return box.width>=44&&box.height>=44&&box.left>=panel.left&&box.right<=panel.right;
+  })),label+' #23 size buttons have 44px targets and fit the header popover');
   await p.keyboard.press('Escape');await pause(230);
   await p.locator('[data-mode="english"]').evaluate(d=>d.click());
   await p.locator('#show-translation').evaluate(d=>d.click());

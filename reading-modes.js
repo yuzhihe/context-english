@@ -4,6 +4,7 @@
   const $=s=>document.querySelector(s), sections=[...document.querySelectorAll('.part-section')];
   const modeDialog=$('.mobile-mode-dialog'), desktopHost=$('.desktop-modes');
   const desktop=window.matchMedia('(min-width: 1024px)');
+  controls.querySelector('.mode-heading').removeAttribute('autofocus');
   function placeControls(){
     const wasOpen=modeDialog.open;
     const move=()=>{
@@ -64,7 +65,29 @@
     return targetParagraphs[index];
   }
   window.readerPosition={capture:capturePosition,resolve:resolvePosition};
+  // Keep the paragraph at the reading line in place when a display preference
+  // changes the height of every translated paragraph or hint above it.
+  function redisplay(update) {
+    const position = capturePosition();
+    const anchor = resolvePosition(position);
+    const before = anchor?.getBoundingClientRect().top;
+    const reading = $('.article-hero').getBoundingClientRect().bottom < 96;
+    update();
+    if (!reading || !Number.isFinite(before)) return;
+    const target = resolvePosition(position);
+    if (target) window.scrollBy({top:target.getBoundingClientRect().top-before,behavior:'instant'});
+  }
+  const reset = $('#reset-recall');
+  const count = document.createElement('output');
+  count.className = 'recall-count';
+  count.setAttribute('aria-label','本幕已揭示词数');
+  reset.before(count);
+  function showCount(){
+    count.textContent = '已揭示 ' + revealed.size + ' / ' + document.querySelectorAll('.recall-blank').length;
+    reset.disabled = !revealed.size;
+  }
   function renderRecall(){
+    window.closeWordPopover?.(false,true);
     const context=recallContext;
     sections.forEach((section,index)=>{
       const source=section.querySelector(`[data-panel="${context}"]`), panel=section.querySelector('[data-panel="recall"]');
@@ -78,18 +101,42 @@
           const cleanedHint=word.dataset.definition.replace(/（[^）]*[A-Za-z][^）]*）/g,'').replace(/\([^)]*[A-Za-z][^)]*\)/g,'');
           const hint=cleanedHint.toLowerCase().includes(term.toLowerCase())?'想一想':cleanedHint;
           const button=document.createElement('button');button.type='button';button.className='recall-blank';button.dataset.term=term;
-          const show=()=>{button.textContent=term;button.setAttribute('aria-label',term);button.classList.add('is-revealed');};
-          if(revealed.has(key))show();else{button.textContent=isEnabled($('#show-hints'))?hint:'______';button.setAttribute('aria-label',`揭示答案${isEnabled($('#show-hints'))?'：'+hint:''}`);}
-          button.onclick=()=>{revealed.add(key);show();};word.replaceWith(button);
+          // Reuse the inline span so a revealed phrase wraps, speaks and saves
+          // exactly like the corresponding term in reading mode.
+          const show=()=>{
+            word.classList.remove('is-word-active');
+            word.classList.add('recall-blank','is-revealed');
+            word.textContent=term;
+            word.setAttribute('aria-label',term);
+            word.removeAttribute('aria-expanded');
+            window.bindVocabularyWord(word);
+          };
+          if(revealed.has(key)){show();return;}
+          const hints=isEnabled($('#show-hints'));
+          button.textContent=hints?hint:'______';
+          button.setAttribute('aria-label',hints?'揭示答案：'+hint:'揭示答案');
+          button.onclick=()=>{
+            const focused=document.activeElement===button;
+            revealed.add(key);
+            show();
+            button.replaceWith(word);
+            if(focused)word.focus({preventScroll:true});
+            showCount();
+          };
+          word.replaceWith(button);
         });panel.append(copy);
       });
     });
+    showCount();
   }
   function switchMode(next,initial=false){
     if(next===mode&&!initial)return;
     const readingLine=Math.max(96,$('.site-header').getBoundingClientRect().bottom+24);
     const position=capturePosition();
-    const below=window.scrollY>$('.article-hero').offsetHeight;
+    const below=$('.article-hero').getBoundingClientRect().bottom<readingLine;
+    const section=document.getElementById(position.part);
+    const headingTop=section.getBoundingClientRect().top;
+    const atHeading=resolvePosition(position).getBoundingClientRect().top>readingLine+4;
     mode=next;document.body.dataset.readingMode=mode;
     const names={weave:['三明治','三明治阅读'],english:['英文','英文阅读'],recall:['回忆','回忆练习']};
     $('.mobile-mode-label').textContent=names[mode][0];
@@ -100,7 +147,9 @@
     if(mode==='recall')renderRecall();
     if(window.closeWordPopover)window.closeWordPopover();else document.querySelector('.popover-close')?.click();
     try{localStorage.setItem('context-reading-mode',mode);}catch{}
-    if(!initial&&below&&position){
+    if(!initial&&below&&atHeading){
+      window.scrollBy({top:section.getBoundingClientRect().top-headingTop,behavior:'instant'});
+    }else if(!initial&&below){
       const target=resolvePosition(position);
       if(target){
         const margin=target.style.scrollMarginTop;
@@ -112,15 +161,20 @@
     window.dispatchEvent(new Event('scroll'));
   }
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{switchMode(b.dataset.mode);if(modeDialog.open)modeDialog.dispatchEvent(new Event('dismiss'));});
-  $('#show-translation').onclick=()=>{document.body.classList.toggle('english-only',!toggleOption($('#show-translation')));persistDisplay();};
+  $('#show-translation').onclick=()=>redisplay(()=>{
+    document.body.classList.toggle('english-only',!toggleOption($('#show-translation')));
+    persistDisplay();
+  });
   contextButtons.forEach(button=>button.onclick=()=>{
     if(recallContext===button.dataset.recallContext)return;
-    recallContext=button.dataset.recallContext;
-    contextButtons.forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
-    revealed.clear();renderRecall();persistDisplay();
+    redisplay(()=>{
+      recallContext=button.dataset.recallContext;
+      contextButtons.forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
+      revealed.clear();renderRecall();persistDisplay();
+    });
   });
-  $('#show-hints').onclick=()=>{toggleOption($('#show-hints'));renderRecall();persistDisplay();};
-  $('#reset-recall').onclick=()=>{revealed.clear();renderRecall();};
+  $('#show-hints').onclick=()=>redisplay(()=>{toggleOption($('#show-hints'));renderRecall();persistDisplay();});
+  reset.onclick=()=>redisplay(()=>{revealed.clear();renderRecall();});
   let saved='weave';try{saved=localStorage.getItem('context-reading-mode')||saved;}catch{}
   switchMode(['weave','english','recall'].includes(saved)?saved:'weave',true);
 })();

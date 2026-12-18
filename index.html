@@ -2,6 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>
   <script>/* QA-08: Amplify rewrites unknown paths to /index.html (404-200). Anchor relative URLs at the site root and show the not-found view inside the site shell. */(function(){var p=location.pathname;if(!/^\/(index\.html)?$/.test(p)){document.write('<base href="/">');document.documentElement.setAttribute('data-not-found','');document.addEventListener('DOMContentLoaded',function(){document.title='找不到这一页 · Context English';});}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Context English 情境英语阅读与句子收藏。">
@@ -9,10 +10,10 @@
   <script>(function(){var m="system",t="light";try{var s=localStorage.getItem("context-theme");if(s==="dark"||s==="light"||s==="system")m=s;}catch(e){}if(m==="system"){try{t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){}}else{t=m;}document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=t;document.documentElement.classList.add("theme-init");})();</script>
   <meta name="referrer" content="no-referrer">
   <title>Context English</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23ffffff'/%3E%3Cpath d='M17.5 9.2a7.8 7.8 0 1 0 0 13.6' fill='none' stroke='%23111111' stroke-width='2.7' stroke-linecap='round'/%3E%3Cpath d='M19.5 9.2v13.6M19.5 9.2h6M19.5 16h5M19.5 22.8h6' fill='none' stroke='%23111111' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="assets/ce-wordmark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="services.css">
   <link rel="stylesheet" href="home-selector.css">

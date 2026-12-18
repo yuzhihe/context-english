@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Context English — Scenes</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#000;color:#fff;--paper:white;--rust:#ca8052;--pad:30px;--gap:2vh;--w:50vw;--h:50vh;--x:calc(50vw - 2vh);--start:52vh;--bottom:52vh;--ease:cubic-bezier(.16,1,.3,1);--time:1s;font:15px Arial,sans-serif}
+body{margin:0;overflow-x:clip}
+button,a{color:inherit;text-decoration:none;font:inherit;border:none;background:none;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
+header{position:fixed;top:var(--pad);left:var(--pad);z-index:5;pointer-events:none}
+header strong{display:block;font:400 2.75rem/.96 Georgia,serif;letter-spacing:-.055em}
+header span{font-size:13px;margin-left:.75rem;letter-spacing:.16em}
+#track{position:relative;height:calc(var(--start) + 98vh + var(--bottom));overflow:clip;overflow-anchor:none}
+.shot{position:absolute;left:0;top:0;width:var(--w);height:var(--h);background-position:50%;background-size:cover;opacity:.48;transform-origin:0 0;transform:var(--closed);clip-path:inset(var(--trim) 0);transition:opacity .3s}
+.shot:hover,.shot:focus-visible,.shot.active{opacity:1}
+.shot:focus-visible{box-shadow:inset 0 0 0 4px white}
+.running .shot{transition:transform var(--time) var(--ease),clip-path var(--time) var(--ease),opacity .35s}
+.locked{overflow:hidden;overscroll-behavior:none;touch-action:none}
+.locked .shot{transform:var(--expanded);clip-path:inset(0);pointer-events:none}
+.locked .shot:not(.active){opacity:.48}
+#mast{position:fixed;bottom:15vh;left:46vw;pointer-events:none}
+#mast h1,h2{font:400 9vw/1 Georgia,serif;letter-spacing:-.055em;margin:0}
+#mast small{font-size:clamp(14px,1.5vw,22px);margin-left:.25vw}
+.mask{overflow:hidden;display:block}
+.line{display:block}
+#stage{position:fixed;inset:0;pointer-events:none;visibility:hidden}
+.locked #stage,.running #stage{visibility:visible}
+.locked #stage :is(a,button){pointer-events:auto}
+#back{position:absolute;top:var(--pad);right:calc(50vw + 2vh + var(--pad));line-height:24px}
+#back:before{content:'';display:inline-block;width:24px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px}
+.turn{position:absolute;height:14vh;width:60px;left:calc(75vw - 2vh);margin-left:-30px;display:grid;place-items:center;opacity:.6}
+.turn:hover{opacity:1}
+.turn svg{height:100%;width:100%;stroke:currentColor;stroke-width:2.2;fill:none}
+#up{top:var(--pad)}#down{bottom:var(--pad)}#down svg{transform:rotate(180deg)}
+.turn[hidden]{display:none}
+.story{position:absolute;left:var(--pad);bottom:calc(14vh + var(--pad));width:calc(50vw - 2vh - 2 * var(--pad))}
+h2{color:var(--rust);font-size:min(6.2vw,11vh);margin-bottom:28px;line-height:1.04}
+h2 .mask{white-space:nowrap;padding-bottom:.09em;margin-top:-.12em}
+h2 .mask:last-child{text-align:right}
+.desc{font-size:14px;max-width:340px;line-height:1.55}
+.desc p{margin:10px 0 16px}
+.desc a{margin-right:24px}
+.desc a:hover,#back:hover{color:var(--rust)}
+@media(max-width:847px){
+ :root{--w:100vw;--x:0px;--pad:20px;--start:calc(150px + 2vh);--bottom:calc(150px + 2vh)}
+ header strong{font-size:1.85rem}header span{font-size:10px}
+ #mast{left:10vw;bottom:8vh}#mast h1{font-size:15vw}
+ #back{top:18px;right:20px}
+ .turn{left:50%;height:9vh}
+ #up{top:12vh}#down{bottom:4vh}
+ .story{width:calc(100vw - 40px);bottom:15vh}
+ .locked .shot.active{opacity:.53}
+ h2{font-size:min(11vw,8.6vh);color:white;text-shadow:0 1px 15px #0008}
+ .desc{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){:root{--time:0s}.shot{transition:none}}
+</style>
+<header><strong>Context English</strong><span>情境英语</span></header>
+<div id="track"></div>
+<div id="mast"><h1 class="mask"><span class="line">Reading</span></h1><small class="mask"><span class="line">第16幕 — 第25幕</span></small></div>
+<section id="stage" aria-label="选幕">
+ <button id="back">返回</button>
+ <button class="turn" id="up" aria-label="上一幕"></button>
+ <button class="turn" id="down" aria-label="下一幕"></button>
+</section>
+<script src="acts.js"></script>
+<script>
+const $=s=>document.querySelector(s),root=document.documentElement,track=$('#track'),stage=$('#stage'),back=$('#back'),up=$('#up'),down=$('#down');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width:847px)');
+// Frozen interaction study: the sixth photograph corresponds to act 10 in the final set.
+const pictures=[25,24,23,22,21,10,19,18,17,16];
+const headings=['Lights Back On|at the Old|Observatory','Rain Over|the Foundry','The Hall Was|Still Open|on Friday','The Night the|City Went Dark','Five Minutes|Before the|Robot Goes On','The Transfer|After the|State Dinner','The Benefits|Delay Inquiry','From Forest|to Clinic','A Journey|Through|the City','The Payment|Portal Breach'];
+const shots=acts.map(([id,title],i)=>{
+ const b=document.createElement('button');b.className='shot';b.style.backgroundImage=`url(../assets/scenes/${pictures[i]}.webp)`;b.setAttribute('aria-label',`第${id}幕 ${title}`);b.onclick=()=>openShot(i);track.append(b);return b;
+});
+for(const b of [up,down])b.innerHTML='<svg viewBox="0 0 90 250" aria-hidden="true"><path d="M45 249V3M1 74Q38 71 45 3Q52 71 89 74"/></svg>';
+let index=-1,story,busy=false,startY=null,pendingClose=false;
+function layout(){
+ const w=innerWidth,h=innerHeight,wide=!small.matches;
+ const sw=wide?w/2:w,ratio=Math.min(w,Math.max(300,w*.38))/sw;
+ const top=wide?.52*h:150+.02*h;
+ const trim=(.5-.08/(ratio*.5)/2)*100;
+ const offset=scrollY+.25*h;
+ shots.forEach((b,i)=>{
+  b.style.setProperty('--closed',`translate(${(w-sw*ratio)/2}px,${top+(i*.1+.04)*h-h*.25*ratio}px) scale(${ratio})`);
+  b.style.setProperty('--trim',trim+'%');
+  b.style.setProperty('--expanded',`translate(var(--x),${offset+(i-index)*.52*h}px)`);
+ });
+}
+function move(el,frames,ms,delay=0){
+ if(reduce.matches)return;
+ el.animate(frames,{duration:ms,delay,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+}
+function roll(el,from,to,ms,delay=0){
+ for(const line of el.querySelectorAll('.line')) move(line,[{transform:`translateY(${from}%)`},{transform:`translateY(${to}%)`}],ms,delay);
+}
+function run(done,ms=1000){
+ busy=true;root.classList.add('running');
+ setTimeout(()=>{
+  root.classList.remove('running');busy=false;done?.();
+  if(pendingClose){pendingClose=false;closeShot()}
+ },reduce.matches?0:ms);
+}
+function text(i){
+ const [id,title,cn,q]=acts[i],el=document.createElement('article');el.className='story';
+ const mask=s=>`<span class="mask"><span class="line">${s}</span></span>`;
+ el.innerHTML=`<h2 lang="en">${headings[i].split('|').map(mask).join('')}</h2><div class="desc">${mask('第'+id+'幕 · '+cn)}<p>${mask(q)}</p>${mask(`<a href="../articles/${id}/">阅读文章</a><a href="../vocabulary/index.html?a=${id}">本幕词汇表</a>`)}</div>`;
+ stage.append(el);return el;
+}
+function sync(){
+ shots.forEach((s,i)=>s.classList.toggle('active',i===index));up.hidden=index===0;down.hidden=index===shots.length-1;layout();
+}
+function openShot(i){
+ if(index!==-1||busy)return;
+ index=i;sync();story=text(i);track.inert=true;
+ run(()=>$('#mast').hidden=true);root.classList.add('locked');
+ roll($('#mast'),0,-105,1000);roll(story,104,0,1000);
+ move(back,[{opacity:0},{opacity:1}],1000);
+ for(const b of [up,down])move(b,[{opacity:0,transform:`translateY(${b===up?150:-150}px)`},{opacity:.6,transform:'none'}],1000);
+ back.focus({preventScroll:true});
+}
+function closeShot(){
+ if(index<0||!root.classList.contains('locked'))return;
+ if(busy){pendingClose=true;return}
+ const last=shots[index];$('#mast').hidden=false;
+ run(()=>{story.remove();track.inert=false;last.focus({preventScroll:true});index=-1});
+ root.classList.remove('locked');last.classList.remove('active');
+ roll($('#mast'),104,0,1000);roll(story,0,-105,1000);
+ for(const b of [up,down,back])move(b,[{opacity:b===back?1:.6},{transform:`translateY(${b===up?-100:b===down?100:0}px)`,opacity:0}],1000);
+}
+function turn(d){
+ if(busy||index<0||!shots[index+d])return;
+ const old=story;old.inert=true;index+=d;run(null,1100);sync();story=text(index);
+ roll(old,0,d*105,200);setTimeout(()=>old.remove(),reduce.matches?0:195);
+ roll(story,-d*105,0,900,200);
+}
+up.onclick=()=>turn(-1);down.onclick=()=>turn(1);back.onclick=closeShot;
+addEventListener('wheel',e=>{
+ if(index<0)return;
+ if(e.deltaY)closeShot();
+},{passive:true});
+addEventListener('pointerdown',e=>{if(index>=0)startY=e.clientY});
+addEventListener('pointermove',e=>{if(startY!=null&&Math.abs(startY-e.clientY)>10){startY=null;closeShot()}});
+for(const type of ['pointerup','pointercancel'])addEventListener(type,()=>startY=null);
+addEventListener('keydown',e=>{
+ if(index<0)return;
+ if(e.key==='Escape')closeShot();
+ else if(['ArrowUp','ArrowLeft'].includes(e.key))turn(-1);
+ else if(['ArrowDown','ArrowRight'].includes(e.key))turn(1);
+});
+addEventListener('resize',layout);layout();
+</script></html>

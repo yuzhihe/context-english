@@ -71,6 +71,10 @@ test('only the configured, verified Cognito identity inherits the English record
   const write = await call('state', {progress:{}, preferences:{theme:'light',size:'normal',updatedAt:150}}, other.token);
   assert.equal(write.status, 200);
   assert.equal(records.get('state:cognito:' + reader).preferences.theme, 'light');
+  const saveSize = sizeOffset => call('state', {progress:{}, preferences:{theme:'light',size:'large',sizeOffset,updatedAt:160}}, other.token);
+  assert.equal((await saveSize(6)).status, 200);
+  assert.equal(records.get('state:cognito:' + reader).preferences.sizeOffset, 6);
+  for (const invalid of [7,-4,1.5,'2']) assert.equal((await saveSize(invalid)).status, 400);
   assert.deepEqual(records.get('state:' + legacy), saved);
   await call('logout', {}, login.token);
   assert.equal((await call('session', undefined, login.token)).user, null);

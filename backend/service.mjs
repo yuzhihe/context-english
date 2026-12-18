@@ -90,6 +90,10 @@ export function createService({store,config,catalog,verifyIdentity,fetchImpl=fet
       const p=input.preferences;
       if(!['light','dark','system'].includes(p.theme)||!['small','normal','large'].includes(p.size)||!Number.isFinite(p.updatedAt))fail(400,'阅读设置格式无效。');
       value.preferences={theme:p.theme,size:p.size,updatedAt:Math.min(now,Math.max(0,p.updatedAt))};
+      if (p.sizeOffset !== undefined) {
+        if (!Number.isInteger(p.sizeOffset) || p.sizeOffset < -3 || p.sizeOffset > 6) fail(400,'阅读字号超出范围。');
+        value.preferences.sizeOffset = p.sizeOffset;
+      }
     }
     if(input.lastArticle&&value.progress[input.lastArticle])value.lastArticle=input.lastArticle;
     return value;

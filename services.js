@@ -160,7 +160,7 @@
     const paragraphEl = wordEl.closest('p[data-paragraph], [data-study-block]');
     const paragraphIdx = isHero ? 0 : Number(paragraphEl?.dataset.paragraph ?? paragraphEl?.dataset.studyBlock ?? 0);
     const scope = isHero ? (wordEl.closest('.article-hero') || sourceDocument) : (paragraphEl || panel || section || sourceDocument);
-    const sameWords = [...scope.querySelectorAll('.vocab')].filter(el => (el.dataset.term || '').trim().toLowerCase() === key);
+    const sameWords = [...scope.querySelectorAll('.vocab, .recall-blank')].filter(el => (el.dataset.term || '').trim().toLowerCase() === key);
     const occurrence = Math.max(0, sameWords.indexOf(wordEl));
 
     let sentence = sourceSentence ?? '';
@@ -582,7 +582,7 @@
   });
   function configureAuth() {
     $('#account-title').textContent = registering ? '注册' : '登录';
-    $('.auth-submit').textContent = registering ? '创建账号 →' : '登录 →';
+    $('.auth-submit').textContent = registering ? '创建账号' : '登录';
     $('.account-switch > span').textContent = registering ? '已有账号？' : '首次使用？';
     $('.auth-switch').textContent = registering ? '登录' : '注册';
     $('#auth-password').autocomplete = registering ? 'new-password' : 'current-password';
@@ -637,7 +637,10 @@
       (emailOk ? $('#auth-password') : $('#auth-email')).focus({ preventScroll: true });
       return;
     }
-    busy = true; $('.auth-submit').disabled = true; status('.auth-status', registering ? '正在创建账号…' : '正在登录…');
+    busy = true;
+    $('#auth-form').setAttribute('aria-busy', 'true');
+    $('.auth-submit').disabled = $('.auth-switch').disabled = true;
+    status('.auth-status', registering ? '正在创建账号…' : '正在登录…');
     try {
       const result = await api(registering ? 'register' : 'login', { email: $('#auth-email').value.trim(), password: $('#auth-password').value, remember: $('#auth-remember').checked });
       setSession(result.token, result.user, $('#auth-remember').checked, result.expiresAt);
@@ -651,7 +654,11 @@
       updateAccount(); status('.auth-status', ''); window.closeOverlay(account);
       updateGate(); if (pendingAction) { const action = pendingAction; pendingAction = null; sendMessage(action); }
     } catch (error) { status('.auth-status', error.message, true); }
-    finally { busy = false; $('.auth-submit').disabled = false; }
+    finally {
+      busy = false;
+      $('#auth-form').removeAttribute('aria-busy');
+      $('.auth-submit').disabled = $('.auth-switch').disabled = false;
+    }
   });
   function endLocalSession() {
     clearTimeout(syncTimer); syncTimer = null; syncedVersion++;
@@ -678,16 +685,23 @@
     $('.account-email').textContent = user?.email || '';
     $('.account-permission').hidden = !user?.admin;
     $('.account-permission').textContent = user?.admin ? '管理员' : '';
-    $$('.account-open').forEach(button => { button.disabled = restoringSession; button.setAttribute('aria-busy', String(restoringSession)); button.setAttribute('aria-label', restoringSession ? '正在验证登录状态' : sessionUnavailable ? '重试账号连接' : user ? '你的账号与同步状态' : '注册或登录'); button.querySelector('.account-label').textContent = restoringSession ? '验证中…' : sessionUnavailable ? '重试连接' : user ? '账号' : '登录'; });
+    $$('.account-open').forEach(button => {
+      button.disabled = restoringSession;
+      button.classList.toggle('is-unavailable', sessionUnavailable);
+      button.setAttribute('aria-busy', String(restoringSession));
+      button.setAttribute('aria-label', restoringSession ? '正在验证登录状态' : sessionUnavailable ? '重试账号连接' : user ? '你的账号与同步状态' : '注册或登录');
+      button.querySelector('.account-label').textContent = restoringSession ? '验证中…' : sessionUnavailable ? '重试连接' : user ? '账号' : '登录';
+      if (sessionUnavailable) button.title = '账号连接暂时不可用，点击重试';
+      else button.removeAttribute('title');
+    });
     setSyncStatus(restoringSession ? '正在验证登录状态' : sessionUnavailable ? '账号连接暂时不可用' : user ? '已同步' : '登录后同步阅读设置'); updateContinue(); updateGate();
   }
   function setSyncStatus(text) { $$('.sync-status').forEach(el => { el.textContent = text; el.classList.toggle('is-synced', text === '已同步'); }); }
   function applyPreferences(preferences) {
     if (!preferences) return;
     if (["light", "dark", "system"].includes(preferences.theme)) window.applyReaderTheme(preferences.theme, { persist: false });
-    html.dataset.readingSize = preferences.size;
-    $$('[data-reading-size]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.readingSize === preferences.size)));
-    try { localStorage.setItem('context-theme', preferences.theme); localStorage.setItem('context-reading-size', preferences.size); } catch {}
+    window.applyReadingSize(preferences.size, preferences.sizeOffset);
+    try { localStorage.setItem('context-theme', preferences.theme); } catch {}
   }
   async function acceptCloudState(cloud, initialSession = false) {
     const local = read(`context-reading:${user.id}`, { progress: {}, preferences: null, lastArticle: null });
@@ -720,7 +734,7 @@
     if (localAnchor?.updatedAt === progress.updatedAt && Number.isInteger(localAnchor.studyBlock)) target.searchParams.set('study', String(localAnchor.studyBlock));
     el.href = target.href; el.hidden = false;
     const small = document.createElement('small'); small.textContent = '继续阅读';
-    el.append(small, `第 ${Number(id)} 篇 · Part ${progress.part.replace('part-', '')} →`);
+    el.append(small, `第${Number(id)}幕 · Part ${progress.part.replace('part-', '').padStart(2,'0')}`);
   }
   function updateArchiveProgress() {
     const rows = $$('.home-frame .article-row');
@@ -777,11 +791,13 @@
   new MutationObserver(() => {
     const nextTheme = html.dataset.themeMode || html.dataset.theme || 'system';
     const nextSize = html.dataset.readingSize || 'normal';
-    if (state.preferences?.theme === nextTheme && state.preferences?.size === nextSize) return;
-    state.preferences = { theme: nextTheme, size: nextSize, updatedAt: Date.now() };
+    const sizeOffset = Number(html.dataset.sizeOffset);
+    const previousOffset = state.preferences?.sizeOffset ?? ({small:-2, normal:0, large:2})[state.preferences?.size];
+    if (state.preferences?.theme === nextTheme && state.preferences?.size === nextSize && previousOffset === sizeOffset) return;
+    state.preferences = { theme: nextTheme, size: nextSize, sizeOffset, updatedAt: Date.now() };
     persist();
     scheduleSync();
-  }).observe(html, { attributes: true, attributeFilter: ['data-theme-mode', 'data-reading-size'] });
+  }).observe(html, { attributes: true, attributeFilter: ['data-theme-mode', 'data-reading-size', 'data-size-offset'] });
   window.addEventListener('scroll', () => { if (!scrollTimer) scrollTimer = setTimeout(() => { scrollTimer = null; recordPosition(); }, 600); }, { passive: true });
   window.addEventListener('online', () => { if (user) { sync(); syncFavorites(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { recordPosition(); clearTimeout(syncTimer); sync(true); syncFavorites(true); } });
@@ -821,7 +837,7 @@
       const targetPara = panel?.querySelector(`[data-paragraph="${paragraphQuery}"]`);
       const occIdx = Number(url.searchParams.get('occ') || 0);
       const scope = targetPara || panel || part || document;
-      const vocabs = [...scope.querySelectorAll('.vocab')].filter(el => (el.dataset.term || '').trim().toLowerCase() === wordQuery.trim().toLowerCase());
+      const vocabs = [...scope.querySelectorAll('.vocab, .recall-blank')].filter(el => (el.dataset.term || '').trim().toLowerCase() === wordQuery.trim().toLowerCase());
       const targetWord = vocabs[occIdx] || vocabs[0];
       if (targetWord) {
         targetWord.scrollIntoView({ block: 'center', behavior: 'instant' });
@@ -856,13 +872,27 @@
     send.innerHTML = aiBusy ? '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2"/></svg><span>停止</span>' : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg>';
     $$('[data-chat-action]').forEach(button => button.disabled = restoringSession || aiBusy);
   }
+  // Reflowing the reading column must also respect headings and usage notes.
+  function chatAnchor() {
+    if (innerWidth < 1024 || !scrollY) return null;
+    const line = $('.site-header').getBoundingClientRect().bottom + 30;
+    const candidates = $$('.article-content :is(h2, p[data-paragraph], .translation, .usage-band li), .next-scene');
+    let nearest = null, distance = Infinity;
+    for (const node of candidates) {
+      const rect = node.getBoundingClientRect();
+      if (!rect.height || rect.bottom < line || rect.top > innerHeight) continue;
+      if (rect.top <= line) return node;
+      if (rect.top - line < distance) { nearest = node; distance = rect.top - line; }
+    }
+    return nearest;
+  }
   function openChat(trigger) {
     if (!assistant) return;
     // The word card never stacks over the AI panel.
     window.closeWordPopover?.();
     if (!aiBusy && chatExpiresAt && chatExpiresAt <= Date.now()) { restoredOwner = null; restoreChat(); }
     assistantOpener = trigger || $('.assistant-open');
-    const anchor = currentParagraph(), top = anchor?.getBoundingClientRect().top;
+    const anchor = chatAnchor(), top = anchor?.getBoundingClientRect().top;
     clearTimeout(chatCloseTimer); assistant.classList.remove('closing');
     assistant.hidden = false; html.classList.add('chat-open');
     // D3: non-modal — no backdrop, no focus trap; the page stays interactive at every width.
@@ -871,8 +901,8 @@
     $$('.assistant-open').forEach(button => button.setAttribute('aria-expanded', 'true'));
     highlightContext();
     requestAnimationFrame(() => {
-      if (anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top-top);
-      $(innerWidth < 1024 ? '#assistant-title' : '#assistant-question').focus({preventScroll:true});
+      if (anchor && Number.isFinite(top)) window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
+      $(innerWidth < 1024 || !user ? '#assistant-title' : '#assistant-question').focus({preventScroll:true});
     });
     updateGate();
   }
@@ -901,12 +931,12 @@
   }
   function closeChat(afterClose) {
     if (!assistant || assistant.hidden || assistant.classList.contains('closing')) return;
-    const anchor = currentParagraph(), top = anchor?.getBoundingClientRect().top;
+    const anchor = chatAnchor(), top = anchor?.getBoundingClientRect().top;
     const finish = () => {
       assistant.close(); assistant.hidden = true; assistant.classList.remove('closing'); html.classList.remove('chat-open'); unlockChatScroll();
       $$('.assistant-open').forEach(button => button.setAttribute('aria-expanded', 'false')); clearHighlight();
       requestAnimationFrame(() => {
-        if (anchor && Number.isFinite(top)) window.scrollBy(0, anchor.getBoundingClientRect().top-top);
+        if (anchor && Number.isFinite(top)) window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
         ($$('.assistant-open').find(button => button.getClientRects().length))?.focus({preventScroll:true});
         if (typeof afterClose === 'function') afterClose();
       });
@@ -1015,11 +1045,8 @@
     host.replaceChildren(...questions.map(question => {
       const card = document.createElement('button');
       card.type = 'button'; card.className = 'chat-suggestion';
-      const glyph = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      glyph.setAttribute('viewBox', '0 0 24 24'); glyph.setAttribute('aria-hidden', 'true');
-      glyph.innerHTML = '<path d="M7 18l-3 3V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7Z"/>';
       const label = document.createElement('span'); label.textContent = question;
-      card.append(glyph, label);
+      card.append(label);
       card.addEventListener('click', () => sendMessage({ question }));
       return card;
     }));
@@ -1103,7 +1130,7 @@
   }
   if(assistant) {
     window.bindDrawerSwipe?.(assistant, "down", closeChat, () => innerWidth < 1024 && !assistant.hidden);
-    $$('.assistant-open').forEach(button => button.addEventListener('click',event=>openChat(event.currentTarget)));
+    $$('.assistant-open').forEach(button => button.addEventListener('click',event=>assistant.open ? closeChat() : openChat(event.currentTarget)));
     $('.chat-close').addEventListener('click',closeChat);
     $('.chat-send').addEventListener('click',event=>{if(aiBusy){event.preventDefault();aiController?.abort();}});
     $('.chat-new').addEventListener('click',()=>{resetChat();$(innerWidth<1024?'#assistant-title':'#assistant-question').focus({preventScroll:true});});
@@ -1244,23 +1271,35 @@
     const controls = document.createElement('div');
     controls.className = 'zyulux-login';
     controls.innerHTML = '<p class="zyulux-login-brand"><strong>zyulux.com</strong><span>统一登录</span></p>' +
-      '<button type="button" class="service-primary auth-submit" data-zyulux-login>继续登录 <span aria-hidden="true">→</span></button>' +
+      '<button type="button" class="service-primary auth-submit" data-zyulux-login>继续登录</button>' +
       '<button type="button" class="service-text" data-zyulux-signup>创建账号</button><p class="auth-status" role="status"></p>';
     controls.firstElementChild.after($('.auth-remember'));
     $('#auth-form').hidden = true;
     $('.account-switch').hidden = true;
     $('.auth-view').append(controls);
+    const message = controls.querySelector('.auth-status');
+    const resetLogin = () => {
+      controls.querySelectorAll('button').forEach(action => action.disabled = false);
+      message.textContent = '';
+      message.classList.remove('is-error');
+    };
+    window.addEventListener('pageshow', event => { if (event.persisted) resetLogin(); });
     for (const button of controls.querySelectorAll('button')) {
       button.addEventListener('click', async () => {
-        button.disabled = true;
+        controls.querySelectorAll('button').forEach(action => action.disabled = true);
+        message.classList.remove('is-error');
+        message.textContent = '正在打开统一登录…';
         try { await unifiedAuth.start(button.hasAttribute('data-zyulux-signup'), $('#auth-remember').checked); }
         catch {
-          controls.querySelector('.auth-status').textContent = '暂时无法打开统一登录，请重试。';
-          button.disabled = false;
+          resetLogin();
+          message.classList.add('is-error');
+          message.textContent = '暂时无法打开统一登录，请重试。';
         }
       });
     }
   }
+  const authNav = $('.auth-view .account-nav');
+  if (authNav) $('.auth-view').append(authNav);
   async function finishLogin() {
     try {
       const credentials = await callback.finish();
@@ -1270,6 +1309,7 @@
     } catch {
       await restoreSession();
       showDialog(account, $('.account-open'));
+      $('.zyulux-login .auth-status').classList.add('is-error');
       $('.zyulux-login .auth-status').textContent = '登录未完成，请再试一次。';
     }
   }

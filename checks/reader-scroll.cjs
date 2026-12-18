@@ -63,18 +63,23 @@ const geometry = page => page.evaluate(() => {
       if (width >= 1024) {
         check(await page.evaluate(() => {
           const header = document.querySelector('.site-header');
-          const article = document.querySelector('.article').getBoundingClientRect();
-          const pill = header.querySelector('.header-pill').getBoundingClientRect();
           const tools = header.querySelector('.header-end').getBoundingClientRect();
-          return pill.right < article.left && tools.left > article.right &&
-            !header.contains(document.elementFromPoint((article.left + article.right) / 2, pill.top + pill.height / 2));
-        }), label + ' compact controls clear the entire text column');
+          const context = header.querySelector('.header-reading-context').getBoundingClientRect();
+          const ai = header.querySelector('.assistant-open').getBoundingClientRect();
+          const library = header.querySelector('.library-open').getBoundingClientRect();
+          const centered = r => r.width >= 40 && Math.abs(r.top + r.height / 2 - innerHeight / 2) < 1;
+          const rows = [...document.querySelectorAll('.desktop-toc a, .desktop-modes .mode-list button')]
+            .map(el => el.getBoundingClientRect());
+          return context.right <= tools.left && centered(library) && centered(ai) &&
+            library.left === 0 && Math.abs(ai.right - document.body.clientWidth) < 1 &&
+            rows.every(r => r.height === rows[0].height) &&
+            Math.abs(rows[0].top - document.querySelector('.desktop-toc a').getBoundingClientRect().top) < 1 &&
+            header.querySelector('.header-act').textContent === '01';
+        }), label + ' compact header, centered edge controls and matching reader rows');
       }
-      const smooth = await page.evaluate(() => {
-        const style = getComputedStyle(document.querySelector('.header-pill'));
-        return style.transitionProperty.includes('width') && style.transitionProperty.includes('height') && style.transitionDuration.includes('0.32s');
-      });
-      check(smooth, label + ' original 320ms width/height animation retained');
+      check(Math.abs(start.tools.width - settled.tools.width) < 1 &&
+        Math.abs(start.pill.width - settled.pill.width) < 1 &&
+        Math.abs(start.tools.top - settled.tools.top) < 1, label + ' tools remain stationary when chapter replaces brand');
       for (const offset of [-1, 1, -1, 1, 0]) await scroll(page, boundary + offset);
       check(await page.evaluate(() => window.readerTransitions === 1), label + ' tiny touch jitter does not toggle state');
       await scroll(page, boundary - 10);
@@ -84,7 +89,7 @@ const geometry = page => page.evaluate(() => {
 
       await page.locator('#part-2').evaluate(section => section.scrollIntoView({ block: 'start', behavior: 'instant' }));
       await frame(page); await page.waitForTimeout(360);
-      check(await page.locator('.header-reading-context').getAttribute('href') === '#part-2' && await page.locator('.mobile-toc-open strong').textContent() === '02', label + ' section label, link and counter update');
+      check(await page.locator('.header-reading-context').getAttribute('href') === '#part-2' && await page.locator('.header-part-number').textContent() === '02' && await page.locator('.mobile-toc-open strong').textContent() === '02', label + ' section number, link and counter update');
       check(await page.locator('[data-part-target="part-2"]').evaluateAll(links => links.every(link => link.classList.contains('is-active') && link.getAttribute('aria-current') === 'true')), label + ' both outlines stay synchronized');
       check(await page.locator('.header-reading-context').getAttribute('aria-hidden') === 'false' && await page.locator('.site-header .site-name').getAttribute('tabindex') === '-1', label + ' compact context accessibility');
       check(await page.evaluate(() => {
@@ -116,22 +121,19 @@ const geometry = page => page.evaluate(() => {
       check(await page.evaluate(() => document.documentElement.dataset.readingSize === 'large' && document.documentElement.scrollWidth <= innerWidth), label + ' large type and no horizontal overflow');
       await page.locator('.settings-open').evaluate(button => button.click());
       await page.waitForTimeout(360);
-      check(await page.locator('.settings-dialog').evaluate(dialog => {
+      check(await page.locator('.settings-dialog:not(.theme-popover)').evaluate(dialog => {
         const pill = document.querySelector('.header-pill').getBoundingClientRect();
         const tools = document.querySelector('.header-end').getBoundingClientRect();
         const rect = dialog.getBoundingClientRect();
         return dialog.open && Math.abs(rect.top - pill.bottom - 10) < 1 && Math.abs(rect.right - tools.right) < 1;
       }), label + ' settings stay below visible capsule and aligned with right controls');
-      const themeChoice = page.locator(`.settings-dialog [data-theme-choice="${theme === 'light' ? 'dark' : 'light'}"]`);
-      check(await themeChoice.isVisible(), label + ' menu theme control visible');
+      const themeChoice = page.locator(`.settings-dialog:not(.theme-popover) [data-theme-choice="${theme === 'light' ? 'dark' : 'light'}"]`);
+      check(await themeChoice.isVisible(), label + ' settings contain theme control');
+      check(!await page.locator('.theme-btn').isVisible(), label + ' no duplicate theme button');
       check(await page.locator('.auto-speak-row').isVisible() === (width < 1024), label + ' auto-speak setting hidden on desktop');
-      if (width < 1024) await themeChoice.click();
+      await themeChoice.click();
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !document.querySelector('.settings-dialog').open);
-      if (width >= 1024) {
-        await page.locator('.theme-btn').click();
-        await page.locator(`.theme-popover [data-theme-choice="${theme === 'light' ? 'dark' : 'light'}"]`).click();
-      }
       await page.waitForFunction(previous => document.documentElement.dataset.theme !== previous, theme);
       await page.locator('.site-header .library-open').click(); await page.waitForTimeout(360);
       check(await page.locator('.library-dialog').evaluate(dialog => dialog.open), label + ' reading library opens');
@@ -151,7 +153,7 @@ const geometry = page => page.evaluate(() => {
 
     // Every article shares the controller, including articles without an English panel.
     const all = await setup(390, 'light');
-    for (let i = 1; i <= 23; i++) {
+    for (let i = 1; i <= 25; i++) {
       const id = String(i).padStart(2, '0');
       await all.page.goto(`${origin}/articles/${id}/index.html`);
       await scroll(all.page, 10000);

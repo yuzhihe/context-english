@@ -1,0 +1,27 @@
+[data-wordmark=a] .site-frame :is(.capsule-header,.endzone) .site-name {
+  font: 700 var(--signature-size,clamp(25px,2.55vw,38px))/1 "Bodoni MT Black",Georgia,serif;
+  text-transform:none; letter-spacing:-.055em; white-space:nowrap; min-height:44px;
+}
+[data-wordmark=a] .site-frame :is(.capsule-header,.endzone) .site-name em {
+  font:italic 400 1em/1 "Times New Roman",serif; letter-spacing:-.055em;
+}
+@font-face { font-family:CEPen; src:local("Edwardian Script ITC"); size-adjust:150%; font-style:italic; }
+[data-wordmark=a] .site-frame :is(.capsule-header,.endzone) .site-name em { font-family:CEPen,"Times New Roman",serif; }
+[data-wordmark=c] .site-frame :is(.capsule-header,.endzone) .site-name {
+  font:400 var(--signature-size,clamp(25px,2.25vw,31px))/.77 "Baskerville Old Face","Times New Roman",serif;
+  letter-spacing:-.058em; text-align:left; text-transform:none;
+}
+[data-wordmark=c] .site-frame :is(.capsule-header,.endzone) .site-name em {
+  display:block; padding-left:1.14em; font:inherit; letter-spacing:inherit;
+}
+[data-wordmark=d] .site-frame :is(.capsule-header,.endzone) .site-name {
+  font:400 var(--signature-size,clamp(15px,1.46vw,22px))/1.25 "Times New Roman",serif;
+  text-transform:uppercase; letter-spacing:.16em;
+}
+[data-wordmark=d] .site-frame :is(.capsule-header,.endzone) .site-name em { font:inherit; letter-spacing:inherit; }
+@media(max-width:700px) {
+  .site-frame > .capsule-header .site-name { --signature-size:clamp(16px,5vw,26px); }
+  [data-wordmark=c] .site-frame > .capsule-header .site-name { --signature-size:25px; }
+  [data-wordmark=d] .site-frame > .capsule-header .site-name { --signature-size:clamp(11px,3.2vw,16px); letter-spacing:.1em; }
+}
+[data-wordmark=d] .home-frame .endzone .site-name { --signature-size:clamp(19px,2.4vw,36px); }

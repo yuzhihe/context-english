@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Context English · 图标试样</title>
+<link rel="icon" type="image/svg+xml" href="a-light.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Microsoft YaHei",sans-serif;color:#18191b;background:white}
+header,footer,main{width:min(1100px,92%);margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:34px 0;flex-wrap:wrap}
+header b{font:900 31px/1 Arial;letter-spacing:-.075em}header span{font:400 1em Arial;letter-spacing:-.06em}
+header small,footer{font-size:14px;color:#606770}main{display:grid;grid-template-columns:repeat(4,1fr)}
+button{padding:0;background:none;border:none;cursor:pointer;color:inherit;font:inherit;min-width:0}
+strong{display:block;text-align:left;padding:20px 0 14px;font:500 15px Arial,"Microsoft YaHei",sans-serif}
+i{font:24px Georgia;color:#395c86;margin-right:14px}
+section{display:flex;flex-direction:column;align-items:center;gap:26px;padding:32px 0 27px}
+section>img{width:clamp(88px,10vw,128px);aspect-ratio:1}
+section:last-child{background:#0c0d0f;color:#f5f6f8}
+section div{display:flex;align-items:center;gap:9px;font-size:13px;white-space:nowrap}
+section div img{width:16px;height:16px}
+button[aria-pressed=true] strong,button:hover strong{color:#395c86;text-decoration:underline;text-underline-offset:7px}
+footer a{color:#395c86}
+@media(max-width:720px){main{grid-template-columns:repeat(2,1fr)}section{gap:14px;padding:18px 0}header,footer{padding:18px 0}header b{font-size:25px}strong{font-size:14px}section div{font-size:12px}section>img{width:84px}}
+</style>
+<header><b>context <span>english</span></b><small>浏览器图标 · 16 px 实际尺寸对照</small></header>
+<main></main>
+<footer><span>点击任一款，预览当前标签页图标。下方灰黑区域为深色版本。</span><a href="../../">返回本地首页</a></footer>
+<script>
+const icons=['并排','错落','嵌合','反白'];
+const theme=matchMedia('(prefers-color-scheme:dark)');
+const favicon=document.querySelector('link[rel=icon]');
+const main=document.querySelector('main');
+function choose(b){
+  for(const other of main.children)other.setAttribute('aria-pressed',other===b);
+  favicon.href=b.querySelectorAll('section>img')[Number(theme.matches)].src;
+}
+icons.forEach((title,i)=>{
+  const id='abcd'[i],b=document.createElement('button');
+  b.innerHTML=`<strong><i>${id.toUpperCase()}</i>${title}</strong>`+['light','dark'].map(t=>{
+    const img=`<img src="${id}-${t}.svg" alt="">`;
+    return `<section>${img}<div>${img}Context English</div></section>`;
+  }).join('');
+  b.onclick=()=>choose(b);main.append(b);
+});
+choose(main.firstElementChild);
+theme.onchange=()=>choose(main.querySelector('[aria-pressed=true]'));
+</script>
+</html>

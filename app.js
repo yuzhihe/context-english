@@ -1,6 +1,6 @@
 const root = document.documentElement;
 const themeButtons = [...document.querySelectorAll(".theme-toggle")];
-const themeButton = document.querySelector(".theme-btn");
+const themeButton = document.querySelector(".header-end:not(:has(.settings-open)) .theme-btn");
 const modeButton = document.querySelector(".reading-mode");
 const fontSizeButtons = [...document.querySelectorAll("[data-reading-size]")];
 const siteHeader = document.querySelector(".site-header");
@@ -10,8 +10,18 @@ const settingsDialog = document.querySelector(".settings-dialog");
 const mobileTocButton = document.querySelector(".mobile-toc-open");
 const mobileTocDialog = document.querySelector(".mobile-toc-dialog");
 const wordPopover = document.querySelector(".word-popover");
+// Shared 24-unit drawings for the reader, wordbook, index and account.
+const studyIcons = {
+  sound: '<path d="M11 5 6 9H3v6h3l5 4Z M15 9a4.5 4.5 0 0 1 0 6 M18 6a8.5 8.5 0 0 1 0 12"/>',
+  bookmark: '<path d="M6 4h12v16l-6-4-6 4Z"/>',
+  expand: '<path d="m6 9 6 6 6-6"/>'
+};
+for (const icon of document.querySelectorAll(".account-fav-link svg,.vocabulary-sibling svg,#vocabulary-saved-only svg,.popover-fav svg")) {
+  icon.innerHTML = studyIcons.bookmark;
+}
+if (wordPopover) wordPopover.querySelector(".popover-speak svg").innerHTML = studyIcons.sound;
 
-// Keep the existing controls and their event hooks inside the shared capsule shell.
+// Keep header geometry stable as the reader collapses to a chapter locator.
 const capsuleArticle = document.querySelector('.article[data-article]');
 if (siteHeader && document.querySelector('.home-frame, .article-frame')) {
   siteHeader.classList.add('capsule-header');
@@ -20,17 +30,54 @@ if (siteHeader && document.querySelector('.home-frame, .article-frame')) {
   const identity = document.createElement('div');
   identity.className = 'header-identity';
   const brand = siteHeader.querySelector('.site-name');
+  for (const name of document.querySelectorAll('.site-header .site-name, .site-footer .site-name')) {
+    name.querySelector('span').innerHTML = 'Context <em>English</em>';
+  }
+  const menuButton = siteHeader.querySelector('.library-open');
+  menuButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h13"/></svg>';
+  const menuLabel = document.createElement('span');
+  menuLabel.className = 'library-label';
+  menuLabel.textContent = '阅读库';
+  menuButton.prepend(menuLabel);
   identity.append(brand);
   if (capsuleArticle) {
     const context = document.createElement('a');
     context.className = 'header-reading-context';
-    context.innerHTML = '<span class="header-act"></span><span class="header-part"></span>';
-    context.querySelector('.header-act').textContent = capsuleArticle.querySelector('.article-act')?.textContent || '';
+    const act = capsuleArticle.querySelector('.article-act');
+    const number = capsuleArticle.dataset.article.padStart(2, '0');
+    const title = capsuleArticle.querySelector('.article-cn-title').textContent;
+    const label = act.textContent;
+    act.innerHTML = '<span class="act-numeral" aria-hidden="true"></span><span class="sr-only"></span>';
+    act.firstElementChild.textContent = number;
+    act.lastElementChild.textContent = label;
+    context.innerHTML = '<span class="header-act"></span><span class="header-title"></span><span class="header-part"></span>';
+    context.querySelector('.header-act').textContent = number;
+    context.querySelector('.header-title').textContent = title;
+    context.dataset.actLabel = label;
     context.tabIndex = -1;
     identity.append(context);
   }
-  pill.append(siteHeader.querySelector('.library-open'), identity);
-  siteHeader.append(pill);
+  pill.append(identity);
+  if (capsuleArticle) {
+    // Keep the same focus targets when switching between desktop edges and mobile tools.
+    const tools = siteHeader.querySelector('.header-end');
+    tools.prepend(menuButton);
+    const assistant = document.querySelector('.assistant-open:not(.dock-ai)');
+    if (assistant) {
+      assistant.querySelector('span').innerHTML = '<bdi>AI</bdi> 助手';
+      tools.append(assistant);
+    }
+  } else {
+    // Keep the fixed desktop control outside the translating wordmark.
+    const desktop = matchMedia('(min-width:1024px)');
+    const placeLibrary = () => {
+      if (desktop.matches) siteHeader.insertBefore(menuButton, siteHeader.querySelector('.header-end'));
+      else siteHeader.querySelector('.header-end').prepend(menuButton);
+    };
+    placeLibrary();
+    desktop.addEventListener('change', placeLibrary);
+  }
+  siteHeader.prepend(pill);
   let headerViewport = 0;
   const sizeHeader = () => {
     const width = document.body.clientWidth;
@@ -43,6 +90,7 @@ if (siteHeader && document.querySelector('.home-frame, .article-frame')) {
   new ResizeObserver(sizeHeader).observe(document.body);
 }
 if (settingsDialog) {
+  siteHeader?.querySelector('.theme-btn')?.remove();
   const toggle = settingsDialog.querySelector('.theme-toggle');
   if (toggle) {
     const label = toggle.closest('.setting-row')?.querySelector('.setting-label');
@@ -54,7 +102,6 @@ if (settingsDialog) {
       '<button type="button" data-theme-choice="light" aria-label="浅色主题" title="浅色"><svg class="theme-seg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg></button>' +
       '<button type="button" data-theme-choice="dark" aria-label="深色主题" title="深色"><svg class="theme-seg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 14.6A8.6 8.6 0 0 1 9.4 3.7a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button>' +
       '<button type="button" data-theme-choice="system" aria-label="跟随系统" title="跟随系统">系统</button>';
-    if (capsuleArticle) toggle.closest('.setting-row').classList.add('article-theme-row');
     toggle.hidden = true;
     toggle.after(segments);
   }
@@ -67,28 +114,24 @@ document.addEventListener("keydown", (event) => {
   if (!event.metaKey && !event.ctrlKey && !event.altKey) root.dataset.input = "keyboard";
 }, true);
 
-// Pause the decorative homepage layer when the tab is hidden; no frame loop.
-const homeTexture = document.querySelector(".home-texture");
-if (homeTexture) {
-  const updateTextureVisibility = () => {
-    homeTexture.classList.toggle("is-paused", document.hidden);
-  };
-  document.addEventListener("visibilitychange", updateTextureVisibility);
-  updateTextureVisibility();
-}
-
 const sentenceFilter = document.querySelector("#sentence-filter");
 if (sentenceFilter) {
   const entries = [...document.querySelectorAll(".sentence-entry")];
   const searchable = entries.map(entry => entry.textContent.normalize("NFKC").toLocaleLowerCase());
   const count = document.querySelector("#sentence-count");
   const empty = document.querySelector("#sentence-empty");
+  const translation = document.querySelector("#sentence-translation");
+  translation.addEventListener("click", () => {
+    const visible = translation.getAttribute("aria-checked") !== "true";
+    translation.setAttribute("aria-checked", String(visible));
+    document.querySelector("#sentence-list").classList.toggle("english-only", !visible);
+  });
   const filterSentences = () => {
     const query = sentenceFilter.value.normalize("NFKC").trim().toLocaleLowerCase();
     let visible = 0;
     entries.forEach((entry, index) => {
       const matches = !query || searchable[index].includes(query);
-      entry.hidden = !matches;
+      if (entry.hidden === matches) entry.hidden = !matches;
       if (matches) visible += 1;
     });
     count.textContent = `${visible} 句`;
@@ -127,43 +170,11 @@ if (root.classList.contains("theme-init")) {
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-init")));
 }
 
-// Homepage archive order control (preserves natural horizontal reading order).
-const archiveOrder = document.querySelector(".archive-order");
-const archiveIndex = document.querySelector(".article-index");
-if (archiveOrder && archiveIndex) {
-  const originalRows = [...archiveIndex.querySelectorAll(".article-row")];
-  const orderButtons = [...archiveOrder.querySelectorAll("button[data-order]")];
-  const metaEl = document.querySelector(".archive-heading .article-meta");
-  const applyOrder = (mode) => {
-    const desc = mode === "desc";
-    const ordered = desc ? [...originalRows].reverse() : originalRows;
-    const frag = document.createDocumentFragment();
-    ordered.forEach((row) => frag.appendChild(row));
-    archiveIndex.appendChild(frag);
-    orderButtons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.order === mode)));
-    if (metaEl) metaEl.textContent = `${originalRows.length} 篇 · ${desc ? "最新优先" : "按幕排列"}`;
-    try { sessionStorage.setItem("context-archive-order", mode); } catch {}
-  };
-  let savedOrder = "asc";
-  try {
-    const s = sessionStorage.getItem("context-archive-order");
-    if (s === "asc" || s === "desc") savedOrder = s;
-  } catch {}
-  if (savedOrder === "desc") applyOrder("desc");
-  orderButtons.forEach((btn) => btn.addEventListener("click", () => applyOrder(btn.dataset.order)));
-}
-
 // Ensure the header theme button has all 3 icons (system, sun, moon) and its anchored 3-way menu.
 let themeDialog = null;
-if (themeButton && !themeButton.querySelector(".theme-icon-system")) {
-  const sysIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  sysIcon.setAttribute("class", "theme-icon theme-icon-system");
-  sysIcon.setAttribute("viewBox", "0 0 24 24");
-  sysIcon.setAttribute("aria-hidden", "true");
-  sysIcon.innerHTML = '<rect x="3" y="4" width="18" height="13" rx="2.2"/><path d="M8.5 20h7M12 17v3"/>';
-  themeButton.prepend(sysIcon);
-}
 if (themeButton) {
+  // The home page has only the theme setting, in the same slot as reading settings.
+  themeButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg>';
   themeDialog = document.createElement("dialog");
   themeDialog.className = "theme-popover settings-dialog";
   themeDialog.setAttribute("aria-label", "主题");
@@ -282,31 +293,74 @@ modeButton?.addEventListener("click", () => {
   modeButton.textContent = englishOnly ? "中英对照" : "仅英文";
 });
 
-function setReadingSize(size) {
-  root.dataset.readingSize = size;
-  fontSizeButtons.forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.readingSize === size));
-  });
-}
-
-if (fontSizeButtons.length) {
-  let savedSize;
-  try {
-    savedSize = localStorage.getItem("context-reading-size");
-  } catch {
-    // The controls still work when local storage is unavailable.
-  }
-  setReadingSize(["small", "normal", "large"].includes(savedSize) ? savedSize : "normal");
-  fontSizeButtons.forEach((button) => button.addEventListener("click", () => {
-    const size = button.dataset.readingSize;
-    setReadingSize(size);
-    try {
-      localStorage.setItem("context-reading-size", size);
-    } catch {
-      // Keep the selected size for this page.
+// Keep the three legacy presets readable by earlier clients. The exact offset
+// is additive, so the original differences between English and Chinese remain.
+const sizePresets = {small:-2, normal:0, large:2};
+const minSize = -3, maxSize = 6;
+function readingSizeAnchor() {
+  if (!scrollY) return null;
+  const line = (siteHeader?.getBoundingClientRect().bottom || 72) + 26;
+  if (capsuleArticle && capsuleArticle.querySelector('.article-hero').getBoundingClientRect().bottom >= line) return null;
+  const selector = capsuleArticle
+    ? '.article-content :is(h2, p[data-paragraph], .translation, .usage-band li), .next-scene'
+    : '.sentence-entry:not([hidden]), .fav-item-wrapper:not([hidden])';
+  // Avoid forcing layout on every deferred group of the all-articles index.
+  const results = document.querySelector('#vocabulary-results');
+  if (results) {
+    const box = results.getBoundingClientRect();
+    for (let y = line; y < innerHeight; y += 28) {
+      const row = document.elementsFromPoint(box.left + box.width / 2, y)
+        .find(node => node.matches('.vocabulary-entry,.vocabulary-group h2,.vocabulary-group h3'));
+      if (row) return row;
     }
-  }));
+    return null;
+  }
+  for (const node of document.querySelectorAll(selector)) {
+    const box = node.getBoundingClientRect();
+    if (box.height && box.bottom >= line && box.top < innerHeight) return node;
+  }
+  return null;
 }
+function setReadingSize(size, offset, persist = true) {
+  if (!Number.isInteger(offset) || offset < minSize || offset > maxSize) {
+    offset = Object.hasOwn(sizePresets, size) ? sizePresets[size] : 0;
+  }
+  const preset = offset < 0 ? 'small' : offset > 0 ? 'large' : 'normal';
+  const anchor = persist && Number(root.dataset.sizeOffset) !== offset ? readingSizeAnchor() : null;
+  const top = anchor?.getBoundingClientRect().top;
+  root.dataset.readingSize = preset;
+  root.dataset.sizeOffset = offset;
+  root.style.setProperty('--reading-adjustment', `${offset}px`);
+  if (anchor) window.scrollBy({top:anchor.getBoundingClientRect().top - top, behavior:'instant'});
+  if (fontSizeButtons.length) {
+    const [minus, reset, plus] = fontSizeButtons;
+    minus.disabled = offset === minSize;
+    plus.disabled = offset === maxSize;
+    reset.textContent = offset ? `${offset > 0 ? '+' : ''}${offset}` : '默认';
+    reset.setAttribute('aria-label', `阅读字号${offset ? `调整 ${offset} 像素` : '默认'}，恢复默认字号`);
+    reset.title = '恢复默认字号';
+  }
+  if (persist) try {
+    localStorage.setItem('context-reading-size', preset);
+    localStorage.setItem('context-size-offset', String(offset));
+  } catch {}
+}
+let savedSize, savedOffset;
+try {
+  savedSize = localStorage.getItem('context-reading-size');
+  savedOffset = Number(localStorage.getItem('context-size-offset') ?? NaN);
+} catch {}
+setReadingSize(savedSize, savedOffset, false);
+window.applyReadingSize = setReadingSize;
+fontSizeButtons.forEach((button, index) => {
+  button.removeAttribute('aria-pressed');
+  if (index === 1) button.setAttribute('aria-live', 'polite');
+  else button.textContent = index ? '+' : '−';
+  button.addEventListener('click', () => {
+    const offset = index === 1 ? 0 : Number(root.dataset.sizeOffset) + index - 1;
+    setReadingSize('normal', offset);
+  });
+});
 
 // Only a deliberate horizontal touch dismisses a drawer; vertical reading stays native.
 // Once a horizontal drag is recognised, the panel follows the finger via the CSS
@@ -421,7 +475,8 @@ function bindDrawerSwipe(panel, direction, close, enabled) {
         if (Math.max(Math.abs(dx), Math.abs(dy)) > SLOP) {
           if (dir * dx > SLOP && Math.abs(dx) > Math.abs(dy) * 1.5) {
             gesture.dragging = true;
-            gesture.origin = curP;
+            // A coalesced first move may already span most of the drawer.
+            gesture.origin = gesture.x + dir * SLOP;
             gesture.width = panel.getBoundingClientRect().width || 1;
             panel.classList.add("is-dragging");
           } else {
@@ -518,7 +573,7 @@ function bindHeaderPopover(dialog, selector, bindButtons = true, { alignToOpener
   dialog.setAttribute('aria-modal', 'false');
   const buttons = [...document.querySelectorAll(selector)];
   const headerSurface = siteHeader?.querySelector('.header-pill') || siteHeader;
-  const headerTools = capsuleArticle ? siteHeader?.querySelector('.header-end') : siteHeader;
+  const headerTools = siteHeader?.querySelector('.header-end') || siteHeader;
   let opener = null;
   const place = () => {
     if (!dialog.open) return;
@@ -634,23 +689,138 @@ const LIBRARY_CATALOG = [
   ["25", "第25幕", "Lights Back On at the Old Observatory", "老天文台重新亮灯"]
 ];
 
+// One modal on every route. Swap the print only when the most recent
+// hover/focus request has decoded, even if the pointer crosses many rows.
+function installLibrary(dialog, nav, prefix, currentAct) {
+  const heading = dialog.querySelector('.library-heading');
+  const panels = dialog.querySelector('.library-panels');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = matchMedia('(min-width:1024px)');
+  const links = document.createElement('nav');
+  links.className = 'library-destinations';
+  links.setAttribute('aria-label','站内导航');
+  for (const [folder,label] of [['','首页'],['vocabulary/','词汇表'],['favorites/','生词本'],['sentences/','句子收藏']]) {
+    const link = document.createElement('a');
+    link.href = `${prefix}${folder}index.html`;
+    link.textContent = label;
+    if (location.pathname.replace(/index\.html$/, '') === link.pathname.replace(/index\.html$/, '')) {
+      link.setAttribute('aria-current','page');
+    }
+    links.append(link);
+  }
+  heading.innerHTML = '<span lang="en">Index</span>阅读库';
+  heading.after(links);
+  const preview = document.createElement('figure');
+  preview.className = 'library-preview';
+  preview.innerHTML = '<div class="library-print"></div><figcaption><span></span><span></span></figcaption>';
+  preview.setAttribute('aria-hidden','true');
+  const print = preview.firstChild;
+  dialog.querySelector('.library-shell').append(preview);
+  const rows = [...nav.querySelectorAll('a[data-act]')];
+  const active = rows.find(link => link.dataset.act === currentAct) || rows[0];
+  let selected, request = 0;
+  async function display(link) {
+    if (!link || !desktop.matches || !dialog.open || selected === link) return;
+    selected?.classList.remove('is-preview');
+    selected = link;
+    link.classList.add('is-preview');
+    const serial = ++request;
+    const photo = new Image();
+    photo.alt = '';
+    photo.src = `${prefix}assets/scenes/${link.dataset.act}.webp`;
+    let decoded = true;
+    try { await photo.decode(); } catch { decoded = false; }
+    if (serial !== request || !dialog.open) return;
+    const [number, caption] = preview.querySelectorAll('figcaption span');
+    number.textContent = link.querySelector('.library-number').textContent;
+    caption.textContent = link.querySelector('em').textContent;
+    if (!decoded) {
+      print.replaceChildren();
+      print.style.removeProperty('--scene-name');
+      return;
+    }
+    const old = print.lastChild;
+    const forward = !old || Number(link.dataset.act) < Number(old.dataset.act);
+    photo.dataset.act = link.dataset.act;
+    // Keep a fully painted base under the incoming wipe, even on fast pointer sweeps.
+    if (old) {
+      old.getAnimations().forEach(animation => animation.finish());
+      print.replaceChildren(old);
+    }
+    print.append(photo);
+    print.style.setProperty('--scene-name', `scene-${link.dataset.act}`);
+    if (!reduced.matches) {
+      const start = forward ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)';
+      const reveal = photo.animate([{clipPath:start, transform:'scale(1.07)'}, {clipPath:'inset(0)', transform:'none'}],
+        {duration:550, easing:'cubic-bezier(.16,1,.3,1)'});
+      caption.getAnimations().forEach(animation => animation.cancel());
+      caption.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260});
+      await reveal.finished.catch(() => {});
+    }
+    old?.remove();
+  }
+  nav.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') display(e.target.closest('a[data-act]'));
+  });
+  nav.addEventListener('focusin', e => display(e.target.closest('a[data-act]')));
+  nav.addEventListener('keydown', e => {
+    const idx = rows.indexOf(e.target);
+    if (idx < 0 || e.altKey || e.ctrlKey || e.metaKey) return;
+    const next = {ArrowDown:idx+1,ArrowUp:idx-1,Home:0,End:rows.length-1}[e.key];
+    if (next == null) return;
+    e.preventDefault();
+    rows[Math.max(0,Math.min(rows.length-1,next))].focus();
+  });
+  desktop.addEventListener('change', () => { if (desktop.matches) display(selected || active); });
+
+  let curtain;
+  function enter() {
+    if (currentAct) panels.scrollTop = Math.max(0, active.offsetTop - panels.clientHeight * .34);
+    const firstVisible = rows.find(row => row.offsetTop >= panels.scrollTop);
+    display(currentAct ? active : firstVisible || active);
+    if (reduced.matches) return;
+    curtain = dialog.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
+      {duration:620,easing:'cubic-bezier(.72,0,.2,1)',fill:'both'});
+    const bounds = panels.getBoundingClientRect();
+    const visible = rows.filter(link => {
+      const r = link.getBoundingClientRect();
+      return r.bottom >= bounds.top && r.top < bounds.bottom;
+    });
+    visible.forEach((link,i) => link.animate([
+      {opacity:0, transform:'translateY(22px)'},{opacity:1,transform:'none'}
+    ], {duration:440,delay:130 + Math.min(i,10)*30,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+  }
+  function exit() {
+    if (dialog.classList.contains('closing')) return;
+    if (!curtain || reduced.matches) { dialog.close(); return; }
+    dialog.classList.add('closing');
+    curtain.playbackRate = -1.45;
+    curtain.play();
+    curtain.finished.then(() => dialog.close(), () => {});
+  }
+  dialog.addEventListener('close', () => {
+    curtain?.cancel();
+    curtain = null;
+    request++;
+    selected?.classList.remove('is-preview');
+    selected = null;
+    print.replaceChildren();
+    print.style.removeProperty('--scene-name');
+  });
+  return {enter, exit};
+}
+
+let libraryMotion;
 if (libraryDialog) {
   const nav = libraryDialog.querySelector(".library-articles");
   if (nav && !nav.querySelector(".library-item")) {
     const appSrc = document.querySelector('script[src$="app.js"]')?.getAttribute("src") || "app.js";
     const prefix = appSrc.slice(0, appSrc.length - "app.js".length);
     const currentAct = capsuleArticle?.dataset.article ? String(capsuleArticle.dataset.article).padStart(2, "0") : "";
-    const isSentences = Boolean(document.querySelector(".sentences-page"));
-    const isVocabulary = Boolean(document.querySelector(".vocabulary-page"));
     const frag = document.createDocumentFragment();
-    const vocabulary = document.createElement("a");
-    vocabulary.className = "library-item library-vocabulary" + (isVocabulary ? " is-current" : "");
-    vocabulary.href = `${prefix}vocabulary/index.html`;
-    if (isVocabulary) vocabulary.setAttribute("aria-current", "page");
-    vocabulary.innerHTML = '<span class="library-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7.5h6M9 11.5h4"/></svg></span><span class="library-title"><strong>词汇表</strong><em>按文章浏览</em></span>';
-    frag.append(vocabulary);
-    LIBRARY_CATALOG.forEach(([num, label, en, zh]) => {
+    [...LIBRARY_CATALOG].reverse().forEach(([num, label, en, zh]) => {
       const a = document.createElement("a");
+      a.dataset.act = num;
       a.className = "library-item" + (currentAct === num ? " is-current" : "");
       a.href = `${prefix}articles/${num}/index.html`;
       if (currentAct === num) a.setAttribute("aria-current", "page");
@@ -660,20 +830,18 @@ if (libraryDialog) {
       const t = document.createElement("span");
       t.className = "library-title";
       const s = document.createElement("strong");
+      s.lang = 'en';
       s.textContent = en;
       const e = document.createElement("em");
       e.textContent = zh;
       t.append(s, e);
-      a.append(n, t);
+      const thumbnail = document.createElement('picture');
+      thumbnail.innerHTML = `<source media="(max-width:1023px)" srcset="${prefix}assets/scenes/${num}.webp"><img alt="" loading="lazy" decoding="async">`;
+      a.append(n, t, thumbnail);
       frag.append(a);
     });
-    const sent = document.createElement("a");
-    sent.className = "library-item library-sentences" + (isSentences ? " is-current" : "");
-    sent.href = `${prefix}sentences/index.html`;
-    if (isSentences) sent.setAttribute("aria-current", "page");
-    sent.innerHTML = '<span class="library-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></span><span class="library-title"><strong>Sentence Collection</strong><em>句子收藏</em></span>';
-    frag.append(sent);
     nav.append(frag);
+    libraryMotion = installLibrary(libraryDialog, nav, prefix, currentAct);
   }
 }
 
@@ -681,7 +849,7 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
   if (!dialog) return;
   let opener;
   const buttons = [...document.querySelectorAll(selector)];
-  const close = () => closeOverlay(dialog);
+  const close = dialog === libraryDialog && libraryMotion ? libraryMotion.exit : () => closeOverlay(dialog);
   buttons.forEach(button => {
     button.setAttribute("aria-expanded", "false");
     button.addEventListener("click", () => {
@@ -692,6 +860,7 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
         closeWord();
         syncModalScrollLock(true);
         dialog.showModal();
+        if (dialog === libraryDialog) libraryMotion?.enter();
       } else if (wasClosing) {
         void dialog.offsetWidth;
       }
@@ -819,14 +988,55 @@ function highlightJumpTarget(target) {
 window.highlightJumpTarget = highlightJumpTarget;
 
 if (capsuleArticle) {
+  // Constrain each sticky tool to the chapter row. Otherwise it follows the
+  // whole grid and floats over the next photograph at the end of the article.
+  for (const rail of document.querySelectorAll('.desktop-modes, .desktop-toc')) {
+    const track = document.createElement('div');
+    track.className = 'reader-track';
+    rail.before(track);
+    track.append(rail);
+  }
+  // Share the tallest natural title across both columns, including after font loads.
+  const outlineLabels = [...document.querySelectorAll('.desktop-toc .toc-label')];
+  const layout = capsuleArticle.closest('.article-layout');
+  const fitRows = new ResizeObserver(() => {
+    const tallest = Math.max(...outlineLabels.map(label => label.offsetHeight));
+    layout.style.setProperty('--reader-row', `${Math.max(56, tallest + 12)}px`);
+  });
+  outlineLabels.forEach(label => fitRows.observe(label));
+  // Keep the original inline word buttons and chapter text for deep links and speech.
+  for (const heading of capsuleArticle.querySelectorAll('.part-section > h2')) {
+    const start = heading.firstChild;
+    const prefix = start?.nodeType === Node.TEXT_NODE && start.data.match(/^Part (\d+):\s*/i);
+    if (!prefix) continue;
+    const number = document.createElement('span');
+    number.className = 'chapter-number';
+    number.dataset.number = prefix[1].padStart(2,'0');
+    number.textContent = prefix[0];
+    start.deleteData(0, prefix[0].length);
+    heading.prepend(number);
+  }
+  const nextScene = capsuleArticle.querySelector('.next-scene-title');
+  const nextActions = capsuleArticle.querySelector('.next-scene-actions');
+  if (nextScene) nextActions?.remove();
+  else nextActions?.querySelector('.next-scene-back')?.remove();
+  const nextId = nextScene?.getAttribute('href')?.match(/\.\.\/(\d+)\//)?.[1];
+  if (nextId) {
+    const photo = new Image();
+    photo.className = 'next-plate';
+    photo.alt = '';
+    photo.loading = 'lazy';
+    photo.src = '../../assets/scenes/' + nextId + '.webp';
+    photo.style.setProperty('--scene-name', 'scene-' + nextId);
+    nextScene.prepend(photo);
+  }
   const link = document.createElement("a");
   link.className = "article-vocabulary-link";
   link.href = `../../vocabulary/index.html?a=${encodeURIComponent(capsuleArticle.dataset.article)}`;
   link.textContent = "本篇词汇";
-  capsuleArticle.querySelector(".article-hero")?.append(link);
   const end = document.createElement("div");
   end.className = "article-vocabulary-end";
-  end.append(link.cloneNode(true));
+  end.append(link);
   capsuleArticle.querySelector(".article-content")?.after(end);
 
   const params = new URLSearchParams(location.search);
@@ -885,7 +1095,7 @@ if (settingsDialog) {
   }
 }
 bindHeaderPopover(themeDialog, '.theme-btn', true, {
-  alignToOpener: true,
+  alignToOpener: false,
   focusOnOpen: () => themeDialog.querySelector('.theme-menu-item[aria-pressed="true"]') || themeDialog.querySelector('.theme-menu-item')
 });
 bindHeaderPopover(settingsDialog, '.settings-open');
@@ -907,10 +1117,16 @@ document.querySelectorAll(".desktop-toc a[data-part-target], .article-outline a[
   link.addEventListener("click", event => { event.preventDefault(); jumpToPart(link); });
 });
 
-let activeWord = null;
+let activeWord = null, activeLine = 0;
 const pronunciationToggle = wordPopover?.querySelector(".popover-pronunciation-toggle");
 const speakButton = wordPopover?.querySelector(".popover-speak");
 const audioError = wordPopover?.querySelector(".popover-audio-error");
+if (wordPopover) {
+  // Keep keyboard order in sync with the term, pronunciation, meaning and actions.
+  const definition = wordPopover.querySelector('.popover-definition');
+  definition.before(pronunciationToggle);
+  definition.after(wordPopover.querySelector('.popover-actions'));
+}
 const spokenAudio = new Audio();
 const audioBase = new URL("audio/", document.querySelector('script[src$="app.js"]')?.src ?? location.href);
 const mouseLookup = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -926,6 +1142,11 @@ function showAudioError() {
   }
 }
 
+function syncPlayback() {
+  speakButton?.classList.toggle('is-playing', activeWord === playbackWord &&
+    !spokenAudio.paused && !spokenAudio.ended && !spokenAudio.error);
+}
+for (const event of ['playing','pause','ended','error']) spokenAudio.addEventListener(event, syncPlayback);
 spokenAudio.addEventListener("error", showAudioError);
 function playWord(word) {
   const file = word?.dataset.audio;
@@ -954,9 +1175,6 @@ function updateFavButton(isFav, animate = false) {
   favButton.setAttribute("aria-label", isFav ? "取消收藏" : "收藏");
   const svg = favButton.querySelector(".popover-fav-icon") || favButton.querySelector("svg");
   if (svg) {
-    svg.innerHTML = isFav
-      ? '<path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="currentColor"/>'
-      : '<path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4.5L4 21V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
     if (animate && isFav && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       svg.classList.remove("anim-pop");
       void svg.offsetWidth;
@@ -1039,17 +1257,19 @@ function positionWordPopover() {
   const height = viewport?.height ?? window.innerHeight;
   const edge = 12;
   const gap = 8;
-  const rect = activeWord.getBoundingClientRect();
+  // Align to a real line of wrapped text rather than the full paragraph width.
+  const lines = [...activeWord.getClientRects()];
+  const rect = lines[activeLine] || lines[0] || activeWord.getBoundingClientRect();
   const below = top + height - edge - rect.bottom - gap;
   const above = rect.top - top - edge - gap;
   // Shrink-wrap to the content (CSS width: max-content); only cap the width to the visual viewport.
   wordPopover.style.width = "";
   wordPopover.style.maxWidth = `${Math.min(320, width - edge * 2)}px`;
   wordPopover.style.maxHeight = `${Math.max(60, Math.min(280, Math.max(above, below)))}px`;
-  const card = wordPopover.getBoundingClientRect();
+  const card = {width:wordPopover.offsetWidth, height:wordPopover.offsetHeight};
   const opensBelow = below >= card.height || below >= above;
   wordPopover.classList.toggle("opens-below", opensBelow);
-  wordPopover.style.setProperty("--pop-offset", opensBelow ? "-4px" : "4px");
+  wordPopover.style.setProperty("--word-enter-offset", opensBelow ? "-4px" : "4px");
   const y = opensBelow ? rect.bottom + gap : rect.top - gap - card.height;
   wordPopover.style.left = `${Math.max(left + edge, Math.min(rect.left, left + width - card.width - edge))}px`;
   wordPopover.style.top = `${Math.max(top + edge, Math.min(y, top + height - card.height - edge))}px`;
@@ -1068,6 +1288,7 @@ function fillWordPopover(word) {
   pronunciationToggle.setAttribute("aria-expanded", "false");
   wordPopover.querySelector(".popover-definition").textContent = word.dataset.definition;
   speakButton.hidden = !word.dataset.audio;
+  syncPlayback();
   audioError.hidden = true;
   if (favButton) {
     const isFav = window.favorites?.isFavorited(word.dataset.term);
@@ -1081,8 +1302,7 @@ function openWord(word, { pin = false, focus = false } = {}) {
   cancelWordExit?.();
   window.clearTimeout(wordCloseTimer);
   window.clearTimeout(wordLeaveTimer);
-  const sameWord = activeWord === word;
-  if (activeWord && !sameWord) { activeWord.classList.remove("is-word-active"); activeWord.setAttribute("aria-expanded", "false"); }
+  if (activeWord && activeWord !== word) { activeWord.classList.remove("is-word-active"); activeWord.setAttribute("aria-expanded", "false"); }
   // Re-opening mid-close: drop the exit class and restart the enter cleanly.
   const wasClosing = wordPopover.classList.contains("closing");
   wordPopover.classList.remove("closing");
@@ -1101,7 +1321,7 @@ function openWord(word, { pin = false, focus = false } = {}) {
   positionWordPopover();
 }
 
-// Desktop hover cards close once the pointer has left both the word and the card for 200ms,
+// Desktop hover cards close once the pointer has left both the word and the card for 110ms,
 // without cutting off pronunciation audio already playing.
 function scheduleWordLeaveClose() {
   if (wordPinned) return;
@@ -1123,8 +1343,14 @@ function clickWordMouse(word) {
   if (word.dataset.audio) playWord(word);
 }
 
-document.querySelectorAll(".vocab").forEach((word) => {
+function bindVocabularyWord(word) {
+  function rememberLine(event) {
+    if (wordPinned && activeWord !== word && wordPopover?.open) return;
+    activeLine = Math.max(0, [...word.getClientRects()].findIndex(r =>
+      event.clientY >= r.top && event.clientY <= r.bottom));
+  }
   word.addEventListener("pointerenter", (event) => {
+    rememberLine(event);
     if (event.pointerType === "touch" || event.pointerType === "pen" || !mouseLookup.matches) return;
     window.clearTimeout(wordHoverTimer);
     window.clearTimeout(wordLeaveTimer);
@@ -1140,6 +1366,7 @@ document.querySelectorAll(".vocab").forEach((word) => {
     scheduleWordLeaveClose();
   });
   word.addEventListener("click", (event) => {
+    rememberLine(event);
     const pointerType = event.pointerType || lastVocabPointerType;
     lastVocabPointerType = "";
     const isTouchOrPen = pointerType === "touch" || pointerType === "pen";
@@ -1151,9 +1378,11 @@ document.querySelectorAll(".vocab").forEach((word) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
     if (event.repeat) return;
+    activeLine = 0;
     activateWord(word);
   });
-});
+}
+document.querySelectorAll(".vocab").forEach(bindVocabularyWord);
 
 function activateWord(word) {
   if (!wordPopover) return;
@@ -1261,7 +1490,12 @@ function updateScroll() {
     const current = readingSections[currentIndex];
     if (readingContext) {
       readingContext.href = `#${current.id}`;
-      readingPartLabel.textContent = current.title;
+      const partNumber = document.createElement('span');
+      partNumber.className = 'header-part-number';
+      partNumber.textContent = String(currentIndex + 1).padStart(2, '0');
+      readingPartLabel.replaceChildren(partNumber, ' ', current.title);
+      readingContext.setAttribute('aria-label', readingContext.dataset.actLabel + '，' +
+        readingContext.querySelector('.header-title').textContent + `，第${currentIndex + 1}部分，` + current.title);
     }
     if (mobileTocButton) {
       readingCounter.textContent = String(currentIndex + 1).padStart(2, '0');
@@ -1308,6 +1542,28 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
   const modeButtons = document.querySelectorAll("#favorites-mode button");
   const emptyEl = document.querySelector("#favorites-empty");
   const backSectionEl = document.querySelector("#fav-back-section");
+  const filterEl = favoritesPage.querySelector(".wordbook-filter");
+  const searchEl = favoritesPage.querySelector("#wordbook-search");
+  const sortEl = favoritesPage.querySelector("#wordbook-sort");
+  const noMatchEl = favoritesPage.querySelector(".wordbook-no-match");
+  const alphabetical = new Intl.Collator("en", { sensitivity:"base", numeric:true });
+  sortEl.addEventListener("click", () => {
+    sortEl.setAttribute("aria-pressed", String(sortEl.getAttribute("aria-pressed") !== "true"));
+    render();
+  });
+  searchEl.addEventListener("input", filterRows);
+  function filterRows() {
+    const query = searchEl.value.normalize("NFKC").trim().toLowerCase();
+    let total = 0, matches = 0;
+    for (const row of listEl.children) {
+      if (row.classList.contains("is-collapsing")) continue;
+      total++;
+      row.hidden = !row.dataset.search.includes(query);
+      if (!row.hidden) matches++;
+    }
+    countEl.textContent = query && total ? `${matches} / ${total} 个词` : `共 ${total} 个词`;
+    noMatchEl.hidden = !total || matches > 0;
+  }
   const toastEl = document.querySelector("#fav-toast");
   const toastMsgEl = document.querySelector("#fav-toast-msg");
   const toastUndoBtn = document.querySelector("#fav-toast-undo");
@@ -1344,6 +1600,11 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
   });
 
   function updateEmptyState(isEmpty) {
+    filterEl.hidden = isEmpty;
+    if (isEmpty) {
+      noMatchEl.hidden = true;
+      searchEl.value = "";
+    }
     if (emptyEl) emptyEl.hidden = !isEmpty;
     if (backSectionEl) backSectionEl.hidden = isEmpty;
     if (modeGroupEl) modeGroupEl.hidden = isEmpty;
@@ -1637,24 +1898,28 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
     if (after) container.append(document.createTextNode(after));
   }
 
+  let activeSpeaker, speechVersion = 0;
   function playWordPronunciation(entry, btnEl) {
-    if (btnEl) btnEl.classList.add("is-playing");
-    const cleanup = () => { if (btnEl) btnEl.classList.remove("is-playing"); };
+    const version = ++speechVersion;
+    activeSpeaker?.classList.remove("is-playing");
+    activeSpeaker = btnEl;
+    btnEl.classList.add("is-playing");
+    favAudio.pause();
+    const cleanup = () => {
+      if (version === speechVersion) btnEl.classList.remove("is-playing");
+    };
     if (entry.audio) {
-      favAudio.pause();
       favAudio.src = new URL(entry.audio, audioBase).href;
       favAudio.onended = cleanup;
-      favAudio.onerror = cleanup;
       favAudio.play().catch(() => {
-        fallbackSpeech(entry.term, btnEl);
+        if (version === speechVersion) fallbackSpeech(entry.term, cleanup);
       });
       return;
     }
-    fallbackSpeech(entry.term, btnEl);
+    fallbackSpeech(entry.term, cleanup);
   }
 
-  function fallbackSpeech(term, btnEl) {
-    const cleanup = () => { if (btnEl) btnEl.classList.remove("is-playing"); };
+  function fallbackSpeech(term, cleanup) {
     try {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -1723,7 +1988,7 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
     if (isReduced) {
       if (wrapper) wrapper.remove();
       localAnimatingCount--;
-      if (remainingCount === 0) updateEmptyState(true);
+      if (!localAnimatingCount) safeRender();
       return;
     }
 
@@ -1734,7 +1999,7 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
       setTimeout(() => {
         if (wrapper) wrapper.remove();
         localAnimatingCount--;
-        if (remainingCount === 0) updateEmptyState(true);
+        if (!localAnimatingCount) safeRender();
       }, 240);
     }, 180);
   }
@@ -1794,6 +2059,7 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
 
     const wrapper = document.createElement("div");
     wrapper.className = "fav-item-wrapper";
+    wrapper.dataset.search = `${entry.term} ${entry.definition || ""}`.normalize("NFKC").toLowerCase();
     wrapper.id = `wrapper-${termKey}`;
 
     const row = document.createElement("article");
@@ -1845,13 +2111,7 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
       speakerBtn.className = "fav-speaker-btn";
       speakerBtn.setAttribute("aria-label", `播放 ${entry.term} 发音`);
       speakerBtn.title = "发音";
-      speakerBtn.innerHTML = `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      `;
+      speakerBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${studyIcons.sound}</svg>`;
       speakerBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         playWordPronunciation(entry, speakerBtn);
@@ -1876,9 +2136,7 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
     indicator.className = "fav-expand-indicator";
     indicator.setAttribute("aria-hidden", "true");
     indicator.innerHTML = `
-      <svg class="fav-expand-arrow" viewBox="0 0 16 16">
-        <path d="M4 6l4 4 4-4"/>
-      </svg>
+      <svg class="fav-expand-arrow" viewBox="0 0 24 24">${studyIcons.expand}</svg>
     `;
 
     header.appendChild(meta);
@@ -1944,29 +2202,14 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
     sourceCapsule.className = "fav-source-capsule";
     sourceCapsule.href = sourceHref;
     sourceCapsule.setAttribute("aria-label", `出自《${realTitle}》`);
-    sourceCapsule.innerHTML = `
-      <svg class="fav-book-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-      </svg>
-      <span>出自《${realTitle}》</span>
-      <svg class="fav-arrow-icon" viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M6 4l4 4-4 4"/>
-      </svg>
-    `;
+    sourceCapsule.textContent = realTitle;
     sourceCapsule.addEventListener("click", (e) => e.stopPropagation());
 
     const removeBtn = document.createElement("button");
     removeBtn.type = "button";
     removeBtn.className = "fav-remove-action";
     removeBtn.setAttribute("aria-label", `从生词本移出 ${entry.term}`);
-    removeBtn.innerHTML = `
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="9"/>
-        <path d="M8 12h8"/>
-      </svg>
-      <span>移出生词本</span>
-    `;
+    removeBtn.textContent = "移出生词本";
     removeBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       removeItem(entry);
@@ -1994,13 +2237,9 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
     }
     updateEmptyState(false);
 
-    // Preserve any existing open rows in expandedSet
-    listEl.querySelectorAll(".fav-row").forEach(el => {
-      if (el.getAttribute("aria-expanded") === "true") {
-        const k = el.id.replace(/^row-/, "");
-        expandedSet.add(k);
-      }
-    });
+    if (sortEl.getAttribute("aria-pressed") === "true") {
+      items.sort((a, b) => alphabetical.compare(a.term, b.term));
+    }
 
     const fragment = document.createDocumentFragment();
     items.forEach(entry => {
@@ -2010,6 +2249,7 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
     });
 
     listEl.replaceChildren(fragment);
+    filterRows();
   }
 
   function safeRender() {
