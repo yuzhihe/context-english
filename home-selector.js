@@ -235,7 +235,7 @@
     const [read, words] = article.querySelectorAll('a');
     read.className = 'ink-action';
     words.className = 'ink-link';
-    read.href = a.row.classList.contains('is-last-read') ? resume.href : a.row.href;
+    read.href = a.row.href;
     words.href = `vocabulary/index.html?a=${a.id}`;
     copy.append(article);
     // Measure real line breaks in the current typeface, including long titles.

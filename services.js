@@ -468,7 +468,7 @@
   $$('.account-fav-link').forEach(link => { if (!link.hasAttribute('href') || link.getAttribute('href') === '#') link.href = favRelativeHref; });
   let context = null, lastContext = null, referenceId = 0, conversation = [], aiBusy = false, pendingAction = null, chatCloseTimer;
   let opener = null, assistantOpener = null, aiController = null, contextVersion = 0;
-  const initialScrollY = scrollY;
+  const reduceScroll = matchMedia("(prefers-reduced-motion: reduce)");
   let readingStarted = false, resumeTimer;
   const markReading = event => {
     if (!article || event.target.closest?.('dialog, .site-header, .reader-tools')) return;
@@ -481,22 +481,54 @@
     const local = read(anchorsKey(), {})[article?.dataset.article];
     return local && local.updatedAt === position.updatedAt ? local : position;
   }
-  function jumpToSavedPosition(position) {
+  function slideToPosition(position) {
+    const target = window.readerPosition?.resolve(position);
+    target?.scrollIntoView({block:'start', behavior:reduceScroll.matches ? 'instant' : 'smooth'});
+  }
+  function dismissResume() {
+    clearTimeout(resumeTimer);
+    const button = $('.resume-position');
+    if (!button) return;
+    button.classList.add('leaving');
+    button.disabled = true;
+    resumeTimer = setTimeout(() => button.remove(), reduceScroll.matches ? 0 : 650);
+  }
+  function offerResume() {
+    if (!article || location.hash || explicitResume || isTitleJump || readingStarted || scrollY > 8) return;
+    const position = state.progress?.[article.dataset.article];
+    if (!position) return;
     const saved = precisePosition(position);
-    const target = window.readerPosition?.resolve(saved);
-    target?.scrollIntoView({ block: 'start', behavior: 'instant' });
-  }
-  function sameReadingPosition(position) {
-    const here = window.readerPosition?.capture(), saved = precisePosition(position);
-    return here?.part === saved.part && here?.paragraph === saved.paragraph && here?.studyBlock === saved.studyBlock;
-  }
-  function offerResume(position) {
-    clearTimeout(resumeTimer); $('.resume-position')?.remove();
+    const here = window.readerPosition?.capture();
+    if (!window.readerPosition?.resolve(saved) ||
+        (here?.part === saved.part && here.paragraph === saved.paragraph && here.studyBlock === saved.studyBlock)) return;
+    clearTimeout(resumeTimer);
+    $('.resume-position')?.remove();
     const button = document.createElement('button');
-    button.type = 'button'; button.className = 'resume-position'; button.textContent = '回到上次位置';
-    button.addEventListener('click', () => { jumpToSavedPosition(position); button.remove(); clearTimeout(resumeTimer); });
-    document.body.append(button); resumeTimer = setTimeout(() => button.remove(), 4000);
+    button.type = 'button';
+    button.className = 'resume-position';
+    button.textContent = '回到上次阅读位置';
+    button.addEventListener('click', () => { dismissResume(); slideToPosition(saved); });
+    const expire = () => {
+      if (button.disabled) return;
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        if (!button.matches(':focus-visible') && !button.matches(':hover')) dismissResume();
+      }, 5000);
+    };
+    button.addEventListener('blur', expire);
+    button.addEventListener('pointerleave', expire);
+    const hero = $('.article-hero');
+    hero.append(button);
+    // Keep the hint in the cover's lower margin unless the fold cuts it off.
+    if (button.getBoundingClientRect().bottom > innerHeight - (innerWidth < 1024 ? 80 : 16)) {
+      button.classList.add('short-screen');
+    }
+    expire();
   }
+  window.addEventListener('pagehide', () => {
+    clearTimeout(resumeTimer);
+    $('.resume-position')?.remove();
+  });
   const url = new URL(location.href);
   const legacyInvite = url.searchParams.has('invite');
   const invitationEmail = url.searchParams.get('email') || '';
@@ -663,6 +695,7 @@
   function endLocalSession() {
     clearTimeout(syncTimer); syncTimer = null; syncedVersion++;
     clearTimeout(favSyncTimer); favSyncTimer = null;
+    dismissResume();
     setSession('', null); resetChat();
     state = read('context-guest-reading', { progress: {}, preferences: null, lastArticle: null });
     favorites = read('context-guest-favorites', {});
@@ -703,7 +736,7 @@
     window.applyReadingSize(preferences.size, preferences.sizeOffset);
     try { localStorage.setItem('context-theme', preferences.theme); } catch {}
   }
-  async function acceptCloudState(cloud, initialSession = false) {
+  async function acceptCloudState(cloud) {
     const local = read(`context-reading:${user.id}`, { progress: {}, preferences: null, lastArticle: null });
     const merged = { progress: { ...(cloud?.progress || {}) }, preferences: cloud?.preferences || local.preferences, lastArticle: cloud?.lastArticle || local.lastArticle };
     if (local.preferences && (!merged.preferences || local.preferences.updatedAt > merged.preferences.updatedAt)) merged.preferences = local.preferences;
@@ -711,13 +744,9 @@
     for (const [id, progress] of Object.entries(local.progress || {})) if (!merged.progress[id] || progress.updatedAt > merged.progress[id].updatedAt) merged.progress[id] = progress;
     state = merged;
     applyPreferences(state.preferences); persist(); updateContinue();
-    if (article && !location.hash) {
-      const position = state.progress[article.dataset.article];
-      if (position) {
-        await document.fonts.ready;
-        if (initialSession && !readingStarted && Math.abs(scrollY - initialScrollY) < 8) jumpToSavedPosition(position);
-        else if (!sameReadingPosition(position)) offerResume(position);
-      }
+    if (article) {
+      await document.fonts.ready;
+      offerResume();
     }
   }
   function persist() { save(user ? `context-reading:${user.id}` : 'context-guest-reading', state); }
@@ -727,7 +756,8 @@
     const id = state.lastArticle, progress = state.progress?.[id]; el.replaceChildren();
     if (!id || !progress) { el.hidden = true; return; }
     const target = new URL(`articles/${id}/index.html`, siteRoot);
-    target.hash = progress.part;
+    // A fragment would make the browser jump before the chapter transition finishes.
+    target.searchParams.set('resume', progress.part);
     // A paragraph query is restored after reading mode has initialized.
     target.searchParams.set('paragraph', String(progress.paragraph));
     const localAnchor = read(anchorsKey(), {})[id];
@@ -774,6 +804,8 @@
   }
   function recordPosition() {
     if (!article) return;
+    // Opening or leaving the cover must not replace an existing bookmark with paragraph zero.
+    if (scrollY < 8 || $('.part-section')?.getBoundingClientRect().top > innerHeight * .55) return;
     const position = window.readerPosition?.capture(); if (!position) return;
     const id = article.dataset.article, anchors = read(anchorsKey(), {}), old = anchors[id];
     if (old?.part === position.part && old?.paragraph === position.paragraph && old?.mode === position.mode && old?.studyBlock === position.studyBlock) return;
@@ -805,6 +837,18 @@
   const partQuery = url.searchParams.get('part');
   const isTitleJump = partQuery === 'title' || location.hash === '#title';
   const paragraphQuery = Number(url.searchParams.get('paragraph'));
+  const explicitResume = url.searchParams.get('resume');
+  if (article && !location.hash && /^part-\d+$/.test(explicitResume) && Number.isInteger(paragraphQuery)) {
+    const position = {part:explicitResume, paragraph:paragraphQuery};
+    if (url.searchParams.has('study')) position.studyBlock = Number(url.searchParams.get('study'));
+    for (const key of ['resume','paragraph','study']) url.searchParams.delete(key);
+    history.replaceState(history.state, '', url);
+    window.addEventListener('pageshow', async () => {
+      await document.fonts.ready;
+      await document.activeViewTransition?.finished;
+      if (!readingStarted) slideToPosition(position);
+    }, {once:true});
+  }
   if ((isTitleJump || (url.searchParams.has('paragraph') && location.hash && Number.isInteger(paragraphQuery))) && !readingStarted) document.fonts.ready.then(() => {
     if (readingStarted) return;
     if (isTitleJump) {
@@ -1252,11 +1296,11 @@
         pendingFavorites = read(pendingFavKey(), {});
         restoreChat();
         notifyFavorites();
-        await acceptCloudState(result.state, true);
+        await acceptCloudState(result.state);
         if (result.favorites) acceptCloudFavorites(result.favorites);
         mergeGuestFavoritesOnLogin();
       }
-      else { setSession('', null); }
+      else { setSession('', null); await document.fonts.ready; offerResume(); }
     } catch { if (token === initialToken) sessionUnavailable = !!token; }
     finally {
       if (token === initialToken || !token) {

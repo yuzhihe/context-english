@@ -185,9 +185,10 @@ const geometry = page => page.evaluate(() => {
     await shared.page.locator('.site-header .library-open').click();
     const continueLink = shared.page.locator('.continue-reading');
     const resumeUrl = new URL(await continueLink.getAttribute('href'));
-    check(resumeUrl.pathname === '/articles/23/index.html' && resumeUrl.hash === '#part-2', 'favorites link preserves the reading position at the site root');
+    check(resumeUrl.pathname === '/articles/23/index.html' && resumeUrl.searchParams.get('resume') === 'part-2' && !resumeUrl.hash, 'favorites link preserves the reading position at the site root');
     await continueLink.click();
-    await shared.page.waitForURL(resumeUrl.href);
+    await shared.page.waitForURL(url => url.pathname === resumeUrl.pathname);
+    await shared.page.waitForFunction(() => Math.abs(document.querySelector('#part-2').getBoundingClientRect().top) < innerHeight);
     check(await shared.page.locator('.article[data-article="23"]').isVisible(), 'favorites link opens the saved article');
     await shared.context.close();
     check(errors.length === 0, 'no browser JavaScript errors: ' + errors.join('; '));
