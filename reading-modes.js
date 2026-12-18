@@ -143,7 +143,13 @@
     $('.mobile-mode-open').setAttribute('aria-label',`阅读模式，当前${names[mode][1]}`);
     document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==mode);
-    $('#translation-option').hidden=mode!=='english';$('#recall-options').hidden=mode!=='recall';
+    // The sheet must keep its outgoing height until it has slid off screen.
+    const showOptions=()=>{
+      $('#translation-option').hidden=mode!=='english';
+      $('#recall-options').hidden=mode!=='recall';
+    };
+    if(modeDialog.open)modeDialog.addEventListener('close',showOptions,{once:true});
+    else showOptions();
     if(mode==='recall')renderRecall();
     if(window.closeWordPopover)window.closeWordPopover();else document.querySelector('.popover-close')?.click();
     try{localStorage.setItem('context-reading-mode',mode);}catch{}

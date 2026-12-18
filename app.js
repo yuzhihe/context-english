@@ -1099,6 +1099,25 @@ bindHeaderPopover(themeDialog, '.theme-btn', true, {
   focusOnOpen: () => themeDialog.querySelector('.theme-menu-item[aria-pressed="true"]') || themeDialog.querySelector('.theme-menu-item')
 });
 bindHeaderPopover(settingsDialog, '.settings-open');
+// The three mobile sheets share the current act's photograph and type scale.
+if (mobileTocDialog) {
+  const plate = document.querySelector('.article-plate');
+  for (const [selector, name] of [
+    ['.mobile-toc-dialog', 'Parts'], ['.mobile-mode-dialog', 'Mode'], ['.assistant-panel', 'Ask']
+  ]) {
+    const sheet = document.querySelector(selector);
+    const title = sheet?.querySelector('h2');
+    if (!title) continue;
+    sheet.classList.add('reader-sheet');
+    if (plate) sheet.style.setProperty('--act-photo', `url("${plate.src}")`);
+    const label = document.createElement('span');
+    label.className = 'sheet-display';
+    label.setAttribute('aria-hidden', 'true');
+    label.lang = 'en';
+    label.textContent = name;
+    title.prepend(label);
+  }
+}
 bindReaderDialog(mobileTocDialog, ".mobile-toc-open", true);
 bindReaderDialog(document.querySelector(".mobile-mode-dialog"), ".mobile-mode-open");
 window.matchMedia("(min-width: 1024px)").addEventListener("change", event => {

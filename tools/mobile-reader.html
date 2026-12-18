@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Context English · 移动阅读预览</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#222426; color:#eee; font:14px system-ui,sans-serif }
+  main { display:flex; justify-content:safe center; gap:20px; padding:18px; overflow:auto; scroll-snap-type:x proximity }
+  section { flex:none; width:min(390px,calc(100vw - 36px)); scroll-snap-align:center }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px }
+  b { font:italic 24px Georgia,serif; margin-right:10px }
+  button { border:0; background:none; color:inherit; padding:10px 0 10px 16px; cursor:pointer; font:inherit }
+  iframe { display:block; width:100%; height:clamp(540px,calc(100dvh - 100px),844px); border:0 }
+</style>
+<main></main>
+<script>
+  for (const [index, [label, selector]] of [
+    ['本篇大纲','.mobile-toc-open'], ['阅读模式','.mobile-mode-open'], ['AI 助手','.dock-ai']
+  ].entries()) {
+    const section = document.createElement('section');
+    section.innerHTML = '<header><span><b>0'+(index+1)+'</b>'+label+'</span><button>重新预览 ↻</button></header>';
+    const frame = document.createElement('iframe');
+    frame.title = label;
+    const preview = () => {
+      frame.addEventListener('load', () => {
+        frame.contentDocument?.querySelector(selector)?.click();
+      }, {once:true});
+      frame.src = '../articles/22/index.html';
+    };
+    section.querySelector('button').onclick = preview;
+    preview();
+    section.append(frame);
+    document.querySelector('main').append(section);
+  }
+</script>
+</html>
