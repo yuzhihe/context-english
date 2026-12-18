@@ -7,6 +7,54 @@ from playwright.sync_api import expect, sync_playwright
 from edition_check import LocalFiles, ROOT
 
 
+def picker_motion(page):
+    trigger = page.locator("#vocabulary-article")
+    menu = page.locator("#vocabulary-article-menu")
+    trigger.click()
+    menu.evaluate("el => Promise.all(el.getAnimations().map(a => a.finished))")
+    expect(trigger).to_have_css("box-shadow", "none")
+    selected = menu.locator('[aria-selected="true"]')
+    preview = menu.locator('[data-value="04"]')
+    preview.hover()
+    expect(menu.locator(".is-active")).to_have_id(preview.get_attribute("id"))
+    page.mouse.move(2, 2)
+    expect(menu.locator(".is-active")).to_have_id(selected.get_attribute("id"))
+    expect(preview).to_have_css("background-color", "rgba(0, 0, 0, 0)")
+    page.evaluate("""() => {
+      const menu = document.querySelector('#vocabulary-article-menu');
+      window.fade = [];
+      document.addEventListener('pointerdown', () => {
+        function sample() {
+          if (menu.hidden) return;
+          fade.push(Number(getComputedStyle(menu).opacity));
+          requestAnimationFrame(sample);
+        }
+        sample();
+      }, {once:true});
+    }""")
+    page.mouse.click(2, 2)
+    expect(menu).to_be_hidden()
+    fade = page.evaluate("fade")
+    assert any(.05 < v < .95 for v in fade) and fade[-1] < .1, fade
+    assert all(b <= a for a, b in zip(fade, fade[1:])), fade
+    trigger.click()
+    page.keyboard.press("Escape")
+    trigger.click()
+    expect(menu).to_have_css("opacity", "1")
+    page.keyboard.press("Escape")
+    expect(menu).to_be_hidden()
+    expect(trigger).to_be_focused()
+    trigger.evaluate("el => { el.click(); el.click(); }")
+    assert menu.evaluate("el => el.hidden")
+    page.emulate_media(reduced_motion="reduce")
+    trigger.click()
+    assert menu.evaluate("el => el.getAnimations().length") == 0
+    page.keyboard.press("Escape")
+    expect(menu).to_be_hidden()
+    page.emulate_media(reduced_motion="no-preference")
+    print("PASS: picker hover exit, outside close, reversal and reduced motion", len(fade), "frames")
+
+
 def collections(page, origin):
     find = page.locator
     page.goto(origin + "favorites/")
@@ -17,6 +65,7 @@ def collections(page, origin):
     expect(find(".vocabulary-reset")).to_be_visible()
     find(".vocabulary-reset").click()
     expect(find(".vocabulary-entry").first).to_be_visible()
+    picker_motion(page)
     count = find(".vocabulary-entry").count()
     assert count > 10
     find(".vocabulary-listen").first.click()
@@ -43,6 +92,8 @@ def collections(page, origin):
     expect(saved).not_to_be_checked()
     expect(find(".vocabulary-entry")).to_have_count(count)
     direction = find(".vocabulary-direction")
+    for switch in (direction, saved):
+        expect(switch.locator(".switch-track")).to_have_css("cursor", "pointer")
     direction.press("ArrowRight")
     expect(direction).to_be_checked()
     direction.press("ArrowLeft")

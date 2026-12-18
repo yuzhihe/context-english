@@ -146,8 +146,43 @@
 
   // Custom listbox: native <select> popups can't be styled and some webviews keep the native arrow.
   let activeOption = null;
-  let menuCloseTimer = 0;
+  let menuMotion = null;
+  const reduceMenuMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const menuOpen = () => picker.getAttribute("aria-expanded") === "true";
+
+  function animateMenu(opening) {
+    pickerMenu.classList.toggle("closing", !opening);
+    const finish = () => {
+      if (menuOpen() === opening) {
+        pickerMenu.hidden = !opening;
+        pickerMenu.classList.remove("closing");
+      }
+    };
+    // Playing backwards at time zero would restart at full opacity.
+    if (reduceMenuMotion.matches || (!opening && !menuMotion?.currentTime)) {
+      menuMotion?.cancel();
+      menuMotion = null;
+      finish();
+      return;
+    }
+    // Reuse the current frame if the user reverses the menu mid-transition.
+    if (opening && !menuMotion) {
+      const y = pickerMenu.classList.contains("opens-up") ? 8 : -8;
+      menuMotion = pickerMenu.animate([
+        {opacity:0, transform:`translateY(${y}px)`},
+        {opacity:1, transform:"translateY(0)"}
+      ], {duration:200, easing:"cubic-bezier(.35,0,.25,1)", fill:"both"});
+    }
+    const motion = menuMotion;
+    motion.playbackRate = opening ? 1 : -1.15;
+    motion.play();
+    motion.onfinish = opening ? null : () => {
+      if (menuMotion !== motion || motion.playState !== "finished") return;
+      finish();
+      motion.cancel();
+      menuMotion = null;
+    };
+  }
 
   function setActiveOption(option, { scroll = true } = {}) {
     activeOption?.classList.remove("is-active");
@@ -163,8 +198,6 @@
 
   function openMenu() {
     if (menuOpen()) return;
-    window.clearTimeout(menuCloseTimer);
-    pickerMenu.classList.remove("closing");
     pickerMenu.hidden = false;
     const rect = picker.getBoundingClientRect();
     const below = innerHeight - rect.bottom - 16;
@@ -177,19 +210,14 @@
     setActiveOption(current, { scroll: false });
     if (current) pickerMenu.scrollTop = current.offsetTop - (pickerMenu.clientHeight - current.offsetHeight) / 2;
     pickerMenu.focus({ preventScroll: true });
+    animateMenu(true);
   }
 
   function closeMenu({ restoreFocus = true } = {}) {
     if (!menuOpen()) return;
     picker.setAttribute("aria-expanded", "false");
     setActiveOption(null);
-    pickerMenu.classList.add("closing");
-    const finish = () => {
-      if (picker.getAttribute("aria-expanded") === "true") return;
-      pickerMenu.hidden = true;
-      pickerMenu.classList.remove("closing");
-    };
-    menuCloseTimer = window.setTimeout(finish, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 140);
+    animateMenu(false);
     if (restoreFocus) picker.focus({ preventScroll: true });
   }
 
@@ -236,10 +264,13 @@
     const option = event.target.closest('[role="option"]');
     if (option) choose(option);
   });
-  pickerMenu.addEventListener("pointermove", event => {
-    const option = event.target.closest('[role="option"]');
-    if (option && option !== activeOption) setActiveOption(option, { scroll: false });
-  });
+  function previewOption(event) {
+    if (!menuOpen() || event.pointerType === "touch") return;
+    const option = event.target.closest('[role="option"]') || options.get(selected);
+    if (option !== activeOption) setActiveOption(option, { scroll: false });
+  }
+  pickerMenu.addEventListener("pointermove", previewOption);
+  pickerMenu.addEventListener("pointerleave", previewOption);
   const inPicker = target => picker.contains(target) || pickerMenu.contains(target);
   document.addEventListener("pointerdown", event => {
     if (menuOpen() && !inPicker(event.target)) closeMenu({ restoreFocus: false });
