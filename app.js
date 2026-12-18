@@ -1011,14 +1011,6 @@ if (capsuleArticle) {
     rail.before(track);
     track.append(rail);
   }
-  // Share the tallest natural title across both columns, including after font loads.
-  const outlineLabels = [...document.querySelectorAll('.desktop-toc .toc-label')];
-  const layout = capsuleArticle.closest('.article-layout');
-  const fitRows = new ResizeObserver(() => {
-    const tallest = Math.max(...outlineLabels.map(label => label.offsetHeight));
-    layout.style.setProperty('--reader-row', `${Math.max(56, tallest + 12)}px`);
-  });
-  outlineLabels.forEach(label => fitRows.observe(label));
   // Keep the original inline word buttons and chapter text for deep links and speech.
   for (const heading of capsuleArticle.querySelectorAll('.part-section > h2')) {
     const start = heading.firstChild;
