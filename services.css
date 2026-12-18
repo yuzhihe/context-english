@@ -10,7 +10,6 @@
 .account-dialog > .ov-close { position: absolute; right: 16px; top: 16px; }
 .account-content h2 { margin: 0; padding-right: 44px; font-family: var(--font-ui); font-size: var(--fs-20); line-height: var(--lh-20); font-weight: 650; letter-spacing: -.01em; }
 .account-content h2:focus { outline: none; }
-.account-content h2:focus-visible { border-radius: var(--r-inner); box-shadow: var(--ring); }
 #auth-form { margin:0; }
 #auth-form label:not(.auth-remember), .followup-form label { display: block; margin: 0 0 6px; color: var(--ink-2); font: 500 var(--fs-13)/1.5 var(--font-ui); }
 #auth-form input:not([type=checkbox]), .followup-field input { width: 100%; min-width: 0; height: 48px; border: 0; border-radius: var(--r-field); padding: 0 16px; background: var(--surface-1); color: var(--ink-1); font: 400 16px var(--font-ui); transition: background-color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
@@ -55,7 +54,7 @@
 .assistant-open svg, .assistant-mark svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .assistant-open:hover { background: color-mix(in srgb, var(--ink-1) 92%, var(--bg)); }
 .assistant-open:active { transform: scale(.97); }
-.chat-open .assistant-open { display: none; }
+.chat-open .assistant-open { visibility:hidden; pointer-events:none; }
 @media (max-width: 1023px) { .assistant-open:not(.dock-ai) { display: none; } }
 .reader-tools .assistant-open { position: static; flex: none; gap: 7px; min-height: 40px; height: 40px; padding: 0 13px; background: transparent; color: var(--ink-1); font: 560 var(--fs-13)/1 var(--font-ui); white-space: nowrap; }
 .reader-tools .assistant-open > * { flex: none; white-space: nowrap; }
@@ -149,16 +148,11 @@
 [hidden] { display: none !important; }
 @keyframes chat-pulse { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
 @media (min-width: 1024px) {
-  .chat-open:not(:has(.assistant-panel.is-guest)) .article-layout { grid-template-columns: minmax(140px, 1fr) minmax(0, 700px) 340px; column-gap: 24px; }
-  .chat-open:not(:has(.assistant-panel.is-guest)) .desktop-toc { display: none; }
-  .chat-open .assistant-panel { grid-column: 3; }
+  /* Fade the outline without changing the grid, subgrid rows or scroll height. */
+  .desktop-toc { transition:opacity .18s ease, visibility .18s; }
+  .chat-open .desktop-toc { opacity:0; visibility:hidden; pointer-events:none; transition-duration:.12s; }
 }
 
-/* Rails on: the open panel takes the outline's column, so the outline stands down. */
-@media (min-width: 1024px) and (max-width: 1199px) {
-  .chat-open:not(:has(.assistant-panel.is-guest)) .article-layout { grid-template-columns: minmax(140px, 1fr) minmax(0, 700px) 320px; }
-  .assistant-panel { --chat-width: 320px; }
-}
 @media (max-width: 1023px) {
   .chat-open .reader-tools { display: none; }
   .assistant-panel { top: calc(var(--chat-viewport-top, 0px) + 72px + env(safe-area-inset-top)); inset-inline-end: 12px; bottom: auto; width: min(380px, calc(100% - 24px)); height: calc(var(--chat-viewport-height, 100dvh) - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
@@ -560,28 +554,51 @@ body .reader-tools .assistant-open { height:44px; border-radius:var(--r-action);
   .assistant-panel *, .assistant-panel *::before, .assistant-panel *::after { transition-duration:0s!important; }
 }
 
-/* The signed-out prompt sits under its trigger without reflowing the article. */
+/* Both assistant states use the right margin without reflowing the article. */
 .assistant-panel.is-guest :is(.chat-new,.chat-form) { display:none; }
 .assistant-panel.is-guest .chat-footer { overflow-y:auto; }
 .assistant-panel.is-guest .assistant-gate { margin:0; padding:12px 8px 10px; }
 .assistant-panel.is-guest .assistant-gate-text { margin-top:0; }
 @media(min-width:1024px) {
-  .assistant-panel:not(.is-guest) {
-    right:max(24px,calc((100% - 1440px)/2)); box-shadow:var(--shadow-float);
+  .assistant-panel {
+    /* Half the viewport minus half the 700px text column and two 12px gaps. */
+    --chat-width:clamp(201px,calc(50% - 374px),340px);
+    right:max(12px,calc((100% - 1440px)/2)); box-shadow:var(--shadow-float);
   }
   .assistant-panel.is-guest {
     bottom:auto; height:auto; max-height:calc(100dvh - 100px);
-    top:50%; translate:0 -50%; right:56px; box-shadow:var(--shadow-float);
+    top:50%; translate:0 -50%;
   }
   .assistant-panel:not(.closing) { animation:assistant-in .24s var(--ease-reveal) both; }
   .assistant-panel.closing { animation:assistant-out .18s ease-in both; }
   @keyframes assistant-in { from { opacity:0; transform:translateY(-10px); } }
   @keyframes assistant-out { to { opacity:0; transform:translateY(-10px); } }
 }
+@media(min-width:1024px) and (max-width:1280px) {
+  .assistant-panel .assistant-head { padding-inline:14px 8px; gap:4px; }
+  .assistant-panel .chat-scroll { padding:10px 12px; }
+  .assistant-panel .chat-footer { padding:8px 10px 12px; }
+  .assistant-panel .chat-empty { padding-bottom:0; }
+  .assistant-panel .chat-suggestion { padding:8px; overflow-wrap:anywhere; }
+  .assistant-panel .chat-actions { gap:4px; padding-top:8px; }
+  .assistant-panel .chat-actions button { padding-inline:6px; gap:4px; }
+  .assistant-panel.is-guest .assistant-gate { padding-inline:4px; }
+  .assistant-panel.is-guest .assistant-gate-text { font-size:18px; }
+  .assistant-panel .assistant-login { margin-left:0; }
+}
+@media(min-width:1024px) and (max-height:680px) {
+  .assistant-panel:not(.is-guest) .chat-form {
+    display:flex; align-items:flex-end; gap:4px; padding:6px 6px 6px 10px;
+  }
+  .assistant-panel .chat-form textarea { min-width:0; min-height:36px; height:36px; padding-block:5px; }
+  .assistant-panel .chat-send { position:static; flex:none; }
+  .assistant-panel .chat-footer { max-height:65%; overflow-y:auto; }
+}
 @media(max-width:1023px) {
   .assistant-panel.is-guest { height:auto; padding-bottom:env(safe-area-inset-bottom); }
 }
 @media(prefers-reduced-motion:reduce) {
+  .desktop-toc { transition:none; }
   .assistant-panel:not(.closing),.assistant-panel.closing { animation:none; }
 }
 
@@ -696,7 +713,6 @@ body .reader-tools .assistant-open { height:44px; border-radius:var(--r-action);
   .reader-sheet.assistant-panel :is(.chat-footer,.chat-scroll) { padding-inline:var(--gutter); }
   .reader-sheet.assistant-panel.is-guest .assistant-gate { padding:14px 0 16px; }
   .reader-sheet.assistant-panel .assistant-login { margin:12px 0 0; min-height:46px; padding:0 20px; }
-  .reader-sheet.assistant-panel .assistant-login::after { content:"→"; margin-left:18px; font-size:20px; }
   .reader-sheet.assistant-panel .chat-scroll { padding-block:8px; }
   .reader-sheet.assistant-panel .chat-empty:not([hidden]) { display:flex; padding:0; }
   .reader-sheet.assistant-panel .chat-suggestions { counter-reset:question; gap:0; }
@@ -706,7 +722,6 @@ body .reader-tools .assistant-open { height:44px; border-radius:var(--r-action);
   .reader-sheet .chat-suggestion::before { counter-increment:question; content:counter(question,decimal-leading-zero);
     color:var(--accent); font:italic 400 23px/1 var(--display); letter-spacing:-.045em; }
   .reader-sheet .chat-suggestion span { flex:1; }
-  .reader-sheet .chat-suggestion::after { content:"↗"; font:400 19px/1 var(--font-ui); }
   dialog.reader-sheet.assistant-panel:not(.is-guest) .chat-form {
     display:flex; align-items:flex-end; gap:8px; padding:8px 8px 8px 14px;
     border-radius:4px; background:var(--surface-1);

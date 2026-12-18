@@ -16,7 +16,7 @@ const studyIcons = {
   bookmark: '<path d="M6 4h12v16l-6-4-6 4Z"/>',
   expand: '<path d="m6 9 6 6 6-6"/>'
 };
-for (const icon of document.querySelectorAll(".account-fav-link svg,.vocabulary-sibling svg,#vocabulary-saved-only svg,.popover-fav svg")) {
+for (const icon of document.querySelectorAll(".account-fav-link svg,.popover-fav svg")) {
   icon.innerHTML = studyIcons.bookmark;
 }
 if (wordPopover) wordPopover.querySelector(".popover-speak svg").innerHTML = studyIcons.sound;
@@ -715,12 +715,13 @@ function installLibrary(dialog, nav, prefix, currentAct) {
   preview.innerHTML = '<div class="library-print"></div><figcaption><span></span><span></span></figcaption>';
   preview.setAttribute('aria-hidden','true');
   const print = preview.firstChild;
-  dialog.querySelector('.library-shell').append(preview);
+  const shell = dialog.querySelector('.library-shell');
+  shell.append(preview);
   const rows = [...nav.querySelectorAll('a[data-act]')];
   const active = rows.find(link => link.dataset.act === currentAct) || rows[0];
-  let selected, request = 0;
+  let selected, reveal, request = 0;
   async function display(link) {
-    if (!link || !desktop.matches || !dialog.open || selected === link) return;
+    if (!link || !desktop.matches || !dialog.open || dialog.classList.contains('closing') || selected === link) return;
     selected?.classList.remove('is-preview');
     selected = link;
     link.classList.add('is-preview');
@@ -728,34 +729,33 @@ function installLibrary(dialog, nav, prefix, currentAct) {
     const photo = new Image();
     photo.alt = '';
     photo.src = `${prefix}assets/scenes/${link.dataset.act}.webp`;
-    let decoded = true;
-    try { await photo.decode(); } catch { decoded = false; }
-    if (serial !== request || !dialog.open) return;
+    try { await photo.decode(); } catch {
+      if (serial !== request) return;
+      selected = null;
+      link.classList.remove('is-preview');
+      return;
+    }
+    // Keep the current wipe intact. Only the latest decoded request can follow it.
+    if (reveal) await reveal.finished.catch(() => {});
+    if (serial !== request || !dialog.open || !desktop.matches) return;
     const [number, caption] = preview.querySelectorAll('figcaption span');
     number.textContent = link.querySelector('.library-number').textContent;
     caption.textContent = link.querySelector('em').textContent;
-    if (!decoded) {
-      print.replaceChildren();
-      print.style.removeProperty('--scene-name');
-      return;
-    }
     const old = print.lastChild;
-    const forward = !old || Number(link.dataset.act) < Number(old.dataset.act);
+    if (old?.dataset.act === link.dataset.act) return;
     photo.dataset.act = link.dataset.act;
-    // Keep a fully painted base under the incoming wipe, even on fast pointer sweeps.
-    if (old) {
-      old.getAnimations().forEach(animation => animation.finish());
-      print.replaceChildren(old);
-    }
     print.append(photo);
     print.style.setProperty('--scene-name', `scene-${link.dataset.act}`);
-    if (!reduced.matches) {
+    // The curtain alone reveals the initial print.
+    if (old && !reduced.matches) {
+      const forward = Number(link.dataset.act) < Number(old.dataset.act);
       const start = forward ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)';
-      const reveal = photo.animate([{clipPath:start, transform:'scale(1.07)'}, {clipPath:'inset(0)', transform:'none'}],
-        {duration:550, easing:'cubic-bezier(.16,1,.3,1)'});
+      reveal = photo.animate([{clipPath:start}, {clipPath:'inset(0)'}],
+        {duration:360, easing:'cubic-bezier(.22,.7,.24,1)'});
       caption.getAnimations().forEach(animation => animation.cancel());
       caption.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260});
       await reveal.finished.catch(() => {});
+      reveal = null;
     }
     old?.remove();
   }
@@ -771,16 +771,25 @@ function installLibrary(dialog, nav, prefix, currentAct) {
     e.preventDefault();
     rows[Math.max(0,Math.min(rows.length-1,next))].focus();
   });
-  desktop.addEventListener('change', () => { if (desktop.matches) display(selected || active); });
+  desktop.addEventListener('change', () => {
+    if (desktop.matches && !print.lastChild) {
+      const target = selected || active;
+      selected = null;
+      display(target);
+    }
+  });
 
-  let curtain;
+  let curtain, paper;
   function enter() {
     if (currentAct) panels.scrollTop = Math.max(0, active.offsetTop - panels.clientHeight * .34);
     const firstVisible = rows.find(row => row.offsetTop >= panels.scrollTop);
     display(currentAct ? active : firstVisible || active);
     if (reduced.matches) return;
-    curtain = dialog.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
-      {duration:620,easing:'cubic-bezier(.72,0,.2,1)',fill:'both'});
+    const timing = {duration:680,easing:'cubic-bezier(.45,.03,.55,.97)',fill:'both'};
+    curtain = shell.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}], timing);
+    // Cover the underlying crop before the curtain reaches the preview column.
+    paper = dialog.animate([{backgroundColor:'transparent'},
+      {backgroundColor:'var(--bg)',offset:.44},{backgroundColor:'var(--bg)'}], timing);
     const bounds = panels.getBoundingClientRect();
     const visible = rows.filter(link => {
       const r = link.getBoundingClientRect();
@@ -794,12 +803,18 @@ function installLibrary(dialog, nav, prefix, currentAct) {
     if (dialog.classList.contains('closing')) return;
     if (!curtain || reduced.matches) { dialog.close(); return; }
     dialog.classList.add('closing');
-    curtain.playbackRate = -1.45;
-    curtain.play();
+    request++;
+    for (const animation of [curtain, paper]) {
+      animation.playbackRate = -1.1;
+      animation.play();
+    }
     curtain.finished.then(() => dialog.close(), () => {});
   }
   dialog.addEventListener('close', () => {
     curtain?.cancel();
+    paper?.cancel();
+    paper = null;
+    reveal?.cancel();
     curtain = null;
     request++;
     selected?.classList.remove('is-preview');

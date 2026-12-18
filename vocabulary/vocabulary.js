@@ -17,7 +17,7 @@
   const read = document.querySelector("#vocabulary-read");
   const audioStatus = document.querySelector("#vocabulary-audio-status");
   const wordSizeButtons = document.querySelectorAll(".vocabulary-word-size button");
-  const modeButtons = document.querySelectorAll(".vocabulary-mode button");
+  const direction = document.querySelector(".vocabulary-direction");
   const wordSizeKey = "context-vocabulary-word-size";
   const modeKey = "context-vocab-mode";
   const wordSizeOffsets = [-2, -1, 0, 2, 4];
@@ -48,21 +48,54 @@
   } catch {}
 
   function applyMode() {
-    for (const button of modeButtons) {
-      button.setAttribute("aria-pressed", String(button.dataset.vocabMode === vocabMode));
-    }
+    direction.setAttribute("aria-checked", String(vocabMode === "zh-en"));
   }
   applyMode();
-  for (const button of modeButtons) {
-    button.addEventListener("click", () => {
-      const nextMode = button.dataset.vocabMode;
-      if (!nextMode || nextMode === vocabMode) return;
-      vocabMode = nextMode;
-      applyMode();
-      try { localStorage.setItem(modeKey, vocabMode); } catch {}
-      render({ animate: true });
-    });
+  function setMode(nextMode) {
+    if (nextMode === vocabMode) return;
+    vocabMode = nextMode;
+    applyMode();
+    try { localStorage.setItem(modeKey, vocabMode); } catch {}
+    render({ animate: true });
   }
+  const track = direction.querySelector(".switch-track");
+  let dragStart = null, dragged = false;
+  direction.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    dragged = false;
+    if (event.target !== track) return;
+    dragStart = event.clientX;
+    track.setPointerCapture(event.pointerId);
+  });
+  track.addEventListener("pointermove", event => {
+    if (dragStart === null || !track.hasPointerCapture(event.pointerId)) return;
+    const delta = event.clientX - dragStart;
+    if (!dragged && Math.abs(delta) < 4) return;
+    dragged = true;
+    const offset = (vocabMode === "zh-en" ? 16 : 0) + delta;
+    track.style.setProperty("--thumb-x", Math.max(0, Math.min(16, offset)) + "px");
+    direction.classList.add("is-dragging");
+  });
+  track.addEventListener("pointerup", event => {
+    if (dragStart === null || !dragged || !event.isPrimary) return;
+    const offset = (vocabMode === "zh-en" ? 16 : 0) + event.clientX - dragStart;
+    setMode(offset >= 8 ? "zh-en" : "en-zh");
+  });
+  track.addEventListener("lostpointercapture", () => {
+    dragStart = null;
+    direction.classList.remove("is-dragging");
+    track.style.removeProperty("--thumb-x");
+  });
+  direction.addEventListener("click", event => {
+    if (dragged && event.detail) return;
+    setMode(event.target.dataset.vocabMode || (vocabMode === "en-zh" ? "zh-en" : "en-zh"));
+  });
+  direction.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    setMode(event.key === "ArrowLeft" ? "en-zh" : "zh-en");
+  });
 
   let wordSizeStep = wordSizeOffsets.indexOf(0);
   try {
@@ -483,9 +516,8 @@
       toggle.append(chevron);
       toggle.type = "button";
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", reverse
-        ? `${definition}，查看英文${context ? "与" + context.label : ""}`
-        : `${entry.term}，查看释义${context ? "与" + context.label : ""}`);
+      const action = reverse ? `${definition}，查看英文` : `${entry.term}，查看释义`;
+      toggle.setAttribute("aria-label", context ? `${action}与例句` : action);
 
       const detail = node("div", "vocabulary-context");
       detail.id = "vocabulary-context-" + ++entryId;
@@ -546,7 +578,7 @@
     activeDetail = null;
     activeToggle = null;
     const query = normalized(search.value);
-    const onlySaved = savedOnly.getAttribute("aria-pressed") === "true";
+    const onlySaved = savedOnly.getAttribute("aria-checked") === "true";
     const allArticles = selected === "all";
     const version = ++drawVersion;
     const pending = [];
@@ -592,10 +624,9 @@
         const titleLabel = node("span", "", title);
         titleLabel.lang = "en";
         heading.append(titleLabel);
-        const link = node("a", "vocabulary-article-read");
+        const link = node("a", "vocabulary-article-read ink-action", "读原文");
         link.href = articleUrl(number).href;
         link.setAttribute("aria-label", "读原文，" + act);
-        link.textContent = "读原文";
         header.append(heading, link);
         article.append(header, sections);
         fragment.append(article);
@@ -613,7 +644,7 @@
         reset.type = "button";
         reset.onclick = () => {
           search.value = "";
-          savedOnly.setAttribute("aria-pressed", "false");
+          savedOnly.setAttribute("aria-checked", "false");
           render();
           search.focus({preventScroll:true});
         };
@@ -733,12 +764,12 @@
     search.focus({ preventScroll: true });
   });
   savedOnly.addEventListener("click", () => {
-    savedOnly.setAttribute("aria-pressed", String(savedOnly.getAttribute("aria-pressed") !== "true"));
+    savedOnly.setAttribute("aria-checked", String(savedOnly.getAttribute("aria-checked") !== "true"));
     render({ animate: true });
     showResults();
   });
   addEventListener("favorites-changed", () => {
-    if (savedOnly.getAttribute("aria-pressed") === "true") {
+    if (savedOnly.getAttribute("aria-checked") === "true") {
       const restoreFocus = results.contains(document.activeElement);
       render();
       if (restoreFocus) savedOnly.focus({ preventScroll: true });

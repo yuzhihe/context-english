@@ -10,16 +10,20 @@
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
   const unifiedAuth = window.ZyuluxAuth;
   const callback = unifiedAuth?.callback();
-  const remembered = read('context-remembered-session', null);
-  let token = '', rememberSession = false, sessionExpiresAt = 0;
-  if (remembered?.token && remembered.expiresAt > Date.now()) {
-    token = remembered.token; rememberSession = true; sessionExpiresAt = remembered.expiresAt;
-  } else {
-    try { localStorage.removeItem('context-remembered-session'); token = sessionStorage.getItem('context-session') || ''; } catch {}
+  function storedSession() {
+    const remembered = read('context-remembered-session', null);
+    if (remembered?.token && remembered.expiresAt > Date.now()) return remembered;
+    try { return { token: sessionStorage.getItem('context-session') || '' }; }
+    catch { return { token: '' }; }
   }
+  const initialSession = storedSession();
+  let token = initialSession.token, sessionExpiresAt = initialSession.expiresAt || 0;
+  let rememberSession = !!sessionExpiresAt;
   let restoringSession = !!token, sessionUnavailable = false;
   let user = null, registering = false, busy = false, syncTimer, scrollTimer, syncedVersion = 0;
-  let state = read('context-guest-reading', { progress: {}, preferences: null, lastArticle: null });
+  let switchingAccount = false;
+  const readingKey = () => user ? `context-reading:${user.id}` : 'context-guest-reading';
+  let state = read(readingKey(), { progress: {}, preferences: null, lastArticle: null });
   const favoritesKey = () => user ? `context-favorites:${user.id}` : 'context-guest-favorites';
   const pendingFavKey = () => user ? `context-pending-fav:${user.id}` : 'context-pending-fav:guest';
   let favorites = read(favoritesKey(), {});
@@ -456,10 +460,14 @@
     notifyFavorites();
   }
   window.addEventListener('storage', event => {
+    if (event.key === 'context-remembered-session') reconcileSession();
+    if (event.key === readingKey()) refreshReading();
     if (event.key === favoritesKey()) reloadFavorites();
   });
   window.addEventListener('pageshow', event => {
-    if (event.persisted) reloadFavorites();
+    if (!event.persisted || !reconcileSession()) return;
+    refreshReading();
+    reloadFavorites();
   });
 
   const favRelativeHref = location.pathname.includes('/articles/') ? '../../favorites/index.html' :
@@ -703,6 +711,22 @@
     notifyFavorites();
     updateAccount();
   }
+  // A restored document still holds the credentials it had before navigation.
+  function reconcileSession() {
+    const current = storedSession();
+    if (current.token === token) return true;
+    if (!current.token) {
+      endLocalSession();
+      return true;
+    }
+    // Reinitialize all user-scoped data without deleting the new login.
+    token = '';
+    user = null;
+    switchingAccount = true;
+    updateAccount();
+    location.reload();
+    return false;
+  }
   $('.account-logout').addEventListener('click', () => {
     recordPosition();
     const previousToken = token;
@@ -736,20 +760,44 @@
     window.applyReadingSize(preferences.size, preferences.sizeOffset);
     try { localStorage.setItem('context-theme', preferences.theme); } catch {}
   }
+  function mergeReading(base, incoming) {
+    const progress = { ...base?.progress };
+    for (const [id, position] of Object.entries(incoming?.progress || {})) {
+      if (!progress[id] || position.updatedAt > progress[id].updatedAt) progress[id] = position;
+    }
+    let preferences = base?.preferences || null;
+    if (incoming?.preferences && (!preferences || incoming.preferences.updatedAt > preferences.updatedAt)) {
+      preferences = incoming.preferences;
+    }
+    let lastArticle = base?.lastArticle || incoming?.lastArticle || null;
+    for (const [id, position] of Object.entries(progress)) {
+      if (!progress[lastArticle] || position.updatedAt > progress[lastArticle].updatedAt) lastArticle = id;
+    }
+    return { progress, preferences, lastArticle };
+  }
+  function refreshReading() {
+    state = mergeReading(state, read(readingKey(), null));
+    updateContinue();
+  }
   async function acceptCloudState(cloud) {
-    const local = read(`context-reading:${user.id}`, { progress: {}, preferences: null, lastArticle: null });
-    const merged = { progress: { ...(cloud?.progress || {}) }, preferences: cloud?.preferences || local.preferences, lastArticle: cloud?.lastArticle || local.lastArticle };
-    if (local.preferences && (!merged.preferences || local.preferences.updatedAt > merged.preferences.updatedAt)) merged.preferences = local.preferences;
-    if (!cloud?.preferences && !Object.keys(cloud?.progress || {}).length && !Object.keys(local.progress || {}).length) { const guest = read('context-guest-reading', null); if (guest) { merged.progress = { ...guest.progress }; merged.preferences ||= guest.preferences; merged.lastArticle ||= guest.lastArticle; } }
-    for (const [id, progress] of Object.entries(local.progress || {})) if (!merged.progress[id] || progress.updatedAt > merged.progress[id].updatedAt) merged.progress[id] = progress;
-    state = merged;
+    state = mergeReading(cloud, read(readingKey(), null));
+    if (!cloud?.preferences && !Object.keys(state.progress).length) {
+      const guest = read('context-guest-reading', null);
+      if (guest) state = { ...guest, preferences: state.preferences || guest.preferences };
+    }
     applyPreferences(state.preferences); persist(); updateContinue();
     if (article) {
       await document.fonts.ready;
       offerResume();
     }
   }
-  function persist() { save(user ? `context-reading:${user.id}` : 'context-guest-reading', state); }
+  function persist() {
+    if (switchingAccount) return;
+    // Storage events can arrive after this write, especially on a cached page.
+    const key = readingKey();
+    state = mergeReading(state, read(key, null));
+    save(key, state);
+  }
   function updateContinue() {
     updateArchiveProgress();
     const el = $('.continue-reading'); if (!el) return;
@@ -803,7 +851,7 @@
     return found;
   }
   function recordPosition() {
-    if (!article) return;
+    if (!article || switchingAccount || html.classList.contains('chat-lock')) return;
     // Opening or leaving the cover must not replace an existing bookmark with paragraph zero.
     if (scrollY < 8 || $('.part-section')?.getBoundingClientRect().top > innerHeight * .55) return;
     const position = window.readerPosition?.capture(); if (!position) return;
@@ -816,8 +864,15 @@
   function scheduleSync() { if (!user) return; setSyncStatus('等待同步'); clearTimeout(syncTimer); syncTimer = setTimeout(() => { syncTimer = null; sync(); }, 1200); }
   async function sync(keepalive = false) {
     if (!user || !token) return; const owner = user.id, syncToken = token, version = ++syncedVersion;
-    try { setSyncStatus('正在同步'); const result = await api('state', state, { keepalive }); if (version === syncedVersion && user?.id === owner && token === syncToken) { const merged = result.state; for (const [id, position] of Object.entries(state.progress)) if (!merged.progress[id] || position.updatedAt > merged.progress[id].updatedAt) merged.progress[id] = position; if (state.preferences && (!merged.preferences || state.preferences.updatedAt > merged.preferences.updatedAt)) merged.preferences = state.preferences; merged.lastArticle = Object.entries(merged.progress).sort((a,b) => b[1].updatedAt - a[1].updatedAt)[0]?.[0] || null; state = merged; persist(); updateContinue(); setSyncStatus(syncTimer ? '等待同步' : '已同步'); } }
-    catch { setSyncStatus('等待同步，联网后重试'); }
+    try {
+      setSyncStatus('正在同步');
+      const result = await api('state', state, { keepalive });
+      if (version !== syncedVersion || user?.id !== owner || token !== syncToken) return;
+      state = mergeReading(result.state, state);
+      persist(); updateContinue();
+      setSyncStatus(syncTimer ? '等待同步' : '已同步');
+    }
+    catch { if (version === syncedVersion && token === syncToken) setSyncStatus('等待同步，联网后重试'); }
   }
   // Only font size and theme preference are synchronized; existing modes stay local.
   new MutationObserver(() => {
@@ -916,36 +971,21 @@
     send.innerHTML = aiBusy ? '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2"/></svg><span>停止</span>' : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg>';
     $$('[data-chat-action]').forEach(button => button.disabled = restoringSession || aiBusy);
   }
-  // Reflowing the reading column must also respect headings and usage notes.
-  function chatAnchor() {
-    if (innerWidth < 1024 || !scrollY) return null;
-    const line = $('.site-header').getBoundingClientRect().bottom + 30;
-    const candidates = $$('.article-content :is(h2, p[data-paragraph], .translation, .usage-band li), .next-scene');
-    let nearest = null, distance = Infinity;
-    for (const node of candidates) {
-      const rect = node.getBoundingClientRect();
-      if (!rect.height || rect.bottom < line || rect.top > innerHeight) continue;
-      if (rect.top <= line) return node;
-      if (rect.top - line < distance) { nearest = node; distance = rect.top - line; }
-    }
-    return nearest;
-  }
   function openChat(trigger) {
     if (!assistant) return;
     // The word card never stacks over the AI panel.
     window.closeWordPopover?.();
     if (!aiBusy && chatExpiresAt && chatExpiresAt <= Date.now()) { restoredOwner = null; restoreChat(); }
     assistantOpener = trigger || $('.assistant-open');
-    const anchor = chatAnchor(), top = anchor?.getBoundingClientRect().top;
     clearTimeout(chatCloseTimer); assistant.classList.remove('closing');
     assistant.hidden = false; html.classList.add('chat-open');
-    // D3: non-modal — no backdrop, no focus trap; the page stays interactive at every width.
+    // Desktop keeps the article interactive. The phone layout isolates it below.
     if (!assistant.open) assistant.show();
     sizeChatViewport();
     $$('.assistant-open').forEach(button => button.setAttribute('aria-expanded', 'true'));
     highlightContext();
     requestAnimationFrame(() => {
-      if (anchor && Number.isFinite(top)) window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
+      if (assistant.hidden || account.open) return;
       $(innerWidth < 1024 || !user ? '#assistant-title' : '#assistant-question').focus({preventScroll:true});
     });
     updateGate();
@@ -965,22 +1005,29 @@
   let chatLockY = null;
   function lockChatScroll() {
     const want = !!assistant && !assistant.hidden && innerWidth < 1024;
-    if (want && chatLockY === null) { chatLockY = window.scrollY; html.classList.add('chat-lock'); }
+    if (want && chatLockY === null) {
+      if (scrollTimer) recordPosition();
+      chatLockY = window.scrollY;
+      html.classList.add('chat-lock');
+      assistant.setAttribute('aria-modal', 'true');
+      if (!account.open && !assistant.contains(document.activeElement)) {
+        $('#assistant-title').focus({preventScroll:true});
+      }
+    }
     else if (!want && chatLockY !== null) unlockChatScroll();
   }
   function unlockChatScroll() {
     if (chatLockY === null) return;
     const y = chatLockY; chatLockY = null; html.classList.remove('chat-lock');
+    assistant.removeAttribute('aria-modal');
     if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: 'instant' });
   }
   function closeChat(afterClose) {
     if (!assistant || assistant.hidden || assistant.classList.contains('closing')) return;
-    const anchor = chatAnchor(), top = anchor?.getBoundingClientRect().top;
     const finish = () => {
       assistant.close(); assistant.hidden = true; assistant.classList.remove('closing'); html.classList.remove('chat-open'); unlockChatScroll();
       $$('.assistant-open').forEach(button => button.setAttribute('aria-expanded', 'false')); clearHighlight();
       requestAnimationFrame(() => {
-        if (anchor && Number.isFinite(top)) window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
         ($$('.assistant-open').find(button => button.getClientRects().length))?.focus({preventScroll:true});
         if (typeof afterClose === 'function') afterClose();
       });
@@ -1080,11 +1127,20 @@
       if (term && !seen.has(term.toLowerCase())) { seen.add(term.toLowerCase()); words.push(term); }
     });
     if (words.length < 4) return;
-    const at = index => words[index % words.length];
+    // Compare only related terms actually present in this article.
+    const pairs = [
+      ['articulate', 'communicate'], ['forecast', 'projection'], ['aggregate', 'collate'],
+      ['arterial road', 'collector road'], ['forward slash', 'backslash'],
+      ['transit', 'commute'], ['assess', 'inspect'], ['vague', 'confusing'],
+      ['renovate', 'fitout']
+    ];
+    const pair = pairs.find(terms => terms.every(term => seen.has(term)));
+    const remaining = words.filter(term => pair ? !pair.includes(term.toLowerCase()) : term !== words[1]);
+    const [example, meaning] = remaining.slice(-2);
     const questions = [
-      `${at(1)} 和 ${at(2)} 有什么区别？`,
-      `用 ${at(4)} 造个句`,
-      `这一幕里 ${at(6)} 是什么意思？`
+      pair ? `${pair[0]} 和 ${pair[1]} 有什么区别？` : `把含有 ${words[1]} 的原句改写得更简单`,
+      `用 ${example} 造个句`,
+      `这一幕里 ${meaning} 是什么意思？`
     ];
     host.replaceChildren(...questions.map(question => {
       const card = document.createElement('button');
@@ -1181,6 +1237,24 @@
     $('.context-clear').addEventListener('click',()=>{clearContext();persistChat();});
     $('.context-return').addEventListener('click',()=>{ const target=context?.element; const jump=()=>target?.scrollIntoView({block:'center',behavior:'instant'}); if(innerWidth<1024) closeChat(jump); else jump(); });
     $('.assistant-login').addEventListener('click',()=>{ if (sessionUnavailable) restoreSession(); else showDialog(account,$('.assistant-login')); });
+    // Keep text selection available for quoting; inert would clear it in Chrome.
+    document.addEventListener('focusin', event => {
+      if (chatLockY === null || assistant.hidden || account.open || assistant.contains(event.target)) return;
+      $('#assistant-title').focus({preventScroll:true});
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Tab' || chatLockY === null) return;
+      const panel = account.open ? account : assistant;
+      const controls = [...panel.querySelectorAll('button, input, textarea, a[href], [tabindex]')]
+        .filter(el => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length && !el.closest('[inert]'));
+      const first = controls[0], last = controls.at(-1);
+      if (!first) return;
+      if (event.shiftKey ? document.activeElement === first || !controls.includes(document.activeElement)
+                         : document.activeElement === last || !panel.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    });
     $('#assistant-question').addEventListener('input',updateGate);
     $('.chat-form').addEventListener('submit',event=>{event.preventDefault();sendMessage({question:$('#assistant-question').value});});
     $('#assistant-question').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();$('.chat-form').requestSubmit();}});

@@ -27,11 +27,26 @@ def collections(page, origin):
     terms = find(".vocabulary-word").all_text_contents()[:2]
     for i in (0, 1):
         find(".vocabulary-bookmark").nth(i).click()
-    find("#vocabulary-saved-only").click()
+    saved = page.get_by_role("switch", name="只看已收藏")
+    centers = find(".vocabulary-meta-actions .switch-track").evaluate_all(
+        "els => els.map(e => {const r=e.getBoundingClientRect();return r.x+r.width/2})")
+    assert len(centers) == 2 and max(centers) - min(centers) < .5, centers
+    assert find(".vocabulary-meta").evaluate("""el =>
+        Math.abs(el.getBoundingClientRect().right -
+                 el.querySelector('.vocabulary-word-size').getBoundingClientRect().right) < .5""")
+    saved.press("Space")
+    expect(saved).to_be_checked()
+    expect(saved).to_have_css("outline-style", "none")
     expect(find(".vocabulary-entry")).to_have_count(2)
     find("#vocabulary-search").fill("nothing-matches-123")
     find(".vocabulary-reset").click()
+    expect(saved).not_to_be_checked()
     expect(find(".vocabulary-entry")).to_have_count(count)
+    direction = find(".vocabulary-direction")
+    direction.press("ArrowRight")
+    expect(direction).to_be_checked()
+    direction.press("ArrowLeft")
+    expect(direction).not_to_be_checked()
     find('[data-vocab-mode="zh-en"]').click()
     expect(find(".vocabulary-word-zh").first).to_be_visible()
     find('[data-word-size-step="1"]').click()
@@ -43,7 +58,9 @@ def collections(page, origin):
     page.keyboard.press("ArrowUp")
     page.keyboard.press("Enter")
     expect(find("#vocabulary-article-value")).to_contain_text("第6幕")
-    find(".vocabulary-sibling").click()
+    expect(find('.vocabulary-heading a[href*="favorites"]')).to_have_count(0)
+    find(".account-open:visible").first.click()
+    find(".account-fav-link:visible").click()
     expect(find(".fav-row")).to_have_count(2)
     expect(find(".fav-prompt-zh").first).to_be_visible()
     find('[data-fav-mode="en-zh"]').click()
@@ -170,6 +187,18 @@ def reading_size(page, origin):
     page.goto(origin + "articles/13/index.html#part-2")
     find = page.locator
     expect(find(".header-part-number")).to_have_text("02")
+    # The chapter indicator can change before smooth fragment navigation ends.
+    page.evaluate("""async () => {
+      await document.fonts.ready;
+      let previous = scrollY, stable = 0;
+      for (let frame = 0; frame < 240; frame++) {
+        await new Promise(requestAnimationFrame);
+        stable = previous === scrollY ? stable + 1 : 0;
+        if (stable >= 4) return;
+        previous = scrollY;
+      }
+      throw new Error("Chapter scroll did not settle");
+    }""")
     find(".settings-open").click()
     minus = find("button[data-reading-size=small]")
     plus = find("button[data-reading-size=large]")
