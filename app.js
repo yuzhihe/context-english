@@ -1003,6 +1003,30 @@ function highlightJumpTarget(target) {
 window.highlightJumpTarget = highlightJumpTarget;
 
 if (capsuleArticle) {
+  // Older lessons use a separate guidance block. Later lessons keep the
+  // explanation inline. Keep their original study anchors and emphasis.
+  for (const band of capsuleArticle.querySelectorAll('.usage-band')) {
+    const title = document.createElement('i');
+    title.lang = 'en';
+    title.textContent = 'Language Notes';
+    band.querySelector('h3').prepend(title);
+    for (const term of band.querySelectorAll('.collocations li > strong')) {
+      const text = term.nextSibling;
+      const match = text?.nodeValue?.match(/^\s*[(（](.*?)[)）](?:：|\s*$)/);
+      if (!match) continue;
+      const meaning = document.createElement('span');
+      meaning.className = 'meaning';
+      meaning.textContent = match[1].replaceAll('/', ' / ');
+      text.deleteData(0, match[0].length);
+      term.after(meaning);
+      if (!text.length && !text.nextSibling) continue;
+      const explanation = document.createElement('span');
+      explanation.className = 'usage-explanation';
+      while (meaning.nextSibling) explanation.append(meaning.nextSibling);
+      term.parentElement.classList.add('combined');
+      meaning.after(explanation);
+    }
+  }
   // Constrain each sticky tool to the chapter row. Otherwise it follows the
   // whole grid and floats over the next photograph at the end of the article.
   for (const rail of document.querySelectorAll('.desktop-modes, .desktop-toc')) {
