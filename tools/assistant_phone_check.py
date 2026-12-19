@@ -14,6 +14,9 @@ def check(browser, width, height, theme):
     page.add_init_script("""
       const baseFetch = window.fetch;
       window.fetch = (url, options) => {
+        if (new URL(url,location.href).pathname.endsWith('/ai-progress')) {
+          return Promise.resolve(Response.json({reply:'intuitive 的本意是“凭直觉的”。'}));
+        }
         if (!new URL(url,location.href).pathname.endsWith('/ai')) return baseFetch(url, options);
         window.sent = JSON.parse(options.body);
         return new Promise((resolve,reject) => {
@@ -58,7 +61,6 @@ def check(browser, width, height, theme):
     check_header()
     capture("quote")
     entry = loc("#assistant-question")
-    entry.fill("这里怎么理解？")
     send = loc(".chat-send")
     def check_button():
         assert send.evaluate("""b => {
@@ -68,6 +70,20 @@ def check(browser, width, height, theme):
             style.backgroundClip === 'padding-box' && form.offsetHeight === 54;
         }""")
     check_button()
+    expect(send).to_be_disabled()
+    assert send.evaluate("b=>getComputedStyle(b).backgroundColor!=='rgba(0, 0, 0, 0)'")
+    capture("empty")
+    entry.tap()
+    entry.press("Space")
+    expect(send).to_be_disabled()
+    entry.fill("这里怎么理解？")
+    entry.press("Space")
+    assert entry.evaluate("""t=>[t,t.form].every(el=>{
+        const s=getComputedStyle(el); return s.outlineStyle==='none' && s.boxShadow==='none';
+    })""")
+    expect(send).to_be_enabled()
+    check_button()
+    page.wait_for_timeout(210)
     capture("send")
     entry.press("Enter")
     assert entry.input_value().endswith("\n")
@@ -78,7 +94,11 @@ def check(browser, width, height, theme):
     check_button()
     assert page.evaluate("window.sent.selection") == quote
     capture("busy")
+    expect(loc(".chat-message.assistant").last).to_contain_text("凭直觉")
+    expect(loc(".chat-copy")).to_have_count(0)
+    assert page.evaluate("!!window.sent.streamId")
     page.evaluate("finishReply()")
+    expect(loc(".chat-line").nth(1)).to_be_attached()
     expect(loc(".chat-copy")).to_be_visible()
     page.wait_for_timeout(280)
     capture("reply")

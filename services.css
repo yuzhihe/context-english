@@ -117,6 +117,16 @@
 .chat-form textarea::placeholder { color: var(--ink-3); }
 .chat-send { position: absolute; right: 10px; bottom: 9px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-pill); background: var(--btn-primary-bg); color: var(--btn-primary-ink); cursor: pointer; transition: transform var(--dur-1) var(--ease-out), opacity var(--dur-1) var(--ease-out); }
 .chat-send:active:not(:disabled) { transform: scale(.94); }
+@media (prefers-reduced-motion:no-preference) {
+  .assistant-panel .chat-send {
+    transition:transform 130ms var(--ease-out),background-color 170ms ease,color 170ms ease;
+  }
+  .chat-message.is-arriving { animation:chat-arrive 200ms var(--ease-out); }
+  .chat-message .chat-line { animation:chat-ink 190ms ease-out; }
+  .chat-send.is-switching svg { animation:chat-arrive 160ms var(--ease-out); }
+}
+@keyframes chat-arrive { from { opacity:0; transform:translateY(5px); } }
+@keyframes chat-ink { from { opacity:0; } }
 .chat-send:disabled { background: var(--surface-2); color: var(--ink-3); cursor: default; }
 .chat-send svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .chat-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0 0; }
@@ -794,12 +804,16 @@ body .reader-tools .assistant-open { height:44px; border-radius:var(--r-action);
   .reader-sheet.assistant-panel .chat-send.is-stopping span { display:none; }
   .reader-sheet.assistant-panel .chat-send.is-stopping svg { width:24px; height:24px; }
   .reader-sheet.assistant-panel .chat-send:not(.is-stopping) svg { width:24px; height:24px; stroke-width:1.55; }
-  .reader-sheet.assistant-panel .chat-send:disabled { background:transparent; }
+  .reader-sheet.assistant-panel .chat-send:disabled {
+    background-color:color-mix(in srgb,var(--ink-1) 26%,var(--surface-1));
+    color:var(--ink-1);
+  }
   dialog.reader-sheet.assistant-panel:not(.is-guest) .chat-form:focus-within {
     box-shadow:none; background:color-mix(in srgb,var(--surface-1),var(--ink-1) 4%);
   }
-  html[data-input="keyboard"] .reader-sheet.assistant-panel .chat-form:has(textarea:focus-visible) {
-    outline:2px solid var(--accent); outline-offset:2px;
+  .reader-sheet.assistant-panel .chat-form textarea:focus { outline:none; box-shadow:none; }
+  @media (forced-colors:active) {
+    .reader-sheet.assistant-panel .chat-form:focus-within { outline:2px solid Highlight; }
   }
   .reader-sheet.assistant-panel textarea {
     min-width:0; min-height:44px; height:44px; padding:10px 0; font:400 16px/24px var(--font-ui);

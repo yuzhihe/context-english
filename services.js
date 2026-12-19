@@ -966,9 +966,11 @@
     $('.assistant-login').hidden = restoringSession; $('.assistant-login').textContent = sessionUnavailable ? '重试' : '登录'; $('.assistant-panel')?.classList.toggle('is-guest', !user);
     const send = $('.chat-send');
     send.disabled = restoringSession || (!aiBusy && !$('#assistant-question').value.trim());
+    const switching = send.classList.contains('is-stopping') !== aiBusy;
     send.type = aiBusy ? 'button' : 'submit'; send.classList.toggle('is-stopping', aiBusy);
+    send.classList.toggle('is-switching', switching);
     send.setAttribute('aria-label', aiBusy ? '停止回答' : '发送问题');
-    send.innerHTML = aiBusy ? '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2"/></svg><span>停止</span>' : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg>';
+    if (switching || !send.querySelector('svg')) send.innerHTML = aiBusy ? '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2"/></svg><span>停止</span>' : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg>';
     $$('[data-chat-action]').forEach(button => button.disabled = restoringSession || aiBusy);
   }
   function openChat(trigger) {
@@ -1200,7 +1202,10 @@
   function renderReply(node, text, copyable = false) {
     node.replaceChildren();
     for (const paragraph of text.split(/\n\s*\n/)) { const p=document.createElement('p'); p.textContent=paragraph; node.append(p); }
-    if (!copyable || !navigator.clipboard?.writeText) return;
+    if (copyable) addCopy(node,text);
+  }
+  function addCopy(node,text) {
+    if (!navigator.clipboard?.writeText) return;
     const copy = document.createElement('button');
     copy.type = 'button';
     copy.className = 'chat-copy';
@@ -1238,6 +1243,97 @@
       }); section.append(title,choices); node.append(section);
     });
   }
+  // Measure the browser's actual wrap point, including mixed English/Chinese.
+  function appendLine(paragraph, text) {
+    const span=document.createElement('span');
+    span.className='chat-line';
+    span.textContent=text;
+    paragraph.append(span);
+    const range=new Range();
+    range.setStart(span.firstChild,0);
+    let low=1, high=text.length;
+    while(low<high) {
+      const mid=Math.ceil((low+high)/2);
+      range.setEnd(span.firstChild,mid);
+      const rects=range.getClientRects();
+      if(rects.length && rects[rects.length-1].top>rects[0].top+5) high=mid-1;
+      else low=mid;
+    }
+    if(/[\uD800-\uDBFF]/.test(text[low-1]))low++;
+    span.textContent=text.slice(0,low);
+    return low;
+  }
+
+  async function streamReply(node,input,signal) {
+    const scroller=$('.chat-scroll');
+    const progress=new AbortController();
+    const stop=()=>progress.abort();
+    signal.addEventListener('abort',stop,{once:true});
+    const streamId=crypto.randomUUID?.();
+    let shown='', target='', paragraph, timer, pollTimer, finish;
+    const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+    function paint() {
+      timer=null;
+      if(signal.aborted || !node.isConnected) { finish?.(); return; }
+      const follow=scroller.scrollHeight-scroller.clientHeight-scroller.scrollTop<48;
+      if(!shown) {
+        node.replaceChildren();
+        node.removeAttribute('aria-label');
+        node.setAttribute('aria-busy','true');
+      }
+      const rest=target.slice(shown.length);
+      const gap=rest.match(/^\n\s*\n/)?.[0]||'';
+      if(!paragraph || gap) {
+        paragraph=document.createElement('p');
+        node.append(paragraph);
+      }
+      const part=rest.slice(gap.length).split(/\n\s*\n/,1)[0];
+      if(reduced.matches || document.hidden || !node.offsetWidth) {
+        renderReply(node,target);
+        paragraph=node.lastElementChild;
+        shown=target;
+      } else {
+        shown+=gap+part.slice(0,appendLine(paragraph,part));
+      }
+      if(follow)scroller.scrollTop=scroller.scrollHeight;
+      if(shown.length<target.length)timer=setTimeout(paint, Math.max(40,130-(target.length-shown.length)/5));
+      else finish?.();
+    }
+    async function poll() {
+      if(progress.signal.aborted)return;
+      try {
+        const {reply}=await api('ai-progress',{streamId},{signal:progress.signal});
+        if(!progress.signal.aborted && reply && reply.length>target.length && reply.startsWith(target)) {
+          target=reply;
+          if(!timer)paint();
+        }
+      } catch { /* The main request remains authoritative. */ }
+      if(!progress.signal.aborted)pollTimer=setTimeout(poll,target?350:650);
+    }
+    try {
+      if(streamId)pollTimer=setTimeout(poll,650);
+      const response=await api('ai',{...input,streamId},{signal});
+      stop();
+      signal.throwIfAborted();
+      target=response.result.reply;
+      if(!target.startsWith(shown)) { shown=''; paragraph=null; }
+      if(shown!==target)await new Promise(resolve=>{
+        finish=resolve;
+        if(!timer)paint();
+      });
+      signal.throwIfAborted();
+      const follow=scroller.scrollHeight-scroller.clientHeight-scroller.scrollTop<48;
+      addCopy(node,target);
+      if(follow)scroller.scrollTop=scroller.scrollHeight;
+      return response;
+    } finally {
+      stop();
+      clearTimeout(timer);
+      clearTimeout(pollTimer);
+      signal.removeEventListener('abort',stop);
+      node.removeAttribute('aria-busy');
+    }
+  }
   async function sendMessage(action) {
     if (!assistant || aiBusy) return;
     if (!action.wholeArticle && !action.scope && context) action={...action,scope:{...context},quote:action.quiz?'':context.selection};
@@ -1252,6 +1348,7 @@
     const label=action.quiz?`给第 ${input.part.replace('part-','')} 节出 3 道自测题。`:question;
     const quote=action.quiz?'':action.quote || '';
     const userNode=addMessage('user',label,quote);
+    userNode.classList.add('is-arriving');
     if(action.wholeArticle||action.quiz)lastContext=null;
     else if(scope)lastContext={part:scope.part,paragraph:scope.paragraph,selection:scope.sourceSelection||scope.selection,reference:scope.reference};
     // Keep the scope chip visible through this answer and subsequent questions.
@@ -1259,19 +1356,27 @@
     if (action.composed) $('#assistant-question').value='';
     aiBusy=true; updateGate(); status('.assistant-status',''); aiController=new AbortController(); const version=contextVersion;
     try {
-      const response=await api('ai',input,{signal:aiController.signal}); if(version!==contextVersion) return;
+      const {signal}=aiController;
+      const response=action.quiz ? await api('ai',input,{signal}) : await streamReply(pending,input,signal);
+      if(version!==contextVersion) return;
       pending.removeAttribute('aria-label');
       conversation.push({role:'user',content:`${label}${quote?'\n引用：'+quote:''}`,text:label,quote});
       if(action.quiz) { const entry={role:'assistant',content:JSON.stringify(response.result.questions),quiz:response.result.questions}; conversation.push(entry); renderQuiz(pending,response.result.questions,entry); }
-      else { renderReply(pending,response.result.reply,true); conversation.push({role:'assistant',content:response.result.reply}); }
+      else conversation.push({role:'assistant',content:response.result.reply});
       conversation = conversation.slice(-30); persistChat();
       $('[data-chat-action="simpler"]').hidden=false;
     } catch(error) {
       if(version!==contextVersion) return;
-      if(error.name==='AbortError'){ pending.removeAttribute('aria-label'); renderReply(pending,'已停止回答。'); return; }
+      if(error.name==='AbortError'){
+        pending.removeAttribute('aria-label');
+        if(pending.querySelector('p')) {
+          const stopped=document.createElement('p'); stopped.textContent='已停止回答。'; pending.append(stopped);
+        } else renderReply(pending,'已停止回答。');
+        return;
+      }
       pending.removeAttribute('aria-label'); pending.classList.add('is-error'); renderReply(pending,error.message);
       const retry=document.createElement('button'); retry.type='button'; retry.className='chat-retry'; retry.textContent='重试'; retry.onclick=()=>{ userNode.remove(); pending.remove(); sendMessage({...action,scope,composed:false}); }; pending.append(retry);
-    } finally { if(version===contextVersion) { aiBusy=false; updateGate(); scrollChat(userNode); } }
+    } finally { if(version===contextVersion) { aiBusy=false; updateGate(); if(action.quiz)scrollChat(userNode); } }
   }
   if(assistant) {
     window.bindDrawerSwipe?.(assistant, "down", closeChat, () => innerWidth < 1024 && !assistant.hidden);

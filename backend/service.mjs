@@ -37,6 +37,38 @@ export function parseAI(content,action) {
     return {question:q.question.trim(),options:order.map(i=>options[i]),answer:order.indexOf(answer),explanation};
   })};
 }
+// The Function URL buffers responses. Publish only decoded reply prefixes to
+// the requesting session while the original request validates the full JSON.
+async function readChatStream(response, publish) {
+  let buffer='', content='', finish='', nextUpdate=0;
+  for await (const chunk of response.body.pipeThrough(new TextDecoderStream())) {
+    buffer+=chunk;
+    const lines=buffer.split('\n');
+    buffer=lines.pop();
+    for(const line of lines) {
+      if(!line.startsWith('data:'))continue;
+      const data=line.slice(5).trim();
+      if(!data || data==='[DONE]')continue;
+      const event=JSON.parse(data);
+      if(event.error)throw new Error('Stream failed');
+      const choice=event.choices?.[0];
+      if(choice?.finish_reason)finish=choice.finish_reason;
+      if(typeof choice?.delta?.content==='string')content+=choice.delta.content;
+      if(content.length>40000)throw new Error('Oversized reply');
+    }
+    if(finish || Date.now()<nextUpdate)continue;
+    // Ignore an unfinished escape (including split \uXXXX) at the boundary.
+    const prefix=content.match(/^\s*\{\s*"reply"\s*:\s*"((?:[^"\\]|\\(?:u[\da-fA-F]{4}|["\\/bfnrt]))*)/);
+    if(!prefix)continue;
+    const reply=JSON.parse(`"${prefix[1]}"`).trim().replace(/[\uD800-\uDBFF]$/,'');
+    if(reply && reply.length<=6000) {
+      nextUpdate=Date.now()+450;
+      await publish(reply);
+    }
+  }
+  if(!['stop','length'].includes(finish))throw new Error('Incomplete stream');
+  return {choices:[{finish_reason:finish,message:{content}}]};
+}
 export function createService({store,config,catalog,verifyIdentity,fetchImpl=fetch}) {
   let secret;
   const publicUser = ({email,storageId}) => ({
@@ -131,7 +163,7 @@ export function createService({store,config,catalog,verifyIdentity,fetchImpl=fet
     return merged;
   }
   const favoritesOf=async email=>await store.get(`favorites:${email}`)||{};
-  async function ai(email,input) {
+  async function ai(email,input,progressKey) {
     if(!['explain','quiz','chat'].includes(input.action))fail(400,'不支持这个助手操作。');
     const article=catalog[input.article];if(!article)fail(400,'找不到对应的文章。');
     const chat=input.action==='chat', hasScope=input.part!==undefined;
@@ -193,13 +225,20 @@ export function createService({store,config,catalog,verifyIdentity,fetchImpl=fet
     ]);
     if(!available)fail(429,'今日额度或本月预算已用完，请稍后再试。');
     let response;
-    try { response=await fetchImpl('https://platform.yeta.ai/v1/chat/completions',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},body:JSON.stringify({model:config.model,messages,max_tokens:maxTokens,stream:false,thinking:{type:'enabled'},reasoning_effort:'low',response_format:{type:'json_object'}}),signal:AbortSignal.timeout(45000)}); }
+    try { response=await fetchImpl('https://platform.yeta.ai/v1/chat/completions',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},body:JSON.stringify({model:config.model,messages,max_tokens:maxTokens,stream:!!progressKey,thinking:{type:'enabled'},reasoning_effort:'low',response_format:{type:'json_object'}}),signal:AbortSignal.timeout(45000)}); }
     catch { fail(502,'AI 助手暂时未能完成，请稍后重试。'); }
     if(!response.ok) {
       // Never return raw provider responses, which can contain billing/account details.
       fail(response.status===429?429:502,response.status===429?'AI 服务暂时繁忙，请稍后再试。':'AI 服务暂时不可用，请联系管理员。');
     }
-    const data=await response.json().catch(()=>null);
+    let data;
+    if(progressKey && response.headers?.get('content-type')?.includes('text/event-stream')) {
+      try {
+        data=await readChatStream(response,reply=>
+          store.put(progressKey,{reply},Date.now()+60000).catch(()=>{}));
+      } catch { fail(502,'这次回答未完成，请重试。'); }
+      finally { await store.remove(progressKey).catch(()=>{}); }
+    } else data=await response.json().catch(()=>null);
     if(data?.choices?.[0]?.finish_reason==='length')fail(502,'这次回答未完成，请重试。');
     let result;try{result=parseAI(data?.choices?.[0]?.message?.content||'',input.action);}catch{fail(502,'这次回答格式不完整，请重试。');}
     await store.put(cacheKey,result,Date.now()+7*86400000);
@@ -273,7 +312,15 @@ export function createService({store,config,catalog,verifyIdentity,fetchImpl=fet
         const updated=await store.mutate(`favorites:${session.storageId}`,previous=>mergeFavorites(previous,incoming));
         return result(200,{favorites:updated});
       }
-      if(path==='/api/ai')return result(200,await ai(session.storageId,input));
+      if(path==='/api/ai'||path==='/api/ai-progress') {
+        const progressKey=typeof input.streamId==='string' && /^[a-f0-9-]{36}$/.test(input.streamId)
+          ? `ai-progress:${session.tokenHash}:${input.streamId}` : null;
+        if(path==='/api/ai-progress') {
+          if(!progressKey)fail(400,'无效的回答编号。');
+          return result(200,await store.get(progressKey)||{reply:''});
+        }
+        return result(200,await ai(session.storageId,input,input.action==='chat'?progressKey:null));
+      }
       fail(404,'找不到这个服务。');
     }catch(error) { if(!error.status)console.error('Context service error:',error.name);return result(error.status||500,{error:error.status?error.message:'服务暂时不可用，请稍后再试。'}); }
   };
