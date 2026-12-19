@@ -123,15 +123,17 @@
   function updateStrips(rects, box) {
     // Match the fixed film's actual aspect ratio, including the scrollbar gutter.
     const height = box.height * rects[0].width / box.width;
+    const filmHeight = 2 * box.height;
+    const parallax = innerWidth >= 1024 ? 2.2 : 1.4;
     stack.style.setProperty('--photo-height', `${height}px`);
     rects.forEach((r,i) => {
       const a = list[i];
       const near = r.bottom >= -height && r.top <= innerHeight + height;
       a.image.classList.toggle('near-grid', near);
       if (!near) return;
-      const distance = (r.top + r.height / 2) / innerHeight - .5;
+      const distance = (r.top + r.height / 2) / filmHeight - .5;
       const limit = Math.max(0, (height - r.height) / 2);
-      const shift = reduced.matches ? 0 : Math.max(-limit, Math.min(limit, -distance * r.height * 1.4));
+      const shift = reduced.matches ? 0 : Math.max(-limit, Math.min(limit, -distance * r.height * parallax));
       a.top = limit - shift;
       a.bottom = limit + shift;
       a.image.style.setProperty('--strip-top', `${a.top}px`);

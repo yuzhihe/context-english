@@ -131,7 +131,8 @@ html:not(.reel-open) .reel-shot:is(:hover,:focus-visible) img { opacity:1; }
 .reel-return .has-reel .archive-heading, .reel-return .home-frame > .site-footer { transition-delay:.20s; }
 .reel-return .reel-shot > span:last-child { transition-delay:.23s; }
 .reel-return .reel-mast { transition-delay:.12s; }
-.reel-bounds { position:fixed; visibility:hidden; pointer-events:none; right:2vh; top:25%; width:50%; height:50%; }
+/* Match the strips' stable vh units while mobile browser bars slide in and out. */
+.reel-bounds { position:fixed; visibility:hidden; pointer-events:none; right:2vh; top:calc(50% - 25vh); width:50%; height:50vh; }
 /* Keep the same compositing layer while the animation becomes a resting strip. */
 .reel-shot img.near-grid { will-change:transform,opacity; }
 .has-reel .archive-heading, .home-frame:has(.has-reel) > .site-footer { position:relative; z-index:4; }

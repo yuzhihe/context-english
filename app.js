@@ -509,7 +509,8 @@ function bindDrawerSwipe(panel, direction, close, enabled) {
 
     if (distance >= threshold || flick) {
       panel.classList.remove("is-dragging");
-      close(); // keyframes continue outward from the current translate offset
+      if (vertical) close();
+      else close({velocity: stale ? 0 : Math.max(0, dir * g.velocity)});
     } else {
       snapBack();
     }
@@ -779,7 +780,7 @@ function installLibrary(dialog, nav, prefix, currentAct) {
     }
   });
 
-  let curtain, paper;
+  let curtain, paper, slide;
   function enter() {
     if (currentAct) panels.scrollTop = Math.max(0, active.offsetTop - panels.clientHeight * .34);
     const firstVisible = rows.find(row => row.offsetTop >= panels.scrollTop);
@@ -799,11 +800,23 @@ function installLibrary(dialog, nav, prefix, currentAct) {
       {opacity:0, transform:'translateY(22px)'},{opacity:1,transform:'none'}
     ], {duration:440,delay:130 + Math.min(i,10)*30,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
   }
-  function exit() {
+  function exit(swipe) {
     if (dialog.classList.contains('closing')) return;
     if (!curtain || reduced.matches) { dialog.close(); return; }
     dialog.classList.add('closing');
     request++;
+    if (swipe) {
+      // A swipe moves the entire dialog. Reversing only the inner mask
+      // would leave the translated paper stationary after release.
+      curtain.pause();
+      paper.pause();
+      const remaining = Math.max(0, dialog.getBoundingClientRect().right);
+      const duration = Math.min(340, Math.max(120, remaining * 1.6 / Math.max(1.1, swipe.velocity)));
+      slide = dialog.animate([{translate:dialog.style.translate || '0px'}, {translate:'-100%'}],
+        {duration, easing:'cubic-bezier(.25,.5,.45,1)', fill:'both'});
+      slide.finished.then(() => dialog.close(), () => {});
+      return;
+    }
     for (const animation of [curtain, paper]) {
       animation.playbackRate = -1.1;
       animation.play();
@@ -811,6 +824,8 @@ function installLibrary(dialog, nav, prefix, currentAct) {
     curtain.finished.then(() => dialog.close(), () => {});
   }
   dialog.addEventListener('close', () => {
+    slide?.cancel();
+    slide = null;
     curtain?.cancel();
     paper?.cancel();
     paper = null;
@@ -883,7 +898,8 @@ function bindReaderDialog(dialog, selector, closeOnLinks = false) {
       dialog.querySelector("[autofocus], .mode-heading")?.focus({ preventScroll: true });
     });
   });
-  if (dialog === libraryDialog) bindDrawerSwipe(dialog, -1, close, () => innerWidth < 1024 && dialog.open);
+  if (dialog === libraryDialog) bindDrawerSwipe(dialog, -1, close,
+    () => innerWidth < 1024 && dialog.open && !dialog.classList.contains('closing'));
   if (dialog.matches(".mobile-toc-dialog, .mobile-mode-dialog")) bindDrawerSwipe(dialog, "down", close, () => innerWidth < 1024 && dialog.open);
   dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
   dialog.addEventListener("dismiss", () => close());

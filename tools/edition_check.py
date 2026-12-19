@@ -241,6 +241,31 @@ def exercise(page, origin, captures):
     shot.scroll_into_view_if_needed()
     y = page.evaluate("scrollY")
     assert y > 0
+    if page.viewport_size["width"] < 1024:
+        # Mobile toolbars resize the fixed containing block and innerHeight,
+        # while vh, the strip apertures and scroll position stay unchanged.
+        samples = shot.evaluate("""async shot => {
+          const box = document.querySelector('.reel-bounds');
+          const host = document.createElement('div');
+          host.style.cssText = 'position:fixed;inset:0;transform:translateZ(0);pointer-events:none';
+          box.before(host);
+          host.append(box);
+          const height = innerHeight;
+          const descriptor = Object.getOwnPropertyDescriptor(window, 'innerHeight');
+          const samples = [];
+          for (const h of [height, height-80, height]) {
+            host.style.height = h + 'px';
+            Object.defineProperty(window,'innerHeight',{configurable:true,value:h});
+            dispatchEvent(new Event('resize'));
+            await new Promise(requestAnimationFrame);
+            const style = getComputedStyle(shot.querySelector('img'));
+            samples.push([style.height, style.transform, style.clipPath]);
+          }
+          Object.defineProperty(window,'innerHeight',descriptor);
+          host.replaceWith(box);
+          return samples;
+        }""")
+        assert samples[0] == samples[1] == samples[2], samples
     shot.click()
     page.wait_for_timeout(1100)
     snapshot("scene")
@@ -358,10 +383,27 @@ def exercise(page, origin, captures):
         page.wait_for_timeout(230)
         swipe((180, 420), (180, 325))
         find(".reel-stage").wait_for(state="hidden")
-        find(".library-open").first.tap()
+        # A tap immediately after the preview swipe can be suppressed by Chrome.
+        find(".library-open").first.click()
+        find(".library-dialog").wait_for(state="visible")
         page.wait_for_timeout(680)
+        page.evaluate("""() => {
+          const dialog = document.querySelector('.library-dialog');
+          window.slidePositions = [];
+          dialog.addEventListener('touchend', () => {
+            function sample() {
+              if (!dialog.open) return;
+              slidePositions.push(dialog.getBoundingClientRect().right);
+              requestAnimationFrame(sample);
+            }
+            sample();
+          }, {once:true});
+        }""")
         swipe((320, 420), (65, 420))
         find(".library-dialog").wait_for(state="hidden")
+        positions = page.evaluate("slidePositions")
+        assert positions and positions[0] > 100 and min(positions) < 25, positions
+        assert all(b <= a + .5 for a, b in zip(positions, positions[1:])), positions
         client.detach()
     print(f"PASS: {page.viewport_size['width']}px reel, navigation, focus & scroll restoration")
 

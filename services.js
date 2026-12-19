@@ -955,7 +955,7 @@
   function clearHighlight() { window.CSS?.highlights?.delete('reader-selection'); $$('.is-ai-context').forEach(el => el.classList.remove('is-ai-context')); }
   function highlightContext() {
     clearHighlight();
-    if (!context?.element?.isConnected) return;
+    if (innerWidth < 1024 || !context?.element?.isConnected) return;
     if (window.CSS?.highlights && window.Highlight && context.range) CSS.highlights.set('reader-selection',new Highlight(context.range));
     else context.element.classList.add('is-ai-context');
   }
@@ -976,6 +976,16 @@
     // The word card never stacks over the AI panel.
     window.closeWordPopover?.();
     if (!aiBusy && chatExpiresAt && chatExpiresAt <= Date.now()) { restoredOwner = null; restoreChat(); }
+    if (innerWidth < 1024) {
+      // The quote owns a cloned Range. Release the browser's handles and
+      // selection toolbar before the sheet covers the article.
+      const selection = window.getSelection();
+      if (selection?.rangeCount && article.contains(selection.getRangeAt(0).startContainer)) {
+        selection.removeAllRanges();
+      }
+      selectionButton.hidden = true;
+      selectionContext = null;
+    }
     assistantOpener = trigger || $('.assistant-open');
     clearTimeout(chatCloseTimer); assistant.classList.remove('closing');
     assistant.hidden = false; html.classList.add('chat-open');
@@ -990,8 +1000,7 @@
     });
     updateGate();
   }
-  // qa-v1: the panel no longer chases visualViewport (address-bar show/hide made it jump); its height is pure CSS.
-  // Only the compact state follows the question field's focus.
+  // Keep the composer in the visible area above the mobile keyboard.
   function sizeChatViewport() {
     if (!assistant || assistant.hidden) return;
     const viewport = window.visualViewport;
@@ -1065,6 +1074,7 @@
     $('.context-return').setAttribute('aria-label', `回到第 ${context.part.replace('part-', '')} 节选中原文：${context.selection}`);
     $('.context-return').title = context.selection;
     $('.context-quote').textContent = context.selection; $('.chat-reference').hidden = false; $('.context-return').disabled = false; $('.context-clear').hidden = false;
+    buildSuggestions();
     highlightContext();
   }
   function clearContext() {
@@ -1072,6 +1082,7 @@
     const selection=window.getSelection();
     if (selection?.rangeCount && article?.contains(selection.getRangeAt(0).startContainer)) selection.removeAllRanges();
     lastContext = null;
+    buildSuggestions();
     if (assistant) { $('.chat-reference').hidden = false; $('.context-quote').textContent = '整篇文章'; $('.context-return').disabled = true; $('.context-return').removeAttribute('title'); $('.context-return').setAttribute('aria-label', '当前提问范围：整篇文章'); $('.context-clear').hidden = true; }
   }
   const chatStorage = 'context-article-chats-v1';
@@ -1102,12 +1113,14 @@
       const panel=lastContext.reference?.mode==='study'?section:section?.querySelector(`[data-panel="${lastContext.reference?.mode==='english'?'english':'weave'}"]`);
       const element=panel?.querySelector(lastContext.reference?.mode==='study'?`[data-study-block="${lastContext.paragraph}"]`:`[data-paragraph="${lastContext.paragraph}"]`);
       context={...lastContext,element}; $('.context-return').disabled=!element;
+      buildSuggestions();
     } else clearContext();
     $('.chat-messages').replaceChildren(); $('.chat-empty').hidden = conversation.length > 0;
     for (const entry of conversation) {
       if (entry.inline) continue;
       const node = addMessage(entry.role, entry.quiz ? '' : entry.text || entry.content, entry.quote || '');
       if (entry.quiz) renderQuiz(node, entry.quiz, entry);
+      else if (entry.role === 'assistant') renderReply(node, entry.content, true);
     }
     $('[data-chat-action="simpler"]').hidden = !conversation.some(entry => entry.role === 'assistant');
   }
@@ -1121,6 +1134,8 @@
   // each one sends through the normal compose path.
   function buildSuggestions() {
     const host = $('.chat-suggestions'); if (!host || !article) return;
+    const scope = context?.selection ? 'quote' : 'article';
+    if (host.dataset.scope === scope) return;
     const seen = new Set(), words = [];
     $$('.article-content .vocab').forEach(button => {
       const term = button.dataset.term?.trim();
@@ -1137,11 +1152,16 @@
     const pair = pairs.find(terms => terms.every(term => seen.has(term)));
     const remaining = words.filter(term => pair ? !pair.includes(term.toLowerCase()) : term !== words[1]);
     const [example, meaning] = remaining.slice(-2);
-    const questions = [
+    const questions = scope === 'quote' ? [
+      '这段话在文中是什么意思？',
+      '用更简单的英语改写这段话',
+      '讲讲这里的用词和搭配'
+    ] : [
       pair ? `${pair[0]} 和 ${pair[1]} 有什么区别？` : `把含有 ${words[1]} 的原句改写得更简单`,
       `用 ${example} 造个句`,
       `这一幕里 ${meaning} 是什么意思？`
     ];
+    host.dataset.scope = scope;
     host.replaceChildren(...questions.map(question => {
       const card = document.createElement('button');
       card.type = 'button'; card.className = 'chat-suggestion';
@@ -1158,7 +1178,16 @@
     if (text) { const p = document.createElement('p'); p.textContent = text; node.append(p); }
     $('.chat-messages').append(node); scrollChat(); return node;
   }
-  function scrollChat(anchor) { requestAnimationFrame(() => { const el=$('.chat-scroll'); if(!el) return; if(anchor?.isConnected) el.scrollTop+=anchor.getBoundingClientRect().top-el.getBoundingClientRect().top-12; else el.scrollTop=el.scrollHeight; }); }
+  function scrollChat(anchor) {
+    requestAnimationFrame(() => {
+      const el = $('.chat-scroll');
+      if (!el) return;
+      if (!anchor?.isConnected) { el.scrollTop = el.scrollHeight; return; }
+      const target = innerWidth < 1024 && anchor.offsetHeight > el.clientHeight * .4
+        ? anchor.nextElementSibling || anchor : anchor;
+      el.scrollTop += target.getBoundingClientRect().top - el.getBoundingClientRect().top - 18;
+    });
+  }
   function recentHistory() {
     const output = []; let bytes=0;
     for (const entry of conversation.slice(-8).reverse()) {
@@ -1168,9 +1197,24 @@
     }
     return output;
   }
-  function renderReply(node, text) {
+  function renderReply(node, text, copyable = false) {
     node.replaceChildren();
     for (const paragraph of text.split(/\n\s*\n/)) { const p=document.createElement('p'); p.textContent=paragraph; node.append(p); }
+    if (!copyable || !navigator.clipboard?.writeText) return;
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'chat-copy';
+    copy.setAttribute('aria-label', '复制回答');
+    copy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="12" height="15" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></svg><span role="status"></span>';
+    let timer;
+    copy.onclick = async () => {
+      const feedback = copy.lastElementChild;
+      try { await navigator.clipboard.writeText(text); feedback.textContent = '已复制'; }
+      catch { feedback.textContent = '请长按文字复制'; }
+      clearTimeout(timer);
+      timer = setTimeout(() => { feedback.textContent = ''; }, 1800);
+    };
+    node.append(copy);
   }
   function renderQuiz(node,questions,entry) {
     node.replaceChildren(); const intro=document.createElement('p'); intro.textContent='选一个答案，看看你有没有读懂。'; node.append(intro);
@@ -1212,24 +1256,51 @@
     else if(scope)lastContext={part:scope.part,paragraph:scope.paragraph,selection:scope.sourceSelection||scope.selection,reference:scope.reference};
     // Keep the scope chip visible through this answer and subsequent questions.
     const pending=addMessage('assistant',''); pending.setAttribute('aria-label','正在回答'); const dots=document.createElement('span'); dots.className='chat-pending'; dots.innerHTML='<i></i><i></i><i></i>'; pending.append(dots);
-    aiBusy=true; updateGate(); $('#assistant-question').value=''; status('.assistant-status',''); aiController=new AbortController(); const version=contextVersion;
+    if (action.composed) $('#assistant-question').value='';
+    aiBusy=true; updateGate(); status('.assistant-status',''); aiController=new AbortController(); const version=contextVersion;
     try {
       const response=await api('ai',input,{signal:aiController.signal}); if(version!==contextVersion) return;
       pending.removeAttribute('aria-label');
       conversation.push({role:'user',content:`${label}${quote?'\n引用：'+quote:''}`,text:label,quote});
       if(action.quiz) { const entry={role:'assistant',content:JSON.stringify(response.result.questions),quiz:response.result.questions}; conversation.push(entry); renderQuiz(pending,response.result.questions,entry); }
-      else { renderReply(pending,response.result.reply); conversation.push({role:'assistant',content:response.result.reply}); }
+      else { renderReply(pending,response.result.reply,true); conversation.push({role:'assistant',content:response.result.reply}); }
       conversation = conversation.slice(-30); persistChat();
       $('[data-chat-action="simpler"]').hidden=false;
     } catch(error) {
       if(version!==contextVersion) return;
       if(error.name==='AbortError'){ pending.removeAttribute('aria-label'); renderReply(pending,'已停止回答。'); return; }
       pending.removeAttribute('aria-label'); pending.classList.add('is-error'); renderReply(pending,error.message);
-      const retry=document.createElement('button'); retry.type='button'; retry.className='chat-retry'; retry.textContent='重试'; retry.onclick=()=>{ userNode.remove(); pending.remove(); sendMessage({...action,scope}); }; pending.append(retry);
+      const retry=document.createElement('button'); retry.type='button'; retry.className='chat-retry'; retry.textContent='重试'; retry.onclick=()=>{ userNode.remove(); pending.remove(); sendMessage({...action,scope,composed:false}); }; pending.append(retry);
     } finally { if(version===contextVersion) { aiBusy=false; updateGate(); scrollChat(userNode); } }
   }
   if(assistant) {
     window.bindDrawerSwipe?.(assistant, "down", closeChat, () => innerWidth < 1024 && !assistant.hidden);
+    const subtitle = document.createElement('span');
+    subtitle.className = 'chat-article';
+    subtitle.textContent = `第${article.dataset.article.padStart(2,'0')}幕 · ${article.querySelector('h1').getAttribute('aria-label') || article.querySelector('h1').textContent}`;
+    $('#assistant-title').after(subtitle);
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'chat-more';
+    more.setAttribute('aria-label','快捷提问');
+    more.setAttribute('aria-expanded','false');
+    $('.chat-actions').id = 'chat-shortcuts';
+    more.setAttribute('aria-controls','chat-shortcuts');
+    more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
+    $('.chat-form').prepend(more);
+    const hideActions = () => more.setAttribute('aria-expanded','false');
+    more.onclick = event => {
+      const opening = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded',String(opening));
+      if (opening && !event.detail) $('.chat-actions button:not(:disabled)')?.focus();
+    };
+    assistant.addEventListener('click', event => { if (!more.contains(event.target)) hideActions(); },true);
+    assistant.addEventListener('focusin', event => { if (!event.target.closest('.chat-more,.chat-actions')) hideActions(); });
+    assistant.addEventListener('close',hideActions);
+    assistant.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || more.getAttribute('aria-expanded') !== 'true') return;
+      event.preventDefault(); event.stopPropagation(); hideActions(); more.focus();
+    });
     $$('.assistant-open').forEach(button => button.addEventListener('click',event=>assistant.open ? closeChat() : openChat(event.currentTarget)));
     $('.chat-close').addEventListener('click',closeChat);
     $('.chat-send').addEventListener('click',event=>{if(aiBusy){event.preventDefault();aiController?.abort();}});
@@ -1237,7 +1308,7 @@
     $('.context-clear').addEventListener('click',()=>{clearContext();persistChat();});
     $('.context-return').addEventListener('click',()=>{ const target=context?.element; const jump=()=>target?.scrollIntoView({block:'center',behavior:'instant'}); if(innerWidth<1024) closeChat(jump); else jump(); });
     $('.assistant-login').addEventListener('click',()=>{ if (sessionUnavailable) restoreSession(); else showDialog(account,$('.assistant-login')); });
-    // Keep text selection available for quoting; inert would clear it in Chrome.
+    // Keep the article selectable while the desktop panel is open.
     document.addEventListener('focusin', event => {
       if (chatLockY === null || assistant.hidden || account.open || assistant.contains(event.target)) return;
       $('#assistant-title').focus({preventScroll:true});
@@ -1256,8 +1327,8 @@
       }
     });
     $('#assistant-question').addEventListener('input',updateGate);
-    $('.chat-form').addEventListener('submit',event=>{event.preventDefault();sendMessage({question:$('#assistant-question').value});});
-    $('#assistant-question').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();$('.chat-form').requestSubmit();}});
+    $('.chat-form').addEventListener('submit',event=>{event.preventDefault();sendMessage({question:$('#assistant-question').value,composed:true});});
+    $('#assistant-question').addEventListener('keydown',event=>{if(innerWidth>=1024&&event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();$('.chat-form').requestSubmit();}});
     $$('[data-chat-action]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.chatAction==='summary'){clearContext();lastContext=null;}sendMessage({question:button.dataset.chatAction==='summary'?'请简要概括这篇文章。':button.dataset.chatAction==='simpler'?'请把你刚才的回答讲得简单些。':'给这一节出 3 道自测题。',quiz:button.dataset.chatAction==='quiz',wholeArticle:button.dataset.chatAction==='summary'});}));
     assistant.addEventListener('cancel',event=>{event.preventDefault();closeChat();});
     assistant.addEventListener('click',event=>{if(event.target!==assistant)return;const r=assistant.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeChat();});

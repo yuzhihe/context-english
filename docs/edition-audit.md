@@ -23,7 +23,7 @@
 
 用户认可的十幕原型已归档为 [`tools/reel.html`](../tools/reel.html) + `tools/acts.js`。本地启动后打开 `/tools/reel.html` 对照 `/`；原型沿用原动画和构图，照片复用本地 WebP，不随 Amplify 发布。检查展开中途、上下换幕及返回三个过程，不能只对比静帧。
 
-实现：`home-selector.js` 的 `expose()` 用原生滚动位置计算图内位移与曝光。照片始终留在各自的格栅按钮内，展开时给整列加 `.reel-film`，用固定的 `.reel-bounds` 测量预览目标。按格栅大小排版原图，动画只改变变换、上下裁切和曝光。视口附近的图片保留合成层，防止收尾重新采样造成细节跳动。用 `python tools/edition_check.py --frames` 检查连续帧和格栅内部像素差。
+实现：`home-selector.js` 的 `expose()` 用原生滚动位置计算图内位移与曝光。照片始终留在各自的格栅按钮内，展开时给整列加 `.reel-film`，用固定的 `.reel-bounds` 测量预览目标。胶片高度固定为 50vh，图内位移和曝光共用稳定的高度基准，避免手机地址栏收放时重新缩放。按格栅大小排版原图，动画只改变变换、上下裁切和曝光。视口附近的图片保留合成层，防止收尾重新采样造成细节跳动。用 `python tools/edition_check.py --frames` 检查连续帧和格栅内部像素差。
 
 **照片始终在粘性导航下方**，原生 dialog 顶层只放文案、控件并接收输入。导航的位移只施加到子元素，避免固定渐变改变定位基准。`turn()` 与 `close()` 从当前插值接续，`generation` 令旧回调失效。`app.js` 的 `installLibrary()` 负责全屏索引与图片解码竞态。进入文章通过 `scene-NN` 跨文档 View Transition 衔接，不支持时仍用普通链接。
 
