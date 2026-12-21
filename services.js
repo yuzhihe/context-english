@@ -1399,7 +1399,9 @@
       more.setAttribute('aria-expanded',String(opening));
       if (opening && !event.detail) $('.chat-actions button:not(:disabled)')?.focus();
     };
-    assistant.addEventListener('click', event => { if (!more.contains(event.target)) hideActions(); },true);
+    document.addEventListener('click', event => {
+      if (more.getAttribute('aria-expanded') === 'true' && !more.contains(event.target)) hideActions();
+    },true);
     assistant.addEventListener('focusin', event => { if (!event.target.closest('.chat-more,.chat-actions')) hideActions(); });
     assistant.addEventListener('close',hideActions);
     assistant.addEventListener('keydown', event => {

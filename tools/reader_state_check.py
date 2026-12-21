@@ -6,8 +6,8 @@ ARTICLE = "articles/22/index.html"
 READING = "JSON.parse(localStorage.getItem('context-guest-reading'))"
 
 
-def new_page(browser, signed_in=False):
-    context = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True)
+def new_page(browser, signed_in=False, has_touch=True):
+    context = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=has_touch)
     # Request routing can disable caching. Mock only the service calls inside this context.
     context.add_init_script("""
       addEventListener('pageshow', e => window.restoredFromCache = e.persisted);

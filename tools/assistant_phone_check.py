@@ -1,4 +1,4 @@
-"""Mobile assistant checks using only local sample replies."""
+"""Mobile and desktop assistant checks using only local sample replies."""
 from pathlib import Path
 import sys
 from playwright.sync_api import sync_playwright, expect
@@ -6,7 +6,8 @@ from reader_state_check import new_page, ROOT, ARTICLE
 
 
 def check(browser, width, height, theme):
-    page = new_page(browser, signed_in=True)
+    desktop = width >= 1024
+    page = new_page(browser, signed_in=True, has_touch=not desktop)
     page.set_viewport_size({"width": width, "height": height})
     page.emulate_media(color_scheme=theme)
     errors = []
@@ -30,6 +31,10 @@ def check(browser, width, height, theme):
     page.goto(ROOT + ARTICLE + "#part-2")
     loc = page.locator
 
+    def activate(selector):
+        button = loc(selector)
+        button.click() if desktop else button.tap()
+
     def capture(name):
         if len(sys.argv) > 1:
             page.screenshot(path=Path(sys.argv[1]) / f"ask-{width}-{name}.png")
@@ -43,12 +48,14 @@ def check(browser, width, height, theme):
       getSelection().setBaseAndExtent(n,0,n,Math.min(20,n.length));
       return getSelection().toString().trim();
     }""")
-    loc(".selection-explain").tap()
+    activate(".selection-explain")
     expect(loc(".context-quote")).to_have_text(quote)
     expect(loc(".chat-suggestion").first).to_contain_text("这段话")
     expect(loc("#assistant-question")).to_be_visible()
     page.wait_for_timeout(520)
-    assert page.evaluate("getSelection().isCollapsed && !CSS.highlights.has('reader-selection')")
+    assert page.evaluate("CSS.highlights.has('reader-selection')") == desktop
+    if not desktop:
+        assert page.evaluate("getSelection().isCollapsed")
     def check_header():
         expect(loc(".assistant-head .sheet-display")).to_be_visible()
         assert loc(".assistant-head").evaluate("""head => {
@@ -73,22 +80,25 @@ def check(browser, width, height, theme):
     expect(send).to_be_disabled()
     assert send.evaluate("b=>getComputedStyle(b).backgroundColor!=='rgba(0, 0, 0, 0)'")
     capture("empty")
-    entry.tap()
+    activate("#assistant-question")
     entry.press("Space")
     expect(send).to_be_disabled()
-    entry.fill("这里怎么理解？")
+    entry.fill("怎么理解？" if desktop else "这里怎么理解？")
     entry.press("Space")
-    assert entry.evaluate("""t=>[t,t.form].every(el=>{
+    assert entry.evaluate("""t=>[t,...(innerWidth<1024?[t.form]:[])].every(el=>{
         const s=getComputedStyle(el); return s.outlineStyle==='none' && s.boxShadow==='none';
     })""")
     expect(send).to_be_enabled()
     check_button()
     page.wait_for_timeout(210)
     capture("send")
-    entry.press("Enter")
+    entry.press("Shift+Enter" if desktop else "Enter")
     assert entry.input_value().endswith("\n")
     assert send.evaluate("b=>b.clientHeight===38 && b.closest('form').offsetHeight>54")
-    send.tap()
+    if desktop:
+        entry.press("Enter")
+    else:
+        send.tap()
     expect(send).to_have_attribute("aria-label", "停止回答")
     assert not send.inner_text().strip()
     check_button()
@@ -103,27 +113,37 @@ def check(browser, width, height, theme):
     page.wait_for_timeout(280)
     capture("reply")
     page.evaluate("() => { navigator.clipboard.writeText = async text => { window.copied = text; }; }")
-    loc(".chat-copy").tap()
+    activate(".chat-copy")
     expect(loc(".chat-copy")).to_have_text("已复制")
     assert "intuitive" in page.evaluate("window.copied")
-    loc(".context-clear").tap()
+    activate(".context-clear")
     expect(loc(".chat-reference")).to_be_hidden()
     entry.fill("真的吗")
-    loc(".chat-more").tap()
+    if desktop:
+        loc(".chat-more").press("Enter")
+        expect(loc(".chat-actions button").first).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(loc(".chat-actions")).to_be_hidden()
+        expect(loc(".chat-more")).to_be_focused()
+        loc(".chat-more").click()
+        paragraph.click(position={"x": 2, "y": 2})
+        expect(loc(".chat-actions")).to_be_hidden()
+        expect(loc(".assistant-panel")).to_be_visible()
+    activate(".chat-more")
     expect(loc(".chat-actions")).to_be_visible()
     capture("menu")
-    loc('[data-chat-action="simpler"]').tap()
+    activate('[data-chat-action="simpler"]')
     expect(send).to_have_attribute("aria-label", "停止回答")
-    send.tap()
+    activate(".chat-send")
     expect(loc(".chat-message").last).to_have_text("已停止回答。")
     expect(entry).to_have_value("真的吗")
     page.set_viewport_size({"width": width, "height": 360})
     page.wait_for_timeout(250)
     check_header()
     assert send.bounding_box()["y"] + 44 <= 360
-    assert loc(".chat-scroll").bounding_box()["height"] > 120
+    assert loc(".chat-scroll").bounding_box()["height"] > (90 if desktop else 120)
     capture("compact")
-    loc(".chat-close").tap()
+    activate(".chat-close")
     expect(loc(".assistant-panel")).to_be_hidden()
     assert not errors, errors
     page.context.close()
@@ -133,6 +153,7 @@ def check(browser, width, height, theme):
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
-        for screen in [(390, 710, "dark"), (360, 800, "light"), (320, 568, "dark")]:
+        for screen in [(1024, 680, "light"), (1440, 900, "dark"), (390, 710, "dark"),
+                       (360, 800, "light"), (320, 568, "dark")]:
             check(browser, *screen)
         browser.close()
