@@ -522,6 +522,17 @@ html body .header-popover .font-size-control button:enabled:is(:hover,:focus-vis
   .site-frame:is(.home-frame,.article-frame) > .site-header.capsule-header :is(.library-open,.assistant-open):is(:hover,:focus-visible):active {
     background:var(--ink-1); color:var(--bg);
   }
+  .site-frame.article-frame > .site-header.capsule-header .assistant-open:is(:hover,:focus-visible):active {
+    background:var(--surface-2); color:var(--accent);
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .site-frame.article-frame > .site-header.capsule-header .assistant-open svg {
+      transition:rotate .36s var(--ease-reveal),color .24s;
+    }
+    .site-frame.article-frame > .site-header.capsule-header .assistant-open:is(:hover,:focus-visible,[aria-expanded=true]) svg {
+      rotate:-6deg; color:var(--accent);
+    }
+  }
   @media(prefers-reduced-motion:reduce) {
     .site-frame:is(.home-frame,.article-frame) .site-header.capsule-header :is(.library-open,.assistant-open),
     .site-frame:is(.home-frame,.article-frame) .site-header.capsule-header :is(.library-open,.assistant-open) span { transition:none; }
@@ -580,10 +591,9 @@ body .reader-tools .assistant-open { height:44px; border-radius:var(--r-action);
     bottom:auto; height:auto; max-height:calc(100dvh - 100px);
     top:50%; translate:0 -50%;
   }
-  .assistant-panel:not(.closing) { animation:assistant-in .24s var(--ease-reveal) both; }
-  .assistant-panel.closing { animation:assistant-out .18s ease-in both; }
-  @keyframes assistant-in { from { opacity:0; transform:translateY(-10px); } }
-  @keyframes assistant-out { to { opacity:0; transform:translateY(-10px); } }
+  /* Desktop uses the reversible rail animation, including a motion-free fallback. */
+  dialog.assistant-panel[open] { animation:none!important; }
+  dialog.assistant-panel.closing { pointer-events:none; }
 }
 @media(min-width:1024px) and (max-width:1280px) {
   .assistant-panel .assistant-head { padding-inline:14px 8px; gap:4px; }

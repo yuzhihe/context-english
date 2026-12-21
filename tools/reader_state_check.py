@@ -198,6 +198,37 @@ def suggestions(browser):
     print("PASS: all 25 sets of assistant suggestions")
 
 
+def rail_motion(browser):
+    p = new_page(browser, True, has_touch=False)
+    p.set_viewport_size({"width": 1440, "height": 800})
+    p.goto(ROOT + ARTICLE + "#part-2")
+    tab = p.locator(".site-header .assistant-open")
+    panel = p.locator(".assistant-panel")
+    tab.hover()
+    expect(tab).to_have_css("height", "124px")
+    tab.evaluate("""tab => {
+      tab.click();
+      const panel = document.querySelector('.assistant-panel');
+      window.reveal = panel.getAnimations().find(a => a.effect.getKeyframes()[0].clipPath);
+      reveal.currentTime = reveal.effect.getTiming().duration * .4;
+      window.partialMask = getComputedStyle(panel).clipPath;
+      panel.querySelector('.chat-close').click();
+    }""")
+    assert p.evaluate("reveal.playbackRate < 0 && partialMask.startsWith('inset(')")
+    expect(panel).to_be_hidden()
+    expect(tab).to_be_focused()
+    tab.press("Enter")
+    expect(panel).to_be_visible()
+    p.emulate_media(reduced_motion="reduce")
+    p.wait_for_function("!document.querySelector('.assistant-panel').getAnimations().length")
+    p.keyboard.press("Escape")
+    expect(panel).to_be_hidden()
+    tab.press("Enter")
+    assert panel.evaluate("el => el.open && !el.getAnimations().length")
+    p.context.close()
+    print("PASS: desktop tab, interrupted close, keyboard and reduced motion")
+
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         chrome = pw.chromium.launch(channel="chrome", ignore_default_args=["--disable-back-forward-cache"])
@@ -206,5 +237,6 @@ if __name__ == "__main__":
         phone(chrome)
         library(chrome)
         desktop(chrome)
+        rail_motion(chrome)
         suggestions(chrome)
         chrome.close()

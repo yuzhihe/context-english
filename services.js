@@ -973,6 +973,63 @@
     if (switching || !send.querySelector('svg')) send.innerHTML = aiBusy ? '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2"/></svg><span>停止</span>' : '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg>';
     $$('[data-chat-action]').forEach(button => button.disabled = restoringSession || aiBusy);
   }
+  // The desktop tab and panel share one reversible timeline. Only the mask
+  // changes size, so text and the chapter photo keep their proportions.
+  const railMotion = matchMedia('(min-width:1024px) and (prefers-reduced-motion:no-preference)');
+  let railAnimations = [];
+  function moveChatRail(onClosed) {
+    const tab = $('.site-header .assistant-open');
+    const reversingAtStart = onClosed && railAnimations.length && !railAnimations[0].currentTime;
+    if (!railMotion.matches || !tab || !assistant.animate || reversingAtStart) {
+      for (const animation of railAnimations) animation.cancel();
+      railAnimations = [];
+      onClosed?.();
+      return;
+    }
+    if (!railAnimations.length) {
+      const panel = assistant.getBoundingClientRect(), origin = tab.getBoundingClientRect();
+      const top = Math.max(0, origin.top - panel.top);
+      const bottom = Math.max(0, panel.bottom - origin.bottom);
+      const start = `inset(${top}px 0px ${bottom}px ${panel.width - origin.width}px round 4px)`;
+      const dx = origin.right - panel.right;
+      const timing = {duration:420, fill:'both'};
+      const reveal = assistant.animate([
+        {clipPath:start, transform:`translateX(${dx}px)`, easing:'cubic-bezier(.28,.66,.22,1)'},
+        {clipPath:'inset(-32px round 8px)', transform:'translateX(0px)'}
+      ], timing);
+      const surface = assistant.animate([
+        {opacity:0}, {opacity:1,offset:.32}, {opacity:1}
+      ], timing);
+      const button = tab.animate([
+        {visibility:'visible',opacity:1},
+        {visibility:'hidden',opacity:0,offset:.22},
+        {visibility:'hidden',opacity:0}
+      ], timing);
+      railAnimations = [reveal, surface, button];
+      for (const child of assistant.querySelectorAll('.assistant-head,.chat-scroll,.chat-footer')) {
+        const delay = child.matches('.chat-scroll') ? .25 : .36;
+        railAnimations.push(child.animate([
+          {opacity:0,transform:'translateX(12px)'},
+          {opacity:0,transform:'translateX(12px)',offset:delay,easing:'cubic-bezier(.2,.7,.2,1)'},
+          {opacity:1,transform:'translateX(0px)'}
+        ], timing));
+      }
+    }
+    const [reveal] = railAnimations;
+    reveal.onfinish = () => {
+      if (reveal !== railAnimations[0]) return;
+      for (const animation of railAnimations) animation.cancel();
+      railAnimations = [];
+      onClosed?.();
+    };
+    for (const animation of railAnimations) {
+      animation.playbackRate = onClosed ? -1.35 : 1;
+      animation.play();
+    }
+  }
+  railMotion.addEventListener('change', () => {
+    for (const animation of railAnimations) animation.finish();
+  });
   function openChat(trigger) {
     if (!assistant) return;
     // The word card never stacks over the AI panel.
@@ -989,12 +1046,14 @@
       selectionContext = null;
     }
     assistantOpener = trigger || $('.assistant-open');
+    const entering = !assistant.open || assistant.classList.contains('closing');
     clearTimeout(chatCloseTimer); assistant.classList.remove('closing');
     assistant.hidden = false; html.classList.add('chat-open');
     // Desktop keeps the article interactive. The phone layout isolates it below.
     if (!assistant.open) assistant.show();
     sizeChatViewport();
     $$('.assistant-open').forEach(button => button.setAttribute('aria-expanded', 'true'));
+    if (entering && innerWidth >= 1024) moveChatRail();
     highlightContext();
     requestAnimationFrame(() => {
       if (assistant.hidden || account.open) return;
@@ -1043,7 +1102,11 @@
         if (typeof afterClose === 'function') afterClose();
       });
     };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+    if (innerWidth >= 1024) {
+      assistant.classList.add('closing');
+      moveChatRail(finish);
+    }
+    else if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
     else {
       assistant.classList.add('closing');
       const raw = getComputedStyle(assistant).animationDuration.split(',')[0].trim();
