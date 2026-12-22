@@ -561,6 +561,18 @@
     const { definition, pronunciation, label, audio } = sense;
     const inner = node("div", "vocabulary-context-inner");
     const card = node("div", "vocabulary-context-card");
+
+    const head = node("div", "vocab-card-head");
+    const kicker = node("span", "vocab-card-kicker", vocabMode === "zh-en" ? "对应英文" : "文中释义");
+    head.append(kicker);
+    if (context) {
+      const jump = node("a", "vocab-card-jump ink-link", "定位到原文");
+      jump.href = sense.jumpUrl || articleUrl(number).href;
+      jump.setAttribute("aria-label", `在原文中定位 ${term}`);
+      head.append(jump);
+    }
+    card.append(head);
+
     if (vocabMode === "zh-en") {
       const answer = node("div", "vocabulary-answer");
       const answerWord = node("strong", "vocabulary-answer-word", term);
@@ -579,19 +591,13 @@
       if (sense.isEnglish) sentence.lang = "en";
       if (context.word) sentence.append(context.before, node("mark", "", context.word), context.after);
       else sentence.textContent = context.before;
-
-      const foot = node("div", "vocabulary-context-foot");
-      const jump = node("a", "vocabulary-context-jump");
-      jump.href = sense.jumpUrl || articleUrl(number).href;
-      jump.setAttribute("aria-label", `在原文中定位 ${term}`);
-      jump.textContent = "定位到原文";
-      foot.append(jump);
-
-      card.append(sentence, foot);
+      card.append(sentence);
     }
 
     const lexBox = node("div", "vocabulary-lex-extras");
-    window.ceLexicon?.renderCompactExtras(lexBox, term, definition);
+    window.ceLexicon?.renderCompactExtras(lexBox, term, definition, {
+      clipMeta: { ipa: pronunciation || "", definition }
+    });
     card.append(lexBox);
 
     inner.append(card);

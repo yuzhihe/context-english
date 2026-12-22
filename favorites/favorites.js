@@ -643,7 +643,39 @@
     if (reverse) {
       line1.classList.add("fav-answer-line");
       expandContent.appendChild(line1);
-    } else if (entry.definition) {
+    }
+
+    const realTitle = resolveArticleTitle(entry);
+    if (entry.title !== realTitle && realTitle !== "原文") {
+      entry.title = realTitle;
+      window.favorites?.updateTitle?.(entry.term, realTitle);
+    }
+
+    let sourceHref = "#";
+    if (isTitle) {
+      sourceHref = `../articles/${entry.article}/index.html?part=title&word=${encodeURIComponent(entry.term)}#title`;
+    } else {
+      const part = entry.part || "part-1";
+      const paragraph = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
+      const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
+      sourceHref = `../articles/${entry.article}/index.html?part=${part}&paragraph=${paragraph}&occ=${occ}&word=${encodeURIComponent(entry.term)}#${part}`;
+    }
+
+    const cardHead = document.createElement("div");
+    cardHead.className = "fav-card-head";
+    const kicker = document.createElement("span");
+    kicker.className = "fav-card-kicker";
+    kicker.textContent = reverse ? "文中例句" : "文中释义";
+    const sourceLink = document.createElement("a");
+    sourceLink.className = "fav-source-link ink-link";
+    sourceLink.href = sourceHref;
+    sourceLink.setAttribute("aria-label", `出自《${realTitle}》`);
+    sourceLink.textContent = realTitle;
+    sourceLink.addEventListener("click", (e) => e.stopPropagation());
+    cardHead.append(kicker, sourceLink);
+    expandContent.appendChild(cardHead);
+
+    if (!reverse && entry.definition) {
       defP.classList.add("fav-definition-expanded");
       expandContent.appendChild(defP);
     }
@@ -669,35 +701,9 @@
       expandContent.appendChild(sentenceP);
     }
 
-    const actionBar = document.createElement("div");
-    actionBar.className = "fav-action-bar";
-
-    const realTitle = resolveArticleTitle(entry);
-    if (entry.title !== realTitle && realTitle !== "原文") {
-      entry.title = realTitle;
-      window.favorites?.updateTitle?.(entry.term, realTitle);
-    }
-
-    let sourceHref = "#";
-    if (isTitle) {
-      sourceHref = `../articles/${entry.article}/index.html?part=title&word=${encodeURIComponent(entry.term)}#title`;
-    } else {
-      const part = entry.part || "part-1";
-      const paragraph = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
-      const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
-      sourceHref = `../articles/${entry.article}/index.html?part=${part}&paragraph=${paragraph}&occ=${occ}&word=${encodeURIComponent(entry.term)}#${part}`;
-    }
-
-    const sourceCapsule = document.createElement("a");
-    sourceCapsule.className = "fav-source-capsule";
-    sourceCapsule.href = sourceHref;
-    sourceCapsule.setAttribute("aria-label", `出自《${realTitle}》`);
-    sourceCapsule.textContent = realTitle;
-    sourceCapsule.addEventListener("click", (e) => e.stopPropagation());
-
     const removeBtn = document.createElement("button");
     removeBtn.type = "button";
-    removeBtn.className = "fav-remove-action";
+    removeBtn.className = "fav-remove-quiet";
     removeBtn.setAttribute("aria-label", `从生词本移出 ${entry.term}`);
     removeBtn.textContent = "移出生词本";
     removeBtn.addEventListener("click", (e) => {
@@ -707,12 +713,11 @@
 
     const lexBox = document.createElement("div");
     lexBox.className = "fav-lex-extras";
-    window.ceLexicon?.renderCompactExtras(lexBox, entry.term, entry.definition || "");
+    window.ceLexicon?.renderCompactExtras(lexBox, entry.term, entry.definition || "", {
+      clipMeta: { ipa: entry.pronunciation || "", definition: entry.definition || "" },
+      trailingEl: removeBtn
+    });
     expandContent.appendChild(lexBox);
-
-    actionBar.appendChild(sourceCapsule);
-    actionBar.appendChild(removeBtn);
-    expandContent.appendChild(actionBar);
     accordion.appendChild(expandContent);
     row.appendChild(accordion);
     wrapper.appendChild(row);

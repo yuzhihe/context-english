@@ -598,12 +598,30 @@
   min-width:44px; min-height:44px; border-radius:var(--r-action);
 }
 .vocabulary-page :is(.vocabulary-summary,.vocabulary-listen,.vocabulary-bookmark):hover { background:var(--surface-2); color:var(--accent); }
-.vocabulary-context-card { margin:0 -10px 12px; padding:10px 20px 18px; border-radius:var(--r-field); }
+.vocabulary-context-card { margin:0 -10px 14px; padding:16px 20px 16px; border-radius:var(--r-field); background:var(--surface-1); }
 .vocabulary-context-inner { margin-inline:-10px; padding-inline:10px; }
-.vocabulary-context-quote { font:400 calc(19px + var(--reading-adjustment))/1.56 var(--font-serif-en); }
+.vocab-card-head {
+  display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  margin-bottom:6px;
+}
+.vocab-card-kicker {
+  font:600 11px/1.2 var(--font-ui); letter-spacing:.08em; color:var(--ink-3);
+}
+.vocab-card-jump {
+  font:500 13px/1.3 var(--font-ui); color:var(--accent); text-decoration:none; white-space:nowrap;
+}
+.vocabulary-definition { margin:0; font:500 16px/1.55 var(--font-reading-cn); color:var(--ink-1); }
+.vocabulary-context-quote {
+  margin:12px 0 0; padding:0 0 0 14px;
+  border-left:2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  font:400 calc(18px + var(--reading-adjustment))/1.62 var(--font-serif-en);
+  color:var(--ink-1);
+}
+.vocabulary-definition + .vocabulary-context-quote,
+.vocabulary-answer + .vocabulary-context-quote {
+  margin-top:12px; padding-top:0;
+}
 .vocabulary-context-quote mark { padding:0; color:var(--accent); background:none; font-weight:600; }
-.vocabulary-context-card .vocabulary-context-jump { min-height:44px; height:auto; border-radius:var(--r-action); }
-.vocabulary-context-jump:hover { background:var(--ink-1); color:var(--bg); }
 .vocabulary-notice { text-align:left; margin:0 0 18px; padding:8px 0; color:var(--ink-2); font:400 17px/1.65 var(--font-ui); }
 .vocabulary-page .vocabulary-reset { cursor:pointer; border:0; min-height:44px; padding:0 20px; font:500 14px var(--font-ui); }
 #vocabulary-results:empty[aria-busy=true]::before {
