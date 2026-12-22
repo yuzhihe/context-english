@@ -21,12 +21,13 @@ frontend:
             local base="${file%.*}"
             local ext="${file##*.}"
             local name="$(basename "$file")"
+            local name_re="${name//./\\.}"
             local ver
             ver=$(sha256sum "dist/$file" | cut -c1-16)
             local hashed="${base}.${ver}.${ext}"
             local hashed_name="$(basename "$hashed")"
             cp "dist/$file" "dist/$hashed"
-            find dist -name index.html -exec sed -i -E "s|((src|href)=\"([^\"]*/)?)${name}\"|\\1${hashed_name}\"|g" {} +
+            find dist -name index.html -exec sed -i -E "s#((src|href)=\"([^\"]*/)?)${name_re}\"#\\1${hashed_name}\"#g" {} +
           }
           for asset in styles.css services.css home-selector.css home-selector.js app.js services.js reading-modes.js vocabulary/vocabulary.css vocabulary/vocabulary.js favorites/favorites.js; do
             hash_asset "$asset"
