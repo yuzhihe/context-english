@@ -136,8 +136,8 @@
 .vocabulary-controls :is(.vocabulary-select-trigger, input):hover { background: var(--surface-2); }
 .vocabulary-filter input:focus {
   outline: none;
-  background: var(--surface-1);
-  box-shadow: inset 0 -2px var(--ink-2);
+  background: var(--surface-0);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-1) 18%, transparent);
 }
 .vocabulary-search-clear {
   position: absolute;

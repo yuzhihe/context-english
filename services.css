@@ -13,7 +13,7 @@
 #auth-form { margin:0; }
 #auth-form label:not(.auth-remember), .followup-form label { display: block; margin: 0 0 6px; color: var(--ink-2); font: 500 var(--fs-13)/1.5 var(--font-ui); }
 #auth-form input:not([type=checkbox]), .followup-field input { width: 100%; min-width: 0; height: 48px; border: 0; border-radius: var(--r-field); padding: 0 16px; background: var(--surface-1); color: var(--ink-1); font: 400 16px var(--font-ui); transition: background-color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); }
-#auth-form input:not([type=checkbox]):focus, .followup-field input:focus { outline: none; background: var(--surface-0); box-shadow: var(--shadow-float), var(--ring); }
+#auth-form input:not([type=checkbox]):focus, .followup-field input:focus { outline: none; background: var(--surface-0); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-1) 18%, transparent), var(--shadow-rest); }
 #auth-form input[readonly] { background: var(--surface-1); color: var(--ink-2); }
 #auth-form input.is-invalid, #auth-form input.is-invalid:focus { background: var(--danger-a10); box-shadow:inset 0 -2px var(--danger); }
 /* Field errors under their input, 6px; only server/overall errors go below the submit. */
@@ -112,7 +112,7 @@
 .context-quote { display: block; max-width: 218px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .context-clear { flex: none; width: 26px; height: 26px; font-size: 16px; background: transparent; }
 .chat-form { position: relative; padding: 14px 14px 54px; border: 0; border-radius: var(--r-field); background: var(--surface-1); }
-.chat-form:focus-within { box-shadow: var(--ring); }
+.chat-form:focus-within { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-1) 18%, transparent); }
 .chat-form textarea { display: block; resize: none; width: 100%; min-height: 46px; max-height: 120px; border: 0; padding: 0; color: var(--ink-1); background: transparent; font: var(--fs-15)/1.7 var(--font-ui); outline: none; }
 .chat-form textarea::placeholder { color: var(--ink-3); }
 .chat-send { position: absolute; right: 10px; bottom: 9px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-pill); background: var(--btn-primary-bg); color: var(--btn-primary-ink); cursor: pointer; transition: transform var(--dur-1) var(--ease-out), opacity var(--dur-1) var(--ease-out); }
@@ -567,7 +567,7 @@ body .reader-tools .assistant-open { height:44px; border-radius:var(--r-action);
 .assistant-panel .chat-message.assistant { font:400 15px/1.85 var(--font-reading-cn); }
 .assistant-panel .chat-message.user { background:var(--surface-1); border-radius:var(--r-dialog); }
 .assistant-panel .chat-form { border-radius:var(--r-dialog); }
-.assistant-panel .chat-form:focus-within { box-shadow:inset 0 -2px var(--accent); }
+.assistant-panel .chat-form:focus-within { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-1) 18%, transparent); }
 @media(min-width:1024px) {
   .assistant-panel { border-radius:var(--r-dialog); }
 }
@@ -885,7 +885,7 @@ body .reader-tools .assistant-open { height:44px; border-radius:var(--r-action);
     opacity:1;
   }
   html:not([data-theme="light"]) dialog.reader-sheet.assistant-panel .chat-form:has(textarea:focus-visible) {
-    outline:1px solid #a4bcf2; outline-offset:1px;
+    outline:none; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink-1) 20%,transparent);
   }
   dialog.reader-sheet.assistant-panel .assistant-head { padding-bottom:10px; }
   .reader-sheet.assistant-panel .sheet-display { font-size:clamp(29px,calc(4vw - 12px),44px); }
@@ -908,7 +908,7 @@ body .reader-tools .assistant-open { height:44px; border-radius:var(--r-action);
     background:var(--surface-1); color:var(--accent);
   }
   dialog.reader-sheet.assistant-panel .chat-form:has(textarea:focus-visible) {
-    outline:2px solid var(--accent); outline-offset:2px;
+    outline:none; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink-1) 20%,transparent);
   }
 }
 @media(min-width:1024px) and (max-width:1199px) {
