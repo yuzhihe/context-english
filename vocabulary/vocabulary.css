@@ -668,26 +668,49 @@
   }
 }
 
-/* Vocabulary / Language Notes tab switch & notes view */
+/* Vocabulary / Language Notes sliding segmented control (subordinate to primary CTA) */
 .vocabulary-tabs {
-  display:inline-flex; gap:6px; margin-bottom:14px;
+  --tab-choice:0;
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px;
+  position:relative; isolation:isolate; width:100%; padding:3px; margin-bottom:14px;
+  border-radius:var(--r-field); background:var(--surface-1);
+}
+.vocabulary-tabs:has(> :nth-child(2)[aria-selected="true"]) { --tab-choice:1; }
+.vocabulary-tabs::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none; inset:3px auto 3px 3px;
+  width:calc((100% - 10px) / 2); border-radius:var(--r-action);
+  background:var(--surface-2); transform:translateX(calc(var(--tab-choice) * (100% + 4px)));
+  transition:transform .32s var(--ease-reveal);
+}
+html[data-theme="light"] .vocabulary-tabs::before {
+  background:var(--surface-0); box-shadow:var(--shadow-rest);
 }
 .vocabulary-tabs button {
-  border:0; border-radius:var(--r-action); padding:8px 14px; min-height:38px;
-  background:var(--surface-1); color:var(--ink-2); font:500 14px/1 var(--font-ui);
-  cursor:pointer; transition:background .18s ease, color .18s ease;
+  border:0; border-radius:var(--r-action); padding:0 12px; height:36px;
+  background:transparent; color:var(--ink-2); font:500 13.5px/1 var(--font-ui);
+  cursor:pointer; transition:color .18s var(--ease-out);
 }
-.vocabulary-tabs button[aria-selected="true"] {
-  background:var(--ink-1); color:var(--bg);
-}
+.vocabulary-tabs button:hover:not([aria-selected="true"]) { color:var(--ink-1); }
+.vocabulary-tabs button[aria-selected="true"] { color:var(--ink-1); font-weight:600; }
+
+/* Borderless editorial Notes view matching Vocabulary list rhythm */
 .vocabulary-notes[hidden] { display:none; }
-.note-group { margin:0 0 36px; }
-.note-group-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px; }
-.note-group-title { margin:0; font:500 18px/1.35 var(--display); color:var(--ink-1); }
-.note-group-jump { font:500 13px/1.3 var(--font-ui); color:var(--accent); text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--accent) 42%,transparent); text-underline-offset:3px; flex:none; }
-.note-group-list { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
-.note-item { padding:14px 16px; border-radius:var(--r-action); background:var(--surface-1); display:grid; gap:4px; }
-.note-expr { font:600 15.5px/1.4 var(--font-ui); color:var(--ink-1); }
-.note-gloss { font:400 14px/1.55 var(--font-reading-cn); color:var(--ink-2); }
-.note-guidance { margin:2px 0 0; font:400 13.5px/1.6 var(--font-reading-cn); color:var(--ink-3); }
+.note-group { margin:0 0 38px; }
+.note-group-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.note-group-title { margin:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; font:400 22px/1.25 var(--display); color:var(--ink-1); }
+.note-group-no { font:500 12.5px/1.3 var(--font-ui); color:var(--accent); font-variant-numeric:tabular-nums; letter-spacing:.02em; }
+.note-group-jump { font:500 13px/1.3 var(--font-ui); color:var(--ink-3); flex:none; }
+.note-group-list { list-style:none; margin:0; padding:0; display:grid; gap:2px; }
+.note-item {
+  padding:13px 12px; margin-inline:-12px; border-radius:var(--r-action);
+  display:grid; gap:4px; background:transparent;
+  transition:background-color var(--dur-1) var(--ease-out);
+}
+@media (hover:hover) { .note-item:hover { background:var(--surface-1); } }
+.note-expr { font:500 calc(17px + var(--word-size-offset, 0px))/1.35 var(--font-serif-en); color:var(--ink-1); letter-spacing:-.01em; }
+.note-gloss { font:400 calc(14.5px + var(--word-size-offset, 0px) * .5)/1.55 var(--font-reading-cn); color:var(--ink-2); }
+.note-guidance { margin:2px 0 0; font:400 calc(13.5px + var(--word-size-offset, 0px) * .35)/1.6 var(--font-reading-cn); color:var(--ink-3); }
 .vocabulary-lex-extras { width:100%; }
+@media (prefers-reduced-motion:reduce) {
+  .vocabulary-tabs::before, .note-item { transition:none !important; }
+}

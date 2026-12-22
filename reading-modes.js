@@ -209,6 +209,11 @@
       activeSpan = null;
     }
 
+    const RA_PLAY_ICON = '<svg class="is-fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    const RA_STOP_ICON = '<svg class="is-fill" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
+    const RA_PREV_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
+    const RA_NEXT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>';
+
     function stopAll() {
       tokenId++;
       try { synth.cancel(); } catch {}
@@ -217,9 +222,11 @@
         const play = activeBar.querySelector('.ra-play');
         play.setAttribute('aria-pressed', 'false');
         play.setAttribute('aria-label', '朗读本节');
-        play.textContent = '朗读';
-        activeBar.querySelector('.ra-prev').hidden = true;
-        activeBar.querySelector('.ra-next').hidden = true;
+        play.innerHTML = RA_PLAY_ICON + '<span>朗读本节</span>';
+        const steps = activeBar.querySelector('.ra-step-group');
+        steps?.classList.remove('is-open');
+        steps?.setAttribute('aria-hidden', 'true');
+        if (steps) steps.inert = true;
       }
       activePart = null;
       activeBar = null;
@@ -319,9 +326,13 @@
       const play = bar.querySelector('.ra-play');
       play.setAttribute('aria-pressed', 'true');
       play.setAttribute('aria-label', '停止朗读');
-      play.textContent = '停止';
-      bar.querySelector('.ra-prev').hidden = false;
-      bar.querySelector('.ra-next').hidden = false;
+      play.innerHTML = RA_STOP_ICON + '<span>停止</span>';
+      const steps = bar.querySelector('.ra-step-group');
+      if (steps) {
+        steps.inert = false;
+        steps.setAttribute('aria-hidden', 'false');
+        steps.classList.add('is-open');
+      }
       speakCurrent(++tokenId);
     }
 
@@ -331,10 +342,12 @@
       const bar = document.createElement('div');
       bar.className = 'read-along-bar';
       bar.innerHTML =
-        '<button type="button" class="ra-btn ra-play" aria-pressed="false" aria-label="朗读本节">朗读</button>' +
-        '<button type="button" class="ra-btn ra-prev" aria-label="上一句" hidden>上一句</button>' +
-        '<button type="button" class="ra-btn ra-next" aria-label="下一句" hidden>下一句</button>' +
-        '<button type="button" class="ra-btn ra-rate" aria-label="切换朗读语速">1.0×</button>';
+        `<button type="button" class="ra-btn ra-play" aria-pressed="false" aria-label="朗读本节">${RA_PLAY_ICON}<span>朗读本节</span></button>` +
+        `<span class="ra-step-group" aria-hidden="true" inert>` +
+        `<button type="button" class="ra-btn ra-prev" aria-label="上一句" title="上一句">${RA_PREV_ICON}</button>` +
+        `<button type="button" class="ra-btn ra-next" aria-label="下一句" title="下一句">${RA_NEXT_ICON}</button>` +
+        `</span>` +
+        '<button type="button" class="ra-btn ra-rate" aria-label="切换朗读语速" title="切换语速">1.0×</button>';
       heading.after(bar);
       bar.querySelector('.ra-play').addEventListener('click', () => {
         if (activePart === section) stopAll();

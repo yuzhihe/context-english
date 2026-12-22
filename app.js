@@ -1331,7 +1331,7 @@ function positionWordPopover() {
   wordPopover.style.width = "";
   const isExpanded = wordPopover.classList.contains("is-expanded");
   wordPopover.style.maxWidth = `${Math.min(isExpanded ? 360 : 320, width - edge * 2)}px`;
-  wordPopover.style.maxHeight = `${Math.max(80, Math.min(isExpanded ? 440 : 300, Math.max(above, below)))}px`;
+  wordPopover.style.maxHeight = `${Math.max(80, Math.min(isExpanded ? 460 : 300, Math.max(above, below)))}px`;
   const card = {width:wordPopover.offsetWidth, height:wordPopover.offsetHeight};
   const opensBelow = below >= card.height || below >= above;
   wordPopover.classList.toggle("opens-below", opensBelow);
@@ -1387,17 +1387,45 @@ function positionWordPopover() {
     };
   }
 
+  const POS_MAP = { "a.": "adj.", "ad.": "adv.", "vt.": "v.", "vi.": "v.", "vbl.": "v." };
+  const normPos = (p) => POS_MAP[String(p || "").trim().toLowerCase()] || String(p || "").trim().toLowerCase();
+
+  function cleanGloss(zh) {
+    const parts = String(zh || "").split(/[；;]/).map(s => s.trim()).filter(Boolean);
+    const seen = new Set();
+    const out = [];
+    for (const part of parts) {
+      const k = part.replace(/\s+/g, "").toLowerCase();
+      if (!seen.has(k)) { seen.add(k); out.push(part); }
+    }
+    return out.join("；");
+  }
+
   function makeLink(href, label) {
     const a = document.createElement("a");
     a.href = href;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.className = "lex-ext-link";
+    a.className = "lex-ext-link ink-link";
     a.textContent = label;
     return a;
   }
 
-  function renderSenses(container, term, inContextDef = "") {
+  const CLIP_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+
+  function buildClipTrigger(term, onOpen) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lex-clip-trigger";
+    btn.innerHTML = CLIP_ICON_SVG + '<span>原声片段</span>';
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      onOpen(term, btn);
+    });
+    return btn;
+  }
+
+  function renderSenses(container, term, inContextDef = "", { includeExt = true } = {}) {
     container.replaceChildren();
     const info = lookup(term);
     if (info?.lemma) {
@@ -1407,22 +1435,33 @@ function positionWordPopover() {
       container.append(lem);
     }
     const defNorm = String(inContextDef || "").replace(/\s+/g, "").toLowerCase();
+    const defTokens = new Set(String(inContextDef || "").split(/[；;，,、/\s]+/).map(s => s.trim().toLowerCase()).filter(Boolean));
     const list = document.createElement("ul");
     list.className = "lex-senses";
+    const seenGloss = new Set();
     let added = 0;
     for (const s of (info?.senses || [])) {
-      const zhNorm = String(s.zh || "").replace(/\s+/g, "").toLowerCase();
+      const cleaned = cleanGloss(s.zh);
+      const zhNorm = cleaned.replace(/\s+/g, "").toLowerCase();
+      if (!zhNorm) continue;
       if (defNorm && zhNorm === defNorm) continue;
+      // Drop entries whose fragments are all already present in the in-context definition or previous line.
+      const tokens = cleaned.split(/[；;，,、/\s]+/).map(t => t.trim().toLowerCase()).filter(Boolean);
+      const sig = `${normPos(s.p)}:${zhNorm}`;
+      if (seenGloss.has(sig) || seenGloss.has(zhNorm)) continue;
+      if (tokens.length && defTokens.size && tokens.every(t => defTokens.has(t))) continue;
+      seenGloss.add(sig);
+      seenGloss.add(zhNorm);
       const li = document.createElement("li");
       if (s.p) {
         const pos = document.createElement("span");
         pos.className = "lex-pos";
-        pos.textContent = s.p;
+        pos.textContent = normPos(s.p);
         li.append(pos);
       }
       const zh = document.createElement("span");
       zh.className = "lex-zh";
-      zh.textContent = s.zh;
+      zh.textContent = cleaned;
       li.append(zh);
       if (s.r) {
         const reg = document.createElement("span");
@@ -1442,15 +1481,34 @@ function positionWordPopover() {
     } else {
       const note = document.createElement("p");
       note.className = "lex-empty";
-      note.textContent = "离线词库未收录该短语，可在下方词典继续查阅。";
+      note.textContent = "离线词库未收录该短语，可在下方词典查阅。";
       container.append(note);
     }
-    const links = buildLinks(term);
-    const ext = document.createElement("div");
-    ext.className = "lex-ext-row";
-    ext.append(makeLink(links.cambridge, "剑桥词典"), makeLink(links.urban, "Urban Dictionary"));
-    container.append(ext);
+    if (includeExt) {
+      const links = buildLinks(term);
+      const ext = document.createElement("div");
+      ext.className = "lex-ext-row";
+      ext.append(makeLink(links.cambridge, "剑桥词典"), makeLink(links.urban, "Urban"));
+      container.append(ext);
+    }
     return { info, added };
+  }
+
+  function renderPanelFooter(container, term, onClipOpen) {
+    const links = buildLinks(term);
+    const footer = document.createElement("div");
+    footer.className = "lex-panel-footer";
+    const clipBtn = buildClipTrigger(term, onClipOpen);
+    const extLinks = document.createElement("div");
+    extLinks.className = "lex-ext-row";
+    extLinks.append(
+      makeLink(links.playphrase, "PlayPhrase"),
+      makeLink(links.yarn, "Yarn"),
+      makeLink(links.cambridge, "剑桥词典"),
+      makeLink(links.urban, "Urban")
+    );
+    footer.append(clipBtn, extLinks);
+    container.append(footer);
   }
 
   function renderCompactExtras(container, term, inContextDef = "") {
@@ -1460,33 +1518,38 @@ function positionWordPopover() {
     const sensesBox = document.createElement("div");
     sensesBox.className = "lex-senses-box";
     wrap.append(sensesBox);
-    const clipsRow = document.createElement("div");
-    clipsRow.className = "lex-clips-row";
-    const label = document.createElement("span");
-    label.className = "lex-row-label";
-    label.textContent = "原声片段";
-    const ygBtn = document.createElement("button");
-    ygBtn.type = "button";
-    ygBtn.className = "lex-clip-btn";
-    ygBtn.textContent = "YouGlish 站内";
-    ygBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      window.ceClips?.open(term, ygBtn);
-    });
-    const links = buildLinks(term);
-    clipsRow.append(label, ygBtn, makeLink(links.playphrase, "PlayPhrase"), makeLink(links.yarn, "Yarn"));
-    wrap.append(clipsRow);
+    renderPanelFooter(wrap, term, (t, btn) => window.ceClips?.open(t, btn));
     container.append(wrap);
-    if (lexiconData) renderSenses(sensesBox, term, inContextDef);
-    else load().then(() => { if (sensesBox.isConnected) renderSenses(sensesBox, term, inContextDef); });
+    if (lexiconData) renderSenses(sensesBox, term, inContextDef, { includeExt: false });
+    else load().then(() => { if (sensesBox.isConnected) renderSenses(sensesBox, term, inContextDef, { includeExt: false }); });
   }
 
-  window.ceLexicon = { load, lookup, buildLinks, renderSenses, renderCompactExtras, isLoaded: () => !!lexiconData };
+  function countExtraSenses(term, inContextDef = "") {
+    const info = lookup(term);
+    if (!info?.senses?.length) return 0;
+    const defNorm = String(inContextDef || "").replace(/\s+/g, "").toLowerCase();
+    const defTokens = new Set(String(inContextDef || "").split(/[；;，,、/\s]+/).map(s => s.trim().toLowerCase()).filter(Boolean));
+    const seen = new Set();
+    let count = 0;
+    for (const s of info.senses) {
+      const cleaned = cleanGloss(s.zh);
+      const zhNorm = cleaned.replace(/\s+/g, "").toLowerCase();
+      if (!zhNorm || (defNorm && zhNorm === defNorm) || seen.has(zhNorm)) continue;
+      const tokens = cleaned.split(/[；;，,、/\s]+/).map(t => t.trim().toLowerCase()).filter(Boolean);
+      if (tokens.length && defTokens.size && tokens.every(t => defTokens.has(t))) continue;
+      seen.add(zhNorm);
+      count++;
+    }
+    return count;
+  }
+
+  window.ceLexicon = { load, lookup, buildLinks, renderSenses, renderPanelFooter, renderCompactExtras, countExtraSenses, isLoaded: () => !!lexiconData };
 })();
 
 // In-page YouGlish modal dialog with lazy script loading and outbound fallbacks.
 (() => {
   let dialog = null;
+  let playerWrap = null;
   let widgetHost = null;
   let fallbackBox = null;
   let titleEl = null;
@@ -1505,8 +1568,9 @@ function positionWordPopover() {
     dialog.className = "clip-dialog ov-dialog";
     dialog.setAttribute("aria-labelledby", "clip-dialog-title");
     dialog.innerHTML =
+      '<div class="ov-handle" aria-hidden="true"></div>' +
       '<div class="clip-head">' +
-        '<div><p class="clip-kicker">原声语境 · YouGlish</p><h2 id="clip-dialog-title" tabindex="-1"></h2></div>' +
+        '<h2 id="clip-dialog-title" tabindex="-1"></h2>' +
         '<button class="ov-close clip-close" type="button" aria-label="关闭原声片段"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
       '</div>' +
       '<div class="clip-accents" role="group" aria-label="口音">' +
@@ -1514,22 +1578,25 @@ function positionWordPopover() {
         '<button type="button" data-accent="uk" aria-pressed="false">英音 UK</button>' +
         '<button type="button" data-accent="all" aria-pressed="false">全部</button>' +
       '</div>' +
-      '<p class="clip-status" role="status" aria-live="polite"></p>' +
+      '<p class="clip-status" role="status" aria-live="polite" hidden></p>' +
       '<div class="clip-player-wrap"><div id="ce-youglish-widget"></div></div>' +
       '<div class="clip-fallback" hidden></div>' +
       '<div class="clip-links"></div>';
     document.body.append(dialog);
     titleEl = dialog.querySelector("#clip-dialog-title");
     statusEl = dialog.querySelector(".clip-status");
+    playerWrap = dialog.querySelector(".clip-player-wrap");
     widgetHost = dialog.querySelector("#ce-youglish-widget");
     fallbackBox = dialog.querySelector(".clip-fallback");
     accentButtons = [...dialog.querySelectorAll("[data-accent]")];
 
     dialog.querySelector(".clip-close").addEventListener("click", () => closeOverlay(dialog));
     dialog.addEventListener("click", (e) => { if (e.target === dialog) closeOverlay(dialog); });
+    dialog.addEventListener("cancel", (e) => { e.preventDefault(); closeOverlay(dialog); });
     dialog.addEventListener("close", () => {
       clearTimeout(loadTimer);
       try { ygWidget?.pause?.(); } catch {}
+      syncModalScrollLock();
       if (openerEl?.isConnected) openerEl.focus({ preventScroll: true });
       openerEl = null;
     });
@@ -1570,18 +1637,22 @@ function positionWordPopover() {
     bar.replaceChildren();
     const mk = (href, text) => {
       const a = document.createElement("a");
+      a.className = "clip-ext-btn";
       a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
-      a.textContent = text;
+      a.innerHTML = `<span>${text}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>`;
       return a;
     };
     const ygHref = currentAccent === "all"
       ? `https://youglish.com/pronounce/${encodeURIComponent(currentTerm)}/english`
       : `https://youglish.com/pronounce/${encodeURIComponent(currentTerm)}/english/${currentAccent}`;
-    bar.append(mk(ygHref, "在新标签打开 YouGlish"), mk(links.playphrase, "PlayPhrase 电影"), mk(links.yarn, "Yarn 美剧"));
+    bar.append(mk(ygHref, "YouGlish"), mk(links.playphrase, "PlayPhrase"), mk(links.yarn, "Yarn"));
   }
 
   function showFallback(message) {
+    statusEl.hidden = true;
     statusEl.textContent = "";
+    playerWrap.classList.remove("is-loading");
+    playerWrap.hidden = true;
     fallbackBox.hidden = false;
     fallbackBox.textContent = message;
   }
@@ -1589,13 +1660,16 @@ function positionWordPopover() {
   function mountWidget() {
     clearTimeout(loadTimer);
     fallbackBox.hidden = true;
+    playerWrap.hidden = false;
+    playerWrap.classList.add("is-loading");
+    statusEl.hidden = false;
     statusEl.textContent = "正在连接 YouGlish 原声库…";
     widgetHost.replaceChildren();
     renderLinks();
 
     loadTimer = setTimeout(() => {
       if (!widgetHost.querySelector("iframe")) {
-        showFallback("YouGlish 播放器加载超时，可能受网络或今日查询次数限制，可直接点下方链接在新标签打开。");
+        showFallback("YouGlish 播放器加载超时，可能受网络或今日查询次数限制，可点下方按钮在新标签打开。");
       }
     }, 9000);
 
@@ -1609,15 +1683,17 @@ function positionWordPopover() {
           events: {
             onFetchDone: (e) => {
               clearTimeout(loadTimer);
+              playerWrap.classList.remove("is-loading");
               if (e.totalResult === 0) {
                 showFallback("YouGlish 暂未检索到该表达的片段，可试试 PlayPhrase 或 Yarn。");
               } else {
+                statusEl.hidden = false;
                 statusEl.textContent = `找到 ${e.totalResult} 条真实语境片段`;
               }
             },
             onError: () => {
               clearTimeout(loadTimer);
-              showFallback("当前环境暂时无法播放嵌入视频，请使用下方外部链接。");
+              showFallback("当前环境暂时无法播放嵌入视频，请点下方按钮在新标签打开。");
             }
           }
         };
@@ -1627,7 +1703,7 @@ function positionWordPopover() {
       })
       .catch(() => {
         clearTimeout(loadTimer);
-        showFallback("无法加载 YouGlish 播放器脚本，请使用下方链接在新标签查看原声片段。");
+        showFallback("当前环境无法加载 YouGlish 播放器，请点下方按钮在新标签查看原声片段。");
       });
   }
 
@@ -1637,8 +1713,12 @@ function positionWordPopover() {
     openerEl = trigger || document.activeElement;
     window.stopReadAlong?.();
     ensureDialog();
+    cancelOverlayClose(dialog);
     titleEl.textContent = currentTerm;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      syncModalScrollLock(true);
+      dialog.showModal();
+    }
     titleEl.focus({ preventScroll: true });
     mountWidget();
   }
@@ -1646,105 +1726,94 @@ function positionWordPopover() {
   window.ceClips = { open };
 })();
 
-// Enhance the word popover with lazy multi-sense dictionary, video clips, and Ask AI.
-let popFooter = null, popMoreBtn = null, popClipsBtn = null, popAiBtn = null;
-let popMorePanel = null, popClipsPanel = null;
+// Enhance the word popover with minimal 2-item footer (expandable senses + clips, Ask AI).
+let popFooter = null, popMoreBtn = null, popMoreLabel = null, popAiBtn = null;
+let popMoreWrap = null, popMorePanel = null, popSensesBox = null;
+const EXTRA_CHEVRON = '<svg class="extra-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const EXTRA_AI_ICON = '<svg class="extra-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/></svg>';
+
 function ensurePopoverEnhancements() {
   if (!wordPopover || popFooter) return;
   popFooter = document.createElement("div");
   popFooter.className = "popover-extras-bar";
+
   popMoreBtn = document.createElement("button");
   popMoreBtn.type = "button";
   popMoreBtn.className = "popover-extra-btn popover-more-btn";
   popMoreBtn.setAttribute("aria-expanded", "false");
-  popMoreBtn.textContent = "完整词义";
-
-  popClipsBtn = document.createElement("button");
-  popClipsBtn.type = "button";
-  popClipsBtn.className = "popover-extra-btn popover-clips-btn";
-  popClipsBtn.setAttribute("aria-expanded", "false");
-  popClipsBtn.textContent = "原声片段";
+  popMoreLabel = document.createElement("span");
+  popMoreLabel.textContent = "更多释义与片段";
+  popMoreBtn.append(popMoreLabel);
+  popMoreBtn.insertAdjacentHTML("beforeend", EXTRA_CHEVRON);
 
   popAiBtn = document.createElement("button");
   popAiBtn.type = "button";
   popAiBtn.className = "popover-extra-btn popover-ai-btn";
-  popAiBtn.textContent = "问 AI";
+  popAiBtn.innerHTML = EXTRA_AI_ICON + "<span>问 AI</span>";
 
-  popFooter.append(popMoreBtn, popClipsBtn, popAiBtn);
+  popFooter.append(popMoreBtn, popAiBtn);
 
+  popMoreWrap = document.createElement("div");
+  popMoreWrap.className = "popover-more-wrap";
+  popMoreWrap.setAttribute("aria-hidden", "true");
+  popMoreWrap.inert = true;
+  const inner = document.createElement("div");
+  inner.className = "popover-more-inner";
   popMorePanel = document.createElement("div");
   popMorePanel.className = "popover-more-panel";
-  popMorePanel.hidden = true;
+  popSensesBox = document.createElement("div");
+  popSensesBox.className = "lex-senses-box";
+  popMorePanel.append(popSensesBox);
+  inner.append(popMorePanel);
+  popMoreWrap.append(inner);
 
-  popClipsPanel = document.createElement("div");
-  popClipsPanel.className = "popover-clips-panel";
-  popClipsPanel.hidden = true;
+  popMoreWrap.addEventListener("transitionend", (e) => {
+    if (e.target === popMoreWrap && e.propertyName === "grid-template-rows") positionWordPopover();
+  });
 
-  wordPopover.append(popFooter, popMorePanel, popClipsPanel);
+  wordPopover.append(popFooter, popMoreWrap);
 
-  const pinForExpand = () => {
-    wordPinned = true;
-    const expanded = !popMorePanel.hidden || !popClipsPanel.hidden;
-    wordPopover.classList.toggle("is-expanded", expanded);
-    positionWordPopover();
+  const renderExpanded = (term, def) => {
+    popMorePanel.replaceChildren(popSensesBox);
+    window.ceLexicon.renderSenses(popSensesBox, term, def, { includeExt: false });
+    window.ceLexicon.renderPanelFooter(popMorePanel, term, (t) => {
+      const opener = activeWord || popMoreBtn;
+      closeWord(false, true, { stopAudio: true });
+      window.ceClips.open(t, opener);
+    });
+    updateMoreLabel(term, def);
   };
 
   popMoreBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     if (!activeWord) return;
-    const willOpen = popMorePanel.hidden;
-    popMorePanel.hidden = !willOpen;
+    const willOpen = !popMoreWrap.classList.contains("is-open");
     popMoreBtn.setAttribute("aria-expanded", String(willOpen));
+    popMoreWrap.setAttribute("aria-hidden", String(!willOpen));
+    popMoreWrap.inert = !willOpen;
     if (willOpen) {
-      popClipsPanel.hidden = true;
-      popClipsBtn.setAttribute("aria-expanded", "false");
       const term = activeWord.dataset.term;
       const def = activeWord.dataset.definition;
-      if (window.ceLexicon.isLoaded()) window.ceLexicon.renderSenses(popMorePanel, term, def);
-      else {
-        popMorePanel.textContent = "正在载入词典…";
+      if (window.ceLexicon.isLoaded()) {
+        renderExpanded(term, def);
+      } else {
+        popMorePanel.replaceChildren(popSensesBox);
+        popSensesBox.innerHTML = '<p class="lex-empty">正在载入词典…</p>';
         window.ceLexicon.load().then(() => {
-          if (activeWord?.dataset.term === term && !popMorePanel.hidden) {
-            window.ceLexicon.renderSenses(popMorePanel, term, def);
+          if (activeWord?.dataset.term === term && popMoreWrap.classList.contains("is-open")) {
+            renderExpanded(term, def);
             positionWordPopover();
           }
         });
       }
+      wordPinned = true;
+      wordPopover.classList.add("is-expanded");
+      popMoreWrap.classList.add("is-open");
+    } else {
+      popMoreWrap.classList.remove("is-open");
+      wordPopover.classList.remove("is-expanded");
     }
-    pinForExpand();
-  });
-
-  popClipsBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (!activeWord) return;
-    const willOpen = popClipsPanel.hidden;
-    popClipsPanel.hidden = !willOpen;
-    popClipsBtn.setAttribute("aria-expanded", String(willOpen));
-    if (willOpen) {
-      popMorePanel.hidden = true;
-      popMoreBtn.setAttribute("aria-expanded", "false");
-      const term = activeWord.dataset.term;
-      const links = window.ceLexicon.buildLinks(term);
-      popClipsPanel.replaceChildren();
-      const yg = document.createElement("button");
-      yg.type = "button";
-      yg.className = "lex-clip-btn";
-      yg.textContent = "YouGlish 站内";
-      yg.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        const opener = activeWord || yg;
-        closeWord(false, true, { stopAudio: true });
-        window.ceClips.open(term, opener);
-      });
-      const mk = (href, text) => {
-        const a = document.createElement("a");
-        a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
-        a.className = "lex-ext-link"; a.textContent = text;
-        return a;
-      };
-      popClipsPanel.append(yg, mk(links.playphrase, "PlayPhrase 电影"), mk(links.yarn, "Yarn 美剧"));
-    }
-    pinForExpand();
+    positionWordPopover();
   });
 
   popAiBtn.addEventListener("click", (e) => {
@@ -1755,13 +1824,20 @@ function ensurePopoverEnhancements() {
   });
 }
 
+function updateMoreLabel(term, def) {
+  if (!popMoreLabel) return;
+  const n = window.ceLexicon.isLoaded() ? window.ceLexicon.countExtraSenses(term, def) : 0;
+  popMoreLabel.textContent = n > 0 ? `更多释义与片段 (${n})` : "更多释义与片段";
+}
+
 function resetPopoverExtras() {
   if (!popFooter) return;
-  popMorePanel.hidden = true;
-  popClipsPanel.hidden = true;
+  popMoreWrap.classList.remove("is-open");
+  popMoreWrap.setAttribute("aria-hidden", "true");
+  popMoreWrap.inert = true;
   popMoreBtn.setAttribute("aria-expanded", "false");
-  popClipsBtn.setAttribute("aria-expanded", "false");
   wordPopover.classList.remove("is-expanded");
+  if (popMoreLabel) popMoreLabel.textContent = "更多释义与片段";
 }
 
 function fillWordPopover(word) {
@@ -1782,15 +1858,6 @@ function fillWordPopover(word) {
   syncPlayback();
   audioError.hidden = true;
   if (popAiBtn) popAiBtn.hidden = !document.querySelector(".assistant-panel");
-  if (popMoreBtn) {
-    popMoreBtn.textContent = "完整词义";
-    window.ceLexicon.load().then(() => {
-      if (activeWord !== word || !popMoreBtn) return;
-      const info = window.ceLexicon.lookup(word.dataset.term);
-      const count = info?.senses?.length || 0;
-      popMoreBtn.textContent = count > 1 ? `完整词义 (${count})` : "完整词义";
-    });
-  }
   if (favButton) {
     const isFav = window.favorites?.isFavorited(word.dataset.term);
     updateFavButton(isFav, false);
@@ -1815,6 +1882,13 @@ function openWord(word, { pin = false, focus = false } = {}) {
   word.setAttribute("aria-expanded", "true");
   word.setAttribute("aria-controls", "word-popover");
   fillWordPopover(word);
+  updateMoreLabel(word.dataset.term, word.dataset.definition);
+  if (!window.ceLexicon.isLoaded()) {
+    const t = word.dataset.term, d = word.dataset.definition;
+    window.ceLexicon.load().then(() => {
+      if (activeWord?.dataset.term === t) updateMoreLabel(t, d);
+    });
+  }
   // Non-modal: keep the article and other vocabulary buttons interactive.
   if (!wordPopover.open) wordPopover.show();
   else if (wasClosing) void wordPopover.offsetWidth;
@@ -2101,16 +2175,29 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
       actions.append(playBtn);
     }
     if (engEl) {
+      const COPY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+      const DONE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
       const copyBtn = document.createElement("button");
       copyBtn.type = "button";
       copyBtn.className = "sentence-act-btn sentence-copy-btn";
       copyBtn.setAttribute("aria-label", "复制英文例句");
-      copyBtn.textContent = "复制";
+      copyBtn.title = "复制英文例句";
+      copyBtn.innerHTML = COPY_ICON;
+      let copyTimer = 0;
       copyBtn.addEventListener("click", () => {
         const text = engEl.textContent.trim();
         const done = () => {
-          copyBtn.textContent = "已复制";
-          setTimeout(() => { copyBtn.textContent = "复制"; }, 1400);
+          clearTimeout(copyTimer);
+          copyBtn.classList.add("is-copied");
+          copyBtn.setAttribute("aria-label", "已复制");
+          copyBtn.title = "已复制";
+          copyBtn.innerHTML = DONE_ICON;
+          copyTimer = setTimeout(() => {
+            copyBtn.classList.remove("is-copied");
+            copyBtn.setAttribute("aria-label", "复制英文例句");
+            copyBtn.title = "复制英文例句";
+            copyBtn.innerHTML = COPY_ICON;
+          }, 1400);
         };
         if (navigator.clipboard?.writeText) {
           navigator.clipboard.writeText(text).then(done).catch(() => {});

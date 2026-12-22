@@ -906,8 +906,14 @@
       matchedItems += hits.length;
       const section = node("section", "note-group");
       const head = node("div", "note-group-head");
-      const h = node("h2", "note-group-title", `第${Number(grp.a)}幕 · ${grp.ptt}`);
-      const link = node("a", "note-group-jump", "去原文");
+      const h = node("h2", "note-group-title");
+      const actNo = String(Number(grp.a)).padStart(2, "0");
+      const ptLabel = String(grp.pt || "").replace(/^part-?/i, "Part ");
+      h.append(node("span", "note-group-no", ptLabel ? `${actNo} · ${ptLabel}` : actNo));
+      const titleSpan = node("span", "", String(grp.ptt || "").replace(/^Part\s+\d+\s*[:：]\s*/i, ""));
+      titleSpan.lang = "en";
+      h.append(titleSpan);
+      const link = node("a", "note-group-jump ink-link", "去原文");
       link.href = `${articleUrl(grp.a).href}#${grp.pt}`;
       head.append(h, link);
       const ul = node("ul", "note-group-list");
