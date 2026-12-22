@@ -562,17 +562,7 @@
     const inner = node("div", "vocabulary-context-inner");
     const card = node("div", "vocabulary-context-card");
 
-    const head = node("div", "vocab-card-head");
-    const kicker = node("span", "vocab-card-kicker", vocabMode === "zh-en" ? "对应英文" : "文中释义");
-    head.append(kicker);
-    if (context) {
-      const jump = node("a", "vocab-card-jump ink-link", "定位到原文");
-      jump.href = sense.jumpUrl || articleUrl(number).href;
-      jump.setAttribute("aria-label", `在原文中定位 ${term}`);
-      head.append(jump);
-    }
-    card.append(head);
-
+    const top = node("div", "vocab-card-top");
     if (vocabMode === "zh-en") {
       const answer = node("div", "vocabulary-answer");
       const answerWord = node("strong", "vocabulary-answer-word", term);
@@ -581,10 +571,17 @@
       const { group, phonetics, listen } = buildPronunciation(term, pronunciation, label, audio);
       if (listen && !phonetics) answer.append(listen);
       if (group.childElementCount) answer.append(group);
-      card.append(answer);
+      top.append(answer);
     } else {
-      card.append(node("p", "vocabulary-definition", definition));
+      top.append(node("p", "vocabulary-definition", definition));
     }
+    if (context) {
+      const jump = node("a", "vocab-card-jump ink-link", "定位到原文");
+      jump.href = sense.jumpUrl || articleUrl(number).href;
+      jump.setAttribute("aria-label", `在原文中定位 ${term}`);
+      top.append(jump);
+    }
+    card.append(top);
 
     if (context) {
       const sentence = node("p", "vocabulary-context-quote");
@@ -754,7 +751,7 @@
         const { act, title } = catalog.get(number);
         const article = node("section", "vocabulary-article");
         const header = node("header", "vocabulary-article-heading");
-        const heading = node("h2", "", act + " · ");
+        const heading = node("h2", "", act);
         const titleLabel = node("span", "", title);
         titleLabel.lang = "en";
         heading.append(titleLabel);
@@ -836,7 +833,7 @@
     const article = catalog.get(number);
     document.querySelector(".vocabulary-heading").style.setProperty("--photograph",
       `url("../assets/scenes/${article ? number : "20"}.webp")`);
-    pickerValue.textContent = article ? article.act + " · " + article.title : allLabel;
+    pickerValue.textContent = article ? article.act + "  " + article.title : allLabel;
     for (const [value, option] of options) option.setAttribute("aria-selected", String(value === number));
     previous.closest(".vocabulary-step").hidden = allArticles;
     previous.disabled = previousEnd.disabled = allArticles || number === order[0];
@@ -915,7 +912,7 @@
       const h = node("h2", "note-group-title");
       const actNo = String(Number(grp.a)).padStart(2, "0");
       const ptLabel = String(grp.pt || "").replace(/^part-?/i, "Part ");
-      h.append(node("span", "note-group-no", ptLabel ? `${actNo} · ${ptLabel}` : actNo));
+      h.append(node("span", "note-group-no", ptLabel ? `${actNo} ${ptLabel}` : actNo));
       const titleSpan = node("span", "", String(grp.ptt || "").replace(/^Part\s+\d+\s*[:：]\s*/i, ""));
       titleSpan.lang = "en";
       h.append(titleSpan);
@@ -930,7 +927,10 @@
           expr.lang = "en";
           li.append(expr);
         }
-        if (it.t) li.append(node("span", "note-gloss", it.t));
+        if (it.t) {
+          const gloss = String(it.t).trim().replace(/^[（(](.+)[）)]$/, "$1").trim();
+          if (gloss) li.append(node("span", "note-gloss", gloss));
+        }
         if (it.g) li.append(node("p", "note-guidance", it.g));
         ul.append(li);
       }
@@ -953,6 +953,7 @@
       btn.setAttribute("aria-selected", String(btn.dataset.view === activeView));
     }
     const isNotes = activeView === "notes";
+    document.querySelector(".vocabulary-controls")?.classList.toggle("is-notes-view", isNotes);
     results.hidden = isNotes;
     notesBox.hidden = !isNotes;
     endNavigation.hidden = isNotes || selected === "all";

@@ -640,11 +640,6 @@
     const expandContent = document.createElement("div");
     expandContent.className = "fav-expand-content";
 
-    if (reverse) {
-      line1.classList.add("fav-answer-line");
-      expandContent.appendChild(line1);
-    }
-
     const realTitle = resolveArticleTitle(entry);
     if (entry.title !== realTitle && realTitle !== "原文") {
       entry.title = realTitle;
@@ -661,24 +656,23 @@
       sourceHref = `../articles/${entry.article}/index.html?part=${part}&paragraph=${paragraph}&occ=${occ}&word=${encodeURIComponent(entry.term)}#${part}`;
     }
 
-    const cardHead = document.createElement("div");
-    cardHead.className = "fav-card-head";
-    const kicker = document.createElement("span");
-    kicker.className = "fav-card-kicker";
-    kicker.textContent = reverse ? "文中例句" : "文中释义";
+    const cardTop = document.createElement("div");
+    cardTop.className = "fav-card-top";
+    if (reverse) {
+      line1.classList.add("fav-answer-line");
+      cardTop.appendChild(line1);
+    } else if (entry.definition) {
+      defP.classList.add("fav-definition-expanded");
+      cardTop.appendChild(defP);
+    }
     const sourceLink = document.createElement("a");
     sourceLink.className = "fav-source-link ink-link";
     sourceLink.href = sourceHref;
     sourceLink.setAttribute("aria-label", `出自《${realTitle}》`);
     sourceLink.textContent = realTitle;
     sourceLink.addEventListener("click", (e) => e.stopPropagation());
-    cardHead.append(kicker, sourceLink);
-    expandContent.appendChild(cardHead);
-
-    if (!reverse && entry.definition) {
-      defP.classList.add("fav-definition-expanded");
-      expandContent.appendChild(defP);
-    }
+    cardTop.appendChild(sourceLink);
+    expandContent.appendChild(cardTop);
 
     if (isTitle) {
       const titleNote = document.createElement("p");

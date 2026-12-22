@@ -1449,17 +1449,11 @@ function positionWordPopover() {
 
   const CLIP_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
 
-  function buildClipTrigger(term, onOpen, { variant = "popover", clipMeta = {} } = {}) {
+  function buildClipTrigger(term, onOpen, { clipMeta = {} } = {}) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = variant === "popover" ? "lex-clip-trigger is-row" : "lex-clip-trigger is-compact";
-    if (variant === "popover") {
-      btn.innerHTML =
-        '<span class="lex-clip-main">' + CLIP_ICON_SVG + '<span>原声片段</span></span>' +
-        '<span class="lex-clip-hint">YouGlish 真实语境</span>';
-    } else {
-      btn.innerHTML = CLIP_ICON_SVG + '<span>原声片段</span>';
-    }
+    btn.className = "lex-clip-trigger";
+    btn.innerHTML = CLIP_ICON_SVG + '<span>原声片段</span>';
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       onOpen(term, btn, clipMeta);
@@ -1467,25 +1461,15 @@ function positionWordPopover() {
     return btn;
   }
 
-  function renderSenses(container, term, inContextDef = "", { includeExt = true, omitEmptyNote = false, heading = "其他义项" } = {}) {
+  function renderSenses(container, term, inContextDef = "", { includeExt = true, omitEmptyNote = false } = {}) {
     container.replaceChildren();
     const info = lookup(term);
     const fresh = extractFreshSenses(info, inContextDef);
-    const showHeader = Boolean(heading && (fresh.length || info?.lemma));
-    if (showHeader) {
-      const head = document.createElement("div");
-      head.className = "lex-senses-head";
-      const kicker = document.createElement("span");
-      kicker.className = "lex-kicker";
-      kicker.textContent = heading;
-      head.append(kicker);
-      if (info?.lemma) {
-        const lem = document.createElement("span");
-        lem.className = "lex-lemma";
-        lem.textContent = `原形 ${info.lemma}`;
-        head.append(lem);
-      }
-      container.append(head);
+    if (info?.lemma) {
+      const lem = document.createElement("p");
+      lem.className = "lex-lemma";
+      lem.textContent = `原形 ${info.lemma}`;
+      container.append(lem);
     }
     if (fresh.length) {
       const list = document.createElement("ul");
@@ -1531,7 +1515,7 @@ function positionWordPopover() {
     const links = buildLinks(term);
     const footer = document.createElement("div");
     footer.className = variant === "popover" ? "lex-panel-footer" : "lex-card-footer";
-    const clipBtn = buildClipTrigger(term, onClipOpen, { variant, clipMeta });
+    const clipBtn = buildClipTrigger(term, onClipOpen, { clipMeta });
     const extLinks = document.createElement("div");
     extLinks.className = "lex-ext-row";
     extLinks.append(
@@ -1564,19 +1548,18 @@ function positionWordPopover() {
       trailingEl
     });
     container.append(wrap);
-    const paint = () => {
-      if (!sensesBox.isConnected) return;
+    const paint = (checkConnected) => {
+      if (checkConnected && !sensesBox.isConnected) return;
       const { added } = renderSenses(sensesBox, term, inContextDef, {
         includeExt: false,
-        omitEmptyNote: true,
-        heading: "词典其他义项"
+        omitEmptyNote: true
       });
       sensesBox.hidden = added === 0 && !sensesBox.querySelector(".lex-lemma");
     };
-    if (lexiconData) paint();
+    if (lexiconData) paint(false);
     else {
       sensesBox.hidden = true;
-      load().then(paint);
+      load().then(() => paint(true));
     }
   }
 
@@ -1616,7 +1599,6 @@ function positionWordPopover() {
       '<div class="ov-handle" aria-hidden="true"></div>' +
       '<div class="clip-head">' +
         '<div class="clip-head-copy">' +
-          '<p class="clip-kicker">原声语境</p>' +
           '<div class="clip-title-row">' +
             '<h2 id="clip-dialog-title" tabindex="-1"></h2>' +
             '<span class="clip-ipa" hidden></span>' +
@@ -1637,10 +1619,7 @@ function positionWordPopover() {
         '<div class="clip-player-wrap"><div id="ce-youglish-widget"></div></div>' +
         '<div class="clip-fallback" hidden></div>' +
       '</div>' +
-      '<div class="clip-sources-wrap">' +
-        '<p class="clip-sources-kicker">更多影视与演讲语料</p>' +
-        '<div class="clip-sources"></div>' +
-      '</div>';
+      '<div class="clip-sources"></div>';
     document.body.append(dialog);
     titleEl = dialog.querySelector("#clip-dialog-title");
     ipaEl = dialog.querySelector(".clip-ipa");
@@ -1703,21 +1682,15 @@ function positionWordPopover() {
     const shelf = dialog.querySelector(".clip-sources");
     shelf.replaceChildren();
     const items = [
-      { href: currentYgHref(), name: "YouGlish", desc: "TED 与真实演讲片段" },
-      { href: links.playphrase, name: "PlayPhrase", desc: "电影原声对白检索" },
-      { href: links.yarn, name: "Yarn", desc: "美剧与流行影视剪辑" }
+      { href: currentYgHref(), name: "YouGlish" },
+      { href: links.playphrase, name: "PlayPhrase" },
+      { href: links.yarn, name: "Yarn" }
     ];
     for (const item of items) {
       const a = document.createElement("a");
-      a.className = "clip-source-tile";
+      a.className = "clip-source-link";
       a.href = item.href; a.target = "_blank"; a.rel = "noopener noreferrer";
-      const name = document.createElement("strong");
-      name.className = "clip-source-name";
-      name.textContent = item.name;
-      const desc = document.createElement("span");
-      desc.className = "clip-source-desc";
-      desc.textContent = item.desc;
-      a.append(name, desc);
+      a.textContent = item.name;
       shelf.append(a);
     }
   }
@@ -1867,7 +1840,7 @@ function ensurePopoverEnhancements() {
 
   const renderExpanded = (term, def) => {
     popMorePanel.replaceChildren(popSensesBox);
-    window.ceLexicon.renderSenses(popSensesBox, term, def, { includeExt: false, heading: "其他义项" });
+    window.ceLexicon.renderSenses(popSensesBox, term, def, { includeExt: false });
     const ipa = activeWord?.dataset.pronunciation || "";
     window.ceLexicon.renderPanelFooter(popMorePanel, term, (t, _btn, meta) => {
       const opener = activeWord || popMoreBtn;
@@ -1922,7 +1895,7 @@ function updateMoreLabel(term, def) {
   const n = window.ceLexicon.isLoaded() ? window.ceLexicon.countExtraSenses(term, def) : 0;
   popMoreLabel.textContent = "更多释义与片段";
   if (popMoreCount) {
-    popMoreCount.textContent = n > 0 ? `· ${n}` : "";
+    popMoreCount.textContent = n > 0 ? String(n) : "";
     popMoreCount.hidden = n <= 0;
   }
 }
