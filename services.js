@@ -437,6 +437,53 @@
     }
   }
 
+  function toggleFromRecord(record) {
+    if (!record || !record.term) return false;
+    const term = String(record.term).trim();
+    if (!term) return false;
+    const key = term.toLowerCase();
+    const existing = favorites[key];
+    const now = Date.now();
+    if (existing && !existing.removed) {
+      const tombstone = { term: existing.term, removed: true, updatedAt: now };
+      favorites[key] = tombstone;
+      save(favoritesKey(), favorites);
+      if (user) {
+        pendingFavorites[key] = tombstone;
+        save(pendingFavKey(), pendingFavorites);
+        scheduleSyncFavorites();
+      }
+      notifyFavorites();
+      return false;
+    }
+    const artId = String(record.article || '').padStart(2, '0');
+    const entry = {
+      term,
+      definition: record.definition || '',
+      pronunciation: record.pronunciation || '',
+      pronunciationLabel: record.pronunciationLabel || '',
+      audio: record.audio || '',
+      article: artId,
+      title: record.title || ARTICLE_TITLES[artId] || '',
+      part: record.part || 'part-1',
+      mode: record.mode || 'english',
+      paragraph: Number.isInteger(record.paragraph) ? record.paragraph : 0,
+      occurrence: Number.isInteger(record.occurrence) ? record.occurrence : 0,
+      sentence: record.sentence || '',
+      addedAt: existing?.addedAt || now,
+      updatedAt: now
+    };
+    favorites[key] = entry;
+    save(favoritesKey(), favorites);
+    if (user) {
+      pendingFavorites[key] = entry;
+      save(pendingFavKey(), pendingFavorites);
+      scheduleSyncFavorites();
+    }
+    notifyFavorites();
+    return true;
+  }
+
   window.favorites = {
     get: (term) => (term ? favorites[term.trim().toLowerCase()] : null),
     isFavorited: (term) => {
@@ -445,6 +492,7 @@
       return Boolean(f && !f.removed);
     },
     toggleFromWord,
+    toggleFromRecord,
     remove: removeFavorite,
     restore: restoreFavorite,
     undo: restoreFavorite,
@@ -1601,7 +1649,15 @@
   window.addEventListener('scroll', () => selectionButton.hidden = true, { passive: true });
   async function restoreSession() {
     const initialToken = token;
-    restoringSession = !!token; sessionUnavailable = false; updateAccount();
+    if (!initialToken) {
+      restoringSession = false;
+      sessionUnavailable = false;
+      updateAccount();
+      await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
+      if (!token) offerResume();
+      return;
+    }
+    restoringSession = true; sessionUnavailable = false; updateAccount();
     try {
       const result = await api('session');
       if (token !== initialToken) return;
@@ -1615,7 +1671,7 @@
         if (result.favorites) acceptCloudFavorites(result.favorites);
         mergeGuestFavoritesOnLogin();
       }
-      else { setSession('', null); await document.fonts.ready; offerResume(); }
+      else { setSession('', null); await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); offerResume(); }
     } catch { if (token === initialToken) sessionUnavailable = !!token; }
     finally {
       if (token === initialToken || !token) {
@@ -1672,6 +1728,33 @@
       $('.zyulux-login .auth-status').textContent = '登录未完成，请再试一次。';
     }
   }
+  window.askAssistantAboutWord = (wordEl) => {
+    if (!wordEl || !assistant) return;
+    window.closeWordPopover?.(false, true);
+    const term = (wordEl.dataset.term || wordEl.textContent || '').trim();
+    const paragraph = wordEl.closest('p[data-paragraph], [data-study-block]');
+    if (paragraph && article?.contains(paragraph)) {
+      const fullText = paragraph.textContent || '';
+      const sent = extractSentence(paragraph, wordEl, term);
+      const start = fullText.indexOf(sent);
+      if (sent && start >= 0 && fullText.indexOf(sent, start + 1) < 0) {
+        setContext(paragraph, sent, null, null);
+        const mode = paragraph.hasAttribute('data-study-block') ? 'study' : (paragraph.closest('.mode-panel')?.dataset.panel === 'english' ? 'english' : 'weave');
+        context.reference = { mode, start, end: start + sent.length };
+        context.sourceSelection = sent;
+      } else {
+        setContext(paragraph, term, null, null);
+      }
+    } else {
+      clearContext();
+    }
+    openChat(wordEl);
+    const input = $('#assistant-question');
+    if (input && term) {
+      input.value = `请详细解释 “${term}” 在这里的用法，以及它在现代英语和口语中的其他常见意思与搭配。`;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  };
   if (callback) finishLogin();
   else {
     restoreSession();

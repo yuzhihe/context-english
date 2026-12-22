@@ -1,6 +1,12 @@
 (() => {
   const results = document.querySelector("#vocabulary-results");
   if (!results) return;
+  const notesBox = document.querySelector("#vocabulary-notes");
+  const tabButtons = [...document.querySelectorAll(".vocabulary-tabs [data-view]")];
+  let activeView = "vocab";
+  let indexPromise = null;
+  let notesPromise = null;
+  let notesData = null;
 
   const picker = document.querySelector("#vocabulary-article");
   const pickerValue = document.querySelector("#vocabulary-article-value");
@@ -359,18 +365,91 @@
     }).filter(group => group.entries.length);
   }
 
-  function loadArticle(number) {
+  function loadIndex() {
+    if (!indexPromise) {
+      indexPromise = fetch("index.json").then(r => {
+        if (!r.ok) throw new Error("Index unavailable");
+        return r.json();
+      }).catch(err => {
+        indexPromise = null;
+        throw err;
+      });
+    }
+    return indexPromise;
+  }
+
+  function loadNotes() {
+    if (!notesPromise) {
+      notesPromise = fetch("notes.json").then(r => {
+        if (!r.ok) throw new Error("Notes unavailable");
+        return r.json();
+      }).then(d => { notesData = d; return d; }).catch(err => {
+        notesPromise = null;
+        throw err;
+      });
+    }
+    return notesPromise;
+  }
+
+  function contextFromSentence(sentence, term) {
+    if (!sentence) return null;
+    const low = sentence.toLowerCase();
+    const needle = String(term || "").toLowerCase();
+    const at = low.indexOf(needle);
+    if (at < 0) return { before: sentence, word: "", after: "" };
+    return {
+      before: sentence.slice(0, at),
+      word: sentence.slice(at, at + needle.length),
+      after: sentence.slice(at + needle.length)
+    };
+  }
+
+  function buildJumpUrl(number, sense, term) {
+    const url = articleUrl(number);
+    if (sense.pt) {
+      url.searchParams.set("part", sense.pt);
+      if (sense.pi >= 0) {
+        url.searchParams.set("paragraph", String(sense.pi));
+        url.searchParams.set("occ", String(sense.o || 0));
+      }
+      url.hash = sense.pt;
+    }
+    url.searchParams.set("word", term);
+    url.searchParams.set("sense", sense.d);
+    return url.href;
+  }
+
+  async function loadArticle(number) {
     if (!cache.has(number)) {
-      const loading = fetch(articleUrl(number)).then(async response => {
-        if (!response.ok) throw new Error("Article unavailable");
-        const groups = collect(await response.text());
-        for (const group of groups) {
-          for (const entry of group.entries) {
-            entry.searchText = normalized([entry.term, ...entry.senses.flatMap(
+      const loading = loadIndex().then(index => {
+        const rawGroups = index.a[number] || [];
+        const groups = rawGroups.map(g => ({
+          title: g.title,
+          entries: g.e.map(e => {
+            const termKey = normalized(e.t);
+            const senses = e.v.map(s => {
+              const sentenceText = s.s >= 0 ? (index.s[s.s] || "") : "";
+              return {
+                definition: s.d,
+                pronunciation: s.p,
+                label: s.l,
+                audio: s.a,
+                pt: s.pt,
+                pi: s.pi,
+                o: s.o,
+                m: s.m,
+                sentence: sentenceText,
+                context: sentenceText ? contextFromSentence(sentenceText, e.t) : null,
+                jumpUrl: buildJumpUrl(number, s, e.t),
+                isEnglish: s.m === "english"
+              };
+            });
+            const searchText = normalized([e.t, ...senses.flatMap(
               ({ definition, pronunciation }) => [definition, pronunciation || ""]
             )].join(" "));
-          }
-        }
+            return { term: e.t, termKey, senses, searchText };
+          })
+        }));
         return { number, groups };
       }).catch(error => {
         cache.delete(number);
@@ -497,18 +576,23 @@
 
     if (context) {
       const sentence = node("p", "vocabulary-context-quote");
-      if (source.closest('[data-panel="english"]')) sentence.lang = "en";
-      sentence.append(context.before, node("mark", "", context.word), context.after);
+      if (sense.isEnglish) sentence.lang = "en";
+      if (context.word) sentence.append(context.before, node("mark", "", context.word), context.after);
+      else sentence.textContent = context.before;
 
       const foot = node("div", "vocabulary-context-foot");
       const jump = node("a", "vocabulary-context-jump");
-      jump.href = jumpHref(number, source, term, definition);
+      jump.href = sense.jumpUrl || articleUrl(number).href;
       jump.setAttribute("aria-label", `在原文中定位 ${term}`);
       jump.textContent = "定位到原文";
       foot.append(jump);
 
       card.append(sentence, foot);
     }
+
+    const lexBox = node("div", "vocabulary-lex-extras");
+    window.ceLexicon?.renderCompactExtras(lexBox, term, definition);
+    card.append(lexBox);
 
     inner.append(card);
     detail.append(inner);
@@ -519,9 +603,9 @@
     const senses = node("ul", "vocabulary-senses");
     const reverse = vocabMode === "zh-en";
     for (const sense of entry.senses) {
-      const { definition, pronunciation, label, audio, source } = sense;
+      const { definition, pronunciation, label, audio } = sense;
       const item = node("li", "vocabulary-sense");
-      const context = sense.context ??= sourceContext(source);
+      const context = sense.context;
       const line = node("div", "vocabulary-line");
       const term = node("span", "vocabulary-term");
       let word;
@@ -565,7 +649,7 @@
 
       toggle.addEventListener("click", () => {
         const willOpen = !detail.classList.contains("is-open");
-        if (willOpen && !detail.firstChild) fillContext(detail, context, source, number, entry.term, sense);
+        if (willOpen && !detail.firstChild) fillContext(detail, context, sense, number, entry.term, sense);
         if (willOpen && activeDetail && activeDetail !== detail) {
           setExpanded(activeToggle, activeDetail, false);
         }
@@ -585,8 +669,21 @@
       bookmark.innerHTML = bookmarkIcon;
       paintFavorite(bookmark);
       bookmark.addEventListener("click", () => {
-        const sourceSentence = context ? context.before + context.word + context.after : "";
-        window.favorites.toggleFromWord(source, { sourceSentence });
+        const sourceSentence = sense.sentence || "";
+        window.favorites.toggleFromRecord({
+          term: entry.term,
+          definition,
+          pronunciation,
+          pronunciationLabel: label,
+          audio,
+          article: number,
+          title: catalog.get(number)?.title || "",
+          part: sense.pt || "part-1",
+          mode: sense.m || "english",
+          paragraph: sense.pi >= 0 ? sense.pi : 0,
+          occurrence: sense.o || 0,
+          sentence: sourceSentence
+        });
         paintFavorite(bookmark, true);
       });
       line.append(term, toggle, bookmark);
@@ -754,7 +851,11 @@
       const loaded = await Promise.all((allArticles ? order : [number]).map(loadArticle));
       if (version !== request) return;
       articles = loaded;
-      render({ animate: true });
+      if (activeView === "notes") {
+        loadNotes().then(() => { if (activeView === "notes") renderNotes(); });
+      } else {
+        render({ animate: true });
+      }
     } catch {
       if (version !== request) return;
       status.textContent = "词汇加载失败。";
@@ -788,10 +889,88 @@
   next.addEventListener("click", () => step(1));
   previousEnd.addEventListener("click", () => step(-1, true));
   nextEnd.addEventListener("click", () => step(1, true));
-  search.addEventListener("input", () => { render(); showResults(); });
+  function renderNotes() {
+    if (!notesBox || !notesData) return;
+    if (searchClear) searchClear.hidden = !search.value;
+    const query = normalized(search.value);
+    const allArticles = selected === "all";
+    const frag = document.createDocumentFragment();
+    let matchedItems = 0;
+    for (const grp of notesData.n) {
+      if (!allArticles && grp.a !== selected) continue;
+      const hits = grp.items.filter(it => {
+        if (!query) return true;
+        return normalized([it.e, it.t, it.g || "", grp.at, grp.ptt].join(" ")).includes(query);
+      });
+      if (!hits.length) continue;
+      matchedItems += hits.length;
+      const section = node("section", "note-group");
+      const head = node("div", "note-group-head");
+      const h = node("h2", "note-group-title", `第${Number(grp.a)}幕 · ${grp.ptt}`);
+      const link = node("a", "note-group-jump", "去原文");
+      link.href = `${articleUrl(grp.a).href}#${grp.pt}`;
+      head.append(h, link);
+      const ul = node("ul", "note-group-list");
+      for (const it of hits) {
+        const li = node("li", "note-item");
+        if (it.e) {
+          const expr = node("strong", "note-expr", it.e);
+          expr.lang = "en";
+          li.append(expr);
+        }
+        if (it.t) li.append(node("span", "note-gloss", it.t));
+        if (it.g) li.append(node("p", "note-guidance", it.g));
+        ul.append(li);
+      }
+      section.append(head, ul);
+      frag.append(section);
+    }
+    notesBox.replaceChildren();
+    if (!matchedItems) {
+      notesBox.append(node("p", "vocabulary-empty", "没有匹配的搭配与用法。"));
+    } else {
+      notesBox.append(frag);
+    }
+    status.textContent = `${matchedItems} 条搭配与用法`;
+  }
+
+  function switchView(next) {
+    if (next === activeView || !notesBox) return;
+    activeView = next;
+    for (const btn of tabButtons) {
+      btn.setAttribute("aria-selected", String(btn.dataset.view === activeView));
+    }
+    const isNotes = activeView === "notes";
+    results.hidden = isNotes;
+    notesBox.hidden = !isNotes;
+    endNavigation.hidden = isNotes || selected === "all";
+    savedOnly.hidden = isNotes;
+    direction.hidden = isNotes;
+    if (isNotes) {
+      status.textContent = "正在加载搭配与用法…";
+      loadNotes().then(() => {
+        if (activeView === "notes") renderNotes();
+      }).catch(() => {
+        if (activeView === "notes") status.textContent = "搭配与用法加载失败。";
+      });
+    } else {
+      render();
+    }
+  }
+
+  for (const btn of tabButtons) {
+    btn.addEventListener("click", () => switchView(btn.dataset.view));
+  }
+
+  search.addEventListener("input", () => {
+    if (activeView === "notes") renderNotes();
+    else render();
+    showResults();
+  });
   searchClear?.addEventListener("click", () => {
     search.value = "";
-    render();
+    if (activeView === "notes") renderNotes();
+    else render();
     search.focus({ preventScroll: true });
   });
   savedOnly.addEventListener("click", () => {

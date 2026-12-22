@@ -3,22 +3,34 @@ frontend:
   phases:
     build:
       commands:
-        # Publish exactly the files the manual zip deploy shipped (same list as ce-audit deploy scripts):
-        # app.js index.html home-selector.css home-selector.js reading-modes.js runtime-config.js services.css services.js styles.css zyulux-auth.js articles/ assets/ audio/ sentences/ favorites/ vocabulary/
-        # Dev-only files (CLAUDE.md, checks/, tests-dev/, amplify.yml, .gitignore) are not published.
+        # Publish the explicit static allowlist (including prebuilt vocabulary indices, lexicon, and favorites.js).
+        # Dev-only files (CLAUDE.md, checks/, scripts/, data/, docs/, tools/) are never published.
         - rm -rf dist && mkdir dist
         - cp -a app.js index.html home-selector.css home-selector.js reading-modes.js runtime-config.js services.css services.js styles.css zyulux-auth.js articles assets audio sentences favorites vocabulary dist/
+        - rm -f dist/assets/bookcloth-linen.webp dist/assets/shelf-wood.webp
         - |
           if [ -n "${ZYULUX_AUTH_CLIENT_ID:-}" ]; then
             case "$ZYULUX_AUTH_CLIENT_ID" in *[!a-z0-9]*) exit 1 ;; esac
             printf 'window.ZYULUX_AUTH_CLIENT_ID = "%s";\n' "$ZYULUX_AUTH_CLIENT_ID" > dist/zyulux-auth.js
             cat zyulux-auth.js >> dist/zyulux-auth.js
           fi
-        # Give each reader script a distinct URL while keeping the legacy URL for older pages.
+        # Content-hash static JS/CSS in dist/ while retaining legacy filenames for older tabs.
         - |
-          reader_version=$(sha256sum dist/reading-modes.js | cut -c1-16)
-          cp dist/reading-modes.js "dist/reading-modes.${reader_version}.js"
-          find dist/articles -name index.html -exec sed -i "s|/reading-modes\.js\"|/reading-modes.${reader_version}.js\"|" {} +
+          hash_asset() {
+            local file="$1"
+            local base="${file%.*}"
+            local ext="${file##*.}"
+            local name="$(basename "$file")"
+            local ver
+            ver=$(sha256sum "dist/$file" | cut -c1-16)
+            local hashed="${base}.${ver}.${ext}"
+            local hashed_name="$(basename "$hashed")"
+            cp "dist/$file" "dist/$hashed"
+            find dist -name index.html -exec sed -i -E "s|((src|href)=\"([^\"]*/)?)${name}\"|\\1${hashed_name}\"|g" {} +
+          }
+          for asset in styles.css services.css home-selector.css home-selector.js app.js services.js reading-modes.js vocabulary/vocabulary.css vocabulary/vocabulary.js favorites/favorites.js; do
+            hash_asset "$asset"
+          done
   artifacts:
     baseDirectory: dist
     files:

@@ -7,12 +7,12 @@
   <meta name="description" content="按文章浏览 Context English 标注词汇，查看音标及释义并播放发音。">
   <meta name="color-scheme" content="light dark">
   <script>(function(){var m="system",t="light";try{var s=localStorage.getItem("context-theme");if(s==="dark"||s==="light"||s==="system")m=s;}catch(e){}if(m==="system"){try{t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){}}else{t=m;}document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=t;document.documentElement.classList.add("theme-init");})();</script>
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>词汇表 · Context English</title>
   <link rel="icon" type="image/svg+xml" href="../assets/ce-wordmark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../services.css">
   <link rel="stylesheet" href="vocabulary.css">
@@ -30,6 +30,10 @@
       <h1><span lang="en">Vocabulary</span>词汇表</h1>
     </header>
     <div class="vocabulary-controls">
+      <div class="vocabulary-tabs" role="tablist" aria-label="浏览视图">
+        <button type="button" role="tab" id="tab-vocab" aria-selected="true" aria-controls="vocabulary-results" data-view="vocab">词汇</button>
+        <button type="button" role="tab" id="tab-notes" aria-selected="false" aria-controls="vocabulary-notes" data-view="notes">搭配与用法</button>
+      </div>
       <div class="vocabulary-article-picker">
         <span class="sr-only" id="vocabulary-article-label">选择文章</span>
         <div class="vocabulary-select-wrap">
@@ -66,6 +70,7 @@
       </div>
     </div>
     <div id="vocabulary-results" aria-describedby="vocabulary-status"></div>
+    <div id="vocabulary-notes" class="vocabulary-notes" hidden></div>
     <nav class="vocabulary-step vocabulary-end" aria-label="切换文章" hidden>
       <button type="button" id="vocabulary-prev-end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg><span>上一幕</span></button>
       <button type="button" id="vocabulary-next-end"><span>下一幕</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>

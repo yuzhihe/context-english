@@ -1949,3 +1949,102 @@ html[data-not-found] .not-found::before { grid-area:1/2/5; margin:0; height:clam
   .not-found .not-found-actions { gap:8px; }
   .not-found-actions .btn { padding-inline:14px; font-size:14px; }
 }
+
+/* ---- Context English 2.1: Multi-sense lexicon, video clips modal, Read-Along & sentences actions ---- */
+dialog.word-popover.is-expanded { max-width:min(360px,100vw - 24px); overflow-y:auto; }
+.popover-extras-bar {
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px;
+  padding-top:8px; margin-top:2px; border-top:1px solid color-mix(in srgb,var(--ink-1) 8%,transparent);
+}
+.popover-extra-btn {
+  border:0; background:none; padding:4px 0; min-height:28px;
+  font:500 13px/1.3 var(--font-ui); color:var(--ink-2); cursor:pointer;
+  transition:color .16s ease;
+}
+.popover-extra-btn:is(:hover,:focus-visible,[aria-expanded="true"]) { color:var(--accent); }
+.popover-more-panel, .popover-clips-panel {
+  display:flex; flex-direction:column; gap:8px; padding-top:4px;
+  font:400 13px/1.55 var(--font-ui); color:var(--ink-2);
+}
+.popover-more-panel[hidden], .popover-clips-panel[hidden] { display:none; }
+.popover-clips-panel { flex-direction:row; flex-wrap:wrap; gap:6px 12px; align-items:center; }
+.lex-lemma { margin:0; font:500 12px/1.4 var(--font-ui); color:var(--ink-3); }
+.lex-senses { list-style:none; margin:0; padding:0; display:grid; gap:5px; }
+.lex-senses li { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 6px; line-height:1.5; }
+.lex-pos { font:600 11px/1.2 var(--font-ui); color:var(--ink-3); text-transform:lowercase; }
+.lex-zh { color:var(--ink-1); font:400 13px/1.5 var(--font-reading-cn); }
+.lex-reg { font:500 11px/1.2 var(--font-ui); color:var(--accent); }
+.lex-empty { margin:0; font:400 12.5px/1.5 var(--font-ui); color:var(--ink-3); }
+.lex-ext-row, .lex-clips-row {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px;
+  font:500 12.5px/1.4 var(--font-ui);
+}
+.lex-row-label { color:var(--ink-3); font-size:12px; }
+.lex-ext-link, .lex-clip-btn {
+  border:0; background:none; padding:2px 0; cursor:pointer;
+  color:var(--accent); text-decoration:underline;
+  text-decoration-color:color-mix(in srgb,var(--accent) 42%,transparent);
+  text-underline-offset:3px; font:inherit; transition:color .16s ease, text-decoration-color .16s ease;
+}
+.lex-ext-link:is(:hover,:focus-visible), .lex-clip-btn:is(:hover,:focus-visible) {
+  color:var(--ink-1); text-decoration-color:currentColor;
+}
+.lex-compact-block { display:grid; gap:10px; margin-top:12px; padding-top:10px; border-top:1px solid color-mix(in srgb,var(--ink-1) 8%,transparent); }
+.lex-senses-box { display:grid; gap:6px; }
+.fav-lex-extras { width:100%; }
+
+/* YouGlish clip modal */
+dialog.clip-dialog {
+  width:min(700px, calc(100vw - 24px)); max-height:calc(100dvh - 32px);
+  border:0; border-radius:var(--r-dialog); padding:22px 24px 20px;
+  background:var(--bg); color:var(--ink-1); box-shadow:var(--shadow-overlay);
+  overflow:auto;
+}
+dialog.clip-dialog::backdrop { background:rgba(10,12,16,.54); }
+.clip-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.clip-kicker { margin:0 0 2px; font:500 12px/1.3 var(--font-ui); color:var(--ink-3); }
+.clip-head h2 { margin:0; font:400 28px/1.15 var(--display); letter-spacing:-.02em; outline:none; }
+.clip-accents { display:inline-flex; gap:6px; margin-bottom:10px; }
+.clip-accents button {
+  border:0; border-radius:var(--r-action); padding:6px 12px; min-height:34px; cursor:pointer;
+  background:var(--surface-1); color:var(--ink-2); font:500 13px/1.2 var(--font-ui);
+  transition:background .16s ease, color .16s ease;
+}
+.clip-accents button[aria-pressed="true"] { background:var(--ink-1); color:var(--bg); }
+.clip-status { margin:0 0 10px; font:400 13px/1.4 var(--font-ui); color:var(--ink-2); min-height:18px; }
+.clip-player-wrap { min-height:180px; border-radius:var(--r-action); overflow:hidden; background:var(--surface-1); display:grid; place-items:center; }
+.clip-player-wrap iframe { max-width:100%; border:0; }
+.clip-fallback { margin:12px 0 0; padding:12px 14px; border-radius:var(--r-action); background:var(--surface-1); font:400 13.5px/1.6 var(--font-ui); color:var(--ink-2); }
+.clip-links { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:14px; font:500 13px/1.4 var(--font-ui); }
+.clip-links a { color:var(--accent); text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--accent) 42%,transparent); text-underline-offset:3px; }
+.clip-links a:is(:hover,:focus-visible) { color:var(--ink-1); text-decoration-color:currentColor; }
+
+/* Sentences page audio + copy controls */
+.sentence-head-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.sentence-actions { display:inline-flex; align-items:center; gap:6px; flex:none; }
+.sentence-act-btn {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:34px; height:34px; padding:0 8px; border:0; border-radius:var(--r-action);
+  background:var(--surface-1); color:var(--ink-2); font:500 12.5px/1 var(--font-ui);
+  cursor:pointer; transition:background .16s ease, color .16s ease;
+}
+.sentence-act-btn svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.sentence-act-btn:is(:hover,:focus-visible,.is-playing) { background:var(--accent-a12); color:var(--accent); }
+
+/* English read-along bar (shown in English mode only) */
+.read-along-bar { display:none; align-items:center; flex-wrap:wrap; gap:6px; margin:8px 0 18px; }
+body[data-reading-mode="english"] .read-along-bar { display:flex; }
+.ra-btn {
+  border:0; border-radius:var(--r-action); padding:6px 11px; min-height:32px;
+  background:var(--surface-1); color:var(--ink-2); font:500 12.5px/1 var(--font-ui);
+  cursor:pointer; transition:background .16s ease, color .16s ease;
+}
+.ra-btn:is(:hover,:focus-visible,[aria-pressed="true"]) { background:var(--ink-1); color:var(--bg); }
+.is-reading-sentence { background:var(--accent-a12); border-radius:3px; }
+.is-reading-para { transition:background .3s ease; }
+
+@media (pointer:coarse) {
+  .popover-extra-btn { min-height:40px; padding:6px 2px; }
+  .sentence-act-btn { min-width:44px; height:44px; }
+  .ra-btn { min-height:40px; padding:8px 14px; }
+}

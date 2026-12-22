@@ -183,5 +183,189 @@
   reset.onclick=()=>redisplay(()=>{revealed.clear();renderRecall();});
   let saved='weave';try{saved=localStorage.getItem('context-reading-mode')||saved;}catch{}
   switchMode(['weave','english','recall'].includes(saved)?saved:'weave',true);
+
+  // Per-part English Read-Along using browser speechSynthesis (active in English mode only).
+  (() => {
+    const synth = window.speechSynthesis;
+    if (!synth) return;
+    const seg = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('en', { granularity: 'sentence' }) : null;
+    const rates = [0.8, 1.0, 1.2];
+    let rateIdx = 1;
+    let activePart = null;
+    let queue = [];
+    let cursor = 0;
+    let activeBar = null;
+    let activeSpan = null;
+    let tokenId = 0;
+
+    function clearHighlight() {
+      if (!activeSpan) return;
+      const parent = activeSpan.parentNode;
+      if (parent) {
+        while (activeSpan.firstChild) parent.insertBefore(activeSpan.firstChild, activeSpan);
+        activeSpan.remove();
+        parent.normalize();
+      }
+      activeSpan = null;
+    }
+
+    function stopAll() {
+      tokenId++;
+      try { synth.cancel(); } catch {}
+      clearHighlight();
+      if (activeBar) {
+        const play = activeBar.querySelector('.ra-play');
+        play.setAttribute('aria-pressed', 'false');
+        play.setAttribute('aria-label', '朗读本节');
+        play.textContent = '朗读';
+        activeBar.querySelector('.ra-prev').hidden = true;
+        activeBar.querySelector('.ra-next').hidden = true;
+      }
+      activePart = null;
+      activeBar = null;
+      queue = [];
+      cursor = 0;
+    }
+    window.stopReadAlong = stopAll;
+
+    function collectSentences(section) {
+      const panel = section.querySelector('[data-panel="english"]');
+      if (!panel) return [];
+      const items = [];
+      for (const p of panel.querySelectorAll('p.english')) {
+        const text = p.textContent || '';
+        const parts = seg
+          ? [...seg.segment(text)].map(s => ({ text: s.segment.trim(), start: s.index, end: s.index + s.segment.length }))
+          : [...text.matchAll(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g)].map(m => ({ text: m[0].trim(), start: m.index, end: m.index + m[0].length }));
+        for (const part of parts) {
+          if (part.text.length > 1) items.push({ p, ...part });
+        }
+      }
+      return items;
+    }
+
+    function highlightItem(item) {
+      clearHighlight();
+      if (!item?.p) return;
+      const walker = document.createTreeWalker(item.p, NodeFilter.SHOW_TEXT);
+      let pos = 0, startNode = null, startOff = 0, endNode = null, endOff = 0;
+      let node;
+      while ((node = walker.nextNode())) {
+        const len = node.nodeValue.length;
+        if (!startNode && pos + len > item.start) { startNode = node; startOff = Math.max(0, item.start - pos); }
+        if (pos + len >= item.end) { endNode = node; endOff = Math.max(0, item.end - pos); break; }
+        pos += len;
+      }
+      if (!startNode || !endNode) return;
+      try {
+        const range = document.createRange();
+        range.setStart(startNode, startOff);
+        range.setEnd(endNode, endOff);
+        const span = document.createElement('span');
+        span.className = 'is-reading-sentence';
+        if (startNode === endNode) {
+          range.surroundContents(span);
+          activeSpan = span;
+        }
+        item.p.classList.add('is-reading-para');
+        setTimeout(() => item.p.classList.remove('is-reading-para'), 1200);
+        const r = item.p.getBoundingClientRect();
+        if (r.top < 80 || r.bottom > innerHeight - 60) {
+          item.p.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      } catch {
+        // Fallback: paragraph highlight only when sentence crosses inline vocab spans.
+        item.p.classList.add('is-reading-para');
+      }
+    }
+
+    function pickVoice() {
+      const voices = synth.getVoices?.() || [];
+      return voices.find(v => /en[-_]US/i.test(v.lang) && /natural|neural|samantha|ava|aria|google/i.test(v.name))
+        || voices.find(v => /en[-_]US/i.test(v.lang))
+        || voices.find(v => /^en/i.test(v.lang))
+        || null;
+    }
+
+    function speakCurrent(id) {
+      if (id !== tokenId || !activePart || cursor < 0 || cursor >= queue.length) {
+        if (id === tokenId) stopAll();
+        return;
+      }
+      const item = queue[cursor];
+      highlightItem(item);
+      const utter = new SpeechSynthesisUtterance(item.text);
+      const voice = pickVoice();
+      if (voice) utter.voice = voice;
+      utter.lang = 'en-US';
+      utter.rate = rates[rateIdx];
+      utter.onend = () => {
+        if (id !== tokenId) return;
+        cursor++;
+        speakCurrent(id);
+      };
+      utter.onerror = () => { if (id === tokenId) stopAll(); };
+      synth.speak(utter);
+    }
+
+    function start(section, bar) {
+      stopAll();
+      const items = collectSentences(section);
+      if (!items.length) return;
+      activePart = section;
+      activeBar = bar;
+      queue = items;
+      cursor = 0;
+      const play = bar.querySelector('.ra-play');
+      play.setAttribute('aria-pressed', 'true');
+      play.setAttribute('aria-label', '停止朗读');
+      play.textContent = '停止';
+      bar.querySelector('.ra-prev').hidden = false;
+      bar.querySelector('.ra-next').hidden = false;
+      speakCurrent(++tokenId);
+    }
+
+    for (const section of sections) {
+      const heading = section.querySelector('h2');
+      if (!heading || !section.querySelector('[data-panel="english"] p.english')) continue;
+      const bar = document.createElement('div');
+      bar.className = 'read-along-bar';
+      bar.innerHTML =
+        '<button type="button" class="ra-btn ra-play" aria-pressed="false" aria-label="朗读本节">朗读</button>' +
+        '<button type="button" class="ra-btn ra-prev" aria-label="上一句" hidden>上一句</button>' +
+        '<button type="button" class="ra-btn ra-next" aria-label="下一句" hidden>下一句</button>' +
+        '<button type="button" class="ra-btn ra-rate" aria-label="切换朗读语速">1.0×</button>';
+      heading.after(bar);
+      bar.querySelector('.ra-play').addEventListener('click', () => {
+        if (activePart === section) stopAll();
+        else start(section, bar);
+      });
+      bar.querySelector('.ra-prev').addEventListener('click', () => {
+        if (activePart !== section) return;
+        cursor = Math.max(0, cursor - 1);
+        try { synth.cancel(); } catch {}
+        speakCurrent(++tokenId);
+      });
+      bar.querySelector('.ra-next').addEventListener('click', () => {
+        if (activePart !== section) return;
+        cursor = Math.min(queue.length - 1, cursor + 1);
+        try { synth.cancel(); } catch {}
+        speakCurrent(++tokenId);
+      });
+      bar.querySelector('.ra-rate').addEventListener('click', (e) => {
+        rateIdx = (rateIdx + 1) % rates.length;
+        const label = rates[rateIdx].toFixed(1) + '×';
+        document.querySelectorAll('.ra-rate').forEach(b => b.textContent = label);
+        if (activePart === section) {
+          try { synth.cancel(); } catch {}
+          speakCurrent(++tokenId);
+        }
+        e.currentTarget.focus({ preventScroll: true });
+      });
+    }
+
+    document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', stopAll));
+    addEventListener('pagehide', stopAll);
+  })();
 })();
 

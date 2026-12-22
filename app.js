@@ -1,7 +1,12 @@
+const CE_APP_SCRIPT = document.currentScript;
+const CE_APP_RAW_SRC = CE_APP_SCRIPT?.getAttribute("src") || "app.js";
+const CE_SITE_PREFIX = CE_APP_RAW_SRC.replace(/[^/]*$/, "");
+const CE_SITE_ROOT = new URL(".", CE_APP_SCRIPT?.src || location.href);
+window.ceSiteRoot = CE_SITE_ROOT;
+
 const root = document.documentElement;
 const themeButtons = [...document.querySelectorAll(".theme-toggle")];
 const themeButton = document.querySelector(".header-end:not(:has(.settings-open)) .theme-btn");
-const modeButton = document.querySelector(".reading-mode");
 const fontSizeButtons = [...document.querySelectorAll("[data-reading-size]")];
 const siteHeader = document.querySelector(".site-header");
 const progress = document.querySelector(".reading-progress span");
@@ -285,12 +290,6 @@ document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEve
 }));
 systemThemeQuery?.addEventListener("change", () => {
   if (themeMode === "system") applyTheme("system", { persist: false });
-});
-
-modeButton?.addEventListener("click", () => {
-  const englishOnly = document.body.classList.toggle("english-only");
-  modeButton.setAttribute("aria-pressed", String(englishOnly));
-  modeButton.textContent = englishOnly ? "中英对照" : "仅英文";
 });
 
 // Keep the three legacy presets readable by earlier clients. The exact offset
@@ -844,8 +843,7 @@ let libraryMotion;
 if (libraryDialog) {
   const nav = libraryDialog.querySelector(".library-articles");
   if (nav && !nav.querySelector(".library-item")) {
-    const appSrc = document.querySelector('script[src$="app.js"]')?.getAttribute("src") || "app.js";
-    const prefix = appSrc.slice(0, appSrc.length - "app.js".length);
+    const prefix = CE_SITE_PREFIX;
     const currentAct = capsuleArticle?.dataset.article ? String(capsuleArticle.dataset.article).padStart(2, "0") : "";
     const frag = document.createDocumentFragment();
     [...LIBRARY_CATALOG].reverse().forEach(([num, label, en, zh]) => {
@@ -1194,7 +1192,7 @@ if (wordPopover) {
   definition.after(wordPopover.querySelector('.popover-actions'));
 }
 const spokenAudio = new Audio();
-const audioBase = new URL("audio/", document.querySelector('script[src$="app.js"]')?.src ?? location.href);
+const audioBase = new URL("audio/", CE_SITE_ROOT);
 const mouseLookup = window.matchMedia("(hover: hover) and (pointer: fine)");
 let playbackWord = null;
 let playbackRequest = 0;
@@ -1219,6 +1217,7 @@ function playWord(word) {
   if (!file) return;
   playbackWord?.classList.remove("is-audio-error");
   playbackWord = word;
+  window.stopReadAlong?.();
   const request = ++playbackRequest;
   if (audioError) audioError.hidden = true;
   spokenAudio.pause();
@@ -1330,8 +1329,9 @@ function positionWordPopover() {
   const above = rect.top - top - edge - gap;
   // Shrink-wrap to the content (CSS width: max-content); only cap the width to the visual viewport.
   wordPopover.style.width = "";
-  wordPopover.style.maxWidth = `${Math.min(320, width - edge * 2)}px`;
-  wordPopover.style.maxHeight = `${Math.max(60, Math.min(280, Math.max(above, below)))}px`;
+  const isExpanded = wordPopover.classList.contains("is-expanded");
+  wordPopover.style.maxWidth = `${Math.min(isExpanded ? 360 : 320, width - edge * 2)}px`;
+  wordPopover.style.maxHeight = `${Math.max(80, Math.min(isExpanded ? 440 : 300, Math.max(above, below)))}px`;
   const card = {width:wordPopover.offsetWidth, height:wordPopover.offsetHeight};
   const opensBelow = below >= card.height || below >= above;
   wordPopover.classList.toggle("opens-below", opensBelow);
@@ -1341,7 +1341,432 @@ function positionWordPopover() {
   wordPopover.style.top = `${Math.max(top + edge, Math.min(y, top + height - card.height - edge))}px`;
 }
 
+// Shared offline multi-sense lexicon + authoritative dictionary/video links.
+(() => {
+  const assetRoot = CE_SITE_ROOT;
+  let lexiconPromise = null;
+  let lexiconData = null;
+
+  function load() {
+    if (lexiconData) return Promise.resolve(lexiconData);
+    if (!lexiconPromise) {
+      lexiconPromise = fetch(new URL("assets/lexicon.json", assetRoot).href)
+        .then(r => { if (!r.ok) throw new Error("lexicon unavailable"); return r.json(); })
+        .then(data => { lexiconData = data; return data; })
+        .catch(() => { lexiconPromise = null; return null; });
+    }
+    return lexiconPromise;
+  }
+
+  function lookup(term) {
+    if (!lexiconData || !term) return null;
+    const key = String(term).trim().replace(/\s+/g, " ").toLowerCase();
+    let entry = lexiconData[key];
+    if (!entry) return null;
+    let lemma = "";
+    const visited = new Set([key]);
+    while (entry?.l && !visited.has(entry.l)) {
+      lemma = entry.l;
+      visited.add(lemma);
+      entry = lexiconData[lemma];
+    }
+    if (!entry?.s?.length) return lemma ? { lemma, senses: [] } : null;
+    return { lemma, senses: entry.s };
+  }
+
+  function buildLinks(term) {
+    const clean = String(term || "").trim();
+    const enc = encodeURIComponent(clean);
+    const camSlug = clean.toLowerCase().replace(/[^a-z0-9\s'-]/g, "").trim().replace(/\s+/g, "-");
+    return {
+      cambridge: `https://dictionary.cambridge.org/dictionary/english-chinese-simplified/${encodeURIComponent(camSlug || clean.toLowerCase())}`,
+      urban: `https://www.urbandictionary.com/define.php?term=${enc}`,
+      playphrase: `https://www.playphrase.me/#/search?q=${enc}&language=en`,
+      yarn: `https://getyarn.io/yarn-find?text=${enc}`,
+      youglish: `https://youglish.com/pronounce/${enc}/english/us`
+    };
+  }
+
+  function makeLink(href, label) {
+    const a = document.createElement("a");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.className = "lex-ext-link";
+    a.textContent = label;
+    return a;
+  }
+
+  function renderSenses(container, term, inContextDef = "") {
+    container.replaceChildren();
+    const info = lookup(term);
+    if (info?.lemma) {
+      const lem = document.createElement("p");
+      lem.className = "lex-lemma";
+      lem.textContent = `原形：${info.lemma}`;
+      container.append(lem);
+    }
+    const defNorm = String(inContextDef || "").replace(/\s+/g, "").toLowerCase();
+    const list = document.createElement("ul");
+    list.className = "lex-senses";
+    let added = 0;
+    for (const s of (info?.senses || [])) {
+      const zhNorm = String(s.zh || "").replace(/\s+/g, "").toLowerCase();
+      if (defNorm && zhNorm === defNorm) continue;
+      const li = document.createElement("li");
+      if (s.p) {
+        const pos = document.createElement("span");
+        pos.className = "lex-pos";
+        pos.textContent = s.p;
+        li.append(pos);
+      }
+      const zh = document.createElement("span");
+      zh.className = "lex-zh";
+      zh.textContent = s.zh;
+      li.append(zh);
+      if (s.r) {
+        const reg = document.createElement("span");
+        reg.className = "lex-reg";
+        reg.textContent = s.r;
+        li.append(reg);
+      }
+      list.append(li);
+      added++;
+    }
+    if (added) container.append(list);
+    else if (info) {
+      const note = document.createElement("p");
+      note.className = "lex-empty";
+      note.textContent = "本文已覆盖该词常见义项。";
+      container.append(note);
+    } else {
+      const note = document.createElement("p");
+      note.className = "lex-empty";
+      note.textContent = "离线词库未收录该短语，可在下方词典继续查阅。";
+      container.append(note);
+    }
+    const links = buildLinks(term);
+    const ext = document.createElement("div");
+    ext.className = "lex-ext-row";
+    ext.append(makeLink(links.cambridge, "剑桥词典"), makeLink(links.urban, "Urban Dictionary"));
+    container.append(ext);
+    return { info, added };
+  }
+
+  function renderCompactExtras(container, term, inContextDef = "") {
+    container.replaceChildren();
+    const wrap = document.createElement("div");
+    wrap.className = "lex-compact-block";
+    const sensesBox = document.createElement("div");
+    sensesBox.className = "lex-senses-box";
+    wrap.append(sensesBox);
+    const clipsRow = document.createElement("div");
+    clipsRow.className = "lex-clips-row";
+    const label = document.createElement("span");
+    label.className = "lex-row-label";
+    label.textContent = "原声片段";
+    const ygBtn = document.createElement("button");
+    ygBtn.type = "button";
+    ygBtn.className = "lex-clip-btn";
+    ygBtn.textContent = "YouGlish 站内";
+    ygBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      window.ceClips?.open(term, ygBtn);
+    });
+    const links = buildLinks(term);
+    clipsRow.append(label, ygBtn, makeLink(links.playphrase, "PlayPhrase"), makeLink(links.yarn, "Yarn"));
+    wrap.append(clipsRow);
+    container.append(wrap);
+    if (lexiconData) renderSenses(sensesBox, term, inContextDef);
+    else load().then(() => { if (sensesBox.isConnected) renderSenses(sensesBox, term, inContextDef); });
+  }
+
+  window.ceLexicon = { load, lookup, buildLinks, renderSenses, renderCompactExtras, isLoaded: () => !!lexiconData };
+})();
+
+// In-page YouGlish modal dialog with lazy script loading and outbound fallbacks.
+(() => {
+  let dialog = null;
+  let widgetHost = null;
+  let fallbackBox = null;
+  let titleEl = null;
+  let statusEl = null;
+  let accentButtons = [];
+  let openerEl = null;
+  let ygScriptPromise = null;
+  let ygWidget = null;
+  let currentTerm = "";
+  let currentAccent = "us";
+  let loadTimer = 0;
+
+  function ensureDialog() {
+    if (dialog) return dialog;
+    dialog = document.createElement("dialog");
+    dialog.className = "clip-dialog ov-dialog";
+    dialog.setAttribute("aria-labelledby", "clip-dialog-title");
+    dialog.innerHTML =
+      '<div class="clip-head">' +
+        '<div><p class="clip-kicker">原声语境 · YouGlish</p><h2 id="clip-dialog-title" tabindex="-1"></h2></div>' +
+        '<button class="ov-close clip-close" type="button" aria-label="关闭原声片段"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '</div>' +
+      '<div class="clip-accents" role="group" aria-label="口音">' +
+        '<button type="button" data-accent="us" aria-pressed="true">美音 US</button>' +
+        '<button type="button" data-accent="uk" aria-pressed="false">英音 UK</button>' +
+        '<button type="button" data-accent="all" aria-pressed="false">全部</button>' +
+      '</div>' +
+      '<p class="clip-status" role="status" aria-live="polite"></p>' +
+      '<div class="clip-player-wrap"><div id="ce-youglish-widget"></div></div>' +
+      '<div class="clip-fallback" hidden></div>' +
+      '<div class="clip-links"></div>';
+    document.body.append(dialog);
+    titleEl = dialog.querySelector("#clip-dialog-title");
+    statusEl = dialog.querySelector(".clip-status");
+    widgetHost = dialog.querySelector("#ce-youglish-widget");
+    fallbackBox = dialog.querySelector(".clip-fallback");
+    accentButtons = [...dialog.querySelectorAll("[data-accent]")];
+
+    dialog.querySelector(".clip-close").addEventListener("click", () => closeOverlay(dialog));
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) closeOverlay(dialog); });
+    dialog.addEventListener("close", () => {
+      clearTimeout(loadTimer);
+      try { ygWidget?.pause?.(); } catch {}
+      if (openerEl?.isConnected) openerEl.focus({ preventScroll: true });
+      openerEl = null;
+    });
+    for (const btn of accentButtons) {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.accent;
+        if (next === currentAccent) return;
+        currentAccent = next;
+        accentButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.accent === next)));
+        mountWidget();
+      });
+    }
+    return dialog;
+  }
+
+  function loadYouGlishScript() {
+    if (window.YG?.Widget) return Promise.resolve();
+    if (!ygScriptPromise) {
+      ygScriptPromise = new Promise((resolve, reject) => {
+        const prev = window.onYouglishAPIReady;
+        window.onYouglishAPIReady = () => {
+          prev?.();
+          resolve();
+        };
+        const s = document.createElement("script");
+        s.src = "https://youglish.com/public/emb/widget.js";
+        s.async = true;
+        s.onerror = () => { ygScriptPromise = null; reject(new Error("script failed")); };
+        document.head.append(s);
+      });
+    }
+    return ygScriptPromise;
+  }
+
+  function renderLinks() {
+    const links = window.ceLexicon.buildLinks(currentTerm);
+    const bar = dialog.querySelector(".clip-links");
+    bar.replaceChildren();
+    const mk = (href, text) => {
+      const a = document.createElement("a");
+      a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.textContent = text;
+      return a;
+    };
+    const ygHref = currentAccent === "all"
+      ? `https://youglish.com/pronounce/${encodeURIComponent(currentTerm)}/english`
+      : `https://youglish.com/pronounce/${encodeURIComponent(currentTerm)}/english/${currentAccent}`;
+    bar.append(mk(ygHref, "在新标签打开 YouGlish"), mk(links.playphrase, "PlayPhrase 电影"), mk(links.yarn, "Yarn 美剧"));
+  }
+
+  function showFallback(message) {
+    statusEl.textContent = "";
+    fallbackBox.hidden = false;
+    fallbackBox.textContent = message;
+  }
+
+  function mountWidget() {
+    clearTimeout(loadTimer);
+    fallbackBox.hidden = true;
+    statusEl.textContent = "正在连接 YouGlish 原声库…";
+    widgetHost.replaceChildren();
+    renderLinks();
+
+    loadTimer = setTimeout(() => {
+      if (!widgetHost.querySelector("iframe")) {
+        showFallback("YouGlish 播放器加载超时，可能受网络或今日查询次数限制，可直接点下方链接在新标签打开。");
+      }
+    }, 9000);
+
+    loadYouGlishScript()
+      .then(() => {
+        if (!dialog.open || !window.YG?.Widget) return;
+        const accent = currentAccent === "all" ? "" : currentAccent;
+        const opts = {
+          width: Math.min(640, Math.max(280, dialog.clientWidth - 40)),
+          components: 8415,
+          events: {
+            onFetchDone: (e) => {
+              clearTimeout(loadTimer);
+              if (e.totalResult === 0) {
+                showFallback("YouGlish 暂未检索到该表达的片段，可试试 PlayPhrase 或 Yarn。");
+              } else {
+                statusEl.textContent = `找到 ${e.totalResult} 条真实语境片段`;
+              }
+            },
+            onError: () => {
+              clearTimeout(loadTimer);
+              showFallback("当前环境暂时无法播放嵌入视频，请使用下方外部链接。");
+            }
+          }
+        };
+        ygWidget = new window.YG.Widget("ce-youglish-widget", opts);
+        if (accent) ygWidget.fetch(currentTerm, "english", accent);
+        else ygWidget.fetch(currentTerm, "english");
+      })
+      .catch(() => {
+        clearTimeout(loadTimer);
+        showFallback("无法加载 YouGlish 播放器脚本，请使用下方链接在新标签查看原声片段。");
+      });
+  }
+
+  function open(term, trigger) {
+    if (!term) return;
+    currentTerm = String(term).trim();
+    openerEl = trigger || document.activeElement;
+    window.stopReadAlong?.();
+    ensureDialog();
+    titleEl.textContent = currentTerm;
+    if (!dialog.open) dialog.showModal();
+    titleEl.focus({ preventScroll: true });
+    mountWidget();
+  }
+
+  window.ceClips = { open };
+})();
+
+// Enhance the word popover with lazy multi-sense dictionary, video clips, and Ask AI.
+let popFooter = null, popMoreBtn = null, popClipsBtn = null, popAiBtn = null;
+let popMorePanel = null, popClipsPanel = null;
+function ensurePopoverEnhancements() {
+  if (!wordPopover || popFooter) return;
+  popFooter = document.createElement("div");
+  popFooter.className = "popover-extras-bar";
+  popMoreBtn = document.createElement("button");
+  popMoreBtn.type = "button";
+  popMoreBtn.className = "popover-extra-btn popover-more-btn";
+  popMoreBtn.setAttribute("aria-expanded", "false");
+  popMoreBtn.textContent = "完整词义";
+
+  popClipsBtn = document.createElement("button");
+  popClipsBtn.type = "button";
+  popClipsBtn.className = "popover-extra-btn popover-clips-btn";
+  popClipsBtn.setAttribute("aria-expanded", "false");
+  popClipsBtn.textContent = "原声片段";
+
+  popAiBtn = document.createElement("button");
+  popAiBtn.type = "button";
+  popAiBtn.className = "popover-extra-btn popover-ai-btn";
+  popAiBtn.textContent = "问 AI";
+
+  popFooter.append(popMoreBtn, popClipsBtn, popAiBtn);
+
+  popMorePanel = document.createElement("div");
+  popMorePanel.className = "popover-more-panel";
+  popMorePanel.hidden = true;
+
+  popClipsPanel = document.createElement("div");
+  popClipsPanel.className = "popover-clips-panel";
+  popClipsPanel.hidden = true;
+
+  wordPopover.append(popFooter, popMorePanel, popClipsPanel);
+
+  const pinForExpand = () => {
+    wordPinned = true;
+    const expanded = !popMorePanel.hidden || !popClipsPanel.hidden;
+    wordPopover.classList.toggle("is-expanded", expanded);
+    positionWordPopover();
+  };
+
+  popMoreBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!activeWord) return;
+    const willOpen = popMorePanel.hidden;
+    popMorePanel.hidden = !willOpen;
+    popMoreBtn.setAttribute("aria-expanded", String(willOpen));
+    if (willOpen) {
+      popClipsPanel.hidden = true;
+      popClipsBtn.setAttribute("aria-expanded", "false");
+      const term = activeWord.dataset.term;
+      const def = activeWord.dataset.definition;
+      if (window.ceLexicon.isLoaded()) window.ceLexicon.renderSenses(popMorePanel, term, def);
+      else {
+        popMorePanel.textContent = "正在载入词典…";
+        window.ceLexicon.load().then(() => {
+          if (activeWord?.dataset.term === term && !popMorePanel.hidden) {
+            window.ceLexicon.renderSenses(popMorePanel, term, def);
+            positionWordPopover();
+          }
+        });
+      }
+    }
+    pinForExpand();
+  });
+
+  popClipsBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!activeWord) return;
+    const willOpen = popClipsPanel.hidden;
+    popClipsPanel.hidden = !willOpen;
+    popClipsBtn.setAttribute("aria-expanded", String(willOpen));
+    if (willOpen) {
+      popMorePanel.hidden = true;
+      popMoreBtn.setAttribute("aria-expanded", "false");
+      const term = activeWord.dataset.term;
+      const links = window.ceLexicon.buildLinks(term);
+      popClipsPanel.replaceChildren();
+      const yg = document.createElement("button");
+      yg.type = "button";
+      yg.className = "lex-clip-btn";
+      yg.textContent = "YouGlish 站内";
+      yg.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const opener = activeWord || yg;
+        closeWord(false, true, { stopAudio: true });
+        window.ceClips.open(term, opener);
+      });
+      const mk = (href, text) => {
+        const a = document.createElement("a");
+        a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.className = "lex-ext-link"; a.textContent = text;
+        return a;
+      };
+      popClipsPanel.append(yg, mk(links.playphrase, "PlayPhrase 电影"), mk(links.yarn, "Yarn 美剧"));
+    }
+    pinForExpand();
+  });
+
+  popAiBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!activeWord) return;
+    const target = activeWord;
+    window.askAssistantAboutWord?.(target);
+  });
+}
+
+function resetPopoverExtras() {
+  if (!popFooter) return;
+  popMorePanel.hidden = true;
+  popClipsPanel.hidden = true;
+  popMoreBtn.setAttribute("aria-expanded", "false");
+  popClipsBtn.setAttribute("aria-expanded", "false");
+  wordPopover.classList.remove("is-expanded");
+}
+
 function fillWordPopover(word) {
+  ensurePopoverEnhancements();
+  resetPopoverExtras();
   wordPopover.querySelector(".popover-term").textContent = word.dataset.term;
   const pronunciation = wordPopover.querySelector(".popover-pronunciation");
   const isPhrase = /\s/u.test(word.dataset.term);
@@ -1356,6 +1781,16 @@ function fillWordPopover(word) {
   speakButton.hidden = !word.dataset.audio;
   syncPlayback();
   audioError.hidden = true;
+  if (popAiBtn) popAiBtn.hidden = !document.querySelector(".assistant-panel");
+  if (popMoreBtn) {
+    popMoreBtn.textContent = "完整词义";
+    window.ceLexicon.load().then(() => {
+      if (activeWord !== word || !popMoreBtn) return;
+      const info = window.ceLexicon.lookup(word.dataset.term);
+      const count = info?.senses?.length || 0;
+      popMoreBtn.textContent = count > 1 ? `完整词义 (${count})` : "完整词义";
+    });
+  }
   if (favButton) {
     const isFav = window.favorites?.isFavorited(word.dataset.term);
     updateFavButton(isFav, false);
@@ -1409,46 +1844,54 @@ function clickWordMouse(word) {
   if (word.dataset.audio) playWord(word);
 }
 
-function bindVocabularyWord(word) {
-  function rememberLine(event) {
+// Keep window.bindVocabularyWord as a lightweight compat helper; events are delegated.
+function bindVocabularyWord() {}
+window.bindVocabularyWord = bindVocabularyWord;
+
+if (capsuleArticle) {
+  const rememberLine = (word, event) => {
     if (wordPinned && activeWord !== word && wordPopover?.open) return;
     activeLine = Math.max(0, [...word.getClientRects()].findIndex(r =>
       event.clientY >= r.top && event.clientY <= r.bottom));
-  }
-  word.addEventListener("pointerenter", (event) => {
-    rememberLine(event);
+  };
+  capsuleArticle.addEventListener("pointerover", (event) => {
+    const word = event.target.closest?.(".vocab");
+    if (!word || (event.relatedTarget && word.contains(event.relatedTarget))) return;
+    rememberLine(word, event);
     if (event.pointerType === "touch" || event.pointerType === "pen" || !mouseLookup.matches) return;
     window.clearTimeout(wordHoverTimer);
     window.clearTimeout(wordLeaveTimer);
     if (activeWord === word && wordPopover?.open && !wordPopover.classList.contains("closing")) return;
-    // A keyboard-pinned card stays put until dismissed.
     if (wordPinned && wordPopover?.open && !wordPopover.classList.contains("closing")) return;
     wordHoverTimer = window.setTimeout(() => openWord(word), HOVER_DELAY);
   });
-  word.addEventListener("pointerleave", (event) => {
+  capsuleArticle.addEventListener("pointerout", (event) => {
+    const word = event.target.closest?.(".vocab");
+    if (!word || (event.relatedTarget && word.contains(event.relatedTarget))) return;
     if (event.pointerType === "touch" || event.pointerType === "pen" || !mouseLookup.matches) return;
     window.clearTimeout(wordHoverTimer);
     if (activeWord !== word || !wordPopover?.open) return;
     scheduleWordLeaveClose();
   });
-  word.addEventListener("click", (event) => {
-    rememberLine(event);
+  capsuleArticle.addEventListener("click", (event) => {
+    const word = event.target.closest?.(".vocab");
+    if (!word) return;
+    rememberLine(word, event);
     const pointerType = event.pointerType || lastVocabPointerType;
     lastVocabPointerType = "";
     const isTouchOrPen = pointerType === "touch" || pointerType === "pen";
     if (!isTouchOrPen && mouseLookup.matches && !wordPinned) clickWordMouse(word);
     else activateWord(word);
   });
-  // Vocabulary terms are inline spans (role=button) so long phrases wrap like body text; keep keyboard activation.
-  word.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
+  capsuleArticle.addEventListener("keydown", (event) => {
+    const word = event.target.closest?.(".vocab");
+    if (!word || (event.key !== "Enter" && event.key !== " ")) return;
     event.preventDefault();
     if (event.repeat) return;
     activeLine = 0;
     activateWord(word);
   });
 }
-document.querySelectorAll(".vocab").forEach(bindVocabularyWord);
 
 function activateWord(word) {
   if (!wordPopover) return;
@@ -1597,744 +2040,84 @@ if (capsuleArticle) new ResizeObserver(scheduleScrollUpdate).observe(capsuleArti
   if (!dock || !band || !("IntersectionObserver" in window)) return;
   new IntersectionObserver(([entry]) => dock.classList.toggle("is-hidden", entry.isIntersecting || entry.boundingClientRect.top < 0), { threshold: 0 }).observe(band);
 })();
-// 生词本 page controller
+
+// Sentence collection: wire up pre-generated headword MP3s + copy-sentence button.
 (() => {
-  const favoritesPage = document.querySelector(".favorites-page");
-  if (!favoritesPage) return;
-
-  const listEl = document.querySelector("#favorites-list");
-  const countEl = document.querySelector("#favorites-count");
-  const modeGroupEl = document.querySelector("#favorites-mode");
-  const modeButtons = document.querySelectorAll("#favorites-mode button");
-  const emptyEl = document.querySelector("#favorites-empty");
-  const backSectionEl = document.querySelector("#fav-back-section");
-  const filterEl = favoritesPage.querySelector(".wordbook-filter");
-  const searchEl = favoritesPage.querySelector("#wordbook-search");
-  const sortEl = favoritesPage.querySelector("#wordbook-sort");
-  const noMatchEl = favoritesPage.querySelector(".wordbook-no-match");
-  const alphabetical = new Intl.Collator("en", { sensitivity:"base", numeric:true });
-  sortEl.addEventListener("click", () => {
-    sortEl.setAttribute("aria-pressed", String(sortEl.getAttribute("aria-pressed") !== "true"));
-    render();
+  const list = document.querySelector("#sentence-list");
+  if (!list) return;
+  const audioBaseUrl = new URL("audio/", CE_SITE_ROOT);
+  const player = new Audio();
+  let playingBtn = null;
+  player.addEventListener("ended", () => {
+    playingBtn?.classList.remove("is-playing");
+    playingBtn?.setAttribute("aria-pressed", "false");
+    playingBtn = null;
   });
-  searchEl.addEventListener("input", filterRows);
-  function filterRows() {
-    const query = searchEl.value.normalize("NFKC").trim().toLowerCase();
-    let total = 0, matches = 0;
-    for (const row of listEl.children) {
-      if (row.classList.contains("is-collapsing")) continue;
-      total++;
-      row.hidden = !row.dataset.search.includes(query);
-      if (!row.hidden) matches++;
-    }
-    countEl.textContent = query && total ? `${matches} / ${total} 个词` : `共 ${total} 个词`;
-    noMatchEl.hidden = !total || matches > 0;
-  }
-  const toastEl = document.querySelector("#fav-toast");
-  const toastMsgEl = document.querySelector("#fav-toast-msg");
-  const toastUndoBtn = document.querySelector("#fav-toast-undo");
-  const favAudio = new Audio();
-  const audioBase = new URL("../audio/", document.querySelector('script[src$="app.js"]')?.src ?? location.href);
-  const articleCache = new Map();
-  let localAnimatingCount = 0;
-  const expandedSet = new Set();
-  const removedStack = [];
-  let toastTimeout = null;
-  const modeKey = "context-vocab-mode";
-  let favMode = "en-zh";
-  try {
-    const savedMode = localStorage.getItem(modeKey)?.trim();
-    if (savedMode === "en-zh" || savedMode === "zh-en") favMode = savedMode;
-  } catch {}
-
-  function applyFavMode() {
-    modeButtons.forEach(btn => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.favMode === favMode));
-    });
-  }
-  applyFavMode();
-  modeButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const nextMode = btn.dataset.favMode;
-      if (!nextMode || nextMode === favMode) return;
-      favMode = nextMode;
-      applyFavMode();
-      try { localStorage.setItem(modeKey, favMode); } catch {}
-      expandedSet.clear();
-      render();
-    });
+  player.addEventListener("error", () => {
+    playingBtn?.classList.remove("is-playing");
+    playingBtn?.setAttribute("aria-pressed", "false");
+    playingBtn = null;
   });
-
-  function updateEmptyState(isEmpty) {
-    filterEl.hidden = isEmpty;
-    if (isEmpty) {
-      noMatchEl.hidden = true;
-      searchEl.value = "";
-    }
-    if (emptyEl) emptyEl.hidden = !isEmpty;
-    if (backSectionEl) backSectionEl.hidden = isEmpty;
-    if (modeGroupEl) modeGroupEl.hidden = isEmpty;
-  }
-
-  const ARTICLE_TITLES = {
-    "01": "The Corporate Crisis", "1": "The Corporate Crisis",
-    "02": "The Tech Startup", "2": "The Tech Startup",
-    "03": "The Political Campaign", "3": "The Political Campaign",
-    "04": "The Long Journey", "4": "The Long Journey",
-    "05": "The Academic Struggle", "5": "The Academic Struggle",
-    "06": "The Medical Mystery", "6": "The Medical Mystery",
-    "07": "The Product Lab", "7": "The Product Lab",
-    "08": "Campus and Community", "8": "Campus and Community",
-    "09": "Technology, Ethics and Media", "9": "Technology, Ethics and Media",
-    "10": "Law and Public Life",
-    "11": "The Dirty Data Cleanup",
-    "12": "Countdown to Model Launch",
-    "13": "The Midnight System Repair",
-    "14": "The Final Decision Before Launch",
-    "15": "How the Story Reached Its Readers",
-    "16": "The Payment Portal Breach",
-    "17": "A Journey Through the City",
-    "18": "From Forest to Clinic",
-    "19": "The Benefits Delay Inquiry",
-    "20": "The Transfer After the State Dinner",
-    "21": "Five Minutes Before the Robot Goes On",
-    "22": "The Night the City Went Dark",
-    "23": "The Hall Was Still Open on Friday",
-    "24": "Rain Over the Foundry",
-    "25": "Lights Back On at the Old Observatory"
-  };
-
-  function isPlaceholderTitle(title) {
-    if (!title || typeof title !== "string") return true;
-    const t = title.trim();
-    if (!t || t === "原文") return true;
-    if (/^article\s*\d+$/i.test(t)) return true;
-    if (/^文章\s*\d+$/i.test(t)) return true;
-    return false;
-  }
-
-  function resolveArticleTitle(entry) {
-    if (!entry) return "原文";
-    const artId = String(entry.article || "").trim();
-    const padId = artId.padStart(2, "0");
-    const known = ARTICLE_TITLES[artId] || ARTICLE_TITLES[padId];
-    if (known) return known;
-
-    const doc = articleCache.get(entry.article);
-    if (doc) {
-      const h1 = doc.querySelector(".article-hero h1");
-      const title = h1?.getAttribute("aria-label") || h1?.textContent?.trim() || doc.title?.split(" · ")[0]?.trim();
-      if (title && !isPlaceholderTitle(title)) return title;
-    }
-
-    if (entry.title && !isPlaceholderTitle(entry.title)) {
-      return entry.title;
-    }
-    return "原文";
-  }
-
-  function escapeRegex(str) {
-    return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
-
-  function extractSentenceText(paragraphEl, wordEl, term) {
-    if (!paragraphEl) return "";
-    const fullText = paragraphEl.textContent || "";
-    let wordOffset = -1;
-    if (wordEl) {
-      try {
-        const ownerDoc = paragraphEl.ownerDocument || document;
-        const range = ownerDoc.createRange();
-        range.setStart(paragraphEl, 0);
-        range.setEndBefore(wordEl);
-        wordOffset = range.toString().length;
-      } catch {
-        wordOffset = -1;
-      }
-    }
-    if (wordOffset < 0) {
-      wordOffset = term ? fullText.toLowerCase().indexOf(term.toLowerCase()) : 0;
-      if (wordOffset < 0) wordOffset = 0;
-    }
-
-    let start = wordOffset;
-    while (start > 0) {
-      const char = fullText[start - 1];
-      if (/[。！？\n]/.test(char)) break;
-      if (/[.!?]/.test(char) && (start === fullText.length || /\s/.test(fullText[start]))) break;
-      start--;
-    }
-    while (start < wordOffset && /[”’」』"'\s]/.test(fullText[start])) start++;
-
-    let end = wordOffset + (term ? term.length : 0);
-    while (end < fullText.length) {
-      const char = fullText[end];
-      if (/[。！？\n]/.test(char)) {
-        end++;
-        while (end < fullText.length && /[”’」』"']/.test(fullText[end])) end++;
-        break;
-      }
-      if (/[.!?]/.test(char) && (end + 1 === fullText.length || /\s|[”’」』"']/.test(fullText[end + 1]))) {
-        end++;
-        while (end < fullText.length && /[”’」』"']/.test(fullText[end])) end++;
-        break;
-      }
-      end++;
-    }
-
-    const sentence = fullText.slice(start, end).trim();
-    return sentence.length > 0 ? sentence.slice(0, 1200) : fullText.trim().slice(0, 1200);
-  }
-
-  async function resolveEnglishSentence(entry) {
-    if (!entry) return "";
-    if (entry.sentence && !/[\u4e00-\u9fa5]/.test(entry.sentence)) return entry.sentence;
-    if (!entry.article || !entry.part || entry.part === "title") return "";
-
-    try {
-      let doc = articleCache.get(entry.article);
-      if (!doc) {
-        const resp = await fetch(`../articles/${entry.article}/index.html`);
-        if (!resp.ok) return "";
-        const text = await resp.text();
-        const parser = new DOMParser();
-        doc = parser.parseFromString(text, "text/html");
-        articleCache.set(entry.article, doc);
-      }
-      const section = doc.getElementById(entry.part);
-      const engPanel = section?.querySelector('[data-panel="english"]');
-      if (!engPanel) return "";
-
-      const termKey = (entry.term || "").trim().toLowerCase();
-      const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
-      const paragraphIdx = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
-
-      // 1. Check paragraph at entry.paragraph
-      const engPara = engPanel.querySelector(`p[data-paragraph="${paragraphIdx}"]`);
-      if (engPara) {
-        const sameWords = [...engPara.querySelectorAll(".vocab")].filter(
-          el => (el.dataset.term || el.textContent || "").trim().toLowerCase() === termKey
-        );
-        const targetWord = sameWords[occ] || sameWords[0];
-        if (targetWord) {
-          const engSentence = extractSentenceText(engPara, targetWord, entry.term);
-          if (engSentence && !/[\u4e00-\u9fa5]/.test(engSentence)) {
-            entry.sentence = engSentence;
-            window.favorites?.updateSentence?.(entry.term, engSentence);
-            return engSentence;
-          }
+  for (const entry of list.querySelectorAll(".sentence-entry")) {
+    const copyWrap = entry.querySelector(".sentence-copy");
+    const heading = copyWrap?.querySelector("h2");
+    const engEl = copyWrap?.querySelector(".sentence-english");
+    if (!copyWrap || !heading) continue;
+    const bar = document.createElement("div");
+    bar.className = "sentence-head-row";
+    heading.before(bar);
+    bar.append(heading);
+    const actions = document.createElement("div");
+    actions.className = "sentence-actions";
+    const file = entry.dataset.audio;
+    if (file) {
+      const playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "sentence-act-btn sentence-play";
+      playBtn.setAttribute("aria-label", `播放 ${heading.textContent.trim()} 的发音`);
+      playBtn.setAttribute("aria-pressed", "false");
+      playBtn.title = "播放发音";
+      playBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${studyIcons.sound}</svg>`;
+      playBtn.addEventListener("click", () => {
+        if (playingBtn === playBtn && !player.paused) {
+          player.pause();
+          playBtn.classList.remove("is-playing");
+          playBtn.setAttribute("aria-pressed", "false");
+          playingBtn = null;
+          return;
         }
-      }
-
-      // 2. Search entire engPanel for matching vocab
-      const allWords = [...engPanel.querySelectorAll(".vocab")].filter(
-        el => (el.dataset.term || el.textContent || "").trim().toLowerCase() === termKey
-      );
-      if (allWords.length > 0) {
-        const targetWord = allWords[occ] || allWords[0];
-        const targetPara = targetWord.closest("p[data-paragraph]");
-        if (targetPara) {
-          const engSentence = extractSentenceText(targetPara, targetWord, entry.term);
-          if (engSentence && !/[\u4e00-\u9fa5]/.test(engSentence)) {
-            entry.sentence = engSentence;
-            window.favorites?.updateSentence?.(entry.term, engSentence);
-            return engSentence;
-          }
-        }
-      }
-
-      // 3. Search text in engPanel for term or variants
-      const paras = [...engPanel.querySelectorAll("p[data-paragraph]")];
-      for (const p of paras) {
-        const text = p.textContent || "";
-        const lower = text.toLowerCase();
-        let matchIdx = lower.indexOf(termKey);
-        let matchLen = termKey.length;
-        if (matchIdx === -1 && termKey.length >= 4) {
-          const stem = termKey.replace(/(ing|ed|es|s|ion|tion|able|ible)$/i, "");
-          if (stem.length >= 3) {
-            const stemMatch = new RegExp(`\\b${escapeRegex(stem)}[a-z]*\\b`, "i").exec(text);
-            if (stemMatch) {
-              matchIdx = stemMatch.index;
-              matchLen = stemMatch[0].length;
-            }
-          }
-        }
-        if (matchIdx !== -1) {
-          const engSentence = extractSentenceText(p, null, text.slice(matchIdx, matchIdx + matchLen));
-          if (engSentence && !/[\u4e00-\u9fa5]/.test(engSentence)) {
-            entry.sentence = engSentence;
-            window.favorites?.updateSentence?.(entry.term, engSentence);
-            return engSentence;
-          }
-        }
-      }
-
-      // 4. Positional fallback: corresponding English paragraph and sentence
-      if (paras.length > 0) {
-        const p = paras[Math.min(paragraphIdx, paras.length - 1)];
-        const fullText = (p.textContent || "").trim();
-        const sentMatches = fullText.match(/[^.!?]+[.!?]+(["'”’\s]|$)/g);
-        if (sentMatches && sentMatches.length > 0) {
-          const engSentence = sentMatches[0].trim();
-          if (engSentence && !/[\u4e00-\u9fa5]/.test(engSentence)) {
-            entry.sentence = engSentence;
-            window.favorites?.updateSentence?.(entry.term, engSentence);
-            return engSentence;
-          }
-        }
-        if (fullText && !/[\u4e00-\u9fa5]/.test(fullText)) {
-          entry.sentence = fullText;
-          window.favorites?.updateSentence?.(entry.term, fullText);
-          return fullText;
-        }
-      }
-    } catch (e) {
-      // Fallback
-    }
-    return "";
-  }
-
-  function renderSentenceWithWord(container, sentence, term) {
-    container.replaceChildren();
-    if (!sentence || /[\u4e00-\u9fa5]/.test(sentence)) {
-      if (!sentence) {
-        const strong = document.createElement("strong");
-        strong.className = "fav-sentence-word";
-        strong.textContent = term;
-        container.append(strong);
-      }
-      return;
-    }
-
-    const trimmedTerm = (term || "").trim();
-    if (!trimmedTerm) {
-      container.textContent = sentence;
-      return;
-    }
-
-    const escaped = escapeRegex(trimmedTerm);
-    // 1. Try whole-word match first
-    let match = new RegExp(`\\b${escaped}\\b`, "i").exec(sentence);
-
-    // 2. If not found, try variant matching (e.g. specs <-> specifications, or stems)
-    if (!match) {
-      const lowerTerm = trimmedTerm.toLowerCase();
-      let variantPattern = null;
-      if (lowerTerm === "specs" || lowerTerm === "spec") {
-        variantPattern = "\\b(specifications?|specs?)\\b";
-      } else if (lowerTerm === "specifications" || lowerTerm === "specification") {
-        variantPattern = "\\b(specifications?|specs?)\\b";
-      } else if (trimmedTerm.length >= 4) {
-        const stem = trimmedTerm.replace(/(ing|ed|es|s|ion|tion|able|ible)$/i, "");
-        if (stem.length >= 3) {
-          variantPattern = `\\b${escapeRegex(stem)}[a-z]*\\b`;
-        }
-      }
-      if (variantPattern) {
-        match = new RegExp(variantPattern, "i").exec(sentence);
-      }
-    }
-
-    // 3. Fallback: substring match
-    if (!match) {
-      const idx = sentence.toLowerCase().indexOf(trimmedTerm.toLowerCase());
-      if (idx !== -1) {
-        match = { index: idx, 0: sentence.slice(idx, idx + trimmedTerm.length) };
-      }
-    }
-
-    // 4. If no match at all, show sentence unmarked
-    if (!match) {
-      container.textContent = sentence;
-      return;
-    }
-
-    const idx = match.index;
-    const matchLen = match[0].length;
-    const before = sentence.slice(0, idx);
-    const wordText = sentence.slice(idx, idx + matchLen);
-    const after = sentence.slice(idx + matchLen);
-
-    if (before) container.append(document.createTextNode(before));
-    const strong = document.createElement("strong");
-    strong.className = "fav-sentence-word";
-    strong.textContent = wordText;
-    container.append(strong);
-    if (after) container.append(document.createTextNode(after));
-  }
-
-  let activeSpeaker, speechVersion = 0;
-  function playWordPronunciation(entry, btnEl) {
-    const version = ++speechVersion;
-    activeSpeaker?.classList.remove("is-playing");
-    activeSpeaker = btnEl;
-    btnEl.classList.add("is-playing");
-    favAudio.pause();
-    const cleanup = () => {
-      if (version === speechVersion) btnEl.classList.remove("is-playing");
-    };
-    if (entry.audio) {
-      favAudio.src = new URL(entry.audio, audioBase).href;
-      favAudio.onended = cleanup;
-      favAudio.play().catch(() => {
-        if (version === speechVersion) fallbackSpeech(entry.term, cleanup);
-      });
-      return;
-    }
-    fallbackSpeech(entry.term, cleanup);
-  }
-
-  function fallbackSpeech(term, cleanup) {
-    try {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(term);
-        utter.lang = "en-US";
-        utter.rate = 0.95;
-        utter.onend = cleanup;
-        utter.onerror = cleanup;
-        window.speechSynthesis.speak(utter);
-        setTimeout(cleanup, 1200);
-        return;
-      }
-    } catch (e) {}
-    setTimeout(cleanup, 800);
-  }
-
-  function showUndoToast(term) {
-    if (toastTimeout) clearTimeout(toastTimeout);
-    if (toastMsgEl) toastMsgEl.textContent = `已移出 ${term}`;
-    if (toastEl) toastEl.classList.add("is-shown");
-    toastTimeout = setTimeout(() => {
-      if (toastEl) toastEl.classList.remove("is-shown");
-      toastTimeout = null;
-    }, 5000);
-  }
-
-  function toggleExpand(termKey) {
-    if (expandedSet.has(termKey)) {
-      expandedSet.delete(termKey);
-    } else {
-      expandedSet.add(termKey);
-    }
-    const row = document.getElementById(`row-${termKey}`);
-    if (row) {
-      row.setAttribute("aria-expanded", String(expandedSet.has(termKey)));
-    }
-  }
-
-  function removeItem(entry) {
-    const termKey = (entry.term || "").trim().toLowerCase();
-    const wrapper = document.getElementById(`wrapper-${termKey}`);
-    const row = document.getElementById(`row-${termKey}`);
-
-    let index = 0;
-    if (wrapper && wrapper.parentNode) {
-      index = Array.from(wrapper.parentNode.children).indexOf(wrapper);
-    }
-
-    removedStack.push({
-      entry: { ...entry },
-      index,
-      wasExpanded: expandedSet.has(termKey)
-    });
-
-    expandedSet.delete(termKey);
-
-    localAnimatingCount++;
-    window.favorites?.remove(entry.term);
-
-    const remainingCount = (window.favorites?.list() || []).length;
-    if (countEl) countEl.textContent = `共 ${remainingCount} 个词`;
-
-    showUndoToast(entry.term);
-
-    const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (isReduced) {
-      if (wrapper) wrapper.remove();
-      localAnimatingCount--;
-      if (!localAnimatingCount) safeRender();
-      return;
-    }
-
-    if (row) row.classList.add("is-fading");
-
-    setTimeout(() => {
-      if (wrapper) wrapper.classList.add("is-collapsing");
-      setTimeout(() => {
-        if (wrapper) wrapper.remove();
-        localAnimatingCount--;
-        if (!localAnimatingCount) safeRender();
-      }, 240);
-    }, 180);
-  }
-
-  if (toastUndoBtn) {
-    toastUndoBtn.addEventListener("click", () => {
-      if (removedStack.length === 0) return;
-      const { entry, index, wasExpanded } = removedStack.pop();
-      const termKey = (entry.term || "").trim().toLowerCase();
-
-      if (wasExpanded) {
-        expandedSet.add(termKey);
-      }
-
-      localAnimatingCount++;
-      window.favorites?.restore(entry);
-
-      render();
-
-      const wrapper = document.getElementById(`wrapper-${termKey}`);
-      const row = document.getElementById(`row-${termKey}`);
-
-      const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (isReduced || !wrapper || !row) {
-        localAnimatingCount--;
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = null;
-        if (toastEl) toastEl.classList.remove("is-shown");
-        return;
-      }
-
-      wrapper.classList.add("is-collapsing");
-      row.classList.add("is-fading");
-
-      requestAnimationFrame(() => {
-        wrapper.classList.remove("is-collapsing");
-        setTimeout(() => {
-          row.classList.remove("is-fading");
-          setTimeout(() => {
-            localAnimatingCount--;
-          }, 180);
-        }, 180);
-      });
-
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = null;
-      if (toastEl) toastEl.classList.remove("is-shown");
-    });
-  }
-
-  function createRowElement(entry, isExpanded) {
-    const termKey = (entry.term || "").trim().toLowerCase();
-    const isTitle = !entry.sentence?.trim() || entry.part === "title" || entry.mode === "title" || entry.paragraph < 0;
-    const hasAudio = Boolean(entry.audio && entry.hasAudio !== false && entry.audio !== "");
-    const hasPhonetic = Boolean(entry.pronunciation);
-    const reverse = favMode === "zh-en";
-
-    const wrapper = document.createElement("div");
-    wrapper.className = "fav-item-wrapper";
-    wrapper.dataset.search = `${entry.term} ${entry.definition || ""}`.normalize("NFKC").toLowerCase();
-    wrapper.id = `wrapper-${termKey}`;
-
-    const row = document.createElement("article");
-    row.className = "fav-row";
-    row.id = `row-${termKey}`;
-    row.setAttribute("role", "button");
-    row.setAttribute("tabindex", "0");
-    row.setAttribute("aria-expanded", String(isExpanded));
-    row.setAttribute("aria-label", `${reverse ? (entry.definition || entry.term) : entry.term}，点击展开或收起`);
-
-    row.addEventListener("click", (e) => {
-      if (e.target.closest("button") || e.target.closest("a")) return;
-      toggleExpand(termKey);
-    });
-
-    row.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        if (e.target.closest("button") || e.target.closest("a")) return;
-        e.preventDefault();
-        toggleExpand(termKey);
-      }
-    });
-
-    const header = document.createElement("div");
-    header.className = "fav-header";
-
-    const meta = document.createElement("div");
-    meta.className = "fav-main-meta";
-
-    const line1 = document.createElement("div");
-    line1.className = "fav-line-1";
-
-    const termSpan = document.createElement("span");
-    termSpan.className = "fav-term";
-    termSpan.textContent = entry.term;
-    line1.appendChild(termSpan);
-
-    if (hasPhonetic) {
-      const phoneticSpan = document.createElement("span");
-      phoneticSpan.className = "fav-phonetic";
-      const pr = entry.pronunciation.trim();
-      phoneticSpan.textContent = pr.startsWith("/") ? pr : `/${pr}/`;
-      line1.appendChild(phoneticSpan);
-    }
-
-    if (hasAudio) {
-      const speakerBtn = document.createElement("button");
-      speakerBtn.type = "button";
-      speakerBtn.className = "fav-speaker-btn";
-      speakerBtn.setAttribute("aria-label", `播放 ${entry.term} 发音`);
-      speakerBtn.title = "发音";
-      speakerBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${studyIcons.sound}</svg>`;
-      speakerBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        playWordPronunciation(entry, speakerBtn);
-      });
-      line1.appendChild(speakerBtn);
-    }
-
-    const defP = document.createElement("p");
-    defP.className = reverse ? "fav-prompt-zh" : "fav-definition";
-    defP.textContent = entry.definition || "";
-    // No-op listener makes the definition line its own tap target, so mobile touch adjustment
-    // never snaps a tap on it to the nearby speaker button; the click still bubbles to the row toggle.
-    defP.addEventListener("click", () => {});
-
-    if (reverse) {
-      meta.appendChild(defP);
-    } else {
-      meta.appendChild(line1);
-    }
-
-    const indicator = document.createElement("div");
-    indicator.className = "fav-expand-indicator";
-    indicator.setAttribute("aria-hidden", "true");
-    indicator.innerHTML = `
-      <svg class="fav-expand-arrow" viewBox="0 0 24 24">${studyIcons.expand}</svg>
-    `;
-
-    header.appendChild(meta);
-    header.appendChild(indicator);
-    row.appendChild(header);
-
-    const accordion = document.createElement("div");
-    accordion.className = "fav-expand-accordion";
-    accordion.id = `expanded-${termKey}`;
-
-    const expandContent = document.createElement("div");
-    expandContent.className = "fav-expand-content";
-
-    if (reverse) {
-      line1.classList.add("fav-answer-line");
-      expandContent.appendChild(line1);
-    } else if (entry.definition) {
-      defP.classList.add("fav-definition-expanded");
-      expandContent.appendChild(defP);
-    }
-
-    if (isTitle) {
-      const titleNote = document.createElement("p");
-      titleNote.className = "fav-title-note";
-      titleNote.textContent = "这个词出现在文章标题里";
-      expandContent.appendChild(titleNote);
-    } else {
-      const sentenceP = document.createElement("p");
-      sentenceP.className = "fav-sentence-p";
-      if (/[\u4e00-\u9fa5]/.test(entry.sentence || "") && entry.article && entry.part) {
-        sentenceP.textContent = "";
-        resolveEnglishSentence(entry).then((engSent) => {
-          if (engSent) {
-            renderSentenceWithWord(sentenceP, engSent, entry.term);
-          }
+        playingBtn?.classList.remove("is-playing");
+        playingBtn?.setAttribute("aria-pressed", "false");
+        playingBtn = playBtn;
+        playBtn.classList.add("is-playing");
+        playBtn.setAttribute("aria-pressed", "true");
+        player.src = new URL(file, audioBaseUrl).href;
+        player.play().catch(() => {
+          playBtn.classList.remove("is-playing");
+          playBtn.setAttribute("aria-pressed", "false");
+          if (playingBtn === playBtn) playingBtn = null;
         });
-      } else {
-        renderSentenceWithWord(sentenceP, entry.sentence || "", entry.term);
-      }
-      expandContent.appendChild(sentenceP);
+      });
+      actions.append(playBtn);
     }
-
-    const actionBar = document.createElement("div");
-    actionBar.className = "fav-action-bar";
-
-    const realTitle = resolveArticleTitle(entry);
-    if (entry.title !== realTitle && realTitle !== "原文") {
-      entry.title = realTitle;
-      window.favorites?.updateTitle?.(entry.term, realTitle);
+    if (engEl) {
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "sentence-act-btn sentence-copy-btn";
+      copyBtn.setAttribute("aria-label", "复制英文例句");
+      copyBtn.textContent = "复制";
+      copyBtn.addEventListener("click", () => {
+        const text = engEl.textContent.trim();
+        const done = () => {
+          copyBtn.textContent = "已复制";
+          setTimeout(() => { copyBtn.textContent = "复制"; }, 1400);
+        };
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {});
+        }
+      });
+      actions.append(copyBtn);
     }
-
-    let sourceHref = "#";
-    if (isTitle) {
-      sourceHref = `../articles/${entry.article}/index.html?part=title&word=${encodeURIComponent(entry.term)}#title`;
-    } else {
-      const part = entry.part || "part-1";
-      const paragraph = Number.isInteger(entry.paragraph) ? entry.paragraph : 0;
-      const occ = Number.isInteger(entry.occurrence) ? entry.occurrence : 0;
-      sourceHref = `../articles/${entry.article}/index.html?part=${part}&paragraph=${paragraph}&occ=${occ}&word=${encodeURIComponent(entry.term)}#${part}`;
-    }
-
-    const sourceCapsule = document.createElement("a");
-    sourceCapsule.className = "fav-source-capsule";
-    sourceCapsule.href = sourceHref;
-    sourceCapsule.setAttribute("aria-label", `出自《${realTitle}》`);
-    sourceCapsule.textContent = realTitle;
-    sourceCapsule.addEventListener("click", (e) => e.stopPropagation());
-
-    const removeBtn = document.createElement("button");
-    removeBtn.type = "button";
-    removeBtn.className = "fav-remove-action";
-    removeBtn.setAttribute("aria-label", `从生词本移出 ${entry.term}`);
-    removeBtn.textContent = "移出生词本";
-    removeBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      removeItem(entry);
-    });
-
-    actionBar.appendChild(sourceCapsule);
-    actionBar.appendChild(removeBtn);
-    expandContent.appendChild(actionBar);
-    accordion.appendChild(expandContent);
-    row.appendChild(accordion);
-    wrapper.appendChild(row);
-
-    return wrapper;
+    bar.append(actions);
   }
-
-  function render() {
-    const items = window.favorites?.list() || [];
-    if (countEl) countEl.textContent = `共 ${items.length} 个词`;
-    if (!listEl) return;
-
-    if (items.length === 0) {
-      listEl.replaceChildren();
-      updateEmptyState(true);
-      return;
-    }
-    updateEmptyState(false);
-
-    if (sortEl.getAttribute("aria-pressed") === "true") {
-      items.sort((a, b) => alphabetical.compare(a.term, b.term));
-    }
-
-    const fragment = document.createDocumentFragment();
-    items.forEach(entry => {
-      const termKey = (entry.term || "").trim().toLowerCase();
-      const isExpanded = expandedSet.has(termKey);
-      fragment.appendChild(createRowElement(entry, isExpanded));
-    });
-
-    listEl.replaceChildren(fragment);
-    filterRows();
-  }
-
-  function safeRender() {
-    if (localAnimatingCount > 0) return;
-    render();
-  }
-
-  function onFavoritesReady() {
-    safeRender();
-  }
-
-  if (window.favorites) {
-    onFavoritesReady();
-  } else {
-    render();
-  }
-  window.addEventListener("favorites-changed", onFavoritesReady);
-  window.favorites?.onChange?.(onFavoritesReady);
 })();
-
-
-

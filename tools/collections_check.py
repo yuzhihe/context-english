@@ -325,7 +325,7 @@ def main():
                 return route.continue_()
 
             page.route("**/*", local)
-            page.route("**/articles/06/index.html", lambda r: r.fulfill(status=503, body=""), times=1)
+            page.route("**/vocabulary/index.json", lambda r: r.fulfill(status=503, body=""), times=1)
             collections(page, origin)
             panels(page, origin)
             reading_size(page, origin)

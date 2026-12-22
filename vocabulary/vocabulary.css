@@ -667,3 +667,27 @@
     animation: none !important;
   }
 }
+
+/* Vocabulary / Language Notes tab switch & notes view */
+.vocabulary-tabs {
+  display:inline-flex; gap:6px; margin-bottom:14px;
+}
+.vocabulary-tabs button {
+  border:0; border-radius:var(--r-action); padding:8px 14px; min-height:38px;
+  background:var(--surface-1); color:var(--ink-2); font:500 14px/1 var(--font-ui);
+  cursor:pointer; transition:background .18s ease, color .18s ease;
+}
+.vocabulary-tabs button[aria-selected="true"] {
+  background:var(--ink-1); color:var(--bg);
+}
+.vocabulary-notes[hidden] { display:none; }
+.note-group { margin:0 0 36px; }
+.note-group-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.note-group-title { margin:0; font:500 18px/1.35 var(--display); color:var(--ink-1); }
+.note-group-jump { font:500 13px/1.3 var(--font-ui); color:var(--accent); text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--accent) 42%,transparent); text-underline-offset:3px; flex:none; }
+.note-group-list { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+.note-item { padding:14px 16px; border-radius:var(--r-action); background:var(--surface-1); display:grid; gap:4px; }
+.note-expr { font:600 15.5px/1.4 var(--font-ui); color:var(--ink-1); }
+.note-gloss { font:400 14px/1.55 var(--font-reading-cn); color:var(--ink-2); }
+.note-guidance { margin:2px 0 0; font:400 13.5px/1.6 var(--font-reading-cn); color:var(--ink-3); }
+.vocabulary-lex-extras { width:100%; }
