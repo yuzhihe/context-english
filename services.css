@@ -955,3 +955,18 @@ body .reader-tools .assistant-open { height:44px; border-radius:var(--r-action);
     @keyframes reader-print { from { opacity:0; translate:0 14px; } }
   }
 }
+
+/* 14: allow scrolling as a fallback for larger text or shorter screens. */
+@media (orientation:landscape) and (max-height:390px) and (max-width:1023px) {
+  .settings-dialog.header-popover[open] {
+    top: max(10px,env(safe-area-inset-top)) !important;
+    margin-top: 0 !important;
+    max-height: calc(100dvh - max(10px,env(safe-area-inset-top)) - max(10px,env(safe-area-inset-bottom))) !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .settings-dialog .settings-sheet {padding:10px 18px!important;max-height:none;overflow:visible}
+  .settings-dialog .mobile-toc-head {margin:0!important;height:46px!important}
+  .settings-dialog .setting-row {min-height:54px!important;height:auto!important;padding-block:2px!important}
+  .settings-dialog .settings-rows {gap:0!important}
+}
