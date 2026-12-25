@@ -970,3 +970,23 @@ body .reader-tools .assistant-open { height:44px; border-radius:var(--r-action);
   .settings-dialog .setting-row {min-height:54px!important;height:auto!important;padding-block:2px!important}
   .settings-dialog .settings-rows {gap:0!important}
 }
+
+/* Mobile home only. Distinct names restart the exit after a completed entrance;
+   sampled start values also keep rapid reversals continuous. */
+@media (max-width:1023px) and (prefers-reduced-motion:no-preference) {
+  dialog.header-popover.home-header-popover[open] {
+    animation:home-tools-in 240ms var(--ease-reveal) both;
+  }
+  dialog.header-popover.home-header-popover[open].closing {
+    pointer-events:none; z-index:89;
+    animation:home-tools-out 170ms cubic-bezier(.4,0,.7,1) both;
+  }
+  @keyframes home-tools-in {
+    from { opacity:var(--enter-opacity,0); transform:var(--enter-transform,translateY(-8px) scale(.985)); }
+    to { opacity:1; transform:none; }
+  }
+  @keyframes home-tools-out {
+    from { opacity:var(--exit-opacity,1); transform:var(--exit-transform,none); }
+    to { opacity:0; transform:translateY(-8px) scale(.985); }
+  }
+}

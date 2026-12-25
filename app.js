@@ -9,6 +9,8 @@ const themeButtons = [...document.querySelectorAll(".theme-toggle")];
 const themeButton = document.querySelector(".header-end:not(:has(.settings-open)) .theme-btn");
 const fontSizeButtons = [...document.querySelectorAll("[data-reading-size]")];
 const siteHeader = document.querySelector(".site-header");
+const isHome = !!document.querySelector('.home-frame .hero-band') && !root.hasAttribute('data-not-found');
+const homeMobileTools = () => isHome && matchMedia('(max-width:1023px)').matches;
 const progress = document.querySelector(".reading-progress span");
 const libraryDialog = document.querySelector(".library-dialog");
 const settingsDialog = document.querySelector(".settings-dialog");
@@ -287,6 +289,15 @@ document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEve
     else closeOverlay(themeDialog);
   };
   if (choice === themeMode) { closeMenu(); return; }
+  // Finish the popover's exit before taking the theme reveal snapshots.
+  if (themeDialog?.contains(button) && homeMobileTools() && themeDialog.open) {
+    closeMenu();
+    const exit = themeDialog.getAnimations().find(a => a.animationName === 'home-tools-out');
+    if (exit) {
+      exit.finished.then(() => switchThemeMode(choice, event), () => applyTheme(choice));
+      return;
+    }
+  }
   switchThemeMode(choice, event, closeMenu);
 }));
 systemThemeQuery?.addEventListener("change", () => {
@@ -537,6 +548,12 @@ function cancelOverlayClose(dialog) {
 function closeOverlay(dialog) {
   if (!dialog?.open || dialog.classList.contains("closing")) return;
   cancelOverlayClose(dialog);
+  if (homeMobileTools() && dialog.classList.contains('home-header-popover')) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { dialog.close(); return; }
+    const frame = getComputedStyle(dialog);
+    dialog.style.setProperty('--exit-opacity', frame.opacity);
+    dialog.style.setProperty('--exit-transform', frame.transform);
+  }
   dialog.classList.add("closing");
   let done = false;
   const cleanup = () => {
@@ -571,6 +588,7 @@ let activeHeaderPopover = null;
 function bindHeaderPopover(dialog, selector, bindButtons = true, { alignToOpener = false, focusOnOpen = null } = {}) {
   if (!dialog) return;
   dialog.classList.add('header-popover');
+  if (isHome) dialog.classList.add('home-header-popover');
   dialog.setAttribute('aria-modal', 'false');
   const buttons = [...document.querySelectorAll(selector)];
   const headerSurface = siteHeader?.querySelector('.header-pill') || siteHeader;
@@ -595,12 +613,17 @@ function bindHeaderPopover(dialog, selector, bindButtons = true, { alignToOpener
   const open = button => {
     if (dialog.open && !dialog.classList.contains('closing')) { close(); return false; }
     if (activeHeaderPopover && activeHeaderPopover !== dialog) {
-      cancelOverlayClose(activeHeaderPopover);
       activeHeaderPopover._skipFocusRestore = true;
-      if (activeHeaderPopover.open) activeHeaderPopover.close();
+      if (homeMobileTools()) closeOverlay(activeHeaderPopover);
+      else { cancelOverlayClose(activeHeaderPopover); if (activeHeaderPopover.open) activeHeaderPopover.close(); }
     }
     opener = button || document.activeElement;
     const wasClosing = dialog.classList.contains('closing');
+    if (homeMobileTools()) {
+      const frame = wasClosing && getComputedStyle(dialog);
+      dialog.style.setProperty('--enter-opacity', frame ? frame.opacity : '0');
+      dialog.style.setProperty('--enter-transform', frame ? frame.transform : 'translateY(-8px) scale(.985)');
+    }
     cancelOverlayClose(dialog);
     dialog._skipFocusRestore = false;
     closeWord();
@@ -623,7 +646,7 @@ function bindHeaderPopover(dialog, selector, bindButtons = true, { alignToOpener
     close();
   }, true);
   document.addEventListener('keydown', event => {
-    if (!dialog.open || event.key !== 'Escape') return;
+    if (!dialog.open || (homeMobileTools() && activeHeaderPopover !== dialog) || event.key !== 'Escape') return;
     event.preventDefault(); event.stopImmediatePropagation(); close();
   }, true);
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
@@ -786,7 +809,8 @@ function installLibrary(dialog, nav, prefix, currentAct) {
     const firstVisible = rows.find(row => row.offsetTop >= panels.scrollTop);
     display(currentAct ? active : firstVisible || active);
     if (reduced.matches) return;
-    const timing = {duration:680,easing:'cubic-bezier(.45,.03,.55,.97)',fill:'both'};
+    const quick = homeMobileTools();
+    const timing = {duration:quick ? 280 : 680,easing:'cubic-bezier(.45,.03,.55,.97)',fill:'both'};
     curtain = shell.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}], timing);
     // Cover the underlying crop before the curtain reaches the preview column.
     paper = dialog.animate([{backgroundColor:'transparent'},
@@ -797,8 +821,8 @@ function installLibrary(dialog, nav, prefix, currentAct) {
       return r.bottom >= bounds.top && r.top < bounds.bottom;
     });
     visible.forEach((link,i) => link.animate([
-      {opacity:0, transform:'translateY(22px)'},{opacity:1,transform:'none'}
-    ], {duration:440,delay:130 + Math.min(i,10)*30,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+      {opacity:0, transform:quick ? 'translateY(9px)' : 'translateY(22px)'},{opacity:1,transform:'none'}
+    ], {duration:quick ? 165 : 440,delay:quick ? 25 + Math.min(i,7)*12 : 130 + Math.min(i,10)*30,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
   }
   function exit(swipe) {
     if (dialog.classList.contains('closing')) return;
@@ -811,14 +835,14 @@ function installLibrary(dialog, nav, prefix, currentAct) {
       curtain.pause();
       paper.pause();
       const remaining = Math.max(0, dialog.getBoundingClientRect().right);
-      const duration = Math.min(340, Math.max(120, remaining * 1.6 / Math.max(1.1, swipe.velocity)));
+      const duration = Math.min(homeMobileTools() ? 200 : 340, Math.max(120, remaining * 1.6 / Math.max(1.1, swipe.velocity)));
       slide = dialog.animate([{translate:dialog.style.translate || '0px'}, {translate:'-100%'}],
         {duration, easing:'cubic-bezier(.25,.5,.45,1)', fill:'both'});
       slide.finished.then(() => dialog.close(), () => {});
       return;
     }
     for (const animation of [curtain, paper]) {
-      animation.playbackRate = -1.1;
+      animation.playbackRate = homeMobileTools() ? -1.4 : -1.1;
       animation.play();
     }
     curtain.finished.then(() => dialog.close(), () => {});
